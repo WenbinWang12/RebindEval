@@ -1,0 +1,136 @@
+{
+  "id": "E4F",
+  "title": "Component ablation refined to single matrices and equal-share groups; component and spectral arms at all four model scales",
+  "status": "registered before any E4F run; see REGISTRATION_E4F.json for the timestamp and the SHA256 of this file",
+  "written_local_date": "2026-11-21",
+  "request": "User task E4F of 2026-11-21 (pasted task text): 18 component arms, three spectral arms with learning-rate selection for p = 0.5 and p = 1, tasks iGSM and VarTrace, scales 130M / 300M / 520M / 1.2B, sources A and M, blocks as in the main experiments, 682 steps.",
+
+  "scope": {
+    "tasks": ["igsm", "vartrace"],
+    "scales": ["130m", "300m", "520m", "1.2b"],
+    "sources": {"A": "AdamW-pretrained base model (adamw_<scale>_4)", "M": "Muon-pretrained base model (muon_<scale>_4)"},
+    "training": "682 optimizer steps, global batch 64, 48 warmup steps, cosine decay to 0.1 of the peak, weight decay 0, gradient clipping 1.0, auxiliary AdamW learning rate 3e-5 (embeddings, norms and every other non-hidden parameter). Data, schedules, probes, evaluation steps (20, 30, 45, 70, 100, 150, 220, 320, 460, 682) and scoring are those of the main experiments of each task and scale.",
+    "blocks": {
+      "igsm/130m": "6 blocks: rotations k0, k2 x order seeds 20261021, 20261022, 20261023 (the E4S blocks)",
+      "igsm/300m, igsm/520m, igsm/1.2b": "4 blocks: rotations k0, k2 x order seeds 20261021, 20261022",
+      "vartrace/all scales": "4 blocks: rotations k0, k2 x order seeds 20261021, 20261022"
+    },
+    "matmul_precision": {"130m": "fp32", "300m": "tf32", "520m": "tf32", "1.2b": "tf32", "note": "as in the main experiment of each scale"},
+    "scoring": {
+      "igsm": "official full-solution check; most frequent level (primary), every level and all levels merged",
+      "vartrace": "valid derivation (answer correct and every written line true; vt_rescore.py) as the primary score; exact match and final answer reported alongside; most frequent level (primary), every level and all levels merged"
+    }
+  },
+
+  "component_arms": {
+    "definition": "Muon updates the listed hidden matrices; the remaining hidden matrices are updated by AdamW; embeddings, norms and other parameters stay on the auxiliary AdamW. Hidden matrices are q/k/v/o_proj and gate/up/down_proj of the 32 layers.",
+    "arms": {
+      "none": {"muon_matrices": "none (full AdamW)", "share": 0.0},
+      "q": {"muon_matrices": "q_proj, all layers", "share": 0.0625},
+      "k": {"muon_matrices": "k_proj, all layers", "share": 0.0625},
+      "v": {"muon_matrices": "v_proj, all layers", "share": 0.0625},
+      "o": {"muon_matrices": "o_proj, all layers", "share": 0.0625},
+      "qk": {"muon_matrices": "q_proj, k_proj", "share": 0.125},
+      "vo": {"muon_matrices": "v_proj, o_proj", "share": 0.125},
+      "attn": {"muon_matrices": "q_proj, k_proj, v_proj, o_proj", "share": 0.25},
+      "gate": {"muon_matrices": "gate_proj", "share": 0.25},
+      "up": {"muon_matrices": "up_proj", "share": 0.25},
+      "down": {"muon_matrices": "down_proj", "share": 0.25},
+      "ffn_every3": {"muon_matrices": "gate_proj, up_proj, down_proj of layers 0, 3, 6, ..., 30 (11 of 32 layers)", "share": 0.2578125},
+      "even_layers": {"muon_matrices": "all seven hidden matrices of layers 0, 2, 4, ..., 30", "share": 0.5},
+      "attn_down": {"muon_matrices": "q_proj, k_proj, v_proj, o_proj, down_proj", "share": 0.5},
+      "gate_up": {"muon_matrices": "gate_proj, up_proj", "share": 0.5},
+      "ffn": {"muon_matrices": "gate_proj, up_proj, down_proj", "share": 0.75},
+      "vo_ffn": {"muon_matrices": "v_proj, o_proj, gate_proj, up_proj, down_proj", "share": 0.875},
+      "all": {"muon_matrices": "all hidden matrices (full Muon)", "share": 1.0}
+    },
+    "share_check": "Computed before registration from the tensor shapes of adamw_<scale>_4/model.safetensors with the selection function of the E4F trainer (e4f_shares.py; outputs E4F_SHARES_*.json): the shares above hold exactly at 130M (hidden size 512, MLP 2048), 300M (768, 3072), 520M (1024, 4096) and 1.2B (1536, 6144); every scale has 32 layers and 224 hidden matrices. q, k, v, o = 1/16 each; gate, up, down = 1/4 each; ffn_every3 = 11/32 x 3/4 = 0.2578.",
+    "trainer": "E4F trainer = the scale-study trainer (train_surface.py, SHA256 42fbc14b...) with one change: --muon-components, which accepted all, qk, vo_ffn, vo, ffn, also accepts q, k, v, o, attn, gate, up, down, attn_down, gate_up, ffn_every3, even_layers (make_e4f_code.py; E4F trainer SHA256 2a7b5081fc7ec1dc54108973dc595a8417bfeeba5833791497383003e9f8bd1f, identical on every server). For qk, vo, ffn, vo_ffn the Muon/AdamW split is the same list of matrices in the same order (checked by e4f_shares.py). The 'none' and 'all' arms use the unchanged full-AdamW and full-Muon paths.",
+    "reused": "igsm/130m arms none, qk, vo, ffn, vo_ffn, all exist on the six blocks (E1, E4a, E4b, E4S; trainer RR-surface-v4, fp32) and are reused, not rerun. The other twelve igsm/130m arms and all arms of every other task and scale are new runs. With --matmul-precision fp32 the scale-study trainer is the v4 protocol on the options these cells use (cosine schedule, shape scaling, weight decay 0).",
+    "new_runs": {"igsm": {"130m": 144, "300m": 144, "520m": 144, "1.2b": 144}, "vartrace": {"130m": 144, "300m": 144, "520m": 144, "1.2b": 144}, "total": 1152}
+  },
+
+  "learning_rates": {
+    "rule": "The E4S rule: matrices updated by Muon use the Muon learning rate selected for that task, scale and source; hidden matrices updated by AdamW use the AdamW learning rate selected for that task, scale and source; one schedule factor applies to all groups. 'none' = full AdamW at the selected AdamW learning rate; 'all' = full Muon at the selected Muon learning rate.",
+    "selected": {
+      "igsm": {
+        "130m": {"A": {"adamw": 1e-4, "muon": 1e-3}, "M": {"adamw": 3e-5, "muon": 3e-4}},
+        "300m": {"A": {"adamw": 3e-4, "muon": 1e-3}, "M": {"adamw": 1e-5, "muon": 1e-4}},
+        "520m": {"A": {"adamw": 3e-5, "muon": 1e-3}, "M": {"adamw": 1e-5, "muon": 3e-4}},
+        "1.2b": {"A": {"adamw": 3e-5, "muon": 1e-3}, "M": {"adamw": 1e-5, "muon": 1e-4}}
+      },
+      "vartrace": {
+        "130m": {"A": {"adamw": 1e-4, "muon": 1e-3}, "M": {"adamw": 3e-5, "muon": 3e-4}},
+        "300m": {"A": {"adamw": 1e-4, "muon": 1e-3}, "M": {"adamw": 1e-5, "muon": 3e-4}},
+        "520m": {"A": {"adamw": 3e-5, "muon": 1e-3}, "M": {"adamw": 3e-6, "muon": 1e-4}},
+        "1.2b": {"A": {"adamw": 3e-5, "muon": 3e-4}, "M": {"adamw": 3e-6, "muon": 1e-4}}
+      }
+    },
+    "sources_of_the_values": "LR_DECISION.json of each task and scale (scale study; 130M VarTrace decision A/muon = 1e-3, the levels-0-1 gate), and for igsm/130m the learning rates of the E4S component cells.",
+    "where_e4s_differs_from_a_single_table": "igsm/130m, source A: the E4S component arms and their full-AdamW / full-Muon references use AdamW 1e-4 and Muon 1e-3 (the original E1 learning rates), while the E4S spectral arms of source A are compared with the E1-setting-LR rerun at AdamW 3e-4 and Muon 3e-3. E4F follows E4S in both places: igsm/130m component arms use 1e-4 / 1e-3, and the igsm/130m spectral results are the reused E4S results with their own references."
+  },
+
+  "spectral_arms": {
+    "update": "U diag(w) V^T of the Nesterov momentum direction, w = (sigma / sigma_max)^p rescaled so that the update has Frobenius norm sqrt(rank), the norm of Muon's U V^T; shape factor sqrt(max(1, rows/cols)) kept (SpectralMuon in reuse/optim_e4c.py, unchanged from E4S; exact SVD). p = 0, 0.5, 1 on all hidden matrices.",
+    "references": "the 'all' (Muon) and 'none' (AdamW) component arms of the same task, scale, source and block; the M gold NLL at every evaluation step is recorded for every run by the evaluator.",
+    "learning_rate": {
+      "p0": "the selected Muon learning rate (no selection)",
+      "p05_and_p1": "selected per task, scale and source on panel S, as in E4S / E4CLR: grid = selected Muon learning rate x {1/10, 1/3, 1, 3} snapped to the {1, 3} x 10^k grid, block k0-o22; score = mean of the namex and bothx unit-macro accuracy on panel S at step 682 (igsm: official check; vartrace: the scale-study S score); eligible if the final G1 family-macro accuracy is at least 90% (igsm: all families; vartrace: families of the two most frequent levels, the gate of the VarTrace learning-rate rule); ties go to the smaller learning rate; if the best eligible point is at an end of the tested grid, one more half-decade is added on that side and the rule is applied again (at most three extensions). If no point is eligible the case is reported as unresolved and its arm is not run on the other blocks.",
+      "selected_cell": "the grid cell at the selected learning rate is the k0-o22 block's run of that arm; the other blocks are then run at the selected learning rate.",
+      "records": "every grid score, eligibility value and decision is written to E4F_SPECTRAL_LR_DECISION.json per task and scale and included in the package."
+    },
+    "reused": "igsm/130m (E4S, six blocks).",
+    "new_runs": "3 arms x 2 sources x 4 blocks x 7 task-scales = 168, plus the grid points that are not selected (at least 3 per case)."
+  },
+
+  "predictions": {
+    "a_module": "Module account: within a group of equal Muon share, arms that put Muon on V, O or MLP matrices differ from arms that put Muon on Q, K (v - q, o - k, attn - down, gate - down, up - down, attn_down - gate_up are not zero).",
+    "b_share": "Share account: within an equal-share group the arms do not differ, and G2 falls as the Muon share rises (negative slope of G2 on the share).",
+    "c_spectral": "Spectral arms: G2 at matched fit rises with p (p1 >= p05 >= p0, and p1 - Muon > 0)."
+  },
+
+  "primary_quantities": {
+    "per": "task, scale and source",
+    "level": "most frequent level (primary); the same quantities for every level and for all levels merged are reported as secondary",
+    "components_at_step_682": {
+      "slope": "per block, the least-squares slope of G2 (percentage points) on the Muon share over the 18 arms; the estimate is the mean over blocks",
+      "contrasts": {
+        "share_0.0625": ["v - q", "o - k"],
+        "share_0.25": ["attn - down", "gate - down", "up - down"],
+        "share_0.5": ["attn_down - gate_up"]
+      },
+      "secondary_contrasts": ["qk - vo (share 0.125)", "ffn_every3 - mean(attn, gate, up, down) (share about 0.25)", "even_layers - attn_down", "even_layers - gate_up (share 0.5)"]
+    },
+    "spectral": {
+      "matched_fit": "G2 at the first step where the M gold NLL falls to 1e-3: per block, x = unit-mean M gold NLL and y = unit-mean G2, y interpolated linearly in log NLL between the two evaluation steps that bracket the target (the E4S reading matched_M_nll_0.001); undefined if the target is not reached",
+      "final": "G2 at step 682",
+      "contrasts": ["spectral_p1 - all", "spectral_p05 - all", "spectral_p0 - all", "none - all"]
+    },
+    "interval": "95% percentile interval of a two-way cluster bootstrap, as in E4S: families and blocks are resampled independently with replacement, 2000 draws, seed 20261121; within a draw the same family weights and the same blocks apply to every arm, so contrasts stay paired within block. Per-block values that are undefined in a draw are skipped and counted.",
+    "across_scales": "for every quantity, the mean of the four per-scale estimates and the number of scales whose estimate has the same sign as that mean, per task and source."
+  },
+
+  "execution": {
+    "order": "130M (both tasks, both sources) first, then 300M, 520M, 1.2B. Within a task and scale: component arms, then the spectral learning-rate grid, then the spectral arms on the remaining blocks. A package is produced after every scale.",
+    "units": "one campaign per task, scale, stage and block; all arms of a block run on one host class, so every contrast is between runs on the same hardware.",
+    "host_classes": "130M: OSU h200 (GPUs 4-7; fp32; microbatch 64). 300M and 520M: the A100 server (tf32; microbatch as in the scale study). 1.2B: tf32; host class recorded per block at registration (the scale study used a800). igsm/130m reused cells ran on h100 and h200.",
+    "gpu_rule": "GPUs are taken only when idle; no other user's job is displaced.",
+    "smoke": "before the first campaign of a task and scale on a host class: a four-step smoke of the E4F trainer with one component arm (ffn_every3) and one spectral arm (p = 0.5), M source.",
+    "weights": "before the final-step weights of a run are deleted they are hard-linked; the singular spectrum of dW = W_finetuned - W_pretrained is computed for every run (analysis 2 of ANALYSIS_PLAN_MECH.md); the runs of block k0-o21 are exported and uploaded (one seed per setting, user rule of 2026-11-21); then the copies are deleted."
+  },
+
+  "outputs": {
+    "package": "MuonPaperData_<date>_E4F_<scale>.zip per scale (split below 30 MB per file where needed)",
+    "contents": [
+      "E4F_RESULTS.json: keys '<task>/<scale>/<source>/<arm>' with M, G1, G2 (every level and merged) per block and their mean; slopes and contrasts with estimates and intervals; for spectral arms the matched-fit readings",
+      "per-checkpoint unit and family tables in the E1S format; per-run training curve, M gold NLL curve and the learning rates used",
+      "analysis scripts, DESIGN_E4F.json, the learning-rate selection records, SHA256 list of all files"
+    ],
+    "privacy": "no user name, institution name or server host name in any path or file content of the package"
+  },
+
+  "not_decided_here": [
+    "the host class of each 1.2B block (recorded in an amendment before those runs are registered)",
+    "whether the exact-SVD spectral arms are affordable at 520M and 1.2B: the cost per run is measured in the 130M and 300M runs and reported to the user before the larger scales are registered"
+  ]
+}

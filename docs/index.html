@@ -421,17 +421,24 @@
       <div class="videocard">
         <video id="explainer" controls preload="none" playsinline
                poster="media/explainer-poster.jpg"
-               aria-label="Narrated explainer: what AdamW and Muon write into the weights, given the same data and the same budget.">
+               aria-label="Narrated explainer: one gradient, two optimizers, and the differently shaped updates they produce.">
           <source src="media/explainer.mp4" type="video/mp4">
           Your browser cannot play this video. It is also available in the
           <a href="https://github.com/WenbinWang12/RebindEval/blob/main/docs/media/explainer.mp4">repository</a>.
         </video>
       </div>
-      <figcaption><b>Explainer</b> (1 min 58 s, with narration). Two optimizers are given the same
-      model, the same data and the same step budget. They reach the same training loss. The video
-      opens the weights to show that what each one wrote is shaped differently, counts that
-      difference three ways, and ends on what it costs the model. Every figure in it is drawn from
-      the delivered result files; the written version of the same argument is in
+      <figcaption><b>Explainer</b> (2 min 8 s, with narration). A batch goes in, the error comes
+      back, and every weight matrix receives the same gradient. The video then follows that one
+      gradient: it carries almost all of its weight along eleven of fifteen hundred directions.
+      AdamW rescales it entry by entry and the count rises to twenty-eight; Muon runs five
+      Newton&ndash;Schulz iterations that push every singular value toward one, roughly doubling the
+      spread each pass, and ends at four hundred and forty-two. Six hundred and eighty-two steps of
+      that difference accumulate into the weights, and the video closes on what it costs the model.
+      The first two scenes are marked <i>schematic</i>: they show the shape of a forward and backward
+      pass and claim nothing about individual units. Everything after them is marked <i>measured</i>
+      and is read at render time from the result files &mdash; the gradient and both updates come from
+      a real step of the 1.2B model at the protocol&rsquo;s batch size, using the project&rsquo;s own
+      trainer and optimizer code. The written version of the argument is in
       <a href="#findings">Findings</a>.</figcaption>
     </figure>
   </div>

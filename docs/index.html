@@ -421,25 +421,27 @@
       <div class="videocard">
         <video id="explainer" controls preload="none" playsinline
                poster="media/explainer-poster.jpg"
-               aria-label="Narrated explainer: one gradient, two optimizers, and the differently shaped updates they produce.">
+               aria-label="Narrated explainer: a gradient moves through the network, and the two optimizers turn it into differently shaped updates.">
           <source src="media/explainer.mp4" type="video/mp4">
           Your browser cannot play this video. It is also available in the
           <a href="https://github.com/WenbinWang12/RebindEval/blob/main/docs/media/explainer.mp4">repository</a>.
         </video>
       </div>
-      <figcaption><b>Explainer</b> (2 min 8 s, with narration). A batch goes in, the error comes
-      back, and every weight matrix receives the same gradient. The video then follows that one
-      gradient: it carries almost all of its weight along eleven of fifteen hundred directions.
-      AdamW rescales it entry by entry and the count rises to twenty-eight; Muon runs five
-      Newton&ndash;Schulz iterations that push every singular value toward one, roughly doubling the
-      spread each pass, and ends at four hundred and forty-two. Six hundred and eighty-two steps of
-      that difference accumulate into the weights, and the video closes on what it costs the model.
-      The first two scenes are marked <i>schematic</i>: they show the shape of a forward and backward
-      pass and claim nothing about individual units. Everything after them is marked <i>measured</i>
-      and is read at render time from the result files &mdash; the gradient and both updates come from
-      a real step of the 1.2B model at the protocol&rsquo;s batch size, using the project&rsquo;s own
-      trainer and optimizer code. The written version of the argument is in
-      <a href="#findings">Findings</a>.</figcaption>
+      <figcaption><b>Explainer</b> (2 min 5 s, with narration). A batch goes forward through the
+      network, the error comes back, and every weight matrix receives the same gradient &mdash; up to
+      that point the two optimizers are identical. The video then zooms into one attention layer and
+      stays there. Each strand across the layer is one direction of the update, drawn brighter the
+      stronger it is, so how much of the layer lights up <i>is</i> how many directions the update
+      uses. The gradient lights 11 of 1536. AdamW rescales entry by entry and reaches 28; Muon runs
+      five Newton&ndash;Schulz iterations that push every singular value toward one, filling the layer
+      in to 442. Pulling back out to the whole network after 682 steps, AdamW has used 43% of each
+      layer&rsquo;s directions on average and Muon 69%, and the video closes on what that costs the
+      model. The first two scenes are marked <i>schematic</i>: the network drawing shows the shape of
+      a forward and backward pass and claims nothing about individual units. Everything after is
+      marked <i>measured</i> &mdash; the gradient, both updates and every per-layer shade are read at
+      render time from the result files, using the project&rsquo;s own trainer and optimizer code on a
+      real step of the 1.2B model at the protocol&rsquo;s batch size. The written version of the
+      argument is in <a href="#findings">Findings</a>.</figcaption>
     </figure>
   </div>
 </section>

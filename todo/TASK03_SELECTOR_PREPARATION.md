@@ -103,6 +103,26 @@ Resolve and record the intended original evaluator bytes when building the new
 runtime. Do not silently substitute the older checker, copy a reference file
 onto frozen code, or assume the main evaluator's opfix covers S.
 
+Read-only follow-up on 2026-11-28 found two additional source constraints:
+
+- The imported `make_igsm130_e4f_template.py` explicitly removes
+  `selection_panel`, `selection_rule` and the registered `probe_S.jsonl` data
+  entry from the 130M component template, explaining that the scale-study LR
+  grid was not run at 130M. Therefore that existing component template alone
+  cannot register a spectral grid for the new selector. The source operator
+  must identify the reviewed 130M selection provenance and supply an appropriate
+  separately registered spectral template/amendment. H100X must not invent a
+  panel by copying the 1.2B field into the frozen component template.
+- A byte diff confirms that the imported E4F `eval_s_panel.py` does **not**
+  contain the opfix exception handling. The original scale-study
+  `eval_s_panel_opfix.py` additionally imports `traceback`, treats only the
+  specific legacy `tools/tools_test.py:155` ValueError as an incorrect answer,
+  and uses `ROOT=/home/wenbin/Muon_reasoning`; the E4F version uses the OSU
+  alias. A runner using the original opfix must verify that its root resolves
+  to this project's bytes before launch, or wait for an explicitly reviewed
+  portable derivation. The earlier unavailable `/home` alias must not be
+  silently ignored or worked around by running the older checker.
+
 The 130M grid, its per-case decisions, 300M cost measurement, result packaging
 and verified off-host copy remain outstanding. No 520M/1.2B spectral grid is
 authorized by this preparation record; cost reporting must precede those runs.
@@ -119,7 +139,9 @@ The source-side work needed is:
    `AMENDMENT_E4F_IGSM_130M_20261125.md` and its original provenance. The env
    comments say this template carries the scale-study structure/opfix evaluator,
    130M models and fp32. Task 03's generic scale-study 130M path is not enough
-   to identify the actual template. Also export the underlying 130M selection
+   to identify the actual template. Its builder intentionally removes the S
+   panel registration; provide the source-reviewed spectral template/amendment
+   and panel provenance as well. Also export the underlying 130M selection
    records, including
    `reports/RR_SURFACE_V4_E1S_20261021/e1lr/S/E1_SETTING_LRS.json` and the E4S /
    E4CLR spectral selection campaigns, decisions and amendments used by the

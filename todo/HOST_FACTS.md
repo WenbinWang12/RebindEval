@@ -1,6 +1,14 @@
 # HOST_FACTS — the new 8×H100 host
 
-## Latest: source NetworkX fix verified on CPU
+## Latest: operator authorized the fixed smoke recovery
+
+The operator explicitly lifted the retry restriction for the fixed smoke.
+Attempt 3 will reuse completed training with NetworkX 3.4.2; previous failure
+evidence and all weights are preserved. See
+`AMENDMENT_H100X_NETWORKX_RECOVERY_20261128.md`. GPU smoke acceptance remains
+pending; formal cells remain 0/108. The earlier stop notes below are historical.
+
+## Source NetworkX fix verified on CPU
 
 Applied source commit `07c76c0`: NetworkX 3.7 -> **3.4.2** in the persistent
 experiment environment. Before changing it, 24/24 sampled rows had mismatching

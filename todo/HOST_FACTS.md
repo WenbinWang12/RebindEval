@@ -140,3 +140,16 @@ Only the non-frozen bootstrap checker was corrected to campaign.root. Full r3
 input check now PASS with 93 code/data records, all source manifests and both
 GPT-2 offline checks. Frozen runtime files were not changed. Eight GPUs were
 idle on the fresh prelaunch probe. Amendment activation is recorded before runs.
+
+
+## Current execution container and launch portability
+
+At 2026-11-27 13:26 UTC hostname is now
+`feedc0547f7eb794b03ae6d006fc9b22-taskrole1-0`. It exposes eight idle H100 80GB GPUs.
+The first launch attempt rejected the stale HN before registration; retention
+helpers exited because /tmp cannot create lock files (ENOENT). Thus no training
+attempt occurred. Both envs now use the current hostname. Separate derived task
+runtime directories change only driver/worker flock paths to the shared persistent
+`/gemini/user/private/RebindEval-runtime-locks`. All eight lock files pass flock
+acquire/release checks. Imported frozen sources, scientific code and data are
+untouched. See runtime/HOST_RUNTIME_PROVENANCE.json and the dated amendment.

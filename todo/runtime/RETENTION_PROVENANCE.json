@@ -1,0 +1,17 @@
+{
+  "source_path": "/gemini/user/private/RebindEval-frozen/project/scripts/rr_e4f_stage_tools_20261121/e4f_keep_spectra.py",
+  "source_sha256": "81d334c173b144d15e3faabe0e806c256ce18335993801e5e9dad9efdcb08483",
+  "derived_path": "todo/runtime/e4f_keep_spectra_h100x.py",
+  "derived_sha256": "70e46201f63e5131fe72ca5a3c07e233d1ac37298816862ed54aef63826453e6",
+  "source_modified": false,
+  "frozen_trainer_evaluator_modified": false,
+  "changes": [
+    "Atomic verified copy fallback when hard links are unsupported",
+    "Retain weights after spectra until packaging/off-host-copy verification",
+    "Two-attempt failure ceiling and persistent fatal marker",
+    "torch.load included in counted spectra attempt",
+    "Shared keep/work locks use persistent RebindEval-runtime-locks rather than unavailable /tmp"
+  ],
+  "spectra_function_path": "/gemini/user/private/RebindEval-frozen/project/scripts/rr_vartrace_passes_stage_tools_20261121/vtp_keep_export_spectra.py",
+  "spectra_function_file_sha256": "39b4eb54cd204f524e9391eaccc26a2441d85a4467b7884ee3e8a16a17164d4f"
+}

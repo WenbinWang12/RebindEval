@@ -94,3 +94,21 @@ the spectra function and frozen training/evaluation code remain unchanged. The
 helper's original/derived hashes and verification results will be recorded before
 it processes completed cells. Maximum failure count is two. Stop further launches
 if preservation fails. No result package or acceptance is claimed by startup.
+
+
+## Current-container portability update, before first registration
+
+The execution container now reports hostname feedc0547f7eb794b03ae6d006fc9b22-taskrole1-0;
+8 H100s remain idle. The first startup attempt exited before any campaign or cell
+because HN still named the previous container. /tmp reads work, but creating a
+lock file returns ENOENT. No training attempt was made by that startup.
+
+Use separately versioned rr_e4f_{igsm,vartrace}_h100x_20261127 directories copied
+from the imported OSU runtime. Only run_e1.py and worker_e1.py change: GPU flock
+paths use /gemini/user/private/RebindEval-runtime-locks/rr_surface_gpu<N>.lock.
+All chains on this machine share those locks; GPU memory/occupancy checks remain.
+The derived launcher chooses those directories. Trainer, optimizer, evaluator,
+data and original imported files are byte-identical. New campaigns will register
+the derived driver/worker hashes before any run; no frozen campaign is edited.
+HOST_RUNTIME_PROVENANCE.json records all original/derived file hashes. Retention
+helper locks use the same persistent lock directory. Updated HN is in both envs.

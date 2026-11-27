@@ -1,0 +1,43 @@
+{
+  "hostname": "feedc0547f7eb794b03ae6d006fc9b22-taskrole1-0",
+  "created_utc": "2026-11-27T13:27:33.626543+00:00",
+  "lock_root": "/gemini/user/private/RebindEval-runtime-locks",
+  "changes": [
+    {
+      "source": "/gemini/user/private/RebindEval-frozen/project/scripts/rr_e4f_igsm_20261121/run_e1.py",
+      "source_sha256": "992b385dab747d963089111434941e033f37a1d977d5d8d11eb7219931046588",
+      "derived": "/gemini/user/private/RebindEval-frozen/project/scripts/rr_e4f_igsm_h100x_20261127/run_e1.py",
+      "derived_sha256": "756104b49fc860702a2e07345c5cf670a7f9a9425bab34f4cf3102636774c4cc",
+      "change": "GPU flock path moved from unwritable /tmp to shared permanent lock directory; idle GPU check unchanged."
+    },
+    {
+      "source": "/gemini/user/private/RebindEval-frozen/project/scripts/rr_e4f_igsm_20261121/worker_e1.py",
+      "source_sha256": "d82dc2d20a5b4dd7187d72c7e318dff24d0fcf1ad371a572dc6b13a5e6720e63",
+      "derived": "/gemini/user/private/RebindEval-frozen/project/scripts/rr_e4f_igsm_h100x_20261127/worker_e1.py",
+      "derived_sha256": "022103c0640ba18ed14aa15f64055ec30364e82277879e4e2abab225aa2e7ff5",
+      "change": "GPU flock path moved from unwritable /tmp to shared permanent lock directory; idle GPU check unchanged."
+    },
+    {
+      "source": "/gemini/user/private/RebindEval-frozen/project/scripts/rr_e4f_vartrace_20261121/run_e1.py",
+      "source_sha256": "992b385dab747d963089111434941e033f37a1d977d5d8d11eb7219931046588",
+      "derived": "/gemini/user/private/RebindEval-frozen/project/scripts/rr_e4f_vartrace_h100x_20261127/run_e1.py",
+      "derived_sha256": "756104b49fc860702a2e07345c5cf670a7f9a9425bab34f4cf3102636774c4cc",
+      "change": "GPU flock path moved from unwritable /tmp to shared permanent lock directory; idle GPU check unchanged."
+    },
+    {
+      "source": "/gemini/user/private/RebindEval-frozen/project/scripts/rr_e4f_vartrace_20261121/worker_e1.py",
+      "source_sha256": "d82dc2d20a5b4dd7187d72c7e318dff24d0fcf1ad371a572dc6b13a5e6720e63",
+      "derived": "/gemini/user/private/RebindEval-frozen/project/scripts/rr_e4f_vartrace_h100x_20261127/worker_e1.py",
+      "derived_sha256": "022103c0640ba18ed14aa15f64055ec30364e82277879e4e2abab225aa2e7ff5",
+      "change": "GPU flock path moved from unwritable /tmp to shared permanent lock directory; idle GPU check unchanged."
+    },
+    {
+      "source": "/gemini/user/private/RebindEval-frozen/project/scripts/rr_e4f_stage_tools_20261121/e4f_chain.sh",
+      "source_sha256": "1a37d57e1fa28fee151ae2c04bfee42cbffbd7944293a4b8156b10fe86ea252c",
+      "derived": "/gemini/user/private/RebindEval/todo/runtime/e4f_chain_h100x.sh",
+      "derived_sha256": "fbbae3fee2ac161beee8cfa5b63a2c23552100e2092339515da92235f7e749d4",
+      "change": "Select separately versioned task code directories; imported chain unmodified."
+    }
+  ],
+  "trainer_evaluator_data_unchanged": true
+}

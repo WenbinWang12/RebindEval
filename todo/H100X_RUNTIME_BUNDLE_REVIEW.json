@@ -1,0 +1,42 @@
+{
+  "checked_utc": "2026-11-27T19:14:52.963284+00:00",
+  "instruction_commit": "4fde162",
+  "status": "STOPPED_AT_EXISTING_FILE_DIFFERENCE",
+  "archive_sha256": "69410e588cd10d49b8f300b96f03456c501f6545542629c11e38de795ef55897",
+  "files_checked": 24,
+  "conflicts": [
+    {
+      "path": "scripts/rr_surface_v3_20261021/surface_compile_v3.py",
+      "bytes": 39975,
+      "sha256": "e606d79202cccc79521f59c01fd553ff90d6da842df2399967cd493d53b53571",
+      "existing": true,
+      "matches_existing": false
+    },
+    {
+      "path": "data/rr_surface_v1/manifest.json",
+      "bytes": 11009,
+      "sha256": "24bc588061dad0c6482d14dc4a3431d3a28bff6da6d1db1484f445d90bc47a39",
+      "existing": true,
+      "matches_existing": false
+    }
+  ],
+  "receipt_fields": [
+    "archive",
+    "sha256",
+    "bytes",
+    "parts",
+    "part_sha256",
+    "join"
+  ],
+  "receipt_has_per_member_hashes": false,
+  "analysis": [
+    "Incoming surface_compile_v3.py changes ROOT from OSU to /home/wenbin/Muon_reasoning and adds inverse-path-substitution before the manifest hash check.",
+    "Incoming manifest.json changes OSU absolute paths to /home/wenbin/Muon_reasoning. Existing manifest matches the frozen V1_MANIFEST_SHA.",
+    "07_RUNTIME_DEPS.md explicitly requires stopping on existing files with different bytes; no files were installed or overwritten.",
+    "The supplied receipt has archive/part hashes only; the claimed per-member SHA256 and byte-count list is absent."
+  ],
+  "files_installed": 0,
+  "new_smoke_attempts": 0,
+  "failed_marker_preserved": true,
+  "next_input": "Source confirmation to preserve both existing OSU files and import only absent members, with the promised per-member source receipt (or corrected OSU-compatible bundle). No frozen-code replacement."
+}

@@ -1,5 +1,14 @@
 # HOST_FACTS — the new 8×H100 host
 
+## Runtime supplement review — upstream 4fde162
+
+Downloaded the 24-member runtime supplement; archive SHA256 passes. Per
+`07_RUNTIME_DEPS.md`, import stopped on two existing-file differences: the incoming
+compiler and manifest are A100-path variants of the retained OSU files. The
+receipt lacks the per-member hashes described by the instructions. No frozen
+file was overwritten, no supplement member installed and no smoke retried.
+See `H100X_RUNTIME_BUNDLE_REVIEW.json` for hashes and the comparison.
+
 ## Continuation recheck — 2026-11-27T18:42:00.844036+00:00
 
 Authenticated GitHub access and fetched main; no new upstream commits or HF relay

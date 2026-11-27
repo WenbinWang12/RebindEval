@@ -41,6 +41,17 @@ class RetentionTests(unittest.TestCase):
         self.assertEqual(self.destination.read_bytes(), self.payload)
         self.assertFalse(self.source.exists())
 
+    def test_source_unlinked_between_open_and_link(self):
+        def unlink_before_link(source, destination):
+            Path(source).unlink()
+            raise FileNotFoundError(errno.ENOENT, 'evaluator unlinked source')
+        with patch.object(retention.os, 'link', side_effect=unlink_before_link):
+            receipt = retention.preserve(self.source, self.destination)
+        self.assertEqual(receipt['method'], 'verified-copy')
+        self.assertEqual(receipt['sha256'], hashlib.sha256(self.payload).hexdigest())
+        self.assertEqual(self.destination.read_bytes(), self.payload)
+        self.assertFalse(self.source.exists())
+
     def test_interrupted_copy_not_published(self):
         def interrupted(src, dst):
             dst.write(src.read(50))

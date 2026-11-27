@@ -1,0 +1,479 @@
+"""Check E4F acceptance and optionally package/archive before starting the next task.
+
+Never edits campaigns, clears markers, retries workers, or terminates processes. A
+missing campaign is pending, never zero-work success. Use --wait for a supervisor;
+without it, the command returns 2 for pending or 1 for failed acceptance.
+On retention failure it pauses only launchers; active workers can finish.
+"""
+import argparse
+import datetime
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import time
+import zipfile
+
+E4F = 'RR_E4F_20261121'
+BLOCKS = {'igsm': ('k0-o22', 'k2-o22'), 'vartrace': ('k2-o22',)}
+
+
+def process_info(pid, proc_root=Path('/proc')):
+    """Read identity twice around cmdline to detect exit/reuse races."""
+    directory = Path(proc_root) / str(pid)
+    try:
+        before = (directory / 'stat').read_text().rsplit(')', 1)[1].split()
+        command = [x.decode(errors='replace') for x in (directory / 'cmdline').read_bytes().split(b'\0') if x]
+        after = (directory / 'stat').read_text().rsplit(')', 1)[1].split()
+        if before[19] != after[19] or after[0] in ('Z', 'X') or not command:
+            return None
+        return {'pid': int(pid), 'command': command, 'start_ticks': after[19], 'state': after[0]}
+    except (OSError, IndexError, ValueError):
+        return None
+
+
+def is_launcher(info, root, chain_paths):
+    command = info['command']
+    executable = Path(command[0]).name
+    if executable in ('bash', 'sh') and len(command) >= 2 and command[1] in map(str, chain_paths):
+        return True
+    # A worker also receives --campaign, but must never be paused by this guard.
+    drivers = {'run_e1.py', 'run_e1_h100x.py'}
+    script = next((arg for arg in command[1:] if not arg.startswith('-')), '')
+    if not executable.startswith('python') or Path(script).name not in drivers or '--campaign' not in command:
+        return False
+    try:
+        cp = Path(command[command.index('--campaign') + 1]).resolve()
+        cp.relative_to(Path(root).resolve() / 'reports' / E4F)
+        return True
+    except (IndexError, ValueError):
+        return False
+
+
+def safety_check(root, receipt_path=None, proc_root=Path('/proc'), signal_fn=os.kill):
+    """Pause project launchers if retention fails; do not signal active workers."""
+    root = Path(root)
+    sentinel = root / 'reports' / E4F / 'RETENTION_H100X.FAILED.json'
+    reasons, chains = [], []
+    if sentinel.exists():
+        reasons.append({'reason': 'retention fatal sentinel exists', 'path': str(sentinel)})
+    if receipt_path:
+        try:
+            receipt = read(receipt_path)
+            for name in ('keep', 'work'):
+                expected = receipt['processes'][name]
+                actual = process_info(expected['pid'], proc_root)
+                if (actual is None or actual['command'] != expected['command']
+                        or actual['state'] in ('T', 't')
+                        or ('start_ticks' in expected and actual['start_ticks'] != expected['start_ticks'])):
+                    reasons.append({'reason': 'retention daemon absent, stopped, or identity changed',
+                                    'daemon': name, 'pid': expected['pid'], 'log': expected.get('log')})
+            for name, value in receipt['processes'].items():
+                if name.endswith('_chain') and len(value.get('command', [])) >= 2:
+                    chains.append(value['command'][1])
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            reasons.append({'reason': 'cannot verify retention launch receipt', 'error_type': type(exc).__name__})
+    if not reasons:
+        return None
+    paused, errors = [], []
+    for directory in Path(proc_root).iterdir():
+        if not directory.name.isdigit():
+            continue
+        info = process_info(directory.name, proc_root)
+        if not info or not is_launcher(info, root, chains):
+            continue
+        again = process_info(info['pid'], proc_root)
+        if not again or (again['command'], again['start_ticks']) != (info['command'], info['start_ticks']):
+            continue
+        try:
+            signal_fn(info['pid'], signal.SIGSTOP)
+            paused.append(info)
+        except ProcessLookupError:
+            pass
+        except OSError as exc:
+            errors.append({'pid': info['pid'], 'error': str(exc)})
+    return {'status': 'SAFETY_STOP', 'reasons': reasons, 'paused_launchers': paused,
+            'signal_errors': errors, 'workers_left_running': True,
+            'checked_utc': datetime.datetime.now(datetime.timezone.utc).isoformat()}
+
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding='utf-8-sig'))
+
+
+def sha(path):
+    h = hashlib.sha256()
+    with Path(path).open('rb') as f:
+        for chunk in iter(lambda: f.read(8 << 20), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def save(path, value):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + '.tmp')
+    tmp.write_text(json.dumps(value, indent=2) + '\n')
+    os.replace(tmp, path)
+
+
+def tail(path):
+    try:
+        return Path(path).read_text(errors='replace').splitlines()[-50:]
+    except OSError as exc:
+        return [str(exc)]
+
+
+def failure_detail(status, report, cid):
+    stages = status.get('stages', [])
+    failed = [s for s in stages if s.get('returncode', 0)]
+    stage = failed[-1] if failed else next((s for s in reversed(stages)
+                                          if s.get('stage') == status.get('active_stage')), {})
+    log = stage.get('log')
+    if not log:
+        logs = sorted((report / 'workers').glob(cid + '-worker.*.log'))
+        log = str(logs[-1]) if logs else ''
+    previous = status.get('previous_attempts', [])
+    failures = sum(x.get('status') == 'failed' for x in previous) + (status.get('status') == 'failed')
+    return {'cell': cid, 'attempt': status.get('attempt'), 'failed_attempts': failures,
+            'stage': stage.get('stage') or status.get('active_stage'),
+            'returncode': stage.get('returncode'), 'error': status.get('error'),
+            'log': log, 'last_50_log_lines': tail(log) if log else [],
+            'stop_after_twice': failures >= 2 or (status.get('status') == 'failed'
+                                                 and status.get('attempt', 0) >= 2)}
+
+
+def inspect(root, task, verify_files=True):
+    """Read actual campaigns/status/evaluation/spectra evidence; no writes."""
+    root = Path(root)
+    base = root / 'reports' / E4F
+    result = {'task': task, 'blocks': {}, 'problems': [], 'pending': [], 'failures': [],
+              'attempt_exceptions': [], 'status': 'PASS', 'registered': 0,
+              'complete': 0, 'final_complete': 0, 'evaluations': 0, 'spectra': 0}
+    markers = sorted(str(p) for p in base.glob('*.FAILED'))
+    result['failed_markers'] = markers
+    if markers:
+        result['problems'].append('FAILED marker(s) exist; never clear to bypass')
+    for sp in sorted((base / task / '1.2b').glob('smoke_h100x*/workers/*/STATUS.json')):
+        try:
+            st = read(sp)
+            if st.get('status') == 'failed' or st.get('attempt', 0) > 2:
+                result['failures'].append(failure_detail(st, sp.parents[2], sp.parent.name))
+                result['problems'].append(f'{sp.parent.name}: host smoke failed or exceeded attempt limit')
+        except (OSError, ValueError, TypeError) as exc:
+            result['problems'].append(f'Cannot read host smoke status {sp}: {type(exc).__name__}')
+    for block in BLOCKS[task]:
+        report = base / task / '1.2b/components' / block
+        cp = report / 'CAMPAIGN.json'
+        b = {'registered': 0, 'complete': 0, 'final_complete': 0, 'evaluations': 0, 'spectra': 0}
+        result['blocks'][block] = b
+        if not cp.exists():
+            result['pending'].append(f'{block}: campaign not registered')
+            continue
+        try:
+            campaign = read(cp)
+            digest = sha(cp)
+            cells = campaign['cells']
+            identity = {'task': task, 'size': '1.2b', 'stage': 'components', 'block': block}
+            if any(campaign.get('e4f', {}).get(k) != v for k, v in identity.items()):
+                result['problems'].append(f'{block}: campaign task/size/stage/block identity differs')
+            if Path(campaign['report_root']).resolve() != report.resolve():
+                result['problems'].append(f'{block}: campaign report_root differs from expected report directory')
+            if Path(campaign['eval_root']).resolve() != (report / 'evaluations').resolve():
+                result['problems'].append(f'{block}: campaign eval_root differs from expected evaluations directory')
+            b['campaign_sha256'] = digest
+            b['registered'] = len(cells)
+            if len(cells) != 36 or len({c['id'] for c in cells}) != 36:
+                result['problems'].append(f'{block}: expected 36 unique cells')
+            if set(campaign.get('hosts', {})) != {'h100x'}:
+                result['problems'].append(f'{block}: campaign is not exclusively h100x')
+            for cell in cells:
+                cid = cell['id']
+                steps = cell.get('eval_steps', [])
+                if len(steps) != 10 or len(set(steps)) != 10 or max(steps, default=0) != 682 or cell['steps'] != 682:
+                    result['problems'].append(f'{cid}: registration is not 10 steps ending at 682')
+                sp = report / 'workers' / cid / 'STATUS.json'
+                st = read(sp) if sp.exists() else {}
+                if st.get('status') == 'failed' or st.get('attempt', 0) > 2:
+                    result['failures'].append(failure_detail(st, report, cid))
+                    result['problems'].append(f'{cid}: failed or exceeded attempt limit')
+                if st.get('attempt', 0) > 1:
+                    result['attempt_exceptions'].append({'cell': cid, 'attempt': st['attempt'],
+                                                          'previous_attempts': st.get('previous_attempts', [])})
+                if st.get('status') == 'complete':
+                    if st.get('campaign_sha256') != digest:
+                        result['problems'].append(f'{cid}: STATUS belongs to different campaign')
+                    elif st.get('attempt', 0) < 1 or st.get('host_class') != 'h100x':
+                        result['problems'].append(f'{cid}: invalid completed STATUS provenance')
+                    else:
+                        b['complete'] += 1
+                else:
+                    result['pending'].append(f'{cid}: status {st.get("status", "not started")}')
+                for step in steps:
+                    ep = Path(campaign['eval_root']) / cid / f'step{step:04d}/COMPLETE.json'
+                    if not ep.exists():
+                        result['pending'].append(f'{cid}: evaluation {step} missing')
+                        continue
+                    ev = read(ep)
+                    if (ev.get('status') != 'pass' or ev.get('cell') != cid or ev.get('step') != step
+                            or ev.get('campaign_sha256') != digest):
+                        result['problems'].append(f'{cid}: evaluation {step} provenance/status differs')
+                        continue
+                    b['evaluations'] += 1
+                    b['final_complete'] += step == 682
+                    if verify_files:
+                        listed = ev.get('files', [])
+                        names = {x['name'] for x in listed}
+                        probes = ('M', 'G1', 'G2') if task == 'igsm' else ('M', 'G1', 'G2', 'CF') + (('S',) if step == 682 else ())
+                        for probe in probes:
+                            if probe + '.jsonl' not in names:
+                                result['problems'].append(f'{cid}: step {step} missing registered probe {probe}')
+                        for entry in listed:
+                            p = ep.parent / entry['name']
+                            if not p.is_file() or sha(p) != entry['sha256']:
+                                result['problems'].append(f'{cid}: evaluation file changed: {p}')
+                spectra = root / 'reports' / (E4F + '_DW_SPECTRA') / task / '1.2b/components' / block / cid
+                jp, npz = spectra / 'DW_SPECTRA.json', spectra / 'DW_SIGMA.npz'
+                if not jp.exists() or not npz.exists():
+                    result['pending'].append(f'{cid}: spectra missing')
+                else:
+                    rec = read(jp)
+                    if (rec.get('campaign_sha256') != digest or rec.get('step') != 682
+                            or rec.get('cell', {}).get('id') != cid or rec.get('host_class') != 'h100x'
+                            or any(rec.get(k) != v for k, v in identity.items())):
+                        result['problems'].append(f'{cid}: spectra provenance differs')
+                    elif sha(npz) != rec.get('sigma_file_sha256'):
+                        result['problems'].append(f'{cid}: singular-value file hash differs')
+                    else:
+                        b['spectra'] += 1
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            result['problems'].append(f'{block}: {type(exc).__name__}: {exc}')
+        for key in ('registered', 'complete', 'final_complete', 'evaluations', 'spectra'):
+            result[key] += b[key]
+    result['status'] = 'FAIL' if result['problems'] else 'PENDING' if result['pending'] else 'PASS'
+    return result
+
+
+def verify_package(out, name, task):
+    out = Path(out)
+    zpath = out / (name + '_h100x.zip')
+    check = read(out / 'part_h100x_check.json')
+    if check.get('units_not_reproduced') != 0 or check.get('scoring_conflicts') != 0:
+        raise ValueError('Packager reproduction/scoring checks did not both equal zero')
+    for block in BLOCKS[task]:
+        key = f'{task}/1.2b/components/{block}'
+        block_info = check.get('campaigns', {}).get(key, {})
+        if block_info.get('packaged') != 36 or block_info.get('not_complete'):
+            raise ValueError(f'Package missing full target block: {key}')
+    with zipfile.ZipFile(zpath) as z:
+        bad = z.testzip()
+        if bad is not None:
+            raise ValueError('ZIP CRC failure: ' + bad)
+        names = z.namelist()
+        internal = [n for n in names if n.endswith('/tables/RESCORE_CHECK.json')]
+        if len(internal) != 1 or json.loads(z.read(internal[0])) != check:
+            raise ValueError('ZIP scoring check differs from external packager check')
+        manifests = [n for n in names if n.endswith('/MANIFEST.json')]
+        if len(manifests) != 1:
+            raise ValueError('Missing unique ZIP manifest')
+        manifest = json.loads(z.read(manifests[0]))
+        prefix = manifests[0].split('/')[0] + '/'
+        for row in manifest['files']:
+            payload = z.read(prefix + row['path'])
+            if len(payload) != row['bytes'] or hashlib.sha256(payload).hexdigest() != row['sha256']:
+                raise ValueError('ZIP manifest mismatch: ' + row['path'])
+        for block in BLOCKS[task]:
+            for probe in ('M', 'G1', 'G2'):
+                count = sum(f'/{task}/1.2b/components/{block}/evaluations/' in n
+                            and n.endswith(f'/step0682/{probe}.jsonl') for n in names)
+                if count != 36:
+                    raise ValueError(f'Expected 36 final JSONL files: {block}/{probe}; got {count}')
+    return {'path': str(zpath), 'bytes': zpath.stat().st_size, 'sha256': sha(zpath),
+            'testzip': None, 'units_not_reproduced': check['units_not_reproduced'],
+            'scoring_conflicts': check['scoring_conflicts'], 'cells': check['cells'],
+            'evaluation_steps': check['evaluation_steps']}
+
+
+def archive_package(package, repo, out):
+    """Optional private result archive, with independent downloaded-byte verification."""
+    from huggingface_hub import HfApi, hf_hub_download
+    api = HfApi(token=os.environ.get('HF_TOKEN'))
+    if not os.environ.get('HF_TOKEN'):
+        raise ValueError('HF_TOKEN must be supplied in the process environment')
+    from huggingface_hub.errors import RepositoryNotFoundError
+    try:
+        info = api.repo_info(repo, repo_type='dataset')
+    except RepositoryNotFoundError:
+        api.create_repo(repo, repo_type='dataset', private=True, exist_ok=False)
+        info = api.repo_info(repo, repo_type='dataset')
+    if not info.private:
+        raise ValueError('Result archive destination must already be private')
+    p = Path(package['path'])
+    commit = api.upload_file(path_or_fileobj=str(p), path_in_repo=p.name, repo_id=repo, repo_type='dataset',
+                             commit_message='Archive verified H100X component results')
+    remote = hf_hub_download(repo, p.name, repo_type='dataset', revision=commit.oid,
+                             local_dir=str(Path(out) / 'archive-readback'), force_download=True)
+    if sha(remote) != package['sha256']:
+        raise ValueError('Off-host archive download SHA256 differs')
+    receipt = {'repo': repo, 'repo_type': 'dataset', 'private': True, 'revision': commit.oid,
+               'file': p.name, 'sha256': package['sha256'], 'readback_verified': True}
+    save(Path(out) / 'OFFHOST_RECEIPT.json', receipt)
+    return receipt
+
+
+def check_chain(result, receipt_path, task):
+    """An exited chain with unfinished cells is a failure, not endless pending."""
+    if not receipt_path:
+        return
+    record = read(receipt_path)
+    expected = record.get('processes', {}).get(task + '_chain') if 'processes' in record else record
+    if not expected:
+        return
+    count = 36 * len(BLOCKS[task])
+    if result['complete'] == count and result['evaluations'] == count * 10:
+        return
+    actual = process_info(expected['pid'])
+    if actual is None or actual['command'] != expected['command']:
+        result['status'] = 'FAIL'
+        result['problems'].append(f'{task}: chain absent or identity changed with unfinished cells')
+        result['chain_failure'] = {'pid': expected['pid'], 'log': expected.get('log'),
+                                   'last_50_log_lines': tail(expected['log']) if expected.get('log') else []}
+        if expected.get('log'):
+            chain_log = Path(expected['log']).with_suffix('.log')
+            if chain_log.exists():
+                result['chain_failure']['chain_log'] = str(chain_log)
+                result['chain_failure']['last_50_chain_log_lines'] = tail(chain_log)
+
+
+def verify_rescore(root, rescore):
+    if rescore.get('scoring_conflicts') != 0:
+        raise ValueError('VarTrace final rescore reports scoring conflicts')
+    campaign = read(Path(root) / 'reports' / E4F / 'vartrace/1.2b/components/k2-o22/CAMPAIGN.json')
+    cells = rescore.get('cells', {})
+    for cell in campaign['cells']:
+        key = f"1.2b/k2-o22/{cell['source']}/{cell['arm']}"
+        rec = cells.get(key, {})
+        if rec.get('step') != 682:
+            raise ValueError('VarTrace final rescore missing expected cell: ' + key)
+        for probe in ('M', 'G1', 'G2'):
+            expected = campaign['probes'][probe]['rows']
+            if expected <= 0 or rec.get(probe + '/LALL', {}).get('n') != expected:
+                raise ValueError('VarTrace final rescore differs from registered row count: ' + key + '/' + probe)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--root', type=Path, required=True)
+    ap.add_argument('--task', choices=BLOCKS, required=True)
+    ap.add_argument('--out', type=Path, required=True)
+    ap.add_argument('--wait', action='store_true')
+    ap.add_argument('--poll-seconds', type=float, default=60)
+    ap.add_argument('--package', action='store_true')
+    ap.add_argument('--packager', type=Path, default=Path(__file__).parents[1] / 'packaging/make_e4f_components_pkg_h100x.py')
+    ap.add_argument('--rescorer', type=Path, help='Required for VarTrace acceptance; serving-host final rescorer')
+    ap.add_argument('--archive-repo', help='Optional private HF dataset for required off-host result copy')
+    ap.add_argument('--next-env', type=Path, help='After full acceptance AND verified off-host archive, launch task02 env')
+    ap.add_argument('--next-out', type=Path, help='Directory for the VarTrace supervisor after task02 launch')
+    ap.add_argument('--launch-receipt', type=Path, help='Launch receipt with exact keep/work daemon PID and argv')
+    ap.add_argument('--chain-receipt', type=Path, help='Active chain receipt, defaults to --launch-receipt')
+    a = ap.parse_args()
+    if a.next_env and (not a.launch_receipt or not a.next_out or not a.rescorer):
+        ap.error('--next-env requires --launch-receipt, --next-out and --rescorer for continued supervision')
+    a.out.mkdir(parents=True, exist_ok=True)
+    with (a.out / 'supervisor.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        while True:
+            stopped = safety_check(a.root, a.launch_receipt)
+            if stopped:
+                save(a.out / 'SAFETY_STOP.json', stopped)
+                print(json.dumps(stopped), flush=True)
+                return 1
+            result = inspect(a.root, a.task, verify_files=False)
+            check_chain(result, a.chain_receipt or a.launch_receipt, a.task)
+            result['checked_utc'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+            save(a.out / 'PROGRESS.json', result)
+            print(json.dumps({k: result[k] for k in ('task','status','registered','complete','final_complete','evaluations','spectra')}), flush=True)
+            if result['status'] == 'FAIL':
+                save(a.out / 'FAILURE_REPORT.json', result)
+                return 1
+            if result['status'] == 'PASS':
+                result = inspect(a.root, a.task, verify_files=True)
+                if result['status'] != 'PASS':
+                    save(a.out / 'FAILURE_REPORT.json', result)
+                    return 1
+                break
+            if not a.wait:
+                return 2
+            time.sleep(min(60, max(1, a.poll_seconds)))
+        if a.task == 'vartrace':
+            if not a.rescorer:
+                raise ValueError('--rescorer required; valid-derivation rescore is part of acceptance')
+            dest = a.out / 'vt_1p2b_final.json'
+            with dest.open('w') as f:
+                subprocess.run([sys.executable, '-I', str(a.rescorer), str(a.root), '1.2b'], stdout=f, check=True)
+            rescore = read(dest)
+            verify_rescore(a.root, rescore)
+            result['valid_derivation_rescore'] = {'path': str(dest), 'cells': len(rescore['cells']), 'scoring_conflicts': 0}
+        result['acceptance_complete'] = False
+        if a.package:
+            name = f'E4F_{a.task.upper()}_1P2B_{datetime.datetime.now(datetime.timezone.utc):%Y%m%d}'
+            with (a.out / 'packager.log').open('w') as f:
+                subprocess.run([sys.executable, '-I', '-B', str(a.packager), '--profile', 'h100x', '--sizes', '1.2b',
+                                '--out', str(a.out), '--limit-mb', '400', '--name', name], stdout=f, stderr=subprocess.STDOUT, check=True)
+            result['package'] = verify_package(a.out, name, a.task)
+            if a.archive_repo:
+                try:
+                    result['offhost'] = archive_package(result['package'], a.archive_repo, a.out)
+                except Exception as exc:
+                    code = getattr(getattr(exc, 'response', None), 'status_code', None)
+                    error = {'status': 'ARCHIVE_FAILED', 'error_type': type(exc).__name__, 'http_status': code,
+                             'package': result['package'], 'acceptance_complete': False}
+                    save(a.out / 'ARCHIVE_FAILURE.json', error)
+                    raise RuntimeError(f'Off-host archive failed: {type(exc).__name__}; HTTP {code}; local package retained') from None
+                result['acceptance_complete'] = True
+        result['status'] = 'PASS' if result['acceptance_complete'] else 'LOCAL_CHECKS_PASS_PENDING_PACKAGE_OR_ARCHIVE'
+        save(a.out / 'ACCEPTANCE.json', result)
+        if a.next_env:
+            if a.task != 'igsm' or not result['acceptance_complete']:
+                raise ValueError('Task02 launch requires task01 full acceptance and verified off-host archive')
+            markers = list((a.root / 'reports' / E4F).glob('*.FAILED'))
+            if markers:
+                raise ValueError('FAILED markers appeared before task02 launch')
+            stopped = safety_check(a.root, a.launch_receipt)
+            if stopped:
+                save(a.out / 'SAFETY_STOP.json', stopped)
+                return 1
+            launch_receipt = a.out / 'TASK02_LAUNCH.json'
+            if launch_receipt.exists():
+                raise FileExistsError('Task02 launch receipt already exists; inspect before launching again')
+            original = read(a.launch_receipt)['processes']['igsm_chain']['command']
+            chain = Path(original[1])
+            log = a.root / 'reports' / E4F / 'chain_h100x_vartrace_1p2b_k2o22.out'
+            command = ['bash', str(chain), str(a.next_env)]
+            with log.open('a') as f:
+                proc = subprocess.Popen(command, stdin=subprocess.DEVNULL,
+                                        stdout=f, stderr=subprocess.STDOUT, start_new_session=True)
+            save(launch_receipt, {'pid': proc.pid, 'command': command, 'env': str(a.next_env), 'log': str(log),
+                                  'task01_acceptance': str(a.out / 'ACCEPTANCE.json')})
+            next_command = [sys.executable, '-I', '-B', str(Path(__file__).resolve()), '--root', str(a.root),
+                            '--task', 'vartrace', '--out', str(a.next_out), '--wait', '--package',
+                            '--poll-seconds', str(a.poll_seconds), '--packager', str(a.packager),
+                            '--rescorer', str(a.rescorer), '--launch-receipt', str(a.launch_receipt),
+                            '--chain-receipt', str(launch_receipt), '--archive-repo', a.archive_repo]
+            print(json.dumps({'task01_acceptance': str(a.out / 'ACCEPTANCE.json'),
+                              'task02_launched': proc.pid, 'continuing_supervision': 'vartrace'}), flush=True)
+            os.execv(sys.executable, next_command)
+        print(json.dumps(result, indent=2), flush=True)
+        return 0 if result['acceptance_complete'] else 2
+
+
+if __name__ == '__main__':
+    try:
+        raise SystemExit(main())
+    except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError) as exc:
+        print(f'ACCEPTANCE STOP: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
+        raise SystemExit(1)

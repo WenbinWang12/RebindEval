@@ -2,11 +2,12 @@
   "source_path": "/gemini/user/private/RebindEval-frozen/project/scripts/rr_e4f_stage_tools_20261121/e4f_keep_spectra.py",
   "source_sha256": "81d334c173b144d15e3faabe0e806c256ce18335993801e5e9dad9efdcb08483",
   "derived_path": "todo/runtime/e4f_keep_spectra_h100x.py",
-  "derived_sha256": "70e46201f63e5131fe72ca5a3c07e233d1ac37298816862ed54aef63826453e6",
+  "derived_sha256": "dcc9e26239876e48bdf3c6b382de3ea414bad27a708c8f52cd51d212917f0292",
   "source_modified": false,
   "frozen_trainer_evaluator_modified": false,
   "changes": [
     "Atomic verified copy fallback when hard links are unsupported",
+    "Copy from the open descriptor if evaluator unlink races with the hard-link attempt",
     "Retain weights after spectra until packaging/off-host-copy verification",
     "Two-attempt failure ceiling and persistent fatal marker",
     "torch.load included in counted spectra attempt",

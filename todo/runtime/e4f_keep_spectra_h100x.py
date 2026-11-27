@@ -112,7 +112,9 @@ def preserve(source, destination):
             try:
                 os.link(source, tmp)
             except OSError as exc:
-                if exc.errno not in (errno.EPERM, errno.EXDEV, errno.EOPNOTSUPP, errno.ENOSYS):
+                # The evaluator may unlink the path after source.open(). The
+                # open descriptor still owns the bytes and is safe to copy.
+                if exc.errno not in (errno.EPERM, errno.EXDEV, errno.EOPNOTSUPP, errno.ENOSYS, errno.ENOENT):
                     raise
                 method = 'verified-copy'
                 with tmp.open('xb') as dst:

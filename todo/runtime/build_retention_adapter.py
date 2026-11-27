@@ -52,7 +52,9 @@ def preserve(source, destination):
             try:
                 os.link(source, tmp)
             except OSError as exc:
-                if exc.errno not in (errno.EPERM, errno.EXDEV, errno.EOPNOTSUPP, errno.ENOSYS):
+                # The evaluator may unlink the path after source.open(). The
+                # open descriptor still owns the bytes and is safe to copy.
+                if exc.errno not in (errno.EPERM, errno.EXDEV, errno.EOPNOTSUPP, errno.ENOSYS, errno.ENOENT):
                     raise
                 method = 'verified-copy'
                 with tmp.open('xb') as dst:
@@ -131,6 +133,7 @@ provenance = {'source_path': str(SOURCE), 'source_sha256': hashlib.sha256(SOURCE
               'derived_path': str(out.relative_to(HERE.parent.parent)), 'derived_sha256': hashlib.sha256(out.read_bytes()).hexdigest(),
               'source_modified': False, 'frozen_trainer_evaluator_modified': False,
               'changes': ['Atomic verified copy fallback when hard links are unsupported',
+                          'Copy from the open descriptor if evaluator unlink races with the hard-link attempt',
                           'Retain weights after spectra until packaging/off-host-copy verification',
                           'Two-attempt failure ceiling and persistent fatal marker',
                           'torch.load included in counted spectra attempt',

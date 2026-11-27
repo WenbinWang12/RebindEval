@@ -1,0 +1,45 @@
+# H100X acceptance supervisor
+
+`h100x_pipeline.py` reads the actual campaign, worker status, all ten evaluations,
+and final spectra for every expected cell. A missing registration remains pending;
+an empty report tree cannot pass. The full check verifies the campaign hashes,
+evaluation file hashes, and singular-value file hashes. Retried cells are listed
+in `attempt_exceptions`; failed cells include their stage, return code, and last
+50 log lines. This tool does not retry any cell or clear a failure marker.
+
+Pass `--launch-receipt` with the root launch receipt. Every poll checks the
+retention daemon PIDs and their exact command lines, and checks the retention
+fatal sentinel. If retention fails, the supervisor sends `SIGSTOP` to the project
+driver and chain launchers and writes `SAFETY_STOP.json`. Active workers are left
+running. No automatic resume occurs. An absent chain with unfinished cells is
+reported as failure. The receipt must be updated when an operator intentionally
+restarts a daemon; old PIDs must not be reused blindly.
+
+With `--package`, the supervisor invokes the host packager with the 400 MB limit.
+It requires all target cells, both reproduction checks equal to zero, a clean ZIP
+CRC test, matching internal and external scoring checks, matching manifest hashes,
+and all final M/G1/G2 JSONL files. `--archive-repo` adds a private Hugging Face
+dataset copy and downloads the pinned uploaded revision to verify its SHA256.
+Supply `HF_TOKEN` only in the process environment. The controller needs online
+Hub access when it archives; do not set `HF_HUB_OFFLINE=1` for this process.
+
+`--next-env` also requires `--next-out`, `--launch-receipt`, and `--rescorer`.
+Only after task 01 has passed all checks and the off-host download is verified
+does it launch the VarTrace chain, using the same chain script recorded in the
+original launch receipt. It then replaces itself with a VarTrace supervisor in
+the same PID. VarTrace additionally requires final valid-derivation rescoring
+with zero conflicts and exactly the registered M/G1/G2 item counts for every
+expected cell.
+
+The main outputs are `PROGRESS.json`, `ACCEPTANCE.json`, the package ZIP and check,
+and `OFFHOST_RECEIPT.json`. Failure outputs are `FAILURE_REPORT.json`,
+`SAFETY_STOP.json`, or `ARCHIVE_FAILURE.json`. A local check without verified
+packaging and archive exits 2 and never reports completed acceptance.
+
+Synthetic tests do not start campaign processes:
+
+```bash
+TMPDIR=/gemini/user/private \
+  /gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python \
+  -I -B todo/runtime/test_h100x_pipeline.py -v
+```

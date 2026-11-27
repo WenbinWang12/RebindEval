@@ -35,8 +35,8 @@
       "source": "/gemini/user/private/RebindEval-frozen/project/scripts/rr_e4f_stage_tools_20261121/e4f_chain.sh",
       "source_sha256": "1a37d57e1fa28fee151ae2c04bfee42cbffbd7944293a4b8156b10fe86ea252c",
       "derived": "/gemini/user/private/RebindEval/todo/runtime/e4f_chain_h100x.sh",
-      "derived_sha256": "fbbae3fee2ac161beee8cfa5b63a2c23552100e2092339515da92235f7e749d4",
-      "change": "Select separately versioned task code directories; imported chain unmodified."
+      "derived_sha256": "e38a7245cdbcd279a99e4ec7c092566a3f26201ea4ec13e96a30eed45e47d088",
+      "change": "Select separately versioned task code directories; disable automatic checkpoint deletion until full acceptance, packaging and verified off-host copy; refuse existing failure or own DONE markers without clearing; imported chain unmodified."
     }
   ],
   "trainer_evaluator_data_unchanged": true

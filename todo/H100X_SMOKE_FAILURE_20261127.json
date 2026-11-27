@@ -1,0 +1,128 @@
+{
+  "task": "igsm",
+  "blocks": {
+    "k0-o22": {
+      "registered": 36,
+      "complete": 0,
+      "final_complete": 0,
+      "evaluations": 0,
+      "spectra": 0,
+      "campaign_sha256": "ba6056a31bd26dfcd30cc5bd43dcdef730a7fbae54a5a048d4be6fa0cc7fde42"
+    },
+    "k2-o22": {
+      "registered": 0,
+      "complete": 0,
+      "final_complete": 0,
+      "evaluations": 0,
+      "spectra": 0
+    }
+  },
+  "problems": [
+    "FAILED marker(s) exist; never clear to bypass",
+    "e4f-igsm-1p2b-smoke-M-ffn_every3-k0-o22-h100x: host smoke failed or exceeded attempt limit",
+    "e4f-igsm-1p2b-smoke-M-spectral_p05-k0-o22-h100x: host smoke failed or exceeded attempt limit"
+  ],
+  "failures": [
+    {
+      "cell": "e4f-igsm-1p2b-smoke-M-ffn_every3-k0-o22-h100x",
+      "attempt": 1,
+      "failed_attempts": 1,
+      "stage": "evaluate",
+      "returncode": 1,
+      "error": "RuntimeError: evaluate failed; inspect /gemini/user/private/RebindEval-frozen/project/reports/RR_E4F_20261121/igsm/1.2b/smoke_h100x/workers/e4f-igsm-1p2b-smoke-M-ffn_every3-k0-o22-h100x/evaluate.attempt1.log",
+      "log": "/gemini/user/private/RebindEval-frozen/project/reports/RR_E4F_20261121/igsm/1.2b/smoke_h100x/workers/e4f-igsm-1p2b-smoke-M-ffn_every3-k0-o22-h100x/evaluate.attempt1.log",
+      "last_50_log_lines": [
+        "Traceback (most recent call last):",
+        "  File \"/gemini/user/private/RebindEval-frozen/project/scripts/rr_e4f_igsm_h100x_20261127/surface_eval_scale_opfix.py\", line 394, in <module>",
+        "    main()",
+        "  File \"/gemini/user/private/RebindEval-frozen/project/scripts/rr_e4f_igsm_h100x_20261127/surface_eval_scale_opfix.py\", line 177, in main",
+        "    builder = BuilderV2(root, eval_plan)",
+        "              ^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_surface_v3_20261021/surface_compile_v3.py\", line 80, in __init__",
+        "    super().__init__(root, plan)",
+        "  File \"/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_surface_v1_20261020/surface_compile.py\", line 188, in __init__",
+        "    self.base_builder = self.h.SurfaceProblemBuilder(root)",
+        "                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/review_eval_20261020/surface_panels.py\", line 206, in __init__",
+        "    self.raw = {r[\"id\"]:r for r in jsonl(self.root/\"data/rr_formal_v5/dev.jsonl\")}",
+        "               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/review_eval_20261020/surface_panels.py\", line 44, in jsonl",
+        "    with Path(path).open(encoding=\"utf-8-sig\") as f:",
+        "         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/gemini/user/private/RebindEval-assets/envs/rebind-h100x/lib/python3.12/pathlib.py\", line 1013, in open",
+        "    return io.open(self, mode, buffering, encoding, errors, newline)",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "FileNotFoundError: [Errno 2] No such file or directory: '/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_formal_v5/dev.jsonl'"
+      ],
+      "stop_after_twice": false
+    },
+    {
+      "cell": "e4f-igsm-1p2b-smoke-M-spectral_p05-k0-o22-h100x",
+      "attempt": 1,
+      "failed_attempts": 1,
+      "stage": "evaluate",
+      "returncode": 1,
+      "error": "RuntimeError: evaluate failed; inspect /gemini/user/private/RebindEval-frozen/project/reports/RR_E4F_20261121/igsm/1.2b/smoke_h100x/workers/e4f-igsm-1p2b-smoke-M-spectral_p05-k0-o22-h100x/evaluate.attempt1.log",
+      "log": "/gemini/user/private/RebindEval-frozen/project/reports/RR_E4F_20261121/igsm/1.2b/smoke_h100x/workers/e4f-igsm-1p2b-smoke-M-spectral_p05-k0-o22-h100x/evaluate.attempt1.log",
+      "last_50_log_lines": [
+        "Traceback (most recent call last):",
+        "  File \"/gemini/user/private/RebindEval-frozen/project/scripts/rr_e4f_igsm_h100x_20261127/surface_eval_scale_opfix.py\", line 394, in <module>",
+        "    main()",
+        "  File \"/gemini/user/private/RebindEval-frozen/project/scripts/rr_e4f_igsm_h100x_20261127/surface_eval_scale_opfix.py\", line 177, in main",
+        "    builder = BuilderV2(root, eval_plan)",
+        "              ^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_surface_v3_20261021/surface_compile_v3.py\", line 80, in __init__",
+        "    super().__init__(root, plan)",
+        "  File \"/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_surface_v1_20261020/surface_compile.py\", line 188, in __init__",
+        "    self.base_builder = self.h.SurfaceProblemBuilder(root)",
+        "                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/review_eval_20261020/surface_panels.py\", line 206, in __init__",
+        "    self.raw = {r[\"id\"]:r for r in jsonl(self.root/\"data/rr_formal_v5/dev.jsonl\")}",
+        "               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/review_eval_20261020/surface_panels.py\", line 44, in jsonl",
+        "    with Path(path).open(encoding=\"utf-8-sig\") as f:",
+        "         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/gemini/user/private/RebindEval-assets/envs/rebind-h100x/lib/python3.12/pathlib.py\", line 1013, in open",
+        "    return io.open(self, mode, buffering, encoding, errors, newline)",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "FileNotFoundError: [Errno 2] No such file or directory: '/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_formal_v5/dev.jsonl'"
+      ],
+      "stop_after_twice": false
+    }
+  ],
+  "attempt_exceptions": [],
+  "status": "FAIL",
+  "registered": 36,
+  "complete": 0,
+  "final_complete": 0,
+  "evaluations": 0,
+  "spectra": 0,
+  "failed_markers": [
+    "/gemini/user/private/RebindEval-frozen/project/reports/RR_E4F_20261121/chain_h100x_igsm_1p2b.FAILED"
+  ],
+  "checked_utc": "2026-11-27T13:39:55.928049+00:00",
+  "summary": {
+    "smoke_attempted": 2,
+    "smoke_train_passed": 2,
+    "smoke_evaluate_failed": 2,
+    "component_attempted": 0,
+    "component_complete": 0,
+    "target_component_cells": 108,
+    "packages": 0,
+    "units_not_reproduced": null,
+    "scoring_conflicts": null,
+    "retry_count": 0
+  },
+  "registered_campaign_hash_checks": [
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/project/reports/RR_E4F_20261121/igsm/1.2b/smoke_h100x/CAMPAIGN.json",
+      "sha256": "cc367b1ccae4ddd50cd587906c8d0e9e6d2e24a045089267fc7c3589cab72b2f",
+      "mismatches": []
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/project/reports/RR_E4F_20261121/igsm/1.2b/components/k0-o22/CAMPAIGN.json",
+      "sha256": "ba6056a31bd26dfcd30cc5bd43dcdef730a7fbae54a5a048d4be6fa0cc7fde42",
+      "mismatches": []
+    }
+  ]
+}

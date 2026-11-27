@@ -112,3 +112,28 @@ data and original imported files are byte-identical. New campaigns will register
 the derived driver/worker hashes before any run; no frozen campaign is edited.
 HOST_RUNTIME_PROVENANCE.json records all original/derived file hashes. Retention
 helper locks use the same persistent lock directory. Updated HN is in both envs.
+
+
+## Post-launch record — 2026-11-27 13:40 UTC
+
+The local activation at 13:30:18 UTC registered iGSM k0-o22 as
+`ba6056a31bd26dfcd30cc5bd43dcdef730a7fbae54a5a048d4be6fa0cc7fde42`
+and its two-cell smoke as
+`cc367b1ccae4ddd50cd587906c8d0e9e6d2e24a045089267fc7c3589cab72b2f`.
+Both smoke cells trained successfully but failed evaluation at attempt 1,
+return code 1, on missing data/rr_formal_v5/dev.jsonl. Four further indirect
+builder data dependencies are absent. The earlier static PASS did not test
+this dependency closure. The natural chain FAILED marker is retained; no
+retry, component training or VarTrace launch occurred. Original frozen code,
+data and the two registered campaign hashes remain unchanged.
+
+A separate retention review found that the original checkpoint pruner could
+delete a fallback checkpoint before the copying daemon opened it. Before
+any future launch, the derived chain now defers all checkpoint cleanup until
+full acceptance, packaging and verified off-host copy. It also refuses any
+FAILED marker or its own DONE marker instead of removing them. The derived
+retention helper uses its already-open source descriptor if a later hard-link
+operation fails with ENOENT. These changes affect orchestration/preservation
+only, are covered by 12 tests, and were not used by the failed smoke run.
+No frozen CAMPAIGN.json, trainer or evaluator was edited. Derived hashes are
+recorded in runtime/HOST_RUNTIME_PROVENANCE.json and RETENTION_PROVENANCE.json.

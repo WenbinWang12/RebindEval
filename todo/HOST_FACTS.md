@@ -1,5 +1,60 @@
 # HOST_FACTS — the new 8×H100 host
 
+## Current status — 2026-11-27 13:40 UTC
+
+**iGSM smoke stopped on missing runtime data; no component cells ran.** The older observations
+below are a chronological record and are superseded by this section and the
+dated follow-ups at the end of this file.
+
+- Current hostname: `feedc0547f7eb794b03ae6d006fc9b22-taskrole1-0`;
+  host class `h100x`, eight H100 80GB GPUs. All eight were idle immediately
+  before launch; smoke initially uses GPUs 0 and 1, then the component driver
+  may claim all eight when idle.
+- Frozen project: `/gemini/user/private/RebindEval-frozen/project`;
+  runs: `/gemini/user/private/RebindEval-runs`. Both task env files are filled.
+- Private relay imported **493/493 files**; **93/93 template code/data checks**,
+  original model manifests, legacy source HEAD and offline tokenizer checks pass.
+  Historical input receipt: `H100X_INPUT_PASS_20261127.json`. Its PASS covered
+  the then-known inputs, but omitted indirect builder dependencies; it does
+  **not** establish runtime readiness. Both actual smoke evaluations exposed
+  missing `data/rr_formal_v5/dev.jsonl`. Static tracing also found missing
+  `train.jsonl`, `runner_v1/dev.jsonl`, `runner_v1/train_pool.jsonl` in that
+  directory and `data/native80k/pool.jsonl`. This corrects the transfer plan.
+- `/home/wenbin` is unnecessary for these OSU templates. Their registered
+  paths resolve through the OSU and `/root/work/R` aliases. Only the additional
+  bootstrap checker needed correction; no frozen input was rewritten.
+- torch **2.5.1+cu121**, CUDA **12.1**, cuDNN **90100** match the source stack.
+- The operator waived waiting for OSU queue release and explicitly requested
+  local launch. OSU release remains **unconfirmed**; `queue_released=false`
+  describes scheduling coordination, not an incomplete upload.
+- The dated amendment preceded registration. Separate derived driver/worker
+  copies use permanent GPU lock files because this container cannot create
+  `/tmp` entries. Trainer, evaluator, data and original registered files are
+  unchanged. Original frozen campaigns remain untouched.
+- Launch at **13:30:18 UTC**: retention keep PID **1197**, spectra work PID
+  **1198**, iGSM chain PID **1199**. All were checked alive with matching argv.
+  The earlier rejected launch created no campaign or training attempt.
+- iGSM k0-o22 registered **36 cells**, campaign SHA256
+  `ba6056a31bd26dfcd30cc5bd43dcdef730a7fbae54a5a048d4be6fa0cc7fde42`.
+  Its two-cell smoke trained successfully, then **both failed evaluation on
+  attempt 1, return code 1**. The chain drained and wrote
+  `chain_h100x_igsm_1p2b.FAILED` at **13:38:29 UTC**. No marker was cleared or
+  fabricated, and no cell was retried. k2-o22 and VarTrace were not registered
+  or run. The idle retention daemons were stopped after the chain drained;
+  all GPUs were idle at 13:39 UTC. The failure report includes both log tails:
+  `H100X_SMOKE_FAILURE_20261127.json`.
+- A retention review found an evaluator/pruner timing race. The separately
+  derived chain now retains every checkpoint until full acceptance, packaging
+  and verified off-host copying; it refuses existing FAILED/DONE markers.
+  The derived retention helper also handles source-path unlink after opening
+  the file. These post-launch fixes are tested but **have not been launched**.
+  Original frozen files and both registered campaign hashes are unchanged.
+- Formal acceptance: **0/108 component cells complete** at this snapshot;
+  no result package yet. **Units not reproduced: not measured;
+  scoring conflicts: not measured.** No task is reported complete.
+
+## Historical bootstrap observations
+
 **Source-side follow-up, 2026-11-27:** the operator's Windows session has recovered and verified
 a complete private OSU/A100 input bundle. Its 93 template code/data checks and all 493 archive
 payload checks pass. See [`H100X_SOURCE_HANDOFF_20261127.md`](H100X_SOURCE_HANDOFF_20261127.md).

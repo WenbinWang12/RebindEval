@@ -7,9 +7,9 @@
 # For each item: register the campaign if it does not exist (a campaign registered for another host class is left
 # to that host), make sure a passing smoke of the E4F trainer exists for this task, scale and host class (run one if
 # not), write the execution gate, run the frozen driver run_e1.py. The driver waits for idle GPUs by itself and
-# never uses a GPU that holds another process. While a campaign runs, the three training checkpoints of every
-# completed cell are deleted (the final-step weights are kept by e4f_keep_spectra.py before the evaluator deletes
-# them). Any failure stops the chain. Registered CAMPAIGN.json files are never rewritten.
+# never uses a GPU that holds another process. All training checkpoints remain through full acceptance,
+# packaging and verified off-host copy. Final weights are separately retained for spectra and packaging.
+# Any failure stops the chain. Registered CAMPAIGN.json files are never rewritten.
 set -u
 ENVF=${1:?env file}
 . "$ENVF"
@@ -22,7 +22,15 @@ die() { log "CHAIN STOPPED: $*"; : > "$E/chain_${NAME}.FAILED"; exit 1; }
 [ "$(hostname)" = "$HN" ] || { echo "wrong host: $(hostname) != $HN" >&2; exit 2; }
 exec 9> "$E/chain_${NAME}.lock"
 flock -n 9 || { echo "chain $NAME is already running" >&2; exit 3; }
-rm -f "$E/chain_${NAME}.FAILED" "$E/chain_${NAME}.DONE"
+for failed_marker in "$E"/*.FAILED; do
+  [ -e "$failed_marker" ] || continue
+  log "CHAIN REFUSED: existing failure marker $failed_marker; inspect without clearing"
+  exit 1
+done
+if [ -e "$E/chain_${NAME}.DONE" ]; then
+  log "CHAIN REFUSED: existing DONE marker; inspect completion before restarting"
+  exit 1
+fi
 log "chain start: name=$NAME host class=$HC pid=$$ items=${#ITEMS[@]} gpus=$GPUS"
 
 code_dir() { echo "$R/scripts/rr_e4f_$1_h100x_20261127"; }
@@ -42,25 +50,14 @@ sys.exit(1)
 PY
 }
 
-prune_once() {   # delete checkpoint-*.pt of cells whose STATUS is complete; log each deletion
-  "$PY" -I - "$1" "$2" <<'PY'
-import glob, json, os, sys, time
-campaign = json.load(open(sys.argv[1]))
-for cell in campaign["cells"]:
-    status = os.path.join(campaign["report_root"], "workers", cell["id"], "STATUS.json")
-    try:
-        if json.load(open(status))["status"] != "complete":
-            continue
-    except (OSError, ValueError, KeyError):
-        continue
-    for path in sorted(glob.glob(os.path.join(cell["run_dir"], "checkpoint-*.pt"))):
-        size = os.path.getsize(path)
-        os.unlink(path)
-        with open(sys.argv[2], "a") as f:
-            f.write(json.dumps({"time": time.time(), "cell": cell["id"], "deleted": os.path.basename(path), "bytes": size,
-                                "reason": "training checkpoint of a completed, fully scored cell"}) + "\n")
-PY
+prune_once() {
+  # Keep checkpoints even after scoring. The keep daemon can miss the final
+  # evaluator unlink while copying another cell, and needs checkpoint-final.pt.
+  # Manual cleanup is allowed only after full acceptance and a verified package
+  # copied off-host; no launch-chain path deletes these files automatically.
+  log "checkpoint cleanup deferred until verified packaging/off-host copy: $1"
 }
+
 
 run_driver() {   # $1 code dir, $2 campaign json, $3 driver log
   local sha
@@ -111,11 +108,8 @@ for item in "${ITEMS[@]}"; do
     (cd "$V" && "$PY" "$(gate_script "$task")" --campaign "$c" --smoke-root "$base") >> "$LOG" 2>&1 || die "$task/$size/$stage/$bname: execution gate failed"
   fi
   log "$task/$size/$stage/$bname: driver start (campaign sha256 $sha, microbatch $mb)"
-  ( exec 9>&-; while :; do sleep 240; prune_once "$c" "$report/RETENTION.jsonl"; done ) &
-  pruner=$!
   t0=$(date +%s)
   run_driver "$V" "$c" "$report/driver_$HC.log"; rc=$?
-  kill "$pruner" 2> /dev/null; wait "$pruner" 2> /dev/null
   [ $rc = 0 ] || die "$task/$size/$stage/$bname: driver exit code $rc after $(( $(date +%s) - t0 ))s (see driver_$HC.log and workers/)"
   prune_once "$c" "$report/RETENTION.jsonl"
   log "$task/$size/$stage/$bname: complete in $(( $(date +%s) - t0 ))s"

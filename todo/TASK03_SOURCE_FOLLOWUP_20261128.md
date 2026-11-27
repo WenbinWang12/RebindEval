@@ -52,7 +52,8 @@ Please include these files in the next private source relay:
 2. For every tested p05/p1 point, the **final-step S COMPLETE.json** containing
    `select_namex`, `select_bothx`, `selection_score`, and the final
    **G1_SUMMARY.json** with family official scores. Include their original
-   campaign/checkpoint provenance and source-side hashes.
+   campaign/checkpoint provenance and source-side hashes, plus panel manifests
+   or other records of row and unit counts per selection condition.
 3. The historical **spectral LR decision** giving the chosen p05/p1 rate for
    each source and the mapping to the reused six-block runs. Supply original
    final/unresolved/extension status, rather than inferring it from paper scores.
@@ -99,3 +100,47 @@ The source model identities for 130M are now resolved by the new table and
 archive. The revised task no longer calls for a fresh 130M grid, so no 130M
 weight download is needed for the CPU known-answer check. No 520M or 1.2B
 spectral grid will be registered from this preparation.
+
+## Independent A100 tree prepared after the review
+
+The operator subsequently authorized preparing the separate project layout.
+It now exists at `/gemini/user/private/RebindEval-frozen/a100-project`, and
+one current-host attempt successfully created
+`/home/wenbin/Muon_reasoning -> /gemini/user/private/RebindEval-frozen/a100-project`.
+The earlier `/home` creation failure no longer applies on this container.
+The OSU-root and `/root/work/R` aliases remain unchanged.
+
+Code and data were copied independently, then the 89 original A100 files were
+overlaid **only into the new tree**. The A100 `data/rr_surface_v1/manifest.json`
+came from the already verified runtime supplement; the original compiler's
+inverse root normalization matches its expected hash. Both 300M weight and
+tokenizer files link to verified permanent model assets. Offline tokenizer
+cache is shared; temporary and W&B directories are separate. Runs, live
+campaigns, claims and worker reports were not copied.
+
+The original 300M template passes 48 code and 15 data checks at its real A100
+absolute paths. The 116 registered files across four existing OSU campaign
+records were rechecked before and after preparation and are unchanged. The
+copied legacy generator has the required HEAD and clean tracked tree.
+With NetworkX 3.4.2, CPU reconstruction passed every row of M/G1/G2 (**1,088**)
+and every S row (**2,304**: 1,152 namex and 1,152 bothx, 72 units each).
+No model inference, GPU, registration or campaign attempt was performed.
+
+The copied original E4F directory is **not yet a 300M runtime**:
+`gate_scale.py` and `eval_s_panel.py` still embed the OSU root. Conversely,
+the main opfix evaluator and worker read `campaign.root`, and the E4F trainer
+has no hardcoded project root. Before registration, the planned new directory
+`scripts/rr_e4f_igsm_h100x_300m_20261128` must preserve the original E4F
+trainer/optimizer/manifest while using the delivered original A100
+`gate_scale.py`, `eval_s_panel.py`, `eval_s_panel_opfix.py` and registrar helper.
+Driver and worker must use the already tested persistent GPU-lock derivative.
+All changes belong in that **new** directory, with a dated amendment and
+source/derived hash provenance before the registrar freezes it. The existing
+template directory and OSU live runtime stay unchanged.
+
+The exact 13-file runtime source plan is in the public preparation receipt
+[H100X_TASK03_A100_TREE_PREPARED.json](H100X_TASK03_A100_TREE_PREPARED.json).
+Its detailed private layout receipts are under the incoming supplement.
+Historical 130M selection evidence and the A100 gate audit/stop-equivalence
+records are still required. The new runtime directory has not been created,
+and the 300M grid remains unregistered.

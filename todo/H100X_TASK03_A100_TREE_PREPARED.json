@@ -1,0 +1,166 @@
+{
+  "schema": "independent-a100-input-tree-v1",
+  "prepared_utc": "2026-11-27T20:03:24.774156+00:00",
+  "root": "/gemini/user/private/RebindEval-frozen/a100-project",
+  "source_archive_sha256": "2554ac8ed6437ccefe98b73a9264c5a8efdf9a9a984c4eaa4e671e87cca432d0",
+  "original_OSU_registered_files_checked_unchanged": 116,
+  "original_OSU_campaigns_checked": 4,
+  "v1_manifest_sha256": "24bc588061dad0c6482d14dc4a3431d3a28bff6da6d1db1484f445d90bc47a39",
+  "v1_inverse_path_normalization_pass": true,
+  "A100_alias": {
+    "status": "PASS",
+    "path": "/home/wenbin/Muon_reasoning",
+    "target": "/gemini/user/private/RebindEval-frozen/a100-project"
+  },
+  "legacy_head": "a1ed1d04600add811beb08b58d9912ed30999642",
+  "legacy_tracked_tree_clean": true,
+  "no_registrar_or_gpu_work": true,
+  "not_ready_for_registration": [
+    "historical130M E4S spectral known-answer inputs missing",
+    "A100 DATA_AUDIT.json and STOP_EQUIV records missing",
+    "newE4F300 runtime derivation/provenance and amendment required"
+  ],
+  "OSU_aliases_unchanged": {
+    "/research/nfs_liu_1736/wang.21020/Muon_reasoning": "/gemini/user/private/RebindEval-frozen/project",
+    "/root/work/R": "/gemini/user/private/RebindEval-frozen/project"
+  },
+  "template_code_pass": 48,
+  "template_data_pass": 15,
+  "M_G1_G2_CPU_checks": {
+    "checked_utc": "2026-11-27T20:04:24.611305+00:00",
+    "networkx": "3.4.2",
+    "networkx_path": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/lib/python3.12/site-packages/networkx/__init__.py",
+    "campaign_sha256": "0f0cbf4aa51bfd81e7591c8fff6bbdc1c24ac16e95f2b94bb4bc903331c0d348",
+    "scope": "CPU graph hash and full BuilderV2 reconstruction; no model/evaluation/cell attempt",
+    "limit_rows": 0,
+    "panels": {
+      "M": {
+        "rows": 256,
+        "stored_numeric_hash_matches": 256,
+        "builder_pass": 256
+      },
+      "G1": {
+        "rows": 256,
+        "stored_numeric_hash_matches": 256,
+        "builder_pass": 256
+      },
+      "G2": {
+        "rows": 576,
+        "stored_numeric_hash_matches": 576,
+        "builder_pass": 576
+      }
+    },
+    "failures": [],
+    "status": "PASS"
+  },
+  "S_CPU_checks": {
+    "status": "PASS",
+    "checked_utc": "2026-11-27T20:05:06.152989+00:00",
+    "scope": "CPU-only all S rows graph hashes and BuilderV2 reconstruction; no model or GPU",
+    "networkx": "3.4.2",
+    "panel_sha256": "496a6cbc57c47051dabf549357634ae9d5e5b0eca88070bc0c5c86bd3cee6048",
+    "rows": 2304,
+    "conditions": {
+      "namex": 1152,
+      "bothx": 1152
+    },
+    "unit_counts": {
+      "namex": 72,
+      "bothx": 72
+    },
+    "failures": []
+  },
+  "runtime_plan": {
+    "status": "PLAN_ONLY_NOT_CREATED_OR_REGISTERED",
+    "base_directory": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_e4f_igsm_20261121",
+    "suggested_new_directory": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_e4f_igsm_h100x_300m_20261128",
+    "dated_amendment_required": true,
+    "files": [
+      {
+        "role": "retain original E4F bytes",
+        "file": "train_surface.py",
+        "source": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_e4f_igsm_20261121/train_surface.py",
+        "sha256": "2a7b5081fc7ec1dc54108973dc595a8417bfeeba5833791497383003e9f8bd1f"
+      },
+      {
+        "role": "retain original E4F bytes",
+        "file": "TRAINER_CODE_SHA256.json",
+        "source": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_e4f_igsm_20261121/TRAINER_CODE_SHA256.json",
+        "sha256": "9f6cf029d5354d7c76225d0dccd58415028c6589acda3767d4256bcb8bebbfb7"
+      },
+      {
+        "role": "retain original E4F bytes",
+        "file": "surface_eval_scale_opfix.py",
+        "source": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_e4f_igsm_20261121/surface_eval_scale_opfix.py",
+        "sha256": "1060674ff544ec15947674cbed094daa35af523d3494211ea401b04a3b73b988"
+      },
+      {
+        "role": "retain original E4F bytes",
+        "file": "surface_contract.py",
+        "source": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_e4f_igsm_20261121/surface_contract.py",
+        "sha256": "d9d5b871830c69ee0e2308f4f526db6a3b45d0e45a9db2354e0691c047b5bdd4"
+      },
+      {
+        "role": "retain original E4F bytes",
+        "file": "reuse/optim_e4c.py",
+        "source": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_e4f_igsm_20261121/reuse/optim_e4c.py",
+        "sha256": "a144ebaeeac6256eb05c87c11846509c15a128279ba00f672c606eae9f120fdd"
+      },
+      {
+        "role": "retain original E4F bytes",
+        "file": "select_lr_scale.py",
+        "source": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_e4f_igsm_20261121/select_lr_scale.py",
+        "sha256": "061991ed4c9485a03c425302ac078fcac52158b84f7a6d09d69ce42333f16e04"
+      },
+      {
+        "role": "retain original E4F bytes",
+        "file": "smoke_summary_e1.py",
+        "source": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_e4f_igsm_20261121/smoke_summary_e1.py",
+        "sha256": "9e03bcefd3f0a350605d281beb7ef94a4373f03e56280cb384e16916567ffae8"
+      },
+      {
+        "role": "copy original A100 bytes into a NEW derived E4F directory before registration",
+        "file": "eval_s_panel.py",
+        "source": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_surface_v5_scale_20261024/eval_s_panel.py",
+        "sha256": "ad4f2fb6dca67a1d9558fe66d71fd5e81a0166e452e4bb2a212e281ee6367a61"
+      },
+      {
+        "role": "copy original A100 bytes into a NEW derived E4F directory before registration",
+        "file": "eval_s_panel_opfix.py",
+        "source": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_surface_v5_scale_20261024/eval_s_panel_opfix.py",
+        "sha256": "601d277adae4d63753976e16b8a6bd4654a4b927181138e961e0a1644f824ea0"
+      },
+      {
+        "role": "copy original A100 bytes into a NEW derived E4F directory before registration",
+        "file": "prepare_scale_campaign.py",
+        "source": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_surface_v5_scale_20261024/prepare_scale_campaign.py",
+        "sha256": "89e8dc00b420f0cfb318b931f5b792804220d218b6440a84dcb88d611e6cbac3"
+      },
+      {
+        "role": "copy original A100 bytes into a NEW derived E4F directory before registration",
+        "file": "gate_scale.py",
+        "source": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_surface_v5_scale_20261024/gate_scale.py",
+        "sha256": "f6ad9bb1c48ab8f96d66802d65dc4c028610652bb811ccc219fba57d5c5efedc"
+      },
+      {
+        "role": "copy existing H100X persistent-lock derivative; verify diff only lock path; new campaign freezes bytes",
+        "file": "run_e1.py",
+        "source": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_e4f_igsm_h100x_20261127/run_e1.py",
+        "sha256": "756104b49fc860702a2e07345c5cf670a7f9a9425bab34f4cf3102636774c4cc"
+      },
+      {
+        "role": "copy existing H100X persistent-lock derivative; verify diff only lock path; new campaign freezes bytes",
+        "file": "worker_e1.py",
+        "source": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_e4f_igsm_h100x_20261127/worker_e1.py",
+        "sha256": "022103c0640ba18ed14aa15f64055ec30364e82277879e4e2abab225aa2e7ff5"
+      }
+    ],
+    "unchanged_external_template_closure": "all external code/data paths retain original A100 bytes in separate project; do not overlay into OSU project",
+    "notes": [
+      "existing copied E4F gate_scale.py and eval_s_panel.py hardcode OSUroot and are unsuitable for A100registration",
+      "main opfix evaluator/worker use campaign.root, trainer has no hardcoded project root",
+      "new S opfix imports train_surface from same directory; must be E4Ftrainer for smoke provenance and scienceidentity",
+      "no live or registered directory may be edited"
+    ]
+  }
+}

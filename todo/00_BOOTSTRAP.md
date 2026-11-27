@@ -18,6 +18,15 @@ and where there is fast scratch with room for run directories. A 1.2B run root n
 per concurrent cell for checkpoints before retention deletes them; with 8 cells at once, plan for
 **200 GB** of scratch.
 
+For this host, the operator requires all artifacts under `/gemini/user/private`.
+The 2026-11-27 preflight found that its `nvfile` filesystem accepts same-directory
+hard links but rejects links between directories with `EPERM`. This matters:
+`e4f_keep_spectra.py` preserves final weights by linking from a run directory to
+`<run root>/_export_keep/<cell>/`. Validate that exact cross-directory operation
+on the chosen persistent run filesystem before starting a campaign with retention.
+Do not assume free space or a successful ordinary write establishes compatibility;
+see `HOST_FACTS.md` for the measured blocker.
+
 ## Step 2 — the decisive question: does this machine share OSU's storage?
 
 ```bash
@@ -66,6 +75,7 @@ What to pull, at minimum, for tasks 1 and 2:
 ```
 scripts/rr_e4f_igsm_20261121          scripts/rr_e4f_vartrace_20261121
 scripts/rr_e4f_stage_tools_20261121   scripts/rr_surface_v5_scale_20261024
+scripts/rr_vartrace_passes_stage_tools_20261121
 scripts/rr_vartrace_v1_20261024       scripts/rr_vartrace_rescore_20261025
 scripts/rr_surface_v4_e1s_20261021    scripts/rr_surface_v3_20261021
 scripts/rr_surface_v1_20261020        iGSM_legacy_a1ed1d0
@@ -79,7 +89,12 @@ reports/RR_E4F_20261121/DESIGN_E4F.json
 reports/RR_E4F_20261121/REGISTRATION_E4F.json
 ```
 
-The A800 run found two files the frozen list does not name but the evaluator needs. Expect them:
+The spectra daemon also imports
+`scripts/rr_vartrace_passes_stage_tools_20261121/vtp_keep_export_spectra.py`.
+Pull that serving-host directory as a byte copy and verify its dependencies;
+the earlier minimum list omitted this required helper.
+
+The A800 run found files the frozen list does not name but the evaluator needs. Expect them:
 
 - `data/rr_surface_v1` — read by `surface_compile_v3.py`, not in the frozen `code_files`/`data_files`.
   Its absence failed the first smoke in the evaluate stage.

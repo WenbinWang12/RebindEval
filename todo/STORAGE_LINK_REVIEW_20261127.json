@@ -1,0 +1,68 @@
+{
+  "observed_utc": "2026-11-27T10:54:25.693441+00:00",
+  "filesystem": {
+    "path": "/gemini/user/private",
+    "type": "nvfile",
+    "st_dev": 46,
+    "source": "nvfile_nodev[/gemini-sharedata/user/wangwenbin]"
+  },
+  "probe_method": "Tiny regular file owned by uid/gid0 under a unique temporary subdirectory of rebindeval_bootstrap_20261127; all probe files removed afterward.",
+  "results": [
+    {
+      "case": "same directory hard link",
+      "result": "success",
+      "nlink": 2
+    },
+    {
+      "case": "sibling directory hard link",
+      "result": "EPERM",
+      "errno": 1
+    },
+    {
+      "case": "child directory hard link",
+      "result": "EPERM",
+      "errno": 1
+    },
+    {
+      "case": "parent directory hard link",
+      "result": "EPERM",
+      "errno": 1
+    },
+    {
+      "case": "symlink alias to same directory",
+      "result": "success",
+      "nlink": 3
+    },
+    {
+      "case": "symlink alias to different directory",
+      "result": "EPERM",
+      "errno": 1
+    }
+  ],
+  "frozen_reference_findings": {
+    "e4f_keep_spectra.py": "keep_round uses cross-directory os.link from run_dir/weights-<steps>.pt or checkpoint-final.pt to run_root/_export_keep/<cell>/ with same basename. Only FileNotFoundError is caught locally; EPERM becomes outer round error. work mode unlinks retained file after spectra/export.",
+    "e4f_chain.sh": "prune_once deletes every checkpoint-*.pt in run_dir for STATUS complete; runs every240sec and after driver completion.",
+    "worker_e1.py": "Always invokes evaluator --delete-weights.",
+    "train_surface.py": "checkpoint-final and checkpoint-best links are same-directory, with copy fallback."
+  },
+  "rejected_layouts": [
+    "Directory path aliases do not bypass the cross-directory restriction.",
+    "Aliasing _export_keep/<cell> to run_dir equates identical basenames, gives no independent preservation, and risks the spectra daemon deleting live evaluation inputs.",
+    "A retained symlink directly to run/checkpoint-final.pt is unsafe because chain pruning deletes checkpoint-*.pt."
+  ],
+  "possible_unvalidated_paths": [
+    "A distinct host-only helper can create a same-directory hard link under a hidden non-checkpoint basename, then expose a symlink at _export_keep/<cell>/weights-<steps>.pt; neither evaluator weights unlink nor checkpoint-* pruning would delete the hidden alias. Must validate fetched frozen scripts and concurrency before use, preserve hidden aliases until packaging, and document change.",
+    "A distinct host-only helper can open an immutable completed file then copy to a staging destination, fsync/hash-verify, and atomically publish retained copy; needs concurrency and receipt validation against fetched scripts.",
+    "A persistent file-backed filesystem with cross-directory link support could retain original daemon behavior, but mounting and device availability have not been tested."
+  ],
+  "mount_capabilities_read_only": {
+    "CAP_SYS_ADMIN": true,
+    "kernel_ext4": true,
+    "mkfs.ext4_available": true,
+    "dev_loop_control": false,
+    "dev_loop0": false,
+    "dev_fuse": false
+  },
+  "actions_not_taken": "No mounts/device nodes, campaign registration, experiment execution, or frozen code edits.",
+  "status": "Direct frozen retention on nvfile is incompatible; alternative must be validated before deleting campaigns run."
+}

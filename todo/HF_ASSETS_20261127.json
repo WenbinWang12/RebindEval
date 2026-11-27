@@ -43,8 +43,8 @@
     "endpoint": "https://hf-mirror.com",
     "public_download_no_auth": true,
     "campaign_verified": false,
-    "transformers_loader_tested": false,
-    "cache_installed": false,
+    "transformers_loader_tested": true,
+    "cache_installed": true,
     "scope": "tokenizer and config files only; no GPT-2 weights",
     "files": [
       {
@@ -81,6 +81,41 @@
         "git_blob_oid": "1f1d9aaca301414e7f6c9396df506798ff4eb9a6",
         "expected_git_blob_oid": "1f1d9aaca301414e7f6c9396df506798ff4eb9a6",
         "sha256": "196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783"
+      }
+    ],
+    "cache_hf_home": "/gemini/user/private/RebindEval-assets/cache/huggingface",
+    "offline_cache_verified_at_utc": "2026-11-27T10:56:16.089754+00:00"
+  },
+  "gpt2_offline_cache_verification": {
+    "verified_at_utc": "2026-11-27T10:56:16.089754+00:00",
+    "python_executable": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+    "python_version": "3.12.3",
+    "transformers_version": "4.46.3",
+    "tokenizers_version": "0.20.3",
+    "huggingface_hub_version": "0.36.2",
+    "hf_home": "/gemini/user/private/RebindEval-assets/cache/huggingface",
+    "source_revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+    "HF_HUB_OFFLINE": true,
+    "TRANSFORMERS_OFFLINE": true,
+    "local_files_only": true,
+    "model_or_gpu_computation": false,
+    "campaign_verified": false,
+    "results": [
+      {
+        "repo_id": "gpt2",
+        "class": "GPT2TokenizerFast",
+        "vocab_size": 50257,
+        "is_fast": true,
+        "roundtrip": true,
+        "token_count": 14
+      },
+      {
+        "repo_id": "openai-community/gpt2",
+        "class": "GPT2TokenizerFast",
+        "vocab_size": 50257,
+        "is_fast": true,
+        "roundtrip": true,
+        "token_count": 14
       }
     ]
   }

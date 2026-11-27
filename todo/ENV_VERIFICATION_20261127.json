@@ -1,0 +1,319 @@
+{
+  "summary": {
+    "status": "PASS",
+    "created_utc": "2026-11-27T10:56:48.794205+00:00",
+    "environment_prefix": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x",
+    "python": "3.12.3",
+    "torch": "2.5.1+cu121",
+    "torch_cuda": "12.1",
+    "cudnn": 90100,
+    "requirements_file": "/gemini/user/private/RebindEval/todo/env_setup/requirements.txt",
+    "exact_requirement_count": 18,
+    "verification_check_count": 32,
+    "pip_check": "No broken requirements found.",
+    "scope": "Prescribed environment creation, imports and read-only GPU discovery only. No campaign smoke or tensor computation.",
+    "bootstrap_passed": false,
+    "notes": [
+      "Created fresh persistent prefix; no unrelated environment modified.",
+      "All18 requirements retained exactly; no version substitutions.",
+      "Official PyTorch cu121 wheel index; Aliyun PyPI mirror; Tsinghua conda main mirror.",
+      "CONDA_REGISTER_ENVS=false; envs/caches/temp/logs all under persistent RebindEval-assets.",
+      "No installation failures or hardlink/symlink errors observed.",
+      "Missing frozen campaign inputs and source hashes remain separate bootstrap prerequisites."
+    ]
+  },
+  "installer_sha256": {
+    "todo/env_setup/02_make_env.sh": "963d700ce3ccd7f8d3f2ba5317dfc423bc16c557e68d4e1ea02f5b65321f6f2e",
+    "todo/env_setup/requirements.txt": "82f90447dbac5c00ac9515a48c292b4f305c4c4abf4b810fb30dd496ddaa4743"
+  },
+  "verification": {
+    "checked_at_utc": "2026-11-27T10:56:31.679120+00:00",
+    "executable": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+    "status": "PASS",
+    "checks": {
+      "transformers": {
+        "expected": "4.46.3",
+        "actual": "4.46.3",
+        "match": true
+      },
+      "tokenizers": {
+        "expected": "0.20.3",
+        "actual": "0.20.3",
+        "match": true
+      },
+      "safetensors": {
+        "expected": "0.8.0",
+        "actual": "0.8.0",
+        "match": true
+      },
+      "huggingface_hub": {
+        "expected": "0.36.2",
+        "actual": "0.36.2",
+        "match": true
+      },
+      "numpy": {
+        "expected": "2.2.6",
+        "actual": "2.2.6",
+        "match": true
+      },
+      "pandas": {
+        "expected": "2.2.3",
+        "actual": "2.2.3",
+        "match": true
+      },
+      "matplotlib": {
+        "expected": "3.9.2",
+        "actual": "3.9.2",
+        "match": true
+      },
+      "wandb": {
+        "expected": "0.18.7",
+        "actual": "0.18.7",
+        "match": true
+      },
+      "regex": {
+        "expected": "2026.9.29",
+        "actual": "2026.9.29",
+        "match": true
+      },
+      "requests": {
+        "expected": "2.34.2",
+        "actual": "2.34.2",
+        "match": true
+      },
+      "tqdm": {
+        "expected": "4.70.1",
+        "actual": "4.70.1",
+        "match": true
+      },
+      "PyYAML": {
+        "expected": "6.0.3",
+        "actual": "6.0.3",
+        "match": true
+      },
+      "psutil": {
+        "expected": "7.2.2",
+        "actual": "7.2.2",
+        "match": true
+      },
+      "protobuf": {
+        "expected": "5.29.6",
+        "actual": "5.29.6",
+        "match": true
+      },
+      "filelock": {
+        "expected": "3.32.3",
+        "actual": "3.32.3",
+        "match": true
+      },
+      "fsspec": {
+        "expected": "2026.7.0",
+        "actual": "2026.7.0",
+        "match": true
+      },
+      "packaging": {
+        "expected": "26.3",
+        "actual": "26.3",
+        "match": true
+      },
+      "typing_extensions": {
+        "expected": "4.16.0",
+        "actual": "4.16.0",
+        "match": true
+      },
+      "python": {
+        "expected": "3.12.3",
+        "actual": "3.12.3",
+        "match": true
+      },
+      "torch": {
+        "expected": "2.5.1+cu121",
+        "actual": "2.5.1+cu121",
+        "match": true
+      },
+      "torch_cuda": {
+        "expected": "12.1",
+        "actual": "12.1",
+        "match": true
+      },
+      "cudnn": {
+        "expected": 90100,
+        "actual": 90100,
+        "match": true
+      },
+      "cuda_available": {
+        "expected": true,
+        "actual": true,
+        "match": true
+      },
+      "cuda_device_count": {
+        "expected": 8,
+        "actual": 8,
+        "match": true
+      },
+      "device_0_compute_capability": {
+        "expected": [
+          9,
+          0
+        ],
+        "actual": [
+          9,
+          0
+        ],
+        "match": true
+      },
+      "device_1_compute_capability": {
+        "expected": [
+          9,
+          0
+        ],
+        "actual": [
+          9,
+          0
+        ],
+        "match": true
+      },
+      "device_2_compute_capability": {
+        "expected": [
+          9,
+          0
+        ],
+        "actual": [
+          9,
+          0
+        ],
+        "match": true
+      },
+      "device_3_compute_capability": {
+        "expected": [
+          9,
+          0
+        ],
+        "actual": [
+          9,
+          0
+        ],
+        "match": true
+      },
+      "device_4_compute_capability": {
+        "expected": [
+          9,
+          0
+        ],
+        "actual": [
+          9,
+          0
+        ],
+        "match": true
+      },
+      "device_5_compute_capability": {
+        "expected": [
+          9,
+          0
+        ],
+        "actual": [
+          9,
+          0
+        ],
+        "match": true
+      },
+      "device_6_compute_capability": {
+        "expected": [
+          9,
+          0
+        ],
+        "actual": [
+          9,
+          0
+        ],
+        "match": true
+      },
+      "device_7_compute_capability": {
+        "expected": [
+          9,
+          0
+        ],
+        "actual": [
+          9,
+          0
+        ],
+        "match": true
+      }
+    },
+    "devices": [
+      {
+        "index": 0,
+        "name": "NVIDIA H100 80GB HBM3",
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory": 85017624576
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA H100 80GB HBM3",
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory": 85017624576
+      },
+      {
+        "index": 2,
+        "name": "NVIDIA H100 80GB HBM3",
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory": 85017624576
+      },
+      {
+        "index": 3,
+        "name": "NVIDIA H100 80GB HBM3",
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory": 85017624576
+      },
+      {
+        "index": 4,
+        "name": "NVIDIA H100 80GB HBM3",
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory": 85017624576
+      },
+      {
+        "index": 5,
+        "name": "NVIDIA H100 80GB HBM3",
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory": 85017624576
+      },
+      {
+        "index": 6,
+        "name": "NVIDIA H100 80GB HBM3",
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory": 85017624576
+      },
+      {
+        "index": 7,
+        "name": "NVIDIA H100 80GB HBM3",
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory": 85017624576
+      }
+    ],
+    "scope": "Imports, package metadata, CUDA availability/device properties; no tensor computation or campaign smoke."
+  }
+}

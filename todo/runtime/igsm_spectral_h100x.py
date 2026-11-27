@@ -1,10 +1,13 @@
-"""Separate H100X orchestration for reviewed 130M/300M iGSM spectral inputs.
+"""Separate H100X orchestration for reviewed 300M iGSM spectral inputs.
 
 Default is a read-only preflight. --execute additionally requires full task01/02
 acceptance and a pre-existing amendment. Frozen registrars, trainers, drivers,
 gates and S-opfix evaluator execute unchanged. No checkpoint is pruned, no
 failure is retried automatically, and at most three extension rounds run.
 Missing templates or selection-panel registrations fail before registration.
+The corrected task03 requires CPU reproduction of the historical E4S 130M
+decision first. This runner verifies that receipt; it never starts a new 130M
+grid and cannot create a historical known-answer receipt from summary tables.
 """
 import argparse
 import ast
@@ -13,6 +16,7 @@ import fcntl
 import hashlib
 import importlib.util
 import json
+import math
 import os
 from pathlib import Path
 import signal
@@ -93,7 +97,45 @@ def evaluator_root(path):
     raise ValueError('Cannot verify original S evaluator ROOT')
 
 
+def historical_check(path, expected_sha256, selector):
+    """Verify a separately produced CPU known-answer receipt and its exact inputs.
+
+    The E4S adapter must be implemented against the source's actual format once
+    supplied. This consumer deliberately cannot manufacture a PASS receipt.
+    """
+    path = Path(path)
+    if sha(path) != expected_sha256:
+        raise ValueError('Historical 130M reproduction receipt hash differs')
+    receipt = read(path)
+    if (receipt.get('schema') != 'igsm-e4s-130m-known-answer-v1'
+            or receipt.get('status') != 'PASS' or receipt.get('task') != 'igsm'
+            or receipt.get('size') != '130m' or receipt.get('experiment') != 'E4S'
+            or receipt.get('mode') != 'cpu_known_answer' or receipt.get('gpu_attempts') != 0
+            or receipt.get('selector_sha256') != sha(selector)):
+        raise ValueError('Historical 130M decision was not reproduced by this selector')
+    inputs = receipt.get('inputs', [])
+    required = {'historical_grid', 'historical_decision', 'historical_scores'}
+    if not required <= {entry.get('role') for entry in inputs}:
+        raise ValueError('Historical receipt lacks source grid, decision or score evidence')
+    evidence = inputs + [receipt['source_receipt'], receipt['adapter'], receipt['result']]
+    for entry in evidence:
+        if sha(entry['path']) != entry['sha256']:
+            raise ValueError('Historical reproduction evidence changed: ' + entry['path'])
+    result = read(receipt['result']['path'])
+    expected, reproduced = result.get('expected_lrs', {}), result.get('reproduced_lrs', {})
+    if (set(expected) != CASES or set(reproduced) != CASES or result.get('mismatches') != []
+            or any(isinstance(lr, bool) or not isinstance(lr, (int, float))
+                   or not math.isfinite(lr) or lr <= 0 for lr in list(expected.values()) + list(reproduced.values()))
+            or expected != reproduced):
+        raise ValueError('Historical E4S decision does not match all four reproduced learning rates')
+    return {'path': str(path), 'sha256': expected_sha256, 'expected_lrs': expected,
+            'reproduced_lrs': reproduced,
+            'evidence': [{'path': entry['path'], 'sha256': entry['sha256']} for entry in evidence]}
+
+
 def preflight(args):
+    if args.size != '300m':
+        raise ValueError('Corrected task03 permits a new 300M grid only; existing E4S 130M is a CPU check')
     root = persistent(args.root)
     template = read(args.template)  # Never manufacture missing templates.
     if template.get('size') != args.size:
@@ -134,16 +176,12 @@ def preflight(args):
             raise ValueError('Driver/worker do not share H100X persistent GPU locks')
     for path in (args.run_root, args.root, args.template, args.code_dir, args.amendment):
         persistent(path)
-    if args.size == '300m':
-        if not args.prior_130m_report:
-            raise ValueError('300M requires the measured completed 130M grid report')
-        prior = read(args.prior_130m_report)
-        if (prior.get('size') != '130m' or prior.get('status') != 'GRID_COMPLETE'
-                or not prior.get('final_cases') or not prior.get('cell_costs')):
-            raise ValueError('130M grid completion/cost evidence is missing')
+    historical = historical_check(args.historical_130m_check, args.historical_130m_check_sha256, args.selector)
     return {'task': 'igsm', 'size': args.size, 'host_class': 'h100x', 'hostname': socket.gethostname(),
             'template': {'path': str(args.template), 'sha256': sha(args.template)},
-            'panel': panel, 'files': [{'path': str(p), 'sha256': sha(p)} for p in scripts],
+            'panel': panel, 'historical_130m_check': historical,
+            'files': [{'path': str(p), 'sha256': sha(p)} for p in scripts]
+                     + [{'path': historical['path'], 'sha256': historical['sha256']}] + historical['evidence'],
             'gpus': args.gpus, 'microbatch': args.microbatch, 'max_extensions': 3,
             'run_root': str(args.run_root), 'checkpoints_retained': True}
 
@@ -418,14 +456,16 @@ def main():
     for name in ('root', 'template', 'code-dir', 'run-root', 'registrar', 's-evaluator', 'selector', 'amendment'):
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--s-evaluator-sha256', required=True)
-    parser.add_argument('--size', choices=('130m', '300m'), required=True)
+    parser.add_argument('--size', choices=('300m',), required=True)
     parser.add_argument('--python', default=sys.executable)
     parser.add_argument('--microbatch', type=int, required=True)
     parser.add_argument('--gpus', default='0,1,2,3,4,5,6,7')
     parser.add_argument('--task01-acceptance', type=Path)
     parser.add_argument('--task02-acceptance', type=Path)
     parser.add_argument('--launch-receipt', type=Path)
-    parser.add_argument('--prior-130m-report', type=Path)
+    parser.add_argument('--historical-130m-check', type=Path, required=True,
+                        help='CPU known-answer reproduction receipt from actual historical E4S inputs')
+    parser.add_argument('--historical-130m-check-sha256', required=True)
     parser.add_argument('--execute', action='store_true')
     args = parser.parse_args()
     args.gpus = [int(gpu) for gpu in args.gpus.split(',')]

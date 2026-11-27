@@ -4,11 +4,19 @@
 imported registrar, driver, worker, gate, trainer, selector module or S evaluator.
 The default invocation is a read-only preflight; `--execute` is required for
 registration and GPU work. No actual spectral campaign has tested this runner.
+The source correction in `todo/08_ANSWER_TO_TASK03_REQUEST.md` changes the
+starting scale: **only a new 300M grid is supported**. Existing E4S 130M results
+already fill the paper's 130M column; they are a CPU known-answer check, not a
+request for another 130M GPU grid.
 
-Source inputs are still required. In particular, the existing 130M component
-template builder removes `selection_panel` and its registered data entry. The
-runner refuses that template. A source-reviewed spectral template and amendment
-must identify the intended panel before this runner can proceed. The original
+Source inputs are still required. The corrected plan requires reproducing the
+historical E4S 130M decision from its actual grid, chosen rates and scores before
+registering anything at 300M. No E4S source-format adapter or production PASS
+receipt has been fabricated. The historical campaign/decision/score payloads
+must arrive before that adapter can be written against their actual format.
+The 130M component-template panel omission is no longer a reason to build a
+new 130M spectral template. The reviewed 300M template must itself freeze its
+selection panel and supporting files. The original
 scale-study S-opfix evaluator also requires its `/home/wenbin/Muon_reasoning`
 root alias to resolve to the imported project; preflight refuses an unavailable
 or different root. It does not create aliases or silently change evaluators.
@@ -21,12 +29,14 @@ G=/gemini/user/private/RebindEval
 R=/gemini/user/private/RebindEval-frozen/project
 
 "$PY" -I -B "$G/todo/runtime/igsm_spectral_h100x.py" \
-  --root "$R" --size 130m --template "$REVIEWED_TEMPLATE" \
+  --root "$R" --size 300m --template "$REVIEWED_TEMPLATE" \
   --code-dir "$REVIEWED_E4F_CODE" --microbatch "$REVIEWED_MICROBATCH" \
-  --run-root /gemini/user/private/RebindEval-runs/igsm/130m \
+  --run-root /gemini/user/private/RebindEval-runs/igsm/300m \
   --registrar "$R/scripts/rr_e4f_stage_tools_20261121/prepare_e4f_campaign.py" \
   --s-evaluator "$ORIGINAL_S_OPFIX" --s-evaluator-sha256 "$SOURCE_S_OPFIX_SHA256" \
   --selector "$G/todo/runtime/e4f_select_spectral_lr.py" \
+  --historical-130m-check "$GENUINE_E4S_REPRODUCTION_RECEIPT" \
+  --historical-130m-check-sha256 "$REPRODUCTION_RECEIPT_SHA256" \
   --amendment "$DATED_SPECTRAL_AMENDMENT" --python "$PY"
 ```
 
@@ -60,10 +70,25 @@ Outputs include immutable per-round decisions, the final decision, per-case
 statuses and `H100X_SPECTRAL_GRID_REPORT.json` with training, ordinary evaluation
 and S evaluation seconds for every cell. `GRID_COMPLETE` is not overall task
 acceptance: at least some cases must be final, results still need packaging and
-verified off-host copies, and 300M cost must be measured and reported. The 300M
-invocation requires `--prior-130m-report` naming that measured 130M report.
-520M/1.2B are intentionally unavailable in this runner. Running selected rates
+verified off-host copies, and 300M cost must be measured and reported alongside
+the source's historical 130M timing evidence. New 130M grids and 520M/1.2B grids
+are intentionally unavailable in this runner. Running selected rates
 on the other blocks also remains a separate, reviewed step.
+
+The historical reproduction receipt is an explicit consumer contract for the
+future source-format adapter, **not existing experimental evidence**. It must
+have schema `igsm-e4s-130m-known-answer-v1`, status `PASS`, task `igsm`, size
+`130m`, experiment `E4S`, mode `cpu_known_answer`, zero `gpu_attempts`, and the
+exact derived `selector_sha256`. Its `inputs` list records `path`, `sha256` and
+`role`, including `historical_grid`, `historical_decision` and
+`historical_scores`. `source_receipt`, `adapter` and `result` each identify a
+real file by path and SHA256. The result file records all four source/arm
+`expected_lrs` and `reproduced_lrs` plus an empty `mismatches` list. All four
+finite positive learning rates must agree exactly, and every referenced byte
+hash is rechecked before registration. A changed selector invalidates the
+receipt. Summary table accuracies or ordinary E1 optimizer rates alone cannot
+satisfy this prerequisite. No producer is implemented until the historical
+source format can be inspected and its selection semantics verified.
 
 CPU/filesystem tests use synthetic results and mocked GPU queries/processes:
 
@@ -72,7 +97,9 @@ TMPDIR=/gemini/user/private/RebindEval-assets/tmp \
   "$PY" -I -B "$G/todo/runtime/test_igsm_spectral_h100x.py" -v
 ```
 
-Seven tests cover prerequisite receipts, missing/unregistered panels, nonexecuting
+Ten tests cover prerequisite receipts, missing/unregistered panels, nonexecuting
 ROOT inspection, bounded extensions, full S row/score verification, holding the
 GPU lock before the idle check, checkpoint retention, and failure history without
-automatic retry. They do not claim production acceptance.
+automatic retry. They also reject new 130M runs, changed historical inputs or
+selectors, mismatched reproduced rates and receipts lacking actual grid/score
+evidence. They do not claim production acceptance.

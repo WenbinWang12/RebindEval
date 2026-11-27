@@ -57,18 +57,82 @@ class SpectralRunnerTests(unittest.TestCase):
 
     def test_missing_or_unregistered_selection_panel_fails_before_any_launch(self):
         template = self.root / 'CAMPAIGN.json'
-        args = SimpleNamespace(root=self.root, template=template, size='130m')
+        args = SimpleNamespace(root=self.root, template=template, size='300m')
         with patch.object(p, 'persistent', side_effect=lambda x: Path(x)):
             with self.assertRaises(FileNotFoundError):
                 p.preflight(args)
-            write(template, {'size': '130m'})
+            write(template, {'size': '300m'})
             with self.assertRaisesRegex(ValueError, 'lacks reviewed selection_panel'):
                 p.preflight(args)
-            write(template, {'size': '130m', 'selection_panel': {'path': '/missing/S', 'sha256': 'missing'},
+            write(template, {'size': '300m', 'selection_panel': {'path': '/missing/S', 'sha256': 'missing'},
                              'code_files': [], 'data_files': []})
             with self.assertRaisesRegex(ValueError, 'frozen in template'):
                 p.preflight(args)
         self.assertEqual(sorted(x.name for x in self.root.iterdir()), ['CAMPAIGN.json'])
+
+    def test_corrected_plan_rejects_new_130m_before_reading_template(self):
+        with self.assertRaisesRegex(ValueError, 'new 300M grid only'):
+            p.preflight(SimpleNamespace(size='130m'))
+        self.assertEqual(list(self.root.iterdir()), [])
+
+    def historical_fixture(self):
+        # Synthetic consumer-contract fixture only: no claim about the missing
+        # historical E4S source format and no production adapter/receipt emitted.
+        inputs = []
+        for role in ('historical_grid', 'historical_decision', 'historical_scores'):
+            file = self.root / (role + '.json')
+            write(file, {'synthetic': role})
+            inputs.append({'role': role, 'path': str(file), 'sha256': p.sha(file)})
+        selector = self.root / 'selector.py'
+        selector.write_text('# synthetic selector bytes\n')
+        adapter = self.root / 'source_format_adapter.py'
+        adapter.write_text('# synthetic receipt-consumer fixture; not an E4S adapter\n')
+        source = self.root / 'SOURCE_RECEIPT.json'
+        write(source, {'synthetic_source_manifest': inputs})
+        result = self.root / 'KNOWN_ANSWER_RESULT.json'
+        rates = {case: 0.0003 for case in p.CASES}
+        write(result, {'expected_lrs': rates, 'reproduced_lrs': rates, 'mismatches': []})
+        receipt = {'schema': 'igsm-e4s-130m-known-answer-v1', 'status': 'PASS', 'task': 'igsm',
+                   'size': '130m', 'experiment': 'E4S', 'mode': 'cpu_known_answer', 'gpu_attempts': 0,
+                   'selector_sha256': p.sha(selector), 'inputs': inputs}
+        for key, file in [('adapter', adapter), ('source_receipt', source), ('result', result)]:
+            receipt[key] = {'path': str(file), 'sha256': p.sha(file)}
+        path = self.root / 'REPRODUCTION_RECEIPT.json'
+        write(path, receipt)
+        return path, selector, receipt
+
+    def test_historical_reproduction_requires_pinned_inputs_selector_and_matching_rates(self):
+        path, selector, receipt = self.historical_fixture()
+        valid = p.historical_check(path, p.sha(path), selector)
+        self.assertEqual(valid['expected_lrs'], valid['reproduced_lrs'])
+        with self.assertRaisesRegex(ValueError, 'receipt hash differs'):
+            p.historical_check(path, 'wrong hash', selector)
+        original_selector = selector.read_bytes()
+        selector.write_text('# another selector revision\n')
+        with self.assertRaisesRegex(ValueError, 'by this selector'):
+            p.historical_check(path, p.sha(path), selector)
+        selector.write_bytes(original_selector)
+        data = Path(receipt['inputs'][0]['path'])
+        original_data = data.read_bytes()
+        data.write_text('changed historical input')
+        with self.assertRaisesRegex(ValueError, 'evidence changed'):
+            p.historical_check(path, p.sha(path), selector)
+        data.write_bytes(original_data)
+        result_path = Path(receipt['result']['path'])
+        result = p.read(result_path)
+        result['reproduced_lrs']['M/spectral_p05'] = 0.001
+        write(result_path, result)
+        receipt['result']['sha256'] = p.sha(result_path)
+        write(path, receipt)
+        with self.assertRaisesRegex(ValueError, 'all four reproduced'):
+            p.historical_check(path, p.sha(path), selector)
+
+    def test_historical_summary_table_alone_cannot_satisfy_receipt(self):
+        path, selector, receipt = self.historical_fixture()
+        receipt['inputs'] = [receipt['inputs'][1]]
+        write(path, receipt)
+        with self.assertRaisesRegex(ValueError, 'grid, decision or score evidence'):
+            p.historical_check(path, p.sha(path), selector)
 
     def test_original_evaluator_root_is_read_without_importing_it(self):
         script = self.root / 'opfix.py'

@@ -57,8 +57,19 @@ Manifest parts always retain source order. The uploader validates trainer hashes
 upload, verifies the full object hash again during splitting, and retains
 per-part immutable remote receipts. An interrupted upload can resume by
 validating existing part receipts/remote objects without reuploading successful
-parts. Read-only metadata and uploads allow three bounded transient network
-attempts; downloaded streams allow twelve bounded resumable attempts. Integrity
+parts. The official HF `configure_http_backend` hook supplies a separate
+`requests.Session` per thread. Missing or `None` socket timeouts become 20 seconds
+for connecting and 120 seconds for reading; explicit finite timeouts are
+preserved, and `None` tuple components receive those defaults. This covers HF API
+requests and LFS PUTs. Requests retains its usual environment proxies, TLS checks
+and supplied authorization. These are socket inactivity limits, not a total
+upload duration limit. HF's HTTP retry logger is redacted because its original
+messages include signed upload URLs; sanitized archive stage failures remain.
+
+Read-only metadata and uploads allow three outer transient network attempts.
+HF 0.36.2 LFS adds up to five internal retries per call (at most 18 socket attempts
+across the three outer calls); downloaded streams allow twelve bounded resumable
+attempts. Integrity
 failures stop new staging immediately, cancel queued work and drain already
 running requests so their successful receipts remain reusable. Exhausted
 transport retries write a sanitized
@@ -99,11 +110,12 @@ leave reusable parts and optional uniquely named staging directories; retrying t
 same command does not require deleting checkpoints. Retrieve the per-cell receipt
 from the private dataset path above if the local host or source tree is lost.
 
-Validation is synthetic CPU-only: 27 focused tests cover deduplication, multiple
+Validation is synthetic CPU-only: 29 focused tests cover deduplication, multiple
 states, alias/hash corruption, private endpoint enforcement, pinned LFS evidence,
 download fallback, bounded transport errors, interrupted upload resume, exact
 coverage/aggregate binding, independently verified remote recovery receipts,
 restoration from their remote bytes, corruption rejection, out-of-order part
-completion, bounded concurrency/staging, and failure drain/resume. These
+completion, bounded concurrency/staging, failure drain/resume, thread-local
+timeout enforcement, and signed-URL log redaction. These
 checks do not establish that a real multi-GB upload has completed; report production
 archive counts and remote evidence separately after the first formal checkpoint.

@@ -13,6 +13,7 @@ import fcntl
 import hashlib
 import importlib.util
 import json
+import logging
 import os
 from pathlib import Path
 import re
@@ -26,6 +27,44 @@ SHA_RE = re.compile(r'[0-9a-f]{64}')
 REV_RE = re.compile(r'[0-9a-f]{40}')
 NAME_RE = re.compile(r'checkpoint-(?:[0-9]{4}|final|best)\.pt')
 ENDPOINT = 'https://hf-mirror.com'
+HF_HTTP_TIMEOUT = (20, 120)
+
+
+def configure_hf_transport():
+    """Use HF's supported per-thread backend with finite socket timeouts.
+
+    LFS PUT passes no timeout in huggingface_hub 0.36.2. Session.send also
+    handles prepared requests/redirects; an omitted or explicit None timeout
+    gets a 20s connect / 120s read default. Explicit finite timeouts survive.
+    """
+    import requests
+    from huggingface_hub import configure_http_backend
+
+    class TimeoutSession(requests.Session):
+        def send(self, request, **kwargs):
+            timeout = kwargs.get('timeout')
+            if timeout is None:
+                kwargs['timeout'] = HF_HTTP_TIMEOUT
+            elif isinstance(timeout, tuple):
+                kwargs['timeout'] = tuple(default if value is None else value
+                                          for value, default in zip(timeout, HF_HTTP_TIMEOUT))
+            return super().send(request, **kwargs)
+
+    class RedactHttpLog(logging.Filter):
+        def filter(self, record):
+            # HF's retry logger interpolates signed LFS URLs and raw exception
+            # strings. Preserve a retry signal without publishing either.
+            record.msg = 'Checkpoint HF HTTP transport event; request details withheld'
+            record.args = ()
+            record.exc_info = record.exc_text = record.stack_info = None
+            return True
+
+    logger = logging.getLogger('huggingface_hub.utils._http')
+    if not any(getattr(item, '_checkpoint_transport_redaction', False) for item in logger.filters):
+        redactor = RedactHttpLog()
+        redactor._checkpoint_transport_redaction = True
+        logger.addFilter(redactor)
+    configure_http_backend(backend_factory=TimeoutSession)
 
 
 def read(path):
@@ -515,6 +554,7 @@ def main():
     if not token:
         ap.error('HF_TOKEN must be supplied only in process environment')
     a.work.mkdir(parents=True, exist_ok=True)
+    configure_hf_transport()
     from huggingface_hub import HfApi
     api = HfApi(token=token, endpoint=ENDPOINT)
     with (a.work / 'archiver.lock').open('a') as lock:

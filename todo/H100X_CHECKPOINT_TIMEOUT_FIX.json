@@ -1,0 +1,22 @@
+{
+  "checked_utc": "2026-11-27T21:14:34.300025+00:00",
+  "reason": "huggingface_hub0.36.2 LFS PUT omitted timeout; one400MBpart stalled",
+  "previous_status": {
+    "status": "UPLOADING",
+    "active_cell": "e4f-igsm-1p2b-M-none-k0-o22",
+    "object_sha256": "6c60f703394a2c885bf7b225b33178f8c1e242ccef297b80dcb111d01b9ddd2e",
+    "verified_bytes": 17200000000,
+    "total_bytes": 19225805274,
+    "remote_verified_bytes": 18825805274,
+    "upload_workers": 2,
+    "archived_cells_this_scan": 0,
+    "checked_utc": "2026-11-27T21:10:42.897163+00:00"
+  },
+  "code_sha256": "e59b93e672d9478fd0094700bbc1295c1640211786221131b35d879fe11a0305",
+  "connect_timeout_seconds": 20,
+  "read_timeout_seconds": 120,
+  "tests": 29,
+  "all_source_and_staging_payloads_retained": true,
+  "scientific_cell_retry": false,
+  "gpu_workers_or_chains_signaled": false
+}

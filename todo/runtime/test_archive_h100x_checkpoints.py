@@ -5,6 +5,7 @@ import hashlib
 import importlib.util
 import io
 import json
+import logging
 import os
 from pathlib import Path
 import tempfile
@@ -265,6 +266,49 @@ class ArchiveTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'HTTP 403'):
             a.bounded_remote(call, sleep_fn=Mock())
         self.assertEqual(call.call_count, 1)
+
+    def test_hf_transport_default_timeout_preserves_requests_and_explicit_limits(self):
+        import requests
+        from huggingface_hub import configure_http_backend
+        from huggingface_hub.utils import get_session
+        self.addCleanup(configure_http_backend)
+        a.configure_hf_transport()
+        session = get_session()
+        request = requests.Request('PUT', 'https://mirror.invalid/upload?signature=synthetic',
+                                   headers={'Authorization': 'Bearer synthetic-token'}, data=b'checkpoint').prepare()
+        with patch.object(requests.Session, 'send', return_value=object()) as send:
+            for supplied, expected in [({}, (20, 120)), ({'timeout': None}, (20, 120)),
+                    ({'timeout': 9}, 9), ({'timeout': (3, 15)}, (3, 15)),
+                    ({'timeout': (None, 30)}, (20, 30)), ({'timeout': (5, None)}, (5, 120))]:
+                session.send(request, **supplied)
+                self.assertIs(send.call_args.args[0], request)
+                self.assertEqual(send.call_args.kwargs['timeout'], expected)
+                self.assertEqual(request.headers['Authorization'], 'Bearer synthetic-token')
+                self.assertEqual(request.body, b'checkpoint')
+        sessions = []
+        thread = threading.Thread(target=lambda: sessions.append(get_session()))
+        thread.start()
+        thread.join(5)
+        self.assertFalse(thread.is_alive())
+        self.assertIsNot(sessions[0], session)
+        self.assertIs(type(sessions[0]), type(session))
+
+    def test_hf_timeout_retry_logs_and_terminal_stage_error_are_sanitized(self):
+        import requests
+        from huggingface_hub import configure_http_backend
+        from huggingface_hub.utils._http import http_backoff
+        self.addCleanup(configure_http_backend)
+        a.configure_hf_transport()
+        logger = logging.getLogger('huggingface_hub.utils._http')
+        with patch.object(requests.Session, 'send', side_effect=requests.ReadTimeout('SECRET signed URL token')), \
+                patch('huggingface_hub.utils._http.time.sleep'), \
+                self.assertLogs(logger, level='WARNING') as logged:
+            with self.assertRaisesRegex(RuntimeError, 'Checkpoint part upload transport retries exhausted') as caught:
+                a.bounded_remote(lambda: http_backoff('PUT', 'https://mirror.invalid/SECRET?token=SECRET',
+                    max_retries=1), attempts=2, sleep_fn=Mock(), stage='part upload')
+        self.assertNotIn('SECRET', str(caught.exception))
+        self.assertNotIn('SECRET', '\n'.join(logged.output))
+        self.assertTrue(any('details withheld' in line for line in logged.output))
 
     def test_discovery_formal_only_and_future_spectral(self):
         smoke = self.cp.parents[2] / 'smoke_h100x/CAMPAIGN.json'

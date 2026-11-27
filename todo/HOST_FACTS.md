@@ -1,6 +1,23 @@
 # HOST_FACTS — the new 8×H100 host
 
-## Latest: operator authorized the fixed smoke recovery
+## Latest: smoke passed and task 01 launched
+
+Both original iGSM smoke cells passed evaluation attempt 3 with NetworkX 3.4.2.
+The unchanged smoke summary passes: 4/4 evaluation steps and 6/6 batch checks.
+Both earlier failures remain recorded; original weight paths were removed only
+after all four independent copies passed SHA256. The original FAILED marker
+is archived with a resolution receipt after success, following upstream guidance.
+See `H100X_SMOKE_RECOVERY_PASS.json`.
+
+Formal k0-o22 was re-registered at zero attempted cells; full comparison shows
+only hostname and creation time changed (`H100X_HOSTNAME_REREGISTRATION.json`).
+Task 01 launched at 2026-11-27 19:44 UTC with GPUs 0-7, keep/work daemons running,
+and no remaining FAILED marker. Task02 awaits full task01 acceptance and archive.
+Formal completed cells remain 0/108 at launch; packager checks are unmeasured.
+Task03 selector code/tests pass; original130M/300M inputs are requested in
+`TASK03_SELECTOR_PREPARATION.md`. No task04 action was taken.
+
+## Operator authorized the fixed smoke recovery
 
 The operator explicitly lifted the retry restriction for the fixed smoke.
 Attempt 3 will reuse completed training with NetworkX 3.4.2; previous failure

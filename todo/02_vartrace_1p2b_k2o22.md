@@ -1,8 +1,8 @@
 # 02 — VarTrace 1.2B component arms, block k2-o22
 
 **36 cells, about 31 GPU-hours, roughly 4 hours on eight H100s.**
-Prerequisite: `00_BOOTSTRAP.md` passed. Run this **after** task 1, or interleave only if task 1 is
-within a few cells of done and GPUs are going idle.
+Prerequisites: `00_BOOTSTRAP.md` passed and task 1 passed its acceptance test. Run this **after**
+task 1, using all eight idle GPUs; do not interleave the two task chains.
 
 ## Goal
 

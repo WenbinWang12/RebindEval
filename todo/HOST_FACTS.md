@@ -1,6 +1,6 @@
 # HOST_FACTS — the new 8×H100 host
 
-Measured 2026-11-27. **Bootstrap is blocked at step 3; tasks 01–03 have not started.** Hardware and persistent storage work, but the required frozen 1.2B source campaigns are unavailable. Hugging Face mirror discovery is in progress following the operator's instruction.
+Measured 2026-11-27. **Bootstrap is blocked at step 3; tasks 01–03 have not started.** Hardware and persistent storage work, but the required frozen 1.2B source campaigns are unavailable. The operator will provide the missing experiment source files later; both base models are downloaded and verified against HF/public export provenance; independent environment preparation is in progress.
 
 The initial restricted session could not write the persistent disk, access the GPU driver, or connect to GitHub. After session permissions changed, all three checks succeeded; the facts below supersede those initial failures.
 
@@ -14,9 +14,10 @@ The initial restricted session could not write the persistent disk, access the G
 
 ## Storage
 
-- OSU NFS shared? **No**. `/research` and `/research/nfs_liu_1736/wang.21020/Muon_reasoning` are absent; no NFS/NFS4 mounts were found.
+- OSU NFS shared? **Not mounted or available in this session**. `/research` and `/research/nfs_liu_1736/wang.21020/Muon_reasoning` are absent; no NFS/NFS4 mounts were found.
 - Persistent storage: **`/gemini/user/private`**, filesystem `nvfile`, source `nvfile_nodev[/gemini-sharedata/user/wangwenbin]`. `df -h`: 8.5P total, 7.0P used, 1.5P available (83% used). These are filesystem-wide figures, not a measured user quota. A write/read/delete probe succeeded.
 - The operator requires all new checkouts, environments, downloads, run directories, logs and packages on this persistent disk. Throughput has not been benchmarked; it is not verified fast scratch.
+- **Retention compatibility blocker:** a fresh tiny-file probe found same-directory hard links and symlinks work, but a cross-directory hard link between sibling directories on this nvfile filesystem fails with `EPERM` (errno 1), despite identical device 46, uid/gid 0 and file mode 0644. Tokenizer cache staging independently saw the same cross-directory failure. The reference `e4f_keep_spectra.py` uses exactly this operation from a run directory into `_export_keep/<cell>/` and only catches FileNotFoundError. A compatible persistent run layout/retention solution must be validated before any deleting campaign runs; no frozen script was modified.
 - Git checkout: `/gemini/user/private/RebindEval`, shallow sparse checkout of main with todo/tools; initial source commit `629c153e720984c028cd50ccacb41ea9f56c425e`. This is **not the frozen experiment project root**.
 - Experiment project root, path aliases, and run root: **not established**. No source project was pulled and no frozen paths were rewritten.
 - Other storage: `/` and `/tmp` are overlay (14T total / 12T available); `/dev/shm` is 768G tmpfs. These are not selected for task files.
@@ -37,13 +38,15 @@ The initial restricted session could not write the persistent disk, access the G
 - Existing candidate `/root/miniconda3/envs/h100/bin/python`: Python **3.11.16**. Actual import reports torch **2.6.0+cu124**, bundled CUDA **12.4**, cuDNN **90100** (9.1.0), CUDA available True.
 - Matches A100 **2.5.1+cu121 / 9.1.0**? **No**: torch/CUDA differ; cuDNN matches. NumPy is absent (torch warned); task dependencies are not validated. This is **not a validated experiment environment**.
 - Other interpreters: `/usr/bin/python3` 3.12.13; `/gemini/user/private/H100_ROOT/miniconda3/bin/python` 3.12.15; `/root/miniconda3/bin/python` 3.14.7. No new environment built.
-- Hugging Face direct check failed; a proxied HTTPS check timed out. Mirror checks and exact repository discovery are pending. GPT-2 cache has not been copied/verified; no evaluator has run.
+- Hugging Face direct check failed; a proxied HTTPS check timed out. **hf-mirror.com works**. Both exact base repositories/revisions were confirmed by public EXPORT provenance and downloaded: `OptimizerStudy/adamw_1.2b_4@573d75c184a5b4f21f70ac7b1403c5ad71e6fb7c`, `OptimizerStudy/muon_1.2b_4@4d7aac2618f2c860f6c366bb4348580645bd6c5a`. Each weight file is 6,408,280,776 bytes; both weights/tokenizers/configs passed HF/export SHA256 checks and independent disk readback. All 44 transfers succeeded on attempt 1. Snapshots and retained chunks are under `/gemini/user/private/RebindEval-assets/hf-models/`; hashes are recorded in `HF_ASSETS_20261127.json`. GPT-2 tokenizer staging has five Git-blob/SHA256-verified files (2,854,566 bytes) at `openai-community/gpt2@607a30d783dfa663caf39e06633721c8d4cfcd7e`; offline cache preparation is pending. No evaluator has run.
+- Public HF discovery found 22 WUrbane model repositories with 406 exports and no public datasets. Their 2,886 listed files contain weights, tokenizer/config files, README files and EXPORT provenance, but no standalone CAMPAIGN.json, decisions, frozen scripts/data or archive files. Scope: current public model metadata and sampled exports; the collection endpoint returned 403. These published exports do not supply the complete bootstrap inputs.
 - Credentials are not stored in this repository or diagnostic files.
+- First bootstrap commit **`4057f88` was pushed to main** after resolving authentication. Initial HTTPS push lacked credentials. At the operator's request a dedicated Ed25519 key was generated outside the repository on persistent storage, linked at the default SSH path and loaded into an agent. The operator added the public key; GitHub authenticated as WenbinWang12. SSH push uses the HTTP proxy and GitHub's official published Ed25519 host key. No credential material is committed.
 
 ## Verification (bootstrap step 5)
 
 - Template code/data SHA256 checks: **NOT RUN**; sources unavailable, totals unknown.
-- `adamw_1.2b_4` / `muon_1.2b_4` SHA256SUMS checks: **NOT RUN**.
+- Campaign `SHA256SUMS` checks for `adamw_1.2b_4` / `muon_1.2b_4`: **NOT RUN**, because the original manifests remain unavailable. Independent HF/public-export verification passed for both downloaded base models; that does not replace the campaign checks.
 - `ls reports/RR_E4F_20261121/*.FAILED`: **NOT RUN against a source report tree**; that tree is unavailable. An absent local tree is not a clean marker check.
 - OSU zero-cell counts and waiting-chain state: **not remeasured**. The earlier state document does not establish that these blocks are still movable.
 - No campaigns registered/edited; no amendment asserted from unverified state; no chain or worker started/stopped; no marker cleared.

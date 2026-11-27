@@ -2,15 +2,15 @@
   "checkpoint_uploader": {
     "archived_cells_this_scan": 0,
     "process_alive": true,
-    "status": "WAITING",
-    "total_bytes": null,
-    "unique_checkpoint_bytes_this_scan": 0,
-    "verified_bytes": null
+    "status": "UPLOADING",
+    "total_bytes": 19225805274,
+    "unique_checkpoint_bytes_this_scan": null,
+    "verified_bytes": 17200000000
   },
   "evidence_read_errors": [],
   "failed_marker_count": 0,
   "host_class": "h100x",
-  "observed_utc": "2026-11-27T20:41:47.495377+00:00",
+  "observed_utc": "2026-11-27T21:11:58.509218+00:00",
   "processes_alive": {
     "checkpoint_archiver": true,
     "keep": true,
@@ -34,9 +34,9 @@
     "igsm": {
       "acceptance_complete": false,
       "active_training_steps": {
-        "max": 560,
-        "min": 519,
-        "observed_cells": 8
+        "max": null,
+        "min": null,
+        "observed_cells": 0
       },
       "attempt_counts": {
         "1": 8
@@ -45,10 +45,10 @@
         "k0-o22": {
           "campaign_sha256": "8e9606d8ecca071816bc6369a4547a18df1972bb59780725ebff3b053832eaf4",
           "complete": 0,
-          "evaluations": 0,
+          "evaluations": 21,
           "final_complete": 0,
           "registered": 36,
-          "spectra": 0
+          "spectra": 8
         },
         "k2-o22": {
           "campaign_sha256": null,
@@ -80,10 +80,10 @@
       },
       "counts": {
         "complete": 0,
-        "evaluations": 0,
+        "evaluations": 21,
         "final_complete": 0,
         "registered": 36,
-        "spectra": 0
+        "spectra": 8
       },
       "documented_smoke_attempt_exceptions": 2,
       "expected_cells": 72,
@@ -106,11 +106,11 @@
           "sha256": null
         }
       },
-      "progress_checked_utc": "2026-11-27T20:41:47.129410+00:00",
+      "progress_checked_utc": "2026-11-27T21:11:48.565583+00:00",
       "status": "RUNNING",
       "workers": {
         "active_stages": {
-          "train": 8
+          "evaluate": 8
         },
         "statuses": {
           "running": 8

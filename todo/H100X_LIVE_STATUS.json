@@ -10,7 +10,7 @@
   "evidence_read_errors": [],
   "failed_marker_count": 0,
   "host_class": "h100x",
-  "observed_utc": "2026-11-27T22:12:24.857769+00:00",
+  "observed_utc": "2026-11-27T22:42:38.446098+00:00",
   "processes_alive": {
     "checkpoint_archiver": false,
     "keep": true,
@@ -34,8 +34,8 @@
     "igsm": {
       "acceptance_complete": false,
       "active_training_steps": {
-        "max": 342,
-        "min": 243,
+        "max": 656,
+        "min": 549,
         "observed_cells": 8
       },
       "attempt_counts": {
@@ -106,7 +106,7 @@
           "sha256": null
         }
       },
-      "progress_checked_utc": "2026-11-27T22:11:55.449775+00:00",
+      "progress_checked_utc": "2026-11-27T22:41:59.201460+00:00",
       "status": "RUNNING",
       "workers": {
         "active_stages": {

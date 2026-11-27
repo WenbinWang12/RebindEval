@@ -1,0 +1,50 @@
+{
+  "schema": "h100x-first-complete-formal-checkpoint-v1",
+  "checked_utc": "2026-11-27T21:18:09.069480+00:00",
+  "cell": "e4f-igsm-1p2b-M-none-k0-o22",
+  "campaign_sha256": "8e9606d8ecca071816bc6369a4547a18df1972bb59780725ebff3b053832eaf4",
+  "endpoint": "https://hf-mirror.com",
+  "private": true,
+  "checkpoint_aliases": 3,
+  "unique_checkpoint_objects": 1,
+  "unique_checkpoint_bytes": 19225805274,
+  "objects": [
+    {
+      "sha256": "6c60f703394a2c885bf7b225b33178f8c1e242ccef297b80dcb111d01b9ddd2e",
+      "bytes": 19225805274,
+      "aliases": [
+        "checkpoint-0682.pt",
+        "checkpoint-best.pt",
+        "checkpoint-final.pt"
+      ],
+      "part_count": 49,
+      "part_verification_methods": [
+        "pinned_remote_lfs_sha256_and_size"
+      ]
+    }
+  ],
+  "manifest_revision": "4f388f396d1ef0fb188b5bc59556a3b43e21a9a7",
+  "manifest_sha256": "81ac6d07eb895ed87ff59cc495ced211f3cc675334e5c4a27f3621687c0f6600",
+  "manifest_readback_verified": true,
+  "recovery_receipt_revision": "8b1f606cb8ccab8cc9845a5a0216242a21a014e2",
+  "recovery_receipt_sha256": "4eea1258ad390a2da767428a1c9096ebb42109cf725eb040200278546512eca8",
+  "recovery_receipt_readback_verified": true,
+  "formal_checkpoint_archived_cells": 1,
+  "smoke_checkpoints_uploaded": 0,
+  "source_and_staging_payloads_retained": true,
+  "formal_task_snapshot": {
+    "registered": 36,
+    "complete": 0,
+    "final_complete": 0,
+    "evaluations": 32,
+    "spectra": 8,
+    "failures": []
+  },
+  "units_not_reproduced": null,
+  "scoring_conflicts": null,
+  "validation_tests": {
+    "archive_restore": 29,
+    "pipeline": 24,
+    "publisher": 12
+  }
+}

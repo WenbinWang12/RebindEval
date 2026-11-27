@@ -50,3 +50,19 @@ SHA256/size checks passed. This is a partial transfer, not a complete checkpoint
 archive or task acceptance. Seven formal cells had passed training and entered
 evaluation; zero formal cells had completed all evaluation steps. Smoke uploads
 remain zero. `H100X_CHECKPOINT_FIRST_TRANSFER.json` records the pinned evidence.
+
+At measured **2026-11-27 21:16 UTC**, the first formal checkpoint completed its
+archive: **49/49 parts, 19,225,805,274 bytes, one full state with three original
+aliases**. All pinned LFS SHA256/size checks pass, and both manifest and recovery
+receipt were independently downloaded and verified. The actual cell verifier and
+pipeline coverage verifier accept **1/72 iGSM checkpoints**. The second formal
+cell started uploading automatically. No smoke checkpoint was uploaded.
+See `H100X_FIRST_FORMAL_CHECKPOINT_ARCHIVED.json` for immutable revision evidence.
+
+Production exposed slow serial transport and an HF LFS request without a timeout.
+Two concurrent parts improved observed throughput; the isolated uploader's
+supported HTTP backend now sets 20-second connection and 120-second read
+inactivity timeouts. One stalled 400 MB part was resumed using the other 48
+verified parts. No scientific cell was retried. Relevant tests now pass 29
+archive/restore, 24 pipeline, and 12 publisher checks. All source and staging
+payloads remain on permanent storage. Experiment acceptance remains pending.

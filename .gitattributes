@@ -1,0 +1,8 @@
+# The env files under todo/env/ are sourced by bash on Linux hosts. With CRLF endings every value
+# would carry a trailing carriage return -- R=/path\r -- and every path built from it would be wrong,
+# in a way that is hard to see in an error message. Force LF on everything the servers execute or read.
+*.env   text eol=lf
+*.sh    text eol=lf
+*.py    text eol=lf
+*.json  text eol=lf
+*.md    text eol=lf

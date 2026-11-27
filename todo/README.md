@@ -1,0 +1,77 @@
+# todo — work queued for the new 8×H100 host
+
+Written 2026-11-27 from the measured state of every host (`STATE_20261127.md`). Read that file first:
+every number below comes from it, and if it is more than a day or two old, re-measure before acting.
+
+## What this folder is
+
+The experiment tooling is **not in this repository**. It lives on the servers under
+`scripts/rr_e4f_stage_tools_20261121/`, is frozen, and is checked by SHA256 at registration. So this
+folder carries the *plan*: which experiments, in which order, on which blocks, with the exact env
+files and commands, and the acceptance test for each. `00_BOOTSTRAP.md` says how to get the code,
+data, models and template campaigns onto the new machine.
+
+Every task file is self-contained: goal, why it is worth GPU time, exact commands, what to check
+before starting, what must be true when it is done, and what to do when it is not.
+
+## The one-paragraph summary
+
+OSU h200 is the bottleneck of the whole campaign. Four 1.2B blocks — 144 cells, about 162 GPU-hours —
+are queued behind one another on it, and other users hold most of its GPUs, so our share has been
+as low as one GPU. At one GPU that queue is eight days. The new 8×H100 exists to take that queue.
+Moving those three blocks is worth roughly **20 hours instead of 2–8 days**, and it completes the
+1.2B column of two tables in the paper, which is today the largest visible hole in the results.
+
+## Priority order
+
+| # | task | cells | GPU-h | why now |
+|---|---|---|---|---|
+| 1 | [iGSM 1.2B, blocks k0-o22 and k2-o22](01_igsm_1p2b.md) | 72 | 131 | completes `tab:igsmcomp` 1.2B; the deepest part of the h200 queue |
+| 2 | [VarTrace 1.2B, block k2-o22](02_vartrace_1p2b_k2o22.md) | 36 | 31 | completes `tab:vtcomp` 1.2B |
+| 3 | [iGSM spectral selector](03_igsm_spectral_selector.md) | — | code | the only reason iGSM spectral arms are empty at **every** scale |
+| 4 | [the 520M spectral failure](04_blocked_spectral_decision.md) | — | decision | one `.FAILED` marker stalls five chains; needs the user, not a GPU |
+
+Two supporting files belong to tasks 1 and 2 and are not optional:
+[`HOST_FACTS.md`](HOST_FACTS.md), which the bootstrap fills in and whose values the env files need,
+and [`pkg_profile_h100x.patch.md`](pkg_profile_h100x.patch.md), which adds this machine to the
+packager — without it the results cannot be packaged, and by rule 5 below an unpackaged result on a
+machine that can go away is not a result.
+
+Tasks 1 and 2 are pure GPU work and can start as soon as the bootstrap passes. Task 3 is a code task
+that unblocks a whole family of experiments and needs no GPU until its grid runs. Task 4 is on the
+user's desk and is listed here only so it is not forgotten.
+
+Do task 1 and task 2 in parallel across the eight GPUs (see each file for the split). Do not start
+task 3's grid until tasks 1 and 2 have the GPUs they need.
+
+## Rules that are not negotiable
+
+These come from the project's standing practice and from mistakes already made and paid for:
+
+1. **Never edit a frozen `CAMPAIGN.json`.** If a campaign must change host class, it is re-registered,
+   which changes `campaign_sha256`, and that needs a dated `AMENDMENT_*.md` written *before* the first
+   run and copied to the project folder and the server's report dir. Re-registering a block that has
+   already run cells is a different and much heavier thing than re-registering one at zero.
+2. **One host class per block.** All arms of a block run on one host class so that every contrast is
+   between runs on the same hardware. The three blocks in tasks 1 and 2 are at **zero** completed
+   cells, which is the only reason they can move at all.
+3. **Take GPUs only when idle.** No other user's job is ever displaced. The worker takes a single
+   device under `flock` on `/tmp/rr_surface_gpu<N>.lock`; exit code 75 means deferred, not failed.
+4. **A `.FAILED` marker stops everything behind it.** Run `ls reports/RR_E4F_20261121/*.FAILED`
+   before starting any chain, and do not clear a marker to get past it.
+5. **Package before anything is deleted.** Trained weights are hard-linked and their dW spectra
+   computed before deletion; results are packaged with `make_e4f_components_pkg_remote.py`. A result
+   that exists only on a machine that can go away is not a result yet.
+6. **Report what happened, including what failed.** If a cell fails twice, stop and say so with the
+   log; do not restart it a third time and do not fabricate a marker.
+
+## Host class naming
+
+The new machine must use its **own host class name**, not `h100`. OSU's H100 box is already
+`h100`, and `e4f_chain.sh` refuses to run unless `hostname` equals the env file's `HN`, while a
+campaign registered for one class is skipped by every chain of another class. Using `h100` again
+would make two different machines indistinguishable in the campaign record.
+
+Use **`h100x`**. It appears in `RUN_STATE_h100x.json`, `driver_h100x.log`, `smoke_h100x/`, and in
+the `hosts` key of every campaign this machine registers — which is exactly what keeps it separable
+from OSU in the record.

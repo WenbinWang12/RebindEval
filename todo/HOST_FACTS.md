@@ -7,7 +7,10 @@ were preserved. Restored OSU/root-work aliases, all input checks passed, and
 BuilderV2 initialized. Both existing smoke cells reused successful training and
 failed evaluation on attempt 2, return code 1: `rendered program graph changed`.
 Logs warn of NetworkX directed graph hash changes since version 3.5; causal
-confirmation is pending. No third attempt is allowed or started. FAILED marker,
+confirmation is pending. H100X has NetworkX 3.7, omitted from the prescribed
+environment pins; the imported original tools requirements say 3.5. The source
+operator must confirm the actual successful evaluator version. See
+`08_GRAPH_HASH_FAILURE_HANDOFF.md` for the requested diagnosis/recovery procedure. No third attempt is allowed or started. FAILED marker,
 original campaigns, weights and first-attempt evidence remain intact.
 `H100X_SECOND_SMOKE_FAILURE.json` contains both last-50-line logs. Formal cells
 complete: 0/108; packages: 0; reproduction/scoring conflicts: unmeasured.

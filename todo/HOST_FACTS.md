@@ -1,70 +1,67 @@
 # HOST_FACTS — the new 8×H100 host
 
-**This file is a template. Fill it in during `00_BOOTSTRAP.md` and commit it.** The rest of the plan
-branches on these answers and the person who wrote the plan does not know them.
+Measured 2026-11-27. **Bootstrap is blocked at step 3; tasks 01–03 have not started.** Hardware and persistent storage work, but the required frozen 1.2B source campaigns are unavailable. Hugging Face mirror discovery is in progress following the operator's instruction.
 
-Until this file is filled in, tasks 1 and 2 cannot start: their env files have four `FILL` values
-each that come from here.
-
----
+The initial restricted session could not write the persistent disk, access the GPU driver, or connect to GitHub. After session permissions changed, all three checks succeeded; the facts below supersede those initial failures.
 
 ## Identity
 
-- hostname (`hostname`): …
-- GPUs (`nvidia-smi --query-gpu=index,name,memory.total --format=csv,noheader`): …
-- CPU cores, RAM: …
-- who else uses this machine, and which GPUs are ours: …
+- Hostname / future `HN`: `04d9f2813b9d70e4bf3b8c91a7d1b5cd-taskrole1-0`.
+- User: root; Ubuntu 22.04.5 LTS; kernel `4.19.90-2102.2.0.0062.ctl2.x86_64`.
+- **8 NVIDIA H100 80GB HBM3**, indices 0–7, **81,559 MiB each**. At **2026-11-27 10:33:35 UTC**, all reported 0 MiB used / 0% utilization, with no compute processes. This is sampled idleness, not exclusive ownership; recheck before claiming GPUs.
+- 192 logical CPUs (`nproc`); 2,014 GiB RAM, approximately 1,985 GiB available; no swap.
+- Host class: **h100x**, never h100.
 
 ## Storage
 
-- shares OSU NFS (`/research/nfs_liu_1736/wang.21020/Muon_reasoning`)? **yes / no**
-- project root used: …
-- if pulled rather than shared: from which host, when, and is the root a **path alias** of the real
-  storage (so the absolute paths inside the frozen campaigns stay valid)? …
-- run root (fast scratch) and free space: …
+- OSU NFS shared? **No**. `/research` and `/research/nfs_liu_1736/wang.21020/Muon_reasoning` are absent; no NFS/NFS4 mounts were found.
+- Persistent storage: **`/gemini/user/private`**, filesystem `nvfile`, source `nvfile_nodev[/gemini-sharedata/user/wangwenbin]`. `df -h`: 8.5P total, 7.0P used, 1.5P available (83% used). These are filesystem-wide figures, not a measured user quota. A write/read/delete probe succeeded.
+- The operator requires all new checkouts, environments, downloads, run directories, logs and packages on this persistent disk. Throughput has not been benchmarked; it is not verified fast scratch.
+- Git checkout: `/gemini/user/private/RebindEval`, shallow sparse checkout of main with todo/tools; initial source commit `629c153e720984c028cd50ccacb41ea9f56c425e`. This is **not the frozen experiment project root**.
+- Experiment project root, path aliases, and run root: **not established**. No source project was pulled and no frozen paths were rewritten.
+- Other storage: `/` and `/tmp` are overlay (14T total / 12T available); `/dev/shm` is 768G tmpfs. These are not selected for task files.
+
+## Connectivity and source availability
+
+- GitHub works intermittently through HTTP proxy `10.143.165.150:8081`. Full clone failed with TLS receive error / early EOF; filtered shallow clone succeeded. GitHub API reads supplied the four required documents in order while the full clone was pending.
+- Direct port 22 timed out for A100 `8.130.9.139` and OSU hosts `ece-cnc197130s.coeit.osu.edu` / `ece-drf95318s.coeit.osu.edu`.
+- Via proxy, A100 returned an OpenSSH banner. Strict SSH exited **255** because its host key is not in known_hosts; authentication was not attempted. Prescribed `~/.ssh/id_ed25519` is absent; an existing id_rsa is present, but no SSH agent is configured.
+- OSU h100 proxy CONNECT returned **503** in one check and timed out in another; OSU h200 proxy CONNECT timed out. No authenticated OSU reads were possible. No host keys were accepted or server state changed.
+- Bounded local searches found prior pro-worlds projects but no required RebindEval templates/report tree; this was not an exhaustive shared-storage search.
+- Missing templates: `reports/RR_SURFACE_V5_SCALE_20261024/1.2b/e1/CAMPAIGN.json` and `reports/RR_VARTRACE_V1_20261024/1.2b/e1/CAMPAIGN.json`, their decisions and referenced frozen code/data. The plan says these are OSU-only. Base-model downloads alone do not establish these inputs.
+- Persistent diagnostics: `/gemini/user/private/rebindeval_bootstrap_20261127/` contains `survey.txt`, `http_connect_proxy.py`, `a100_proxy_ssh.log`, `osu_proxy_connect.log`, `osu_h200_proxy_connect.log`. The survey's displayed time is CST; the GPU timestamp above is explicitly UTC.
 
 ## Software
 
-- python / venv path: …
-- `torch.__version__`, `torch.version.cuda`, `torch.backends.cudnn.version()`: …
-- matches the A100's **2.5.1+cu121 / 9.1.0**? **yes / no** — if no, say so in the amendment
-- Hugging Face reachable? If not, is the gpt2 tokenizer cache in place and `HF_HUB_OFFLINE=1` set? …
+- NVIDIA driver **580.82.07**; driver-supported CUDA **13.0**; nvcc **13.0.88**.
+- Existing candidate `/root/miniconda3/envs/h100/bin/python`: Python **3.11.16**. Actual import reports torch **2.6.0+cu124**, bundled CUDA **12.4**, cuDNN **90100** (9.1.0), CUDA available True.
+- Matches A100 **2.5.1+cu121 / 9.1.0**? **No**: torch/CUDA differ; cuDNN matches. NumPy is absent (torch warned); task dependencies are not validated. This is **not a validated experiment environment**.
+- Other interpreters: `/usr/bin/python3` 3.12.13; `/gemini/user/private/H100_ROOT/miniconda3/bin/python` 3.12.15; `/root/miniconda3/bin/python` 3.14.7. No new environment built.
+- Hugging Face direct check failed; a proxied HTTPS check timed out. Mirror checks and exact repository discovery are pending. GPT-2 cache has not been copied/verified; no evaluator has run.
+- Credentials are not stored in this repository or diagnostic files.
 
 ## Verification (bootstrap step 5)
 
-- template `code_files` + `data_files` SHA256 check: … of … files, problems: …
-- model weights `sha256sum -c SHA256SUMS` for `adamw_1.2b_4`, `muon_1.2b_4`: …
-- `ls reports/RR_E4F_20261121/*.FAILED` at bootstrap time: …
+- Template code/data SHA256 checks: **NOT RUN**; sources unavailable, totals unknown.
+- `adamw_1.2b_4` / `muon_1.2b_4` SHA256SUMS checks: **NOT RUN**.
+- `ls reports/RR_E4F_20261121/*.FAILED`: **NOT RUN against a source report tree**; that tree is unavailable. An absent local tree is not a clean marker check.
+- OSU zero-cell counts and waiting-chain state: **not remeasured**. The earlier state document does not establish that these blocks are still movable.
+- No campaigns registered/edited; no amendment asserted from unverified state; no chain or worker started/stopped; no marker cleared.
 
-## Smoke
+## Smoke and acceptance
 
-- host-class smoke for iGSM 1.2B: pass / fail, and if it failed, what was missing …
-- host-class smoke for VarTrace 1.2B: …
+- iGSM 1.2B smoke: **NOT RUN**. VarTrace 1.2B smoke: **NOT RUN**.
+- iGSM 520M comparison smoke: **NOT RUN**; no local weight hashes or step-4 summaries. Bit-identical behavior has not been tested.
 
-### The software-stack check (bootstrap step 6)
-
-If an iGSM **520M** smoke was run here, its `weights_sha256` against the A100's:
-
-| smoke cell | A100 | here |
+| Smoke cell | A100 reference SHA256 | Here |
 |---|---|---|
-| `…-smoke-M-ffn_every3-k0-o22-…` | `690b396122cf73c7843836a0d0925de2019c79377a063872d01fd923e904dec9` | … |
-| `…-smoke-M-spectral_p05-k0-o22-…` | `f19109df354ad04d996805d1dba49a75d447b3a8395694284d83704b74fbf83b` | … |
+| M ffn_every3 k0-o22 | `690b396122cf73c7843836a0d0925de2019c79377a063872d01fd923e904dec9` | NOT RUN |
+| M spectral_p05 k0-o22 | `f19109df354ad04d996805d1dba49a75d447b3a8395694284d83704b74fbf83b` | NOT RUN |
 
-Match → this machine's stack is bit-identical to the A100's and no caveat about mixing hosts is
-needed anywhere. Mismatch → record the step-4 summaries beside the hashes so the size of the gap is
-known. Either way this is four steps of compute and settles a question the project has carried since
-the A800 container ran.
+- This session: **0 registered, 0 attempted, 0 completed cells; 0 packages**. Tasks 01/02 have not passed acceptance.
+- Packager **units not reproduced: NOT MEASURED**; **scoring conflicts: NOT MEASURED** (packager not run).
+- Task 03 waits for bootstrap; task 04 remains the user's decision.
 
-## Env values for the task files
+## Env values
 
-Copy these into the four `FILL` slots of each env file in `todo/env/`:
-
-```
-R=
-PY=
-HN=
-RUNS=
-```
-
-`HC=h100x` and `GPUS=0,1,2,3,4,5,6,7` are already set and should not change — see the host class note
-in `README.md` for why this machine must not call itself `h100`.
+Only `HN=04d9f2813b9d70e4bf3b8c91a7d1b5cd-taskrole1-0` is established. `R`, `PY`, `RUNS` remain unresolved pending a source project and validated persistent environment. Env templates retain their FILL placeholders and must not run in this state. Keep `HC=h100x`, `GPUS=0,1,2,3,4,5,6,7`, fresh idle checks and existing GPU locks.

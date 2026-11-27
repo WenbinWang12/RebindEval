@@ -48,8 +48,14 @@ Tasks 1 and 2 are pure GPU work and can start as soon as the bootstrap passes. T
 that unblocks a whole family of experiments and needs no GPU until its grid runs. Task 4 is on the
 user's desk and is listed here only so it is not forgotten.
 
-Do task 1 and task 2 in parallel across the eight GPUs (see each file for the split). Do not start
-task 3's grid until tasks 1 and 2 have the GPUs they need.
+Do task 1 first, pass its acceptance test, then do task 2. Each block uses all eight idle GPUs;
+task 1's two blocks run in order, as its task file specifies. Do not split the GPUs between these
+chains. Task 3 follows tasks 1 and 2; task 4 remains the user's decision.
+
+For this host, the operator requires all files, including run directories and packages, under
+the persistent `/gemini/user/private` storage. Its availability and the bootstrap blockers are
+recorded in `HOST_FACTS.md`; neither the Git checkout nor base-model downloads substitute for the
+frozen experiment project and its 1.2B templates.
 
 ## Rules that are not negotiable
 

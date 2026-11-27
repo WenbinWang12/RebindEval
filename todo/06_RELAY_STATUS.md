@@ -52,11 +52,65 @@ document's recovery overlay — putting the original-hash files at the paths the
 is the stricter and better choice, and it is what the bundle carries. **Do not "fix" a manifest to
 make a hash match.**
 
-## Relay status
+## Relay status: the bundle is off OSU and verified here
 
-In progress from this machine: the bundle is being pulled from OSU in 20 MB chunks with a per-chunk
-SHA256 check, because a single large transfer over this link gets reset. It will then go to H100X's
-persistent disk the same way.
+```
+/c/osu_relay/osu-complete.tar.gz   100,778,580 bytes
+sha256 653ed0940728bf29a3fd0bf28618fa5440db2982d97ffb7d4ddca7afee0461bf   <- matches OSU's RECEIPT.json
+```
+
+Pulled in 20 MB chunks with a per-chunk SHA256 check, because a single large transfer over this
+link gets reset. The remote chunks were cleaned up afterwards.
+
+**The last hop needs one thing from the operator: a Hugging Face write token.**
+
+### Why Hugging Face, and why a private repository
+
+H100X's own survey settles the route. It can reach **hf-mirror.com** — that channel already moved
+12.8 GB of base weights onto it, 44 transfers, all on the first attempt — and it cannot reach OSU,
+the A100, or huggingface.co directly. GitHub works but is the wrong carrier: this repository is
+public, and the bundle holds real absolute paths and experiment data.
+
+Measured on OSU today: **huggingface.co is reachable from OSU and `huggingface_hub` 0.36.2 is
+installed there.** So the shortest safe path is OSU → private HF dataset → H100X via hf-mirror,
+with the bundle never passing through a public surface.
+
+### The tool
+
+`todo/bootstrap/relay_to_hf.py`, new, and deliberately **separate** from
+`scripts/rr_hf_upload_tools_20261122/hfx_upload_hf.py`. That existing uploader publishes public
+model repositories and states plainly that "an existing private repository is never written to" —
+the right rule for published artefacts and the wrong one for a transfer bundle. Neither tool
+touches the other.
+
+What it guarantees: the local SHA256 is checked against the expected value **before** anything is
+sent; the repository is created private and the upload is **refused** if the name already exists and
+is public; large files are chunked; and a `RECEIPT.json` with the whole-file and per-part hashes
+goes up beside the parts so the receiving host verifies without trusting the transport.
+
+Dry-run against the real bundle on this machine: hash matched, one 100.8 MB part, receipt written.
+
+### To finish it
+
+Give me a Hugging Face **write** token, or run this yourself on OSU:
+
+```bash
+export HF_TOKEN=<write token>
+python3 -I relay_to_hf.py     --file .../transfers/h100x_20261127_osu_v3/osu-complete.tar.gz     --sha256 653ed0940728bf29a3fd0bf28618fa5440db2982d97ffb7d4ddca7afee0461bf     --repo <owner>/rebindeval-transfer-20261127
+```
+
+Then on H100X, through the mirror it already uses:
+
+```bash
+export HF_ENDPOINT=https://hf-mirror.com
+huggingface-cli download <owner>/rebindeval-transfer-20261127 --repo-type dataset --local-dir ./in
+cd in && cat osu-complete.tar.gz.part?? > osu-complete.tar.gz
+sha256sum osu-complete.tar.gz    # must be 653ed094...
+```
+
+and then `import_inputs.py` with that same `--sha256`, exactly as the handoff document says.
+
+Do not commit the token, and do not put the bundle in this repository.
 
 The chunked pattern is not caution for its own sake — it is the method that already moved a whole
 campaign onto a bare container from this same network

@@ -1,0 +1,121 @@
+"""Relay a private transfer bundle to a PRIVATE Hugging Face dataset repository.
+
+Written 2026-11-27 to carry `osu-complete.tar.gz` from OSU to the 8xH100 host, which can reach
+hf-mirror.com but not OSU, the A100, or Hugging Face directly.
+
+This is deliberately a separate tool from `scripts/rr_hf_upload_tools_20261122/hfx_upload_hf.py`,
+which publishes PUBLIC model repositories and states that "an existing private repository is never
+written to". That rule is right for published artefacts and wrong for a transfer bundle: this
+archive carries real absolute paths and experiment data and must never be public. Neither tool is
+changed by the other's existence.
+
+  HF_TOKEN=... python3 -I relay_to_hf.py --file osu-complete.tar.gz \
+      --sha256 <expected> --repo <owner>/<name> [--chunk-mb 400] [--dry-run]
+
+The token is read from the environment, never written to disk and never logged.
+
+What it guarantees:
+  * the local file's SHA256 is checked against --sha256 before anything is sent;
+  * the repository is created PRIVATE, and if it already exists and is public, the upload is
+    refused rather than leaking the bundle;
+  * large files go up in chunks, because a single large transfer over these links gets reset;
+  * a RECEIPT.json goes up beside the parts, naming the whole-file hash and each part's hash, so
+    the receiving host can verify without trusting the transport.
+"""
+import argparse
+import hashlib
+import json
+import os
+import sys
+from pathlib import Path
+
+
+def sha256(path, chunk=1 << 20):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(chunk), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--file", type=Path, required=True)
+ap.add_argument("--sha256", required=True, help="expected SHA256 of --file, checked before sending")
+ap.add_argument("--repo", required=True, help="owner/name of the PRIVATE dataset repo to write")
+ap.add_argument("--chunk-mb", type=int, default=400)
+ap.add_argument("--prefix", default="", help="path inside the repo")
+ap.add_argument("--dry-run", action="store_true", help="check and split only; needs no token")
+A = ap.parse_args()
+
+if not A.file.is_file():
+    sys.exit("no such file: %s" % A.file)
+
+print("hashing %s (%.1f MB)" % (A.file.name, A.file.stat().st_size / 1e6), flush=True)
+got = sha256(A.file)
+if got != A.sha256:
+    sys.exit("REFUSING: local file sha256 %s != expected %s" % (got, A.sha256))
+print("  sha256 matches the expected value", flush=True)
+
+size = A.file.stat().st_size
+chunk = A.chunk_mb * 1000 * 1000
+nparts = (size + chunk - 1) // chunk
+parts_dir = A.file.parent / (A.file.name + ".parts")
+parts_dir.mkdir(exist_ok=True)
+
+part_hashes = {}
+with open(A.file, "rb") as f:
+    for i in range(nparts):
+        name = "%s.part%02d" % (A.file.name, i)
+        p = parts_dir / name
+        if not p.exists() or p.stat().st_size == 0:
+            p.write_bytes(f.read(chunk))
+        else:
+            f.seek((i + 1) * chunk)
+        part_hashes[name] = sha256(p)
+        print("  part %d/%d  %s  %.1f MB" % (i + 1, nparts, part_hashes[name][:16],
+                                             p.stat().st_size / 1e6), flush=True)
+
+receipt = {"archive": A.file.name, "sha256": A.sha256, "bytes": size,
+           "parts": nparts, "part_sha256": part_hashes,
+           "join": "cat %s.part?? > %s   # then check sha256" % (A.file.name, A.file.name)}
+(parts_dir / "RECEIPT.json").write_text(json.dumps(receipt, indent=1) + "\n")
+print("receipt written to %s" % (parts_dir / "RECEIPT.json"), flush=True)
+
+if A.dry_run:
+    print("dry run: nothing uploaded")
+    sys.exit(0)
+
+token = os.environ.get("HF_TOKEN", "").strip()
+if not token:
+    sys.exit("HF_TOKEN is not set in the environment")
+
+from huggingface_hub import HfApi                                             # noqa: E402
+
+api = HfApi(token=token)
+who = api.whoami()["name"]
+print("authenticated as %s" % who, flush=True)
+
+try:
+    info = api.repo_info(A.repo, repo_type="dataset")
+    if not info.private:
+        sys.exit("REFUSING: %s exists and is PUBLIC. This bundle carries real paths and "
+                 "experiment data and must not be published." % A.repo)
+    print("repository exists and is private", flush=True)
+except Exception:
+    api.create_repo(A.repo, repo_type="dataset", private=True, exist_ok=True)
+    print("created private dataset repository %s" % A.repo, flush=True)
+    info = api.repo_info(A.repo, repo_type="dataset")
+    if not info.private:
+        sys.exit("REFUSING: %s did not come back private after creation." % A.repo)
+
+for name in sorted(part_hashes) + ["RECEIPT.json"]:
+    src = parts_dir / name
+    dst = (A.prefix.rstrip("/") + "/" + name).lstrip("/")
+    print("uploading %s -> %s" % (name, dst), flush=True)
+    api.upload_file(path_or_fileobj=str(src), path_in_repo=dst,
+                    repo_id=A.repo, repo_type="dataset")
+
+print("\ndone. On the receiving host:")
+print("  huggingface-cli download %s --repo-type dataset --local-dir ./in" % A.repo)
+print("  cd in && cat %s.part?? > %s" % (A.file.name, A.file.name))
+print("  sha256sum %s   # must be %s" % (A.file.name, A.sha256))

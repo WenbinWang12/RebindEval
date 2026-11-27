@@ -1,9 +1,18 @@
 {
+  "checkpoint_uploader": {
+    "archived_cells_this_scan": 0,
+    "process_alive": true,
+    "status": "WAITING",
+    "total_bytes": null,
+    "unique_checkpoint_bytes_this_scan": 0,
+    "verified_bytes": null
+  },
   "evidence_read_errors": [],
   "failed_marker_count": 0,
   "host_class": "h100x",
-  "observed_utc": "2026-11-27T20:33:24.001118+00:00",
+  "observed_utc": "2026-11-27T20:41:47.495377+00:00",
   "processes_alive": {
+    "checkpoint_archiver": true,
     "keep": true,
     "supervisor": true,
     "work": true
@@ -17,14 +26,16 @@
     "status": "NOT_TRACKED_BY_THIS_PUBLISHER"
   },
   "task04": {
-    "status": "USER_DECISION_NOT_PERFORMED_BY_THIS_PUBLISHER"
+    "reference": "todo/README.md",
+    "source_reported_date": "2026-11-27",
+    "status": "SOURCE_REPORTED_COMPLETE"
   },
   "tasks": {
     "igsm": {
       "acceptance_complete": false,
       "active_training_steps": {
-        "max": 471,
-        "min": 436,
+        "max": 560,
+        "min": 519,
         "observed_cells": 8
       },
       "attempt_counts": {
@@ -47,6 +58,15 @@
           "registered": 0,
           "spectra": 0
         }
+      },
+      "checkpoint_archive": {
+        "acceptance_receipt_matches": false,
+        "archived_cells": 0,
+        "expected_cells": 72,
+        "offhost_verified": false,
+        "receipt_sha256": null,
+        "status": "PENDING",
+        "unique_checkpoint_bytes": 0
       },
       "completed_cell_stage_seconds": {
         "evaluate": {
@@ -86,7 +106,7 @@
           "sha256": null
         }
       },
-      "progress_checked_utc": "2026-11-27T20:32:27.691212+00:00",
+      "progress_checked_utc": "2026-11-27T20:41:47.129410+00:00",
       "status": "RUNNING",
       "workers": {
         "active_stages": {
@@ -114,6 +134,15 @@
           "registered": 0,
           "spectra": 0
         }
+      },
+      "checkpoint_archive": {
+        "acceptance_receipt_matches": false,
+        "archived_cells": 0,
+        "expected_cells": 36,
+        "offhost_verified": false,
+        "receipt_sha256": null,
+        "status": "PENDING",
+        "unique_checkpoint_bytes": 0
       },
       "completed_cell_stage_seconds": {
         "evaluate": {

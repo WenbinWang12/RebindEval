@@ -1,0 +1,37 @@
+{
+  "schema": "h100x-checkpoint-archive-activation-v1",
+  "checked_utc": "2026-11-27T20:46:19.828362+00:00",
+  "scope": "formal_only_smoke_excluded",
+  "endpoint": "https://hf-mirror.com",
+  "process_identity_matches": {
+    "keep": true,
+    "work": true,
+    "igsm_chain": true,
+    "supervisor": true,
+    "publisher": true,
+    "checkpoint_archiver": true
+  },
+  "code_sha256": {
+    "archive_h100x_checkpoints.py": "1ad6acd744ab74b5724fd8b617ce44a070b066f6ebb62836ea0835bb95135705",
+    "h100x_pipeline.py": "179826da7fe8c8f5adf1ad5513527db9436a82401419d47ae1032c70d6fa5e08",
+    "publish_h100x_status.py": "605ac8a1cc17c1a22da249fe8016c745214f58444598ac5b10229532e2140582"
+  },
+  "source_checkpoints_retained": true,
+  "tests": {
+    "checkpoint_archive_restore": 22,
+    "pipeline_acceptance": 24,
+    "status_publisher": 12
+  },
+  "current_upload_status": {
+    "status": "WAITING",
+    "archived_cells_this_scan": 0,
+    "unique_checkpoint_bytes_this_scan": 0,
+    "checked_utc": "2026-11-27T20:41:47.147529+00:00"
+  },
+  "formal_archived_cells": 0,
+  "formal_completed_cells": 0,
+  "units_not_reproduced": null,
+  "scoring_conflicts": null,
+  "actual_checkpoint_upload_verified": false,
+  "remote_recovery_receipt_required": true
+}

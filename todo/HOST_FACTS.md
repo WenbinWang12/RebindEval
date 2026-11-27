@@ -1,5 +1,21 @@
 # HOST_FACTS — the new 8×H100 host
 
+## 2026-11-28 instructions: formal checkpoint archive and updated task 03
+
+GitHub main through `24a7aae` corrects the entry-point plan. Task 03 reproduces
+the original 130M E4S spectral decision on CPU, then starts a new 300M grid.
+The 300M source bundle and both models are verified in a separate A100 source
+tree; the serving OSU tree is preserved. The original 130M spectral records and
+matching A100 audit/stop-equivalence evidence are still absent from the relay.
+See `TASK03_SOURCE_FOLLOWUP_20261128.md`. Source now reports task 04 completed on
+2026-11-27; no task 04 job was run on H100X.
+
+The operator requested HF checkpoint uploads through the domestic mirror, then
+clarified that **only formal experiment checkpoints** should be uploaded.
+Smoke checkpoints are excluded. Full checkpoint coverage is now being added to
+task 01/02 acceptance, alongside the existing result and spectra archives.
+See `H100X_CHECKPOINT_ARCHIVE_20261128.md` for scope and activation evidence.
+
 ## Latest: smoke passed and task 01 launched
 
 Both original iGSM smoke cells passed evaluation attempt 3 with NetworkX 3.4.2.
@@ -14,8 +30,8 @@ only hostname and creation time changed (`H100X_HOSTNAME_REREGISTRATION.json`).
 Task 01 launched at 2026-11-27 19:44 UTC with GPUs 0-7, keep/work daemons running,
 and no remaining FAILED marker. Task02 awaits full task01 acceptance and archive.
 Formal completed cells remain 0/108 at launch; packager checks are unmeasured.
-Task03 selector code/tests pass; original130M/300M inputs are requested in
-`TASK03_SELECTOR_PREPARATION.md`. No task04 action was taken.
+Task03 selector code/tests pass. Its original source request and later source
+corrections are recorded above. No task04 action was taken on H100X.
 
 ## Operator authorized the fixed smoke recovery
 

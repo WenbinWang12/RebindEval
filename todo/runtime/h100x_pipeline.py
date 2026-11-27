@@ -9,6 +9,7 @@ import argparse
 import datetime
 import fcntl
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -567,8 +568,9 @@ def archive_package(package, repo, out, receipt_name='OFFHOST_RECEIPT.json'):
 
 
 def archive_result_packages(result, repo, out):
-    """Full acceptance needs independent readback receipts for both result ZIPs."""
+    """Archive both result ZIPs; checkpoint coverage is a separate acceptance gate."""
     result['acceptance_complete'] = False
+    result['result_archives_verified'] = False
     for key, receipt_key, filename in (
             ('package', 'offhost', 'OFFHOST_RECEIPT.json'),
             ('spectra_package', 'spectra_offhost', 'SPECTRA_OFFHOST_RECEIPT.json')):
@@ -581,7 +583,74 @@ def archive_result_packages(result, repo, out):
                 or receipt.get('sha256') != package['sha256'] or not receipt.get('revision')):
             raise ValueError('Off-host receipt missing or inconsistent: ' + filename)
         result[receipt_key] = receipt
-    result['acceptance_complete'] = True
+    result['result_archives_verified'] = True
+
+
+def checkpoint_archive_status(root, task, checkpoint_out):
+    """Read and verify the independent uploader's exact per-task coverage.
+
+    This never starts uploads, touches checkpoints, or signals a GPU process.
+    The uploader downloads and hashes manifests and verifies each pinned part's
+    LFS size/SHA (or downloaded bytes when no LFS hash exists). Rechecking receipt
+    hashes here avoids re-reading all weights on every supervisor/publisher poll.
+    """
+    expected = 36 * len(BLOCKS[task])
+    if checkpoint_out is None:
+        return {'status': 'PENDING', 'task': task, 'expected_cells': expected,
+                'archived_cells': 0, 'pending': ['checkpoint archive output is not configured'],
+                'receipts': []}
+    path = Path(__file__).with_name('archive_h100x_checkpoints.py')
+    spec = importlib.util.spec_from_file_location('h100x_checkpoint_archive', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    value = module.verify_task_receipt(Path(root), task, Path(checkpoint_out))
+    if (value.get('status') not in ('PASS', 'PENDING') or value.get('task') != task
+            or value.get('expected_cells') != expected
+            or isinstance(value.get('archived_cells'), bool)
+            or not isinstance(value.get('archived_cells'), int)
+            or not 0 <= value['archived_cells'] <= expected):
+        raise ValueError('Checkpoint archive returned inconsistent coverage')
+    if value['status'] == 'PASS':
+        receipt_path = Path(checkpoint_out) / task / 'CHECKPOINTS_RECEIPT.json'
+        persisted = read(receipt_path)
+        for key in ('task', 'status', 'archived_cells', 'expected_cells', 'receipts', 'campaigns'):
+            if persisted.get(key) != value.get(key):
+                raise ValueError('Checkpoint task receipt differs from verified coverage')
+        campaigns, cells = {}, set()
+        for block in BLOCKS[task]:
+            cp = Path(root) / 'reports' / E4F / task / '1.2b/components' / block / 'CAMPAIGN.json'
+            campaigns[block] = sha(cp)
+            entries = read(cp)['cells']
+            if len(entries) != 36 or len({cell['id'] for cell in entries}) != 36:
+                raise ValueError('Checkpoint archive requires 36 unique registered cells per block')
+            cells.update(cell['id'] for cell in entries)
+        entries = value.get('receipts', [])
+        if (value['archived_cells'] != expected or value.get('pending')
+                or value.get('campaigns') != campaigns or len(cells) != expected
+                or len(entries) != expected or {entry.get('cell') for entry in entries} != cells):
+            raise ValueError('Checkpoint archive does not cover the exact registered task')
+        for entry in entries:
+            size = entry.get('unique_checkpoint_bytes')
+            if (not isinstance(size, int) or isinstance(size, bool) or size <= 0
+                    or any(not isinstance(entry.get(key), str)
+                           or not re.fullmatch(r'[0-9a-f]{64}', entry[key])
+                           for key in ('receipt_sha256', 'manifest_sha256'))):
+                raise ValueError('Checkpoint archive has invalid per-cell evidence')
+        value = {**value, 'receipt_path': str(receipt_path), 'receipt_sha256': sha(receipt_path)}
+    return value
+
+
+def checkpoint_acceptance(result, root, task, checkpoint_out):
+    """Full acceptance needs both result archives and exact checkpoint coverage."""
+    result['acceptance_complete'] = False
+    result['checkpoint_archive'] = checkpoint_archive_status(root, task, checkpoint_out)
+    result['acceptance_complete'] = (result.get('result_archives_verified') is True
+                                     and result['checkpoint_archive']['status'] == 'PASS')
+    result['status'] = ('PASS' if result['acceptance_complete']
+                        else 'LOCAL_CHECKS_PASS_PENDING_CHECKPOINT_ARCHIVE'
+                        if result.get('result_archives_verified') is True
+                        else 'LOCAL_CHECKS_PASS_PENDING_PACKAGE_OR_ARCHIVE')
+    return result['acceptance_complete']
 
 
 def check_chain(result, receipt_path, task):
@@ -635,13 +704,19 @@ def main():
     ap.add_argument('--packager', type=Path, default=Path(__file__).parents[1] / 'packaging/make_e4f_components_pkg_h100x.py')
     ap.add_argument('--rescorer', type=Path, help='Required for VarTrace acceptance; serving-host final rescorer')
     ap.add_argument('--archive-repo', help='Optional private HF dataset for required off-host result copy')
+    ap.add_argument('--checkpoint-out', type=Path,
+                    help='Independent checkpoint uploader work directory; required for full acceptance')
     ap.add_argument('--next-env', type=Path, help='After full acceptance AND verified off-host archive, launch task02 env')
     ap.add_argument('--next-out', type=Path, help='Directory for the VarTrace supervisor after task02 launch')
     ap.add_argument('--launch-receipt', type=Path, help='Launch receipt with exact keep/work daemon PID and argv')
     ap.add_argument('--chain-receipt', type=Path, help='Active chain receipt, defaults to --launch-receipt')
     a = ap.parse_args()
-    if a.next_env and (not a.launch_receipt or not a.next_out or not a.rescorer):
-        ap.error('--next-env requires --launch-receipt, --next-out and --rescorer for continued supervision')
+    if a.archive_repo and not a.checkpoint_out:
+        ap.error('--archive-repo requires --checkpoint-out for full acceptance')
+    if a.next_env and (not a.launch_receipt or not a.next_out or not a.rescorer
+                       or not a.package or not a.archive_repo or not a.checkpoint_out):
+        ap.error('--next-env requires --launch-receipt, --next-out, --rescorer, --package, '
+                 '--archive-repo and --checkpoint-out for continued supervision')
     a.out.mkdir(parents=True, exist_ok=True)
     with (a.out / 'supervisor.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -695,8 +770,32 @@ def main():
                              'acceptance_complete': False}
                     save(a.out / 'ARCHIVE_FAILURE.json', error)
                     raise RuntimeError(f'Off-host archive failed: {type(exc).__name__}; HTTP {code}; local package retained') from None
-        result['status'] = 'PASS' if result['acceptance_complete'] else 'LOCAL_CHECKS_PASS_PENDING_PACKAGE_OR_ARCHIVE'
-        save(a.out / 'ACCEPTANCE.json', result)
+        # Uploads run in their own bounded daemon. Waiting for transport/retry
+        # progress here never interrupts workers or consumes a GPU lock.
+        while True:
+            try:
+                checkpoint_acceptance(result, a.root, a.task, a.checkpoint_out)
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                result.update(status='CHECKPOINT_ARCHIVE_INVALID', acceptance_complete=False)
+                result['checkpoint_archive_error_type'] = type(exc).__name__
+                save(a.out / 'CHECKPOINT_ARCHIVE_FAILURE.json', result)
+                save(a.out / 'ACCEPTANCE.json', result)
+                return 1
+            save(a.out / 'ACCEPTANCE.json', result)
+            if result['acceptance_complete']:
+                break
+            if not a.wait or result.get('result_archives_verified') is not True:
+                print(json.dumps(result, indent=2), flush=True)
+                return 2
+            stopped = safety_check(a.root, a.launch_receipt)
+            if stopped:
+                save(a.out / 'SAFETY_STOP.json', stopped)
+                return 1
+            coverage = result['checkpoint_archive']
+            print(json.dumps({'task': a.task, 'status': result['status'],
+                              'checkpoint_archived_cells': coverage['archived_cells'],
+                              'checkpoint_expected_cells': coverage['expected_cells']}), flush=True)
+            time.sleep(min(60, max(1, a.poll_seconds)))
         if a.next_env:
             if a.task != 'igsm' or not result['acceptance_complete']:
                 raise ValueError('Task02 launch requires task01 full acceptance and verified off-host archive')
@@ -723,7 +822,8 @@ def main():
                             '--task', 'vartrace', '--out', str(a.next_out), '--wait', '--package',
                             '--poll-seconds', str(a.poll_seconds), '--packager', str(a.packager),
                             '--rescorer', str(a.rescorer), '--launch-receipt', str(a.launch_receipt),
-                            '--chain-receipt', str(launch_receipt), '--archive-repo', a.archive_repo]
+                            '--chain-receipt', str(launch_receipt), '--archive-repo', a.archive_repo,
+                            '--checkpoint-out', str(a.checkpoint_out)]
             print(json.dumps({'task01_acceptance': str(a.out / 'ACCEPTANCE.json'),
                               'task02_launched': proc.pid, 'continuing_supervision': 'vartrace'}), flush=True)
             os.execv(sys.executable, next_command)

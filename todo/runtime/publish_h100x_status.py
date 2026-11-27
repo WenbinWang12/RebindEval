@@ -11,6 +11,7 @@ from collections import Counter
 import datetime
 import fcntl
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -85,7 +86,15 @@ def safe_failure(value):
             'returncode': integer(value.get('returncode'))}
 
 
-def snapshot(root, igsm_out, vartrace_out, launch_receipt, *, process_check=process_matches):
+def checkpoint_coverage(root, task, checkpoint_out):
+    spec = importlib.util.spec_from_file_location('h100x_status_pipeline',
+                                                 Path(__file__).with_name('h100x_pipeline.py'))
+    pipeline = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pipeline)
+    return pipeline.checkpoint_archive_status(root, task, checkpoint_out)
+
+
+def snapshot(root, igsm_out, vartrace_out, launch_receipt, checkpoint_out=None, *, process_check=process_matches):
     root = Path(root)
     errors = []
 
@@ -102,7 +111,17 @@ def snapshot(root, igsm_out, vartrace_out, launch_receipt, *, process_check=proc
     launch = optional(launch_receipt, 'launch receipt')
     processes = launch.get('processes', {})
     liveness = {name: process_check(processes.get(name, {}), supervisor=name == 'supervisor', root=root)
-                for name in ('keep', 'work', 'supervisor')}
+                for name in ('keep', 'work', 'supervisor', 'checkpoint_archiver')}
+    uploader = optional(Path(checkpoint_out) / 'STATUS.json', 'checkpoint uploader') if checkpoint_out else {}
+    uploader_status = uploader.get('status')
+    uploader_summary = {
+        'status': uploader_status if uploader_status in ('WAITING', 'UPLOADING', 'FAILED', 'COMPLETE')
+                  else 'NOT_CONFIGURED' if checkpoint_out is None else 'UNKNOWN',
+        'process_alive': liveness['checkpoint_archiver'],
+        'verified_bytes': integer(uploader.get('verified_bytes')),
+        'total_bytes': integer(uploader.get('total_bytes')),
+        'archived_cells_this_scan': integer(uploader.get('archived_cells_this_scan')),
+        'unique_checkpoint_bytes_this_scan': integer(uploader.get('unique_checkpoint_bytes_this_scan'))}
     tasks = {}
     for task, out in (('igsm', Path(igsm_out)), ('vartrace', Path(vartrace_out))):
         error_count_before = len(errors)
@@ -200,18 +219,37 @@ def snapshot(root, igsm_out, vartrace_out, launch_receipt, *, process_check=proc
             task_result['packages'][key] = {'sha256': sha_value(pkg.get('sha256')),
                                             'bytes': integer(pkg.get('bytes')),
                                             'offhost_readback_verified': verified}
+        try:
+            checkpoints = checkpoint_coverage(root, task, checkpoint_out)
+        except (OSError, ValueError, KeyError, TypeError):
+            errors.append(task + ': checkpoint archive evidence invalid')
+            checkpoints = {'status': 'INVALID', 'archived_cells': 0}
+        checkpoint_ok = (checkpoints.get('status') == 'PASS'
+                         and checkpoints.get('expected_cells') == count
+                         and checkpoints.get('archived_cells') == count
+                         and sha_value(checkpoints.get('receipt_sha256')) is not None)
+        checkpoint_accepted = checkpoint_ok and acceptance.get('checkpoint_archive') == checkpoints
+        task_result['checkpoint_archive'] = {
+            'status': checkpoints.get('status') if checkpoint_out else 'NOT_CONFIGURED',
+            'expected_cells': count,
+            'archived_cells': integer(checkpoints.get('archived_cells')) or 0,
+            'unique_checkpoint_bytes': integer(checkpoints.get('unique_checkpoint_bytes')) or 0,
+            'receipt_sha256': sha_value(checkpoints.get('receipt_sha256')),
+            'offhost_verified': bool(checkpoint_ok),
+            'acceptance_receipt_matches': bool(checkpoint_accepted)}
         counts = task_result['counts']
         accepted = (acceptance.get('status') == 'PASS' and acceptance.get('acceptance_complete') is True
                     and counts == {'registered': count, 'complete': count, 'final_complete': count,
                                    'evaluations': count * 10, 'spectra': count}
                     and task_result['package_checks'] == {'units_not_reproduced': 0, 'scoring_conflicts': 0}
-                    and archive_ok)
+                    and archive_ok and checkpoint_accepted)
         if task == 'vartrace':
             valid = acceptance.get('valid_derivation_rescore', {})
             task_result['valid_derivation_scoring_conflicts'] = integer(valid.get('scoring_conflicts'))
             accepted &= valid.get('scoring_conflicts') == 0
         failures = []
-        for filename in ('FAILURE_REPORT.json', 'SAFETY_STOP.json', 'ARCHIVE_FAILURE.json'):
+        for filename in ('FAILURE_REPORT.json', 'SAFETY_STOP.json', 'ARCHIVE_FAILURE.json',
+                         'CHECKPOINT_ARCHIVE_FAILURE.json'):
             fp = out / filename
             # A later successful acceptance can supersede an earlier archive
             # failure after a deliberate controller recovery.
@@ -228,8 +266,10 @@ def snapshot(root, igsm_out, vartrace_out, launch_receipt, *, process_check=proc
         if task_result['acceptance_complete']:
             task_result['status'] = 'ACCEPTED'
             task_result['acceptance_sha256'] = digest(acceptance_path)
-        elif failures or task_result['failures'] or progress.get('status') == 'FAIL':
+        elif failures or task_result['failures'] or progress.get('status') == 'FAIL' or checkpoints.get('status') == 'INVALID':
             task_result['status'] = 'FAILED'
+        elif counts['complete'] == count and not checkpoint_accepted:
+            task_result['status'] = 'PENDING_CHECKPOINT_ARCHIVE'
         elif counts['registered'] or states:
             task_result['status'] = 'RUNNING' if states.get('running') else 'PENDING_ACCEPTANCE'
         else:
@@ -245,10 +285,12 @@ def snapshot(root, igsm_out, vartrace_out, launch_receipt, *, process_check=proc
             'observed_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
             'status': 'FAILED' if failed else 'ACCEPTED' if all_accepted else 'IN_PROGRESS',
             'terminal': bool(failed or all_accepted), 'tasks': tasks, 'processes_alive': liveness,
+            'checkpoint_uploader': uploader_summary,
             'failed_marker_count': markers, 'retention_failed': retention_failed,
             'evidence_read_errors': errors,
             'task03': {'status': 'NOT_TRACKED_BY_THIS_PUBLISHER', 'reference': 'todo/TASK03_SELECTOR_PREPARATION.md'},
-            'task04': {'status': 'USER_DECISION_NOT_PERFORMED_BY_THIS_PUBLISHER'}}
+            'task04': {'status': 'SOURCE_REPORTED_COMPLETE', 'reference': 'todo/README.md',
+                       'source_reported_date': '2026-11-27'}}
 
 
 def comparable(value):
@@ -344,6 +386,8 @@ def main():
     ap.add_argument('--igsm-out', type=Path, required=True)
     ap.add_argument('--vartrace-out', type=Path, required=True)
     ap.add_argument('--launch-receipt', type=Path, required=True)
+    ap.add_argument('--checkpoint-out', type=Path,
+                    help='Independent checkpoint uploader work directory; required to verify acceptance')
     ap.add_argument('--checkout', type=Path, help='New dedicated checkout on permanent storage; required with --publish')
     ap.add_argument('--publish', action='store_true')
     ap.add_argument('--watch', action='store_true')
@@ -360,14 +404,15 @@ def main():
             ap.error('publisher checkout must be on /gemini/user/private')
         # Refuse every experiment/source directory even if someone created a
         # misleading marker; root chooses a new isolated results subdirectory.
-        for path in (a.root, a.igsm_out, a.vartrace_out, Path(__file__).resolve().parents[2]):
+        for path in (a.root, a.igsm_out, a.vartrace_out, Path(__file__).resolve().parents[2],
+                     *((a.checkpoint_out,) if a.checkpoint_out else ())):
             if (a.checkout.resolve().is_relative_to(path.resolve())
                     or path.resolve().is_relative_to(a.checkout.resolve())):
                 ap.error('publisher checkout overlaps an experiment or source directory')
     publisher = Publisher(a.checkout, ALLOWED_REMOTE) if a.publish else None
     last_publish, last_state, dead_since, failures = 0.0, None, None, 0
     while True:
-        value = snapshot(a.root, a.igsm_out, a.vartrace_out, a.launch_receipt)
+        value = snapshot(a.root, a.igsm_out, a.vartrace_out, a.launch_receipt, a.checkpoint_out)
         now = time.monotonic()
         if not value['terminal'] and not value['processes_alive']['supervisor']:
             dead_since = now if dead_since is None else dead_since

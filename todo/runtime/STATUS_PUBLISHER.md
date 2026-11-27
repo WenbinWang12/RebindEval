@@ -21,12 +21,14 @@ export GIT_SSH_COMMAND="$(git -C "$G" config --get core.sshCommand)"
   --igsm-out "$RESULTS/igsm_20261128" \
   --vartrace-out "$RESULTS/vartrace_20261128" \
   --launch-receipt /gemini/user/private/RebindEval-assets/H100X_LAUNCH_20261128.json \
+  --checkpoint-out "$RESULTS/checkpoints_20261128" \
   --checkout "$RESULTS/status-publisher-checkout" \
   --publish --watch
 ```
 
-The recorded activation used PID **5534** and first published commit **d902aae**.
-These identify that launch only; verify current process identity before restarting.
+The initial activation used PID **5534** and first published commit **d902aae**.
+The checkpoint-aware reload used PID **7866**; the current launch receipt is the
+authority for process identities. Verify those identities before restarting.
 The earlier attempt lacked the inherited proxy SSH configuration and did not
 publish. Do not launch a duplicate publisher or overwrite its ownership marker.
 
@@ -37,12 +39,19 @@ the same command without `--checkout`, `--publish` and `--watch`.
 
 Public output includes counts by task/block, active training steps, attempt and
 stage counts, completed-cell median stage durations, campaign/package hashes,
-and archive-verification booleans. Unmeasured `units_not_reproduced` and
+and archive-verification booleans. Checkpoint progress reports each task's
+required and verified formal-cell counts, unique checkpoint bytes, aggregate
+receipt hash, and sanitized uploader state. An interrupted checkpoint upload
+does not mark GPU work failed. Unmeasured `units_not_reproduced` and
 `scoring_conflicts` remain `null`, never an assumed zero. Task 02 stays pending
-until task 01 acceptance; task 03/04 completion is never inferred.
+until task 01 acceptance; task 03 completion is never inferred. Task 04 is labeled
+`SOURCE_REPORTED_COMPLETE`, reflecting the source README's 2026-11-27 correction.
 
 Raw paths, hostnames, logs, credentials and private HF repository IDs are omitted.
-The publisher checks both persisted off-host receipts before reporting acceptance.
+The publisher checks both persisted result/spectra off-host receipts and exact
+formal checkpoint coverage before reporting acceptance. `--checkpoint-out` must
+match the supervisor and uploader work directory. Missing checkpoint evidence or
+an acceptance receipt that differs from current verified coverage prevents success.
 Git synchronization rebases only its own single-file status commits and refuses
-unrelated local edits or conflicts. Eight synthetic/local-Git tests pass; they do
-not contact GitHub or change experiment files.
+unrelated local edits or conflicts. Synthetic/local-Git tests do not contact GitHub
+or change experiment files.

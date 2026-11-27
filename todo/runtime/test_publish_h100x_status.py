@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 spec = importlib.util.spec_from_file_location('publisher', Path(__file__).with_name('publish_h100x_status.py'))
 p = importlib.util.module_from_spec(spec)
@@ -23,13 +24,25 @@ class StatusTests(unittest.TestCase):
         self.base = Path(self.temp.name)
         self.root, self.igsm, self.vt = [self.base / name for name in ('project', 'igsm', 'vartrace')]
         self.launch = self.base / 'launch.json'
+        self.checkpoints = self.base / 'checkpoint-archive'
         write(self.launch, {'hostname': 'SECRET-HOST', 'processes': {}})
 
     def tearDown(self):
         self.temp.cleanup()
 
     def snapshot(self):
-        return p.snapshot(self.root, self.igsm, self.vt, self.launch, process_check=lambda *a, **kw: True)
+        # Uploader verification has its own filesystem tests. These publisher
+        # fixtures exercise receipt identity, missing evidence and sanitization.
+        with patch.object(p, 'checkpoint_coverage', side_effect=self.checkpoint_evidence):
+            return p.snapshot(self.root, self.igsm, self.vt, self.launch, self.checkpoints,
+                              process_check=lambda *a, **kw: True)
+
+    def checkpoint_evidence(self, root, task, checkpoint_out):
+        path = Path(checkpoint_out) / task / 'CHECKPOINTS_RECEIPT.json'
+        if not path.is_file():
+            return {'status': 'PENDING', 'task': task, 'archived_cells': 0,
+                    'expected_cells': p.EXPECTED[task]}
+        return {**p.read(path), 'receipt_path': str(path), 'receipt_sha256': p.digest(path)}
 
     def evidence(self, task, accepted=False):
         out = self.igsm if task == 'igsm' else self.vt
@@ -39,6 +52,11 @@ class StatusTests(unittest.TestCase):
                 'final_complete': count if accepted else 0, 'evaluations': count * 10 if accepted else 0,
                 'spectra': count if accepted else 0, 'blocks': {}, 'checked_utc': '2026-11-28T00:00:00+00:00'}
         if accepted:
+            checkpoint_path = self.checkpoints / task / 'CHECKPOINTS_RECEIPT.json'
+            write(checkpoint_path, {'status': 'PASS', 'task': task, 'archived_cells': count,
+                  'expected_cells': count, 'unique_checkpoint_bytes': count * 30,
+                  'private_repo': 'private-secret/checkpoints', 'run_path': '/private/run-secret'})
+            data['checkpoint_archive'] = self.checkpoint_evidence(self.root, task, self.checkpoints)
             data['package'] = {'sha256': 'a' * 64, 'bytes': 20, 'units_not_reproduced': 0, 'scoring_conflicts': 0}
             data['spectra_package'] = {'sha256': 'b' * 64, 'bytes': 30}
             for key, name, pkgkey in (('offhost', 'OFFHOST_RECEIPT.json', 'package'),
@@ -74,9 +92,61 @@ class StatusTests(unittest.TestCase):
         self.assertEqual(value['status'], 'ACCEPTED')
         self.assertTrue(value['terminal'])
         self.assertNotIn('private-secret', json.dumps(value))
+        self.assertNotIn('/private/run-secret', json.dumps(value))
+        self.assertEqual(value['task04']['status'], 'SOURCE_REPORTED_COMPLETE')
         self.assertNotIn('completed', value['task03']['status'].lower())
         (self.vt / 'SPECTRA_OFFHOST_RECEIPT.json').unlink()
         self.assertFalse(self.snapshot()['tasks']['vartrace']['acceptance_complete'])
+
+    def test_checkpoint_coverage_is_required_and_binds_acceptance_receipt(self):
+        self.evidence('igsm', True)
+        checkpoint_path = self.checkpoints / 'igsm/CHECKPOINTS_RECEIPT.json'
+        original = checkpoint_path.read_bytes()
+        checkpoint_path.unlink()
+        value = self.snapshot()['tasks']['igsm']
+        self.assertFalse(value['acceptance_complete'])
+        self.assertEqual(value['status'], 'PENDING_CHECKPOINT_ARCHIVE')
+        self.assertEqual(value['checkpoint_archive']['archived_cells'], 0)
+        checkpoint_path.write_bytes(original)
+        value = p.read(checkpoint_path)
+        value['unique_checkpoint_bytes'] += 1
+        write(checkpoint_path, value)
+        self.assertFalse(self.snapshot()['tasks']['igsm']['acceptance_complete'])
+        checkpoint_path.write_bytes(original)
+        self.assertTrue(self.snapshot()['tasks']['igsm']['acceptance_complete'])
+
+    def test_checkpoint_transport_failure_reports_safe_progress_without_failing_gpu_work(self):
+        self.evidence('igsm')
+        write(self.checkpoints / 'STATUS.json', {'status': 'FAILED', 'archived_cells_this_scan': 2,
+              'unique_checkpoint_bytes_this_scan': 400, 'repo': 'private-secret/upload',
+              'verified_bytes': 400, 'total_bytes': 1500,
+              'error': 'sensitive transport URL', 'token': 'test-secret'})
+        value = self.snapshot()
+        self.assertFalse(value['terminal'])
+        self.assertEqual(value['checkpoint_uploader'], {'status': 'FAILED', 'process_alive': True,
+                                                      'verified_bytes': 400, 'total_bytes': 1500,
+                                                      'archived_cells_this_scan': 2,
+                                                      'unique_checkpoint_bytes_this_scan': 400})
+        for secret in ('private-secret', 'sensitive transport URL', 'test-secret'):
+            self.assertNotIn(secret, json.dumps(value))
+
+    def test_real_verifier_rejects_old_acceptance_without_checkpoint_evidence(self):
+        self.evidence('igsm', True)
+        value = p.snapshot(self.root, self.igsm, self.vt, self.launch,
+                           process_check=lambda *a, **kw: True)
+        self.assertFalse(value['tasks']['igsm']['acceptance_complete'])
+        self.assertEqual(value['tasks']['igsm']['checkpoint_archive']['status'], 'NOT_CONFIGURED')
+
+    def test_stopped_uploader_is_visible_without_stopping_gpu_progress(self):
+        self.evidence('igsm')
+        write(self.launch, {'processes': {'checkpoint_archiver': {'kind': 'uploader'}}})
+        write(self.checkpoints / 'STATUS.json', {'status': 'UPLOADING', 'verified_bytes': 400, 'total_bytes': 1500})
+        value = p.snapshot(self.root, self.igsm, self.vt, self.launch, self.checkpoints,
+                           process_check=lambda entry, **kw: entry.get('kind') != 'uploader')
+        self.assertFalse(value['checkpoint_uploader']['process_alive'])
+        self.assertEqual(value['checkpoint_uploader']['status'], 'UPLOADING')  # Last durable state, liveness separate.
+        self.assertFalse(value['terminal'])
+        self.assertEqual(value['status'], 'IN_PROGRESS')
 
     def test_failure_is_terminal_with_only_sanitized_details(self):
         self.evidence('igsm')

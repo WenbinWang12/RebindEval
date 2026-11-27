@@ -23,20 +23,33 @@ dataset copy and downloads the pinned uploaded revision to verify its SHA256.
 A companion ZIP preserves exact `DW_SPECTRA.json` and `DW_SIGMA.npz` bytes for
 every required cell, with campaign identities, per-file hashes and CRC checks.
 Both `OFFHOST_RECEIPT.json` and `SPECTRA_OFFHOST_RECEIPT.json` must verify before
-full acceptance or task02 launch. Supply `HF_TOKEN` only in the process environment. The controller needs online
+full acceptance or task02 launch. Full acceptance also requires `--checkpoint-out`
+pointing at the independent checkpoint uploader's work directory. It verifies
+`<task>/CHECKPOINTS_RECEIPT.json` against the exact registered campaigns and every
+per-cell manifest/receipt: 72 formal iGSM cells or 36 formal VarTrace cells.
+Smoke checkpoints are excluded. Result ZIPs alone cannot complete acceptance.
+
+The checkpoint uploader runs separately; this supervisor never starts it or
+interrupts GPU workers because an upload is pending. With `--wait`, it checks
+coverage at most once per minute and records
+`LOCAL_CHECKS_PASS_PENDING_CHECKPOINT_ARCHIVE` until the receipts pass. Without
+`--wait`, it returns 2 with the same pending evidence. An inconsistent receipt
+produces `CHECKPOINT_ARCHIVE_FAILURE.json` and cannot start the next task.
+Supply `HF_TOKEN` only in the process environment. The controller needs online
 Hub access when it archives; do not set `HF_HUB_OFFLINE=1` for this process.
 
-`--next-env` also requires `--next-out`, `--launch-receipt`, and `--rescorer`.
+`--next-env` also requires `--next-out`, `--launch-receipt`, `--rescorer`,
+`--package`, `--archive-repo`, and `--checkpoint-out`.
 Only after task 01 has passed all checks and the off-host download is verified
 does it launch the VarTrace chain, using the same chain script recorded in the
 original launch receipt. It then replaces itself with a VarTrace supervisor in
-the same PID. VarTrace additionally requires final valid-derivation rescoring
+the same PID, propagating `--checkpoint-out`. VarTrace additionally requires final valid-derivation rescoring
 with zero conflicts and exactly the registered M/G1/G2 item counts for every
 expected cell.
 
 The main outputs are `PROGRESS.json`, `ACCEPTANCE.json`, the package ZIP and check,
 and `OFFHOST_RECEIPT.json`. Failure outputs are `FAILURE_REPORT.json`,
-`SAFETY_STOP.json`, or `ARCHIVE_FAILURE.json`. A local check without verified
+`SAFETY_STOP.json`, `ARCHIVE_FAILURE.json`, or `CHECKPOINT_ARCHIVE_FAILURE.json`. A local check without verified
 packaging and archive exits 2 and never reports completed acceptance.
 
 Synthetic tests do not start campaign processes:

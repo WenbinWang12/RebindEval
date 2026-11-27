@@ -390,7 +390,7 @@ class PipelineTests(unittest.TestCase):
             p.verify_spectra_package(zp, manifest)
         self.assertFalse(zp.with_suffix('.zip.tmp').exists())
 
-    def test_both_private_archive_receipts_required_before_acceptance(self):
+    def test_both_result_archives_are_required_but_cannot_alone_accept(self):
         def initial():
             return {'package': {'path': 'results.zip', 'sha256': 'mainhash'},
                     'spectra_package': {'path': 'spectra.zip', 'sha256': 'spectrahash'}}
@@ -404,7 +404,8 @@ class PipelineTests(unittest.TestCase):
         result = initial()
         with patch.object(p, 'archive_package', side_effect=archived) as mock:
             p.archive_result_packages(result, 'owner/private-results', self.root)
-        self.assertTrue(result['acceptance_complete'])
+        self.assertFalse(result['acceptance_complete'])
+        self.assertTrue(result['result_archives_verified'])
         self.assertEqual(mock.call_count, 2)
         self.assertEqual(result['spectra_offhost'], p.read(self.root / 'SPECTRA_OFFHOST_RECEIPT.json'))
 
@@ -418,7 +419,6 @@ class PipelineTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'download SHA256 differs'):
                 p.archive_result_packages(result, 'owner/private-results', self.root)
         self.assertFalse(result['acceptance_complete'])
-
         self.assertIn('offhost', result)
         self.assertNotIn('spectra_offhost', result)
 
@@ -434,6 +434,76 @@ class PipelineTests(unittest.TestCase):
                 p.archive_result_packages(result, 'owner/private-results', self.root)
         self.assertFalse(result['acceptance_complete'])
 
+
+    def test_checkpoint_receipt_is_required_and_must_cover_exact_task(self):
+        report, data = campaign(self.root)
+        work = self.root / 'checkpoint-upload'
+        result = {'result_archives_verified': True}
+        # An old result-only acceptance must no longer be sufficient.
+        result['acceptance_complete'] = True
+        self.assertFalse(p.checkpoint_acceptance(result, self.root, 'vartrace', None))
+        self.assertEqual(result['status'], 'LOCAL_CHECKS_PASS_PENDING_CHECKPOINT_ARCHIVE')
+        self.assertFalse(p.checkpoint_acceptance(result, self.root, 'vartrace', work))
+        self.assertEqual(result['checkpoint_archive']['archived_cells'], 0)
+
+        receipt = {'status': 'PASS', 'task': 'vartrace', 'expected_cells': 36, 'archived_cells': 36,
+                   'pending': [], 'campaigns': {'k2-o22': p.sha(report / 'CAMPAIGN.json')},
+                   'receipts': [{'cell': cell['id'], 'receipt_sha256': 'a' * 64,
+                                 'manifest_sha256': 'b' * 64, 'unique_checkpoint_bytes': 17}
+                                for cell in data['cells']]}
+        target = work / 'vartrace/CHECKPOINTS_RECEIPT.json'
+        fake_module = SimpleNamespace(verify_task_receipt=Mock(return_value=receipt))
+        with patch.object(p.importlib.util, 'module_from_spec', return_value=fake_module), \
+                patch.object(p.importlib.util, 'spec_from_file_location',
+                             return_value=SimpleNamespace(loader=SimpleNamespace(exec_module=lambda module: None))):
+            with self.assertRaises(FileNotFoundError):
+                p.checkpoint_acceptance(result, self.root, 'vartrace', work)
+            self.assertFalse(result['acceptance_complete'])
+            write(target, receipt)
+            self.assertTrue(p.checkpoint_acceptance(result, self.root, 'vartrace', work))
+            self.assertEqual(result['checkpoint_archive']['receipt_sha256'], p.sha(target))
+            for key, replacement in [('archived_cells', 35), ('campaigns', {'k2-o22': 'c' * 64}),
+                                     ('receipts', receipt['receipts'][:-1])]:
+                bad = {**receipt, key: replacement}
+                fake_module.verify_task_receipt.return_value = bad
+                write(target, bad)
+                with self.assertRaisesRegex(ValueError, 'exact registered task'):
+                    p.checkpoint_acceptance(result, self.root, 'vartrace', work)
+                self.assertFalse(result['acceptance_complete'])
+            fake_module.verify_task_receipt.return_value = receipt
+            write(target, {**receipt, 'archived_cells': 35})
+            with self.assertRaisesRegex(ValueError, 'differs from verified coverage'):
+                p.checkpoint_acceptance(result, self.root, 'vartrace', work)
+            write(target, receipt)
+            self.assertFalse(p.checkpoint_acceptance({}, self.root, 'vartrace', work))
+
+
+    def test_pending_checkpoint_archive_exits_without_launching_next_task(self):
+        result = {'status': 'PASS', 'task': 'igsm', 'registered': 72, 'complete': 72,
+                  'final_complete': 72, 'evaluations': 720, 'spectra': 72}
+        out = self.root / 'out'
+        args = ['pipeline', '--root', str(self.root), '--task', 'igsm', '--out', str(out),
+                '--package', '--archive-repo', 'private/repo', '--checkpoint-out', str(self.root / 'archive'),
+                '--next-env', str(self.root / 'task02.env'), '--next-out', str(self.root / 'next'),
+                '--launch-receipt', str(self.root / 'launch.json'), '--rescorer', str(self.root / 'rescore.py')]
+
+        def archive_result(result, *args):
+            result['result_archives_verified'] = True
+            result['acceptance_complete'] = False
+
+        with patch.object(p.sys, 'argv', args), patch.object(p, 'inspect', return_value=result), \
+                patch.object(p, 'safety_check', return_value=None), patch.object(p, 'check_chain'), \
+                patch.object(p, 'verify_package', return_value={}), patch.object(p, 'package_spectra', return_value={}), \
+                patch.object(p, 'archive_result_packages', side_effect=archive_result), \
+                patch.object(p.subprocess, 'run'), patch.object(p.subprocess, 'Popen') as launch, \
+                patch.object(p.os, 'execv') as execute, contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(p.main(), 2)
+        launch.assert_not_called()
+        execute.assert_not_called()
+        accepted = p.read(out / 'ACCEPTANCE.json')
+        self.assertFalse(accepted['acceptance_complete'])
+        self.assertEqual(accepted['status'], 'LOCAL_CHECKS_PASS_PENDING_CHECKPOINT_ARCHIVE')
+        self.assertFalse((out / 'TASK02_LAUNCH.json').exists())
 
     def test_archive_readback_resumes_exact_range_after_connection_drop(self):
         import requests

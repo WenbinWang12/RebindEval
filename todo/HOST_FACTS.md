@@ -1,5 +1,17 @@
 # HOST_FACTS — the new 8×H100 host
 
+## Latest: second smoke failure — recovery stopped
+
+Six missing original runtime data files were installed; eighteen existing files
+were preserved. Restored OSU/root-work aliases, all input checks passed, and
+BuilderV2 initialized. Both existing smoke cells reused successful training and
+failed evaluation on attempt 2, return code 1: `rendered program graph changed`.
+Logs warn of NetworkX directed graph hash changes since version 3.5; causal
+confirmation is pending. No third attempt is allowed or started. FAILED marker,
+original campaigns, weights and first-attempt evidence remain intact.
+`H100X_SECOND_SMOKE_FAILURE.json` contains both last-50-line logs. Formal cells
+complete: 0/108; packages: 0; reproduction/scoring conflicts: unmeasured.
+
 ## Runtime supplement review — upstream 4fde162
 
 Downloaded the 24-member runtime supplement; archive SHA256 passes. Per

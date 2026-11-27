@@ -70,8 +70,9 @@ def check(root, check_tokenizer=False):
             if task == "vartrace":
                 audit = read(data / "DATA_AUDIT.json")
             else:
-                # gate_scale.py uses this literal path, independent of shell R.
-                report_root = Path("/home/wenbin/Muon_reasoning/reports/RR_SURFACE_V4_E1S_20261021")
+                # The imported OSU gate uses the campaign's OSU project root.
+                # A100's /home/wenbin path is not a requirement of this bundle.
+                report_root = Path(campaign["root"]) / "reports/RR_SURFACE_V4_E1S_20261021"
                 audit = read(report_root / "DATA_AUDIT.json")
                 stops = list(report_root.glob("STOP_EQUIV_*.json"))
                 if not stops or any(read(p).get("status") != "pass" for p in stops):

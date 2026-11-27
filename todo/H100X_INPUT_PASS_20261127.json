@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "templates": {
+    "igsm": {
+      "code_files": 47,
+      "data_files": 15,
+      "sources_checked": 2,
+      "campaign_sha256": "23c00fa7a16f0a071d280c7865722fd48f14ab78e48b7538ed189dba28046965",
+      "offline_tokenizer_vocab": 50257
+    },
+    "vartrace": {
+      "code_files": 16,
+      "data_files": 15,
+      "sources_checked": 2,
+      "campaign_sha256": "c21757c0515bc061dad35389409b1e86ebc1565b5fe4103f964939769533d707",
+      "offline_tokenizer_vocab": 50257
+    }
+  },
+  "problems": [],
+  "bootstrap_passed": false,
+  "scope": "Frozen inputs only; smoke, source queue release and retention not tested"
+}

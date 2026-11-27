@@ -2,6 +2,6 @@
   "reference": "tools/packaging/make_e4f_components_pkg_remote.py",
   "reference_sha256": "1dd09fde587b5e7465cd5878532f5b102f5d722cb00ff644dad1dda93aa214e2",
   "derived": "todo/packaging/make_e4f_components_pkg_h100x.py",
-  "derived_sha256": "819bfbe3fa1efbbd9d9954afb990c5fddaa0c8d3c74ec23f9a03d0bb612fa69b",
-  "changes": "Add h100x profile and CLI choice only; reference unchanged."
+  "derived_sha256": "c07f2635232eea6f6b40bed373876e07af299bbc776f7dcd323d4021bbed909a",
+  "changes": "Add h100x profile, CLI choice and README host label; reference unchanged."
 }

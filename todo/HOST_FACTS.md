@@ -128,3 +128,15 @@ exits 0 with "no completed component cells"; no result ZIP or scoring check
 numbers were produced. A full tools/SHA256SUMS audit found five pre-existing
 reference checksum discrepancies (four reuse files and paper_figs/make_comp_table.py);
 Git reports no tools changes. Imported registered inputs have no hash mismatches.
+
+
+## Operator activation instruction and corrected input check
+
+The operator authorized starting these three blocks without waiting for OSU queue
+release. We record this as local activation authority, not a claim that OSU was
+stopped. The original source snapshot still has queue_released=false.
+The /home alias is unnecessary: registered OSU gate_scale.py uses the OSU root.
+Only the non-frozen bootstrap checker was corrected to campaign.root. Full r3
+input check now PASS with 93 code/data records, all source manifests and both
+GPT-2 offline checks. Frozen runtime files were not changed. Eight GPUs were
+idle on the fresh prelaunch probe. Amendment activation is recorded before runs.

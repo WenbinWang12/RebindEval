@@ -332,7 +332,7 @@ log('groups', {g: [count[g], round(size_of[g] / 1e6, 2)] for g in ORDER if count
 ZH = {'core': '表格、登记文件、运行状态、最终步汇总', 'all_step_summaries': '其余评测步的汇总 COMPLETE.json',
       'final_jsonl': '各 cell 最终步的 M/G1/G2 逐题输出', 'spectra': '各 cell 的 DW_SPECTRA.json'}
 readme = '\n'.join(
-    ['# E4F 组件臂：%s 上已完成的 cell（2026-11-25 打包）' % {'osu': 'H100 / H200 服务器', 'a100': 'A100 服务器', 'a800': 'A800 容器'}[A.profile], '',
+    ['# E4F 组件臂：%s 上已完成的 cell（2026-11-25 打包）' % {'osu': 'H100 / H200 服务器', 'a100': 'A100 服务器', 'a800': 'A800 容器', 'h100x': 'H100X 服务器'}[A.profile], '',
      '每个 campaign 是一个任务、一个规模、一个 block 的 18 个组件臂 × 2 个预训练来源（none = 全部矩阵用 AdamW，',
      'all = 全部矩阵用 Muon，其余臂只让所列矩阵用 Muon）。打包时未完成的 cell 不在包内，逐个列在下面。', '']
     + ['## 收录情况', '']

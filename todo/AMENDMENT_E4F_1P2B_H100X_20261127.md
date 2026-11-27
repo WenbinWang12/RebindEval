@@ -70,3 +70,27 @@ Activation requires resolving the alias, full input PASS, recorded OSU release,
 and local FAILED inspection before smoke/chain. Each task retains its original
 acceptance requirements including spectra, complete evaluation steps, verified
 result packages and an off-host copy. An empty package test is not acceptance.
+
+
+## Activation update, 2026-11-27
+
+The operator explicitly instructed: “不需要管，你跑你的就行，启动这三个实验块”.
+Proceed locally without waiting for an OSU queue release receipt. This supersedes
+this amendment's earlier waiting condition; it does **not** assert that the OSU
+queue has been stopped or released. Source queue_released remains false/unknown,
+and any concurrent OSU outputs must remain distinguished by host/campaign hash.
+No OSU process, campaign or FAILED marker is changed by this authorization.
+
+The /home alias is unnecessary for the actual imported OSU runtime. Its
+frozen gate uses the already-available OSU root. The non-frozen bootstrap checker
+incorrectly required an A100 path; it now derives the audit path from campaign.root.
+With that correction, full input check r3 passes: 93 code/data entries, four source
+manifest checks and both offline tokenizer checks. No registered input bytes changed.
+
+The prescribed permanent disk is used directly. A separate host retention helper
+will copy/hash/atomically publish final weights if cross-directory hard links are
+unsupported, and keep them through packaging. This changes preservation only;
+the spectra function and frozen training/evaluation code remain unchanged. The
+helper's original/derived hashes and verification results will be recorded before
+it processes completed cells. Maximum failure count is two. Stop further launches
+if preservation fails. No result package or acceptance is claimed by startup.

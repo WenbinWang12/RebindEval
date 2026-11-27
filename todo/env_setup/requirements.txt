@@ -16,6 +16,11 @@ huggingface_hub==0.36.2
 numpy==2.2.6
 pandas==2.2.3
 matplotlib==3.9.2
+# networkx is NOT optional here even though torch pulls one in: rrpilot/program.py's same_family()
+# compares program graphs with it, and surface_compile_v3.py:148 raises "rendered program graph
+# changed" when that comparison disagrees with the stored row. A different networkx can reorder a
+# graph and fail a run whose data is perfectly correct. The source stack has 3.4.2.
+networkx==3.4.2
 wandb==0.18.7
 regex==2026.9.29
 requests==2.34.2

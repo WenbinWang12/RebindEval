@@ -1,0 +1,44 @@
+{
+  "checked_utc": "2026-11-27T18:42:00.844036+00:00",
+  "hostname": "48054ad87e6cfb9cc1b16add6cfb7d96-taskrole1-0",
+  "status": "BLOCKED_MISSING_ORIGINAL_RUNTIME_DATA",
+  "github_authenticated": true,
+  "upstream_main": "78fc047a4012c9624c467d016f839ba071e453ed",
+  "relay_revision": "2c89e5db62f3d3c8b971701cb2e6e2093ebb28fd",
+  "relay_supplement_present": false,
+  "required_files": [
+    {
+      "path": "data/rr_formal_v5/dev.jsonl",
+      "exists": false
+    },
+    {
+      "path": "data/rr_formal_v5/runner_v1/dev.jsonl",
+      "exists": false
+    },
+    {
+      "path": "data/rr_formal_v5/train.jsonl",
+      "exists": false
+    },
+    {
+      "path": "data/rr_formal_v5/runner_v1/train_pool.jsonl",
+      "exists": false
+    },
+    {
+      "path": "data/native80k/pool.jsonl",
+      "exists": false
+    }
+  ],
+  "failed_markers": [
+    {
+      "name": "chain_h100x_igsm_1p2b.FAILED",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "new_attempts": 0,
+  "component_complete": 0,
+  "target_component_cells": 108,
+  "packages": 0,
+  "units_not_reproduced": null,
+  "scoring_conflicts": null,
+  "note": "Relay metadata authenticated through hf-mirror.com; still only original receipt and two archive parts. Existing failure marker preserved. Current container hostname differs from recorded env HN; no launch or env rewrite attempted while blocked."
+}

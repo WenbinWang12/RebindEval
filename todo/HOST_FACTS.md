@@ -1,5 +1,15 @@
 # HOST_FACTS — the new 8×H100 host
 
+## Continuation recheck — 2026-11-27T18:42:00.844036+00:00
+
+Authenticated GitHub access and fetched main; no new upstream commits or HF relay
+supplement were available. All five original runtime input files remain missing.
+The existing iGSM FAILED marker is preserved; no retry or chain launch occurred.
+Eight GPUs were idle. Current hostname is `48054ad87e6cfb9cc1b16add6cfb7d96-taskrole1-0`;
+recorded launch envs belong to the previous container and must be rechecked before
+any future authorized recovery. Formal progress remains 0/108; both packager check
+numbers are unmeasured. See `H100X_CONTINUATION_CHECK.json`.
+
 ## Current status — 2026-11-27 13:40 UTC
 
 **iGSM smoke stopped on missing runtime data; no component cells ran.** The older observations

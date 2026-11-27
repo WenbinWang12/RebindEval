@@ -18,14 +18,13 @@ and where there is fast scratch with room for run directories. A 1.2B run root n
 per concurrent cell for checkpoints before retention deletes them; with 8 cells at once, plan for
 **200 GB** of scratch.
 
-For this host, the operator requires all artifacts under `/gemini/user/private`.
-The 2026-11-27 preflight found that its `nvfile` filesystem accepts same-directory
-hard links but rejects links between directories with `EPERM`. This matters:
-`e4f_keep_spectra.py` preserves final weights by linking from a run directory to
-`<run root>/_export_keep/<cell>/`. Validate that exact cross-directory operation
-on the chosen persistent run filesystem before starting a campaign with retention.
-Do not assume free space or a successful ordinary write establishes compatibility;
-see `HOST_FACTS.md` for the measured blocker.
+For this host, the operator explicitly chose direct storage under
+`/gemini/user/private` on 2026-11-27. Use
+`RUNS=/gemini/user/private/RebindEval-runs`; keep the project, environments,
+downloads, logs, packages and session handoff on the same permanent storage.
+The earlier cross-directory hard-link observation is retained in `HOST_FACTS.md`
+for history; the operator instructed us to stop investigating it and use this
+storage directly. Packaging and result-preservation rules still apply.
 
 ## Step 2 — the decisive question: does this machine share OSU's storage?
 

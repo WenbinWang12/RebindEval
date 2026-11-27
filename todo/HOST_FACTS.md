@@ -1,6 +1,6 @@
 # HOST_FACTS — the new 8×H100 host
 
-Measured 2026-11-27. **Bootstrap is blocked at step 3; tasks 01–03 have not started.** Hardware and persistent storage work, but the required frozen 1.2B source campaigns are unavailable. The operator will provide the missing experiment source files later; both base models are downloaded and verified against HF/public export provenance, and the prescribed environment and offline GPT-2 cache pass their checks. Cross-directory weight retention is also blocked on the current storage layout.
+Measured 2026-11-27. **Bootstrap is blocked at step 3; tasks 01–03 have not started.** Hardware and persistent storage work, but the required frozen 1.2B source campaigns are unavailable. The operator will provide the missing experiment source files later; both base models are downloaded and verified against HF/public export provenance, and the prescribed environment and offline GPT-2 cache pass their checks.
 
 The initial restricted session could not write the persistent disk, access the GPU driver, or connect to GitHub. After session permissions changed, all three checks succeeded; the facts below supersede those initial failures.
 
@@ -17,9 +17,9 @@ The initial restricted session could not write the persistent disk, access the G
 - OSU NFS shared? **Not mounted or available in this session**. `/research` and `/research/nfs_liu_1736/wang.21020/Muon_reasoning` are absent; no NFS/NFS4 mounts were found.
 - Persistent storage: **`/gemini/user/private`**, filesystem `nvfile`, source `nvfile_nodev[/gemini-sharedata/user/wangwenbin]`. `df -h`: 8.5P total, 7.0P used, 1.5P available (83% used). These are filesystem-wide figures, not a measured user quota. A write/read/delete probe succeeded.
 - The operator requires all new checkouts, environments, downloads, run directories, logs and packages on this persistent disk. Throughput has not been benchmarked; it is not verified fast scratch.
-- **Retention compatibility blocker:** a fresh tiny-file probe found same-directory hard links and symlinks work, but a cross-directory hard link between sibling directories on this nvfile filesystem fails with `EPERM` (errno 1), despite identical device 46, uid/gid 0 and file mode 0644. Tokenizer cache staging independently saw the same cross-directory failure. The reference `e4f_keep_spectra.py` uses exactly this operation from a run directory into `_export_keep/<cell>/` and only catches FileNotFoundError. A compatible persistent run layout/retention solution must be validated before any deleting campaign runs; no frozen script was modified. Repeat probes and candidate remedies are recorded in `STORAGE_LINK_REVIEW_20261127.json`; all remedies remain unvalidated.
+- Historical storage observation: cross-directory hard links on nvfile returned `EPERM`, while same-directory links and symlinks worked. **The operator subsequently instructed us not to pursue this issue and to use `/gemini/user/private` directly.** No further link investigation or alternative filesystem setup is planned. `STORAGE_LINK_REVIEW_20261127.json` preserves the measurements and this decision. No frozen script was changed; no experiment or result deletion has occurred.
 - Git checkout: `/gemini/user/private/RebindEval`, shallow sparse checkout of main with todo/tools; initial source commit `629c153e720984c028cd50ccacb41ea9f56c425e`. This is **not the frozen experiment project root**.
-- Experiment project root, path aliases, and run root: **not established**. No source project was pulled and no frozen paths were rewritten.
+- Experiment project root and path aliases: **not established**. No source project was pulled and no frozen paths were rewritten. The operator-selected run root is **`/gemini/user/private/RebindEval-runs`** (created; empty).
 - Other storage: `/` and `/tmp` are overlay (14T total / 12T available); `/dev/shm` is 768G tmpfs. These are not selected for task files.
 
 ## Connectivity and source availability
@@ -67,4 +67,20 @@ The initial restricted session could not write the persistent disk, access the G
 
 ## Env values
 
-`HN=04d9f2813b9d70e4bf3b8c91a7d1b5cd-taskrole1-0` and `PY=/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python` are established and filled in both task env templates. `R` and `RUNS` remain FILL placeholders pending original source files and a persistent layout with validated weight preservation. **Do not launch these incomplete env files.** Keep `HC=h100x`, `GPUS=0,1,2,3,4,5,6,7`, fresh idle checks and existing GPU locks.
+`HN=04d9f2813b9d70e4bf3b8c91a7d1b5cd-taskrole1-0`, `PY=/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python` and `RUNS=/gemini/user/private/RebindEval-runs` are filled in both task env templates. Only `R` remains a FILL placeholder pending the original source project and its path aliases. **Do not launch these incomplete env files.** Keep `HC=h100x`, `GPUS=0,1,2,3,4,5,6,7`, fresh idle checks and existing GPU locks.
+
+
+## Dataset follow-up and session handoff
+
+- GitHub has a draft VarTrace v1 card and `hf_dataset_cards/hf_upload_dataset.py`.
+  The uploader reads the repository owner/name from an external SPEC.json and
+  creates datasets private by default. The tracked tree contains neither that
+  upload spec nor a successful upload receipt/repository ID. Authenticated discovery subsequently found a private dataset; its snapshot has been downloaded and verified on permanent storage (22 files; all 19 manifest-listed data files passed byte-count, SHA256 and declared-row checks). It has no campaign template/decision/source code; original campaign hash verification remains pending. Public HF searches alone did not reveal that upload. See
+  `HF_DATASET_SEARCH_20261127.md` for the exact evidence and query limits.
+- The operator will provide the remaining source files later. Continue useful
+  source discovery, but do not infer frozen-template equivalence from dataset
+  names or reconstruct a campaign silently.
+- Persistent continuation entry point:
+  `/gemini/user/private/RebindEval-session/START_HERE.md`.
+  It links a redacted user/assistant transcript and the current task state.
+  Session exports are kept outside this public Git repository.

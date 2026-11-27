@@ -64,5 +64,6 @@
     "dev_fuse": false
   },
   "actions_not_taken": "No mounts/device nodes, campaign registration, experiment execution, or frozen code edits.",
-  "status": "Direct frozen retention on nvfile is incompatible; alternative must be validated before deleting campaigns run."
+  "status": "Historical compatibility observation recorded; operator selected direct nvfile storage and no further link investigation. No experiment has run.",
+  "operator_directive_20261127": "Use /gemini/user/private directly for all files; stop investigating cross-directory links. Retain prior observations as history, not an active storage work item."
 }

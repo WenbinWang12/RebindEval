@@ -55,7 +55,10 @@ chains. Task 3 follows tasks 1 and 2; task 4 remains the user's decision.
 For this host, the operator requires all files, including run directories and packages, under
 the persistent `/gemini/user/private` storage. Its availability and the bootstrap blockers are
 recorded in `HOST_FACTS.md`; neither the Git checkout nor base-model downloads substitute for the
-frozen experiment project and its 1.2B templates.
+frozen experiment project and its 1.2B templates. The operator subsequently selected direct use
+of this storage and instructed us to stop investigating cross-directory links; use
+`RUNS=/gemini/user/private/RebindEval-runs`. Persistent session continuation starts at
+`/gemini/user/private/RebindEval-session/START_HERE.md`.
 
 ## Rules that are not negotiable
 

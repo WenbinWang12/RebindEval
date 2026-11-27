@@ -1,0 +1,183 @@
+{
+  "schema": "h100x-task03-source-review-v1",
+  "status": "VERIFIED_STAGING_ONLY_KNOWN_ANSWER_INPUTS_MISSING",
+  "recorded_utc": "2026-11-27T19:58:21.845400+00:00",
+  "download": {
+    "repo": "WUrbane/rebindeval-transfer-20261127",
+    "revision": "77746f70e6350b883338d79be5e98bd4756158b4",
+    "private": true,
+    "archive": "igsm-300m-inputs.tar.gz",
+    "bytes": 10933077,
+    "sha256": "2554ac8ed6437ccefe98b73a9264c5a8efdf9a9a984c4eaa4e671e87cca432d0",
+    "verified_utc": "2026-11-27T19:57:32.439363+00:00",
+    "download_attempts": [
+      {
+        "file": "igsm-300m-inputs.tar.gz.part00",
+        "attempt": 1,
+        "returncode": 0,
+        "before_bytes": 0,
+        "after_bytes": 10933077,
+        "utc": "2026-11-27T19:57:32.378092+00:00"
+      }
+    ]
+  },
+  "archive_member_count": 92,
+  "unique_file_count": 89,
+  "identical_duplicate_members": [
+    {
+      "path": "reports/RR_SURFACE_V5_SCALE_20261024/EXPECTED_SOURCES_300m.json",
+      "bytes": 1896,
+      "sha256": "31c73e2422046f643d4f34e803cccdd5956cdd4840b90aef8c5aacd623fc9ef2"
+    },
+    {
+      "path": "reports/RR_SURFACE_V5_SCALE_20261024/300m/decision/LR_DECISION.json",
+      "bytes": 1111,
+      "sha256": "1d1c649672fd2dcf7cb377dbe105717391e52e97e68f7467c3234eb30ebcc89a"
+    },
+    {
+      "path": "reports/RR_SURFACE_V4_E1S_20261021/e1lr/S/E1_SETTING_LRS.json",
+      "bytes": 460,
+      "sha256": "713a53de7c7877382871addd53e69be75ec2cb40d2d0c287ca75d7a1f102149c"
+    }
+  ],
+  "all_staged_files_readback_verified": true,
+  "source_root": "/home/wenbin/Muon_reasoning",
+  "template_sha256": "0f0cbf4aa51bfd81e7591c8fff6bbdc1c24ac16e95f2b94bb4bc903331c0d348",
+  "template_code_checks": 48,
+  "template_data_checks": 15,
+  "template_closure_all_pass": true,
+  "installed_same_count": 55,
+  "new_paths_count": 28,
+  "existing_frozen_conflicts": [
+    {
+      "path": "scripts/rr_surface_v5_scale_20261024/eval_s_panel.py",
+      "bytes": 7616,
+      "sha256": "ad4f2fb6dca67a1d9558fe66d71fd5e81a0166e452e4bb2a212e281ee6367a61",
+      "installed_sha256": "efb0213265b3bf2af7565597d178d6e90d3587b56f417978bdbe9f2a3571be4d"
+    },
+    {
+      "path": "scripts/rr_surface_v5_scale_20261024/prepare_scale_campaign.py",
+      "bytes": 11062,
+      "sha256": "89e8dc00b420f0cfb318b931f5b792804220d218b6440a84dcb88d611e6cbac3",
+      "installed_sha256": "49679f0cbf762d4412cb27050ecb386601840d14af13d1825dd046d844536dae"
+    },
+    {
+      "path": "scripts/rr_surface_v5_scale_20261024/gate_scale.py",
+      "bytes": 2902,
+      "sha256": "f6ad9bb1c48ab8f96d66802d65dc4c028610652bb811ccc219fba57d5c5efedc",
+      "installed_sha256": "041ffbe864c499772a6164c7c604627d7ac3aba2d7843748f7c20b5e847fee12"
+    },
+    {
+      "path": "scripts/rr_surface_v4_e1s_20261021/compile_e1.py",
+      "bytes": 13230,
+      "sha256": "0ce796bbc7741dc7054ca79ab7fcc740f761789aefdecc1193e6db14c971c1da",
+      "installed_sha256": "f480490c970cdf9cc6b863687993e21d9b8f1ef0a28be9eed2208ba55b920b37"
+    },
+    {
+      "path": "scripts/rr_surface_v3_20261021/surface_compile_v3.py",
+      "bytes": 39975,
+      "sha256": "e606d79202cccc79521f59c01fd553ff90d6da842df2399967cd493d53b53571",
+      "installed_sha256": "8591d413e6621895380d34f69e46ae7dc2cec112433a39667f77ebca5ad4b12f"
+    },
+    {
+      "path": "data/rr_surface_v4_E1s/manifest.json",
+      "bytes": 26418,
+      "sha256": "9302212ba8b54a65413434de4a1e371b59a957f949b7f309eed54df1c62fef96",
+      "installed_sha256": "8e8c5bc7de25ff49679aa75bb4b84bb46b683daf5074144d28fd5213e371171a"
+    }
+  ],
+  "300m_full_model_snapshot_checks": [
+    {
+      "source": "A",
+      "expected": {
+        "weights_sha256": "dc0bd02a1be6863489859b972a84e3144d12e2a6bb8ccbc97447c363d4235702",
+        "config_sha256": "56768cc44c857f573cafed239586fd8e6132c37b313671816c13bf4aa2e38683",
+        "tokenizer_sha256": "da19164cf5fab960d93ff0e7a2c98f03b674bf3908d8977e006be379dfcc59fb",
+        "weights_files": [
+          "model.safetensors"
+        ],
+        "tokenizer_files": [
+          "special_tokens_map.json",
+          "tokenizer.json",
+          "tokenizer_config.json"
+        ],
+        "file_count": 5
+      },
+      "actual": {
+        "weights_sha256": "dc0bd02a1be6863489859b972a84e3144d12e2a6bb8ccbc97447c363d4235702",
+        "config_sha256": "56768cc44c857f573cafed239586fd8e6132c37b313671816c13bf4aa2e38683",
+        "tokenizer_sha256": "da19164cf5fab960d93ff0e7a2c98f03b674bf3908d8977e006be379dfcc59fb",
+        "weights_files": [
+          "model.safetensors"
+        ],
+        "tokenizer_files": [
+          "special_tokens_map.json",
+          "tokenizer.json",
+          "tokenizer_config.json"
+        ],
+        "file_count": 5
+      },
+      "pass": true
+    },
+    {
+      "source": "M",
+      "expected": {
+        "weights_sha256": "738c860a0d6b747241cc84b10f26f4baf0e51b8342639940da2d2e6dc516ea63",
+        "config_sha256": "86d9b5f5271cb550e427665cc451c90750447eb0b4b1aa5137154213de7a2cc4",
+        "tokenizer_sha256": "da19164cf5fab960d93ff0e7a2c98f03b674bf3908d8977e006be379dfcc59fb",
+        "weights_files": [
+          "model.safetensors"
+        ],
+        "tokenizer_files": [
+          "special_tokens_map.json",
+          "tokenizer.json",
+          "tokenizer_config.json"
+        ],
+        "file_count": 5
+      },
+      "actual": {
+        "weights_sha256": "738c860a0d6b747241cc84b10f26f4baf0e51b8342639940da2d2e6dc516ea63",
+        "config_sha256": "86d9b5f5271cb550e427665cc451c90750447eb0b4b1aa5137154213de7a2cc4",
+        "tokenizer_sha256": "da19164cf5fab960d93ff0e7a2c98f03b674bf3908d8977e006be379dfcc59fb",
+        "weights_files": [
+          "model.safetensors"
+        ],
+        "tokenizer_files": [
+          "special_tokens_map.json",
+          "tokenizer.json",
+          "tokenizer_config.json"
+        ],
+        "file_count": 5
+      },
+      "pass": true
+    }
+  ],
+  "k0_o22_schedule": {
+    "path": "/gemini/user/private/RebindEval-frozen/project/data/rr_surface_v4_E1s/schedules/schedule_k0_s20261022.jsonl",
+    "expected": "85f66b73835f15200b08d78d099a784705f1011c01fc4ddee76f72b1cedc2922",
+    "actual": "85f66b73835f15200b08d78d099a784705f1011c01fc4ddee76f72b1cedc2922",
+    "pass": true
+  },
+  "a100_gate_evidence": {
+    "archive_contains_DATA_AUDIT": false,
+    "archive_contains_STOP_EQUIV": false,
+    "existing_OSU_audit_status": "pass",
+    "existing_OSU_audit_manifest_sha256": "8e8c5bc7de25ff49679aa75bb4b84bb46b683daf5074144d28fd5213e371171a",
+    "required_A100_manifest_sha256": "9302212ba8b54a65413434de4a1e371b59a957f949b7f309eed54df1c62fef96",
+    "existing_OSU_audit_usable_without_change": false
+  },
+  "known_answer_130m_present": false,
+  "historical_130m_reports_present": [
+    "reports/RR_SURFACE_V4_E1S_20261021/e1lr/S/E1_SETTING_LRS.json"
+  ],
+  "known_answer_missing": [
+    "Original E4S/E4CLR spectral grid and extension campaign JSONs, source/arm mapping",
+    "Each grid cell final panel-S COMPLETE.json and G1_SUMMARY.json",
+    "Original spectral LR decision selecting p05/p1 per source, plus amendments and selector rule",
+    "Historical worker statuses/stage times for130Mcost"
+  ],
+  "imported_to_frozen": false,
+  "grid_registered": false,
+  "staging_path": "/gemini/user/private/RebindEval-incoming/igsm300m_20261128/staged_source",
+  "detailed_private_receipt": "/gemini/user/private/RebindEval-incoming/igsm300m_20261128/ARCHIVE_REVIEW.json"
+}

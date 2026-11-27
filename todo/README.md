@@ -38,7 +38,7 @@ Moving those three blocks is worth roughly **20 hours instead of 2–8 days**, a
 | 1 | [iGSM 1.2B, blocks k0-o22 and k2-o22](01_igsm_1p2b.md) | 72 | 131 | completes `tab:igsmcomp` 1.2B; the deepest part of the h200 queue |
 | 2 | [VarTrace 1.2B, block k2-o22](02_vartrace_1p2b_k2o22.md) | 36 | 31 | completes `tab:vtcomp` 1.2B |
 | 3 | [iGSM spectral selector](03_igsm_spectral_selector.md) | — | code | the only reason iGSM spectral arms are empty at **every** scale |
-| 4 | [the 520M spectral failure](04_blocked_spectral_decision.md) | — | decision | one `.FAILED` marker stalls five chains; needs the user, not a GPU |
+| 4 | [the 520M spectral failure](04_blocked_spectral_decision.md) | 1 cell | minutes | one `.FAILED` marker stalls five chains; needs a re-run on a quiet GPU, not a decision |
 
 [`CODEX_PROMPT.md`](CODEX_PROMPT.md) is the prompt to hand an agent on the new host, together
 with what was checked about the two API credentials (neither is needed for the runs as
@@ -51,8 +51,9 @@ packager — without it the results cannot be packaged, and by rule 5 below an u
 machine that can go away is not a result.
 
 Tasks 1 and 2 are pure GPU work and can start as soon as the bootstrap passes. Task 3 is a code task
-that unblocks a whole family of experiments and needs no GPU until its grid runs. Task 4 is on the
-user's desk and is listed here only so it is not forgotten.
+that unblocks a whole family of experiments and needs no GPU until its grid runs. Task 4 turned out
+to be a re-run rather than a decision: the failing evaluation is a roughly one-in-1540 tie-break
+flip under GPU contention, and it passes when re-run.
 
 Do task 1 first, pass its acceptance test, then do task 2. Each block uses all eight idle GPUs;
 task 1's two blocks run in order, as its task file specifies. Do not split the GPUs between these

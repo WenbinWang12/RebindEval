@@ -5,9 +5,12 @@ every number below comes from it, and if it is more than a day or two old, re-me
 
 ## What this folder is
 
-The experiment tooling is **not in this repository**. It lives on the servers under
-`scripts/rr_e4f_stage_tools_20261121/`, is frozen, and is checked by SHA256 at registration. So this
-folder carries the *plan*: which experiments, in which order, on which blocks, with the exact env
+The experiment tooling that **runs** is on the servers, frozen and SHA256-checked at registration.
+A **reference copy of it is now in [`../tools/`](../tools/)** — read it to understand what a stage
+does and what an env file must contain, but never copy a file from there onto a server that has run
+campaigns: one changed byte stops every campaign registered against the old hash.
+
+This folder carries the *plan*: which experiments, in which order, on which blocks, with the exact env
 files and commands, and the acceptance test for each. `00_BOOTSTRAP.md` says how to get the code,
 data, models and template campaigns onto the new machine.
 

@@ -20,6 +20,10 @@ The project is organized around four ideas.
 - [`designs_mechanism/`](designs_mechanism/) contains the specification of the component and spectral arms (`DESIGN_E4F.json`, registered before any of its runs; SHA256 `e069630bc545041ac5ebad775acdc11916c0153d0ab45ecbf6f9289e76e7b025`).
 - [`analysis/`](analysis/) contains the curated public protocol summary.
 - [`hf_dataset_cards/`](hf_dataset_cards/) contains draft dataset cards for review.
+- [`tools/`](tools/) is a reference copy of the experiment machinery — the chain and registration
+  scripts, the frozen per-task trainer and evaluator code, every env file that has run, the packaging
+  and figure tools. `tools/SHA256SUMS.txt` records each file, and marks the 33 that are byte-identical
+  to the hashes the frozen campaigns registered. Reference only: the copy that runs is on the servers.
 - [`todo/`](todo/) is the work queue for compute that is available but not yet used: what to run, on which blocks, in which order, with the env files, the acceptance tests and the measured state the plan rests on. Start at [`todo/README.md`](todo/README.md).
 
 Large run outputs, checkpoints, archives, generated row-level data, local sessions, and host-specific runtime files are intentionally excluded. The experimental record remains auditable through the manifests and reports that are selected for release.

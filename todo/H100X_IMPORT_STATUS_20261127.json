@@ -1,0 +1,47 @@
+{
+  "recorded_utc": "2026-11-27T13:17:36.971776+00:00",
+  "upstream_commit": "db910c8",
+  "import": {
+    "archive_sha256": "653ed0940728bf29a3fd0bf28618fa5440db2982d97ffb7d4ddca7afee0461bf",
+    "files_verified": 493,
+    "project_root": "/gemini/user/private/RebindEval-frozen/project",
+    "status": "PASS",
+    "bootstrap_passed": false,
+    "scope": "Transfer integrity only; no campaign gate or smoke"
+  },
+  "input_check": {
+    "status": "FAIL",
+    "templates": {
+      "igsm": {
+        "code_files": 47,
+        "data_files": 15,
+        "sources_checked": 2,
+        "campaign_sha256": "23c00fa7a16f0a071d280c7865722fd48f14ab78e48b7538ed189dba28046965"
+      },
+      "vartrace": {
+        "code_files": 16,
+        "data_files": 15,
+        "sources_checked": 2,
+        "campaign_sha256": "c21757c0515bc061dad35389409b1e86ebc1565b5fe4103f964939769533d707",
+        "offline_tokenizer_vocab": 50257
+      }
+    },
+    "problems": [
+      "igsm: [Errno 2] No such file or directory: '/home/wenbin/Muon_reasoning/reports/RR_SURFACE_V4_E1S_20261021/DATA_AUDIT.json'"
+    ],
+    "bootstrap_passed": false,
+    "scope": "Frozen inputs only; smoke, source queue release and retention not tested"
+  },
+  "model_sha256sums": {
+    "adamw_1.2b_4": "PASS",
+    "muon_1.2b_4": "PASS"
+  },
+  "legacy_head": "a1ed1d04600add811beb08b58d9912ed30999642",
+  "legacy_clean": true,
+  "home_alias_error": "mkdir, symlink and same-mode chmod of existing /home return ENOENT",
+  "queue_released": false,
+  "registered_cells": 0,
+  "attempted_cells": 0,
+  "packager_empty_profile_test_exit": 0,
+  "result_package_count": 0
+}

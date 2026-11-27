@@ -91,3 +91,40 @@ The initial restricted session could not write the persistent disk, access the G
   `/gemini/user/private/RebindEval-session/START_HERE.md`.
   It links a redacted user/assistant transcript and the current task state.
   Session exports are kept outside this public Git repository.
+
+
+## Latest source import update
+
+Pulled upstream `db910c8` and followed `06_RELAY_STATUS.md`. The private HF
+relay downloaded successfully through hf-mirror.com; both parts and the complete
+100,778,580-byte archive match the sender's SHA256. Imported all 493 files with
+successful disk readback to `/gemini/user/private/RebindEval-frozen/project`.
+This supersedes earlier statements that the frozen project is unavailable.
+
+Both original model SHA256SUMS now pass. All 93 template code/data entries and
+both templates' two source model manifests match. Legacy iGSM HEAD is the
+required a1ed1d04600add811beb08b58d9912ed30999642 with a clean worktree.
+OSU-root and /root/work/R aliases and the evaluator HF cache link are installed.
+Original model small files were preserved and match HF downloads.
+
+The full check **fails on one missing alias**: `/home/wenbin/Muon_reasoning`.
+`/home` lists successfully, but mkdir/symlink and same-mode chmod return ENOENT.
+No existing path was replaced. A persistent alias target is prepared at
+`/gemini/user/private/RebindEval-path-aliases/wenbin`. The failed checks remain
+in the assets receipts; `H100X_IMPORT_STATUS_20261127.json` captures the latest.
+VarTrace's input/tokenizer check passed; the aggregate bootstrap did not.
+
+The supplied OSU receipt explicitly says `queue_released=false`. Fresh queue
+release evidence is still needed before registration. No campaign/smoke/chain
+was launched. The local real E4F directory contains no FAILED markers; the source
+spectral FAILED remains recorded and unresolved. The dated amendment is copied
+to the project root/report directory with activation explicitly pending.
+
+Both env files now have R filled; they are configuration only, not launch approval.
+The separate `todo/packaging/make_e4f_components_pkg_h100x.py` derives from the
+unchanged reference packager; hashes are recorded beside it. Alias/path-redaction
+checks pass, including root/run_root key preservation. Its empty-tree invocation
+exits 0 with "no completed component cells"; no result ZIP or scoring check
+numbers were produced. A full tools/SHA256SUMS audit found five pre-existing
+reference checksum discrepancies (four reuse files and paper_figs/make_comp_table.py);
+Git reports no tools changes. Imported registered inputs have no hash mismatches.

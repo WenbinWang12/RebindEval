@@ -177,3 +177,31 @@ and has no small-scale spectral profile. A new, separate export profile or
 archive should follow the same closure/hash verification, without modifying
 live frozen source files. Return the archive receipt and the source audit;
 H100X will verify and import before any small-scale registration.
+
+## Public HF model staging follow-up
+
+Both 300M bases are now staged under permanent
+`RebindEval-assets/hf-models/{adamw_300m_4,muon_300m_4}`. Public iGSM EXPORT
+records pin `OptimizerStudy/adamw_300m_4` to
+`bbaf9e556f0bada88639104d6bda6aa5583f188f` and `OptimizerStudy/muon_300m_4`
+to `d876956fc69e17d4d1966445c4b39f4e7eb1e912`. Each weight file is
+1,996,197,056 bytes; metadata Git/LFS identities, public-export config/tokenizer
+hashes and independent weight-file readback all pass. At most two downloads
+ran concurrently, using the HF mirror. The 300M source template manifests
+still must be checked before using these bases in a campaign.
+
+The two 130M repositories exist, but five public EXPORT records across
+VarTrace component, multipass and coverage families all say
+`base_revision: unknown`. Their `base_files_sha256` only covers config and
+tokenizer files. Their top-level `model_safetensors_sha256` hashes the exported
+**finetuned** model at step 682, so it cannot establish the original base
+weight identity. No source/base manifest is included in these exports.
+The inspected repository inventories contain no auxiliary source manifests.
+The 130M weights have therefore not been downloaded as confirmed experiment
+inputs. An original base-weight SHA256 table is sufficient even if no source
+revision was recorded; please include it in the source supplement.
+
+See [TASK03_HF_MODEL_STAGING.json](TASK03_HF_MODEL_STAGING.json) for pinned
+300M hashes, current 130M repository revisions (observations only), and the
+five public export evidence paths/hashes. This staging does not change any
+frozen project file or complete task 03.

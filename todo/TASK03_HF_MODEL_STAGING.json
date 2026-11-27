@@ -1,0 +1,111 @@
+{
+  "recorded_utc": "2026-11-27T19:48:40.572605+00:00",
+  "endpoint": "https://hf-mirror.com",
+  "public_no_auth": true,
+  "public_wurbane_repo_count": 22,
+  "130m_models": [
+    {
+      "repo_id": "OptimizerStudy/adamw_130m_4",
+      "observed_current_revision": "e904726c24e1d2e753a223822bd1a2d1e6c2b8a3",
+      "downloaded": false,
+      "campaign_verified": false,
+      "reason": "Public source exports specify base_revision unknown; source campaign model manifests not available. Current repo identity alone does not establish original experiment weights."
+    },
+    {
+      "repo_id": "OptimizerStudy/muon_130m_4",
+      "observed_current_revision": "f28cd92dd492ebcba508f6ddbbd84c8314b8ed28",
+      "downloaded": false,
+      "campaign_verified": false,
+      "reason": "Public source exports specify base_revision unknown; source campaign model manifests not available. Current repo identity alone does not establish original experiment weights."
+    }
+  ],
+  "130m_export_evidence": [
+    {
+      "repo": "WUrbane/vartrace-optimizer-arms-130m",
+      "revision": "42e6c6fb80310662667fdca27929bde0d87aad31",
+      "path": "pretrain-adamw_arm-all/EXPORT.json",
+      "export_sha256": "3e77b9584e4c8c5e559e724a33fee6f628716ce00e1acbb35c468e50f7c99852",
+      "base_repo": "OptimizerStudy/adamw_130m_4",
+      "base_revision": "unknown",
+      "local_evidence": "/gemini/user/private/RebindEval-assets/hf-models/task03-discovery/vartrace-optimizer-arms-130m_A_EXPORT.json"
+    },
+    {
+      "repo": "WUrbane/vartrace-optimizer-arms-130m",
+      "revision": "42e6c6fb80310662667fdca27929bde0d87aad31",
+      "path": "pretrain-muon_arm-all/EXPORT.json",
+      "export_sha256": "47634b79f9c06d62887650ec30b9a40c06385a459de1f31f0f56f0b0ecfb130e",
+      "base_repo": "OptimizerStudy/muon_130m_4",
+      "base_revision": "unknown",
+      "local_evidence": "/gemini/user/private/RebindEval-assets/hf-models/task03-discovery/vartrace-optimizer-arms-130m_M_EXPORT.json"
+    },
+    {
+      "repo": "WUrbane/vartrace-multipass-130m",
+      "revision": "5b13d5188841b797b0350df79b6fb38590595f65",
+      "path": "pretrain-adamw_finetune-adamw_passes-1/EXPORT.json",
+      "export_sha256": "1d19fdcc598d0dfe3a0f25546a9b822f396b4e06f0b67645d59cadef74f1b104",
+      "base_repo": "OptimizerStudy/adamw_130m_4",
+      "base_revision": "unknown",
+      "local_evidence": "/gemini/user/private/RebindEval-assets/hf-models/task03-discovery/vartrace-multipass-130m_A_EXPORT.json"
+    },
+    {
+      "repo": "WUrbane/vartrace-multipass-130m",
+      "revision": "5b13d5188841b797b0350df79b6fb38590595f65",
+      "path": "pretrain-muon_finetune-adamw_passes-1/EXPORT.json",
+      "export_sha256": "4e5b1720bff5be6144b20d96dd9ef46d5c0c0075da4c2db61fba0388c03218dd",
+      "base_repo": "OptimizerStudy/muon_130m_4",
+      "base_revision": "unknown",
+      "local_evidence": "/gemini/user/private/RebindEval-assets/hf-models/task03-discovery/vartrace-multipass-130m_M_EXPORT.json"
+    },
+    {
+      "repo": "WUrbane/vartrace-coverage-130m",
+      "revision": "3cb5fae77cf1cfe02f54bf605e6362096bfe71b6",
+      "path": "rrvt3-130m-w0-anchor_cov-A-adamw-lr1e-4/EXPORT.json",
+      "export_sha256": "897a15ce8be652c0cd155bb6e3334e78809cf3e336c37c40c3cccee204ae644a",
+      "base_repo": "OptimizerStudy/adamw_130m_4",
+      "base_revision": "unknown",
+      "local_evidence": "/gemini/user/private/RebindEval-assets/hf-models/task03-discovery/vartrace-coverage-130m_A_EXPORT.json"
+    }
+  ],
+  "300m": {
+    "models": [
+      {
+        "verified_utc": "2026-11-27T19:48:08.814675+00:00",
+        "repo_id": "OptimizerStudy/adamw_300m_4",
+        "revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+        "weights_bytes": 1996197056,
+        "verified_sha256": {
+          ".gitattributes": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930",
+          "README.md": "0fdf90dd8d6d70f18cbc9755fc6f1295246a4a921189d4b812480f788614eab4",
+          "config.json": "56768cc44c857f573cafed239586fd8e6132c37b313671816c13bf4aa2e38683",
+          "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+          "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+          "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+          "model.safetensors": "2771bc9ee637770da3f262af28ce7540adfd0f6e14507b05a96798b0543d9233"
+        },
+        "campaign_verified": false,
+        "scope": "Public iGSM EXPORT pins base repo/revision; metadata git blobs and LFS SHA256 verified, model independently read back. Original small-scale template source manifests still pending."
+      },
+      {
+        "verified_utc": "2026-11-27T19:48:07.774828+00:00",
+        "repo_id": "OptimizerStudy/muon_300m_4",
+        "revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
+        "weights_bytes": 1996197056,
+        "verified_sha256": {
+          ".gitattributes": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930",
+          "README.md": "933367fa658fc505e3661d1a7c535953fcbd34cd397da1fa04d00bc17da49a53",
+          "config.json": "86d9b5f5271cb550e427665cc451c90750447eb0b4b1aa5137154213de7a2cc4",
+          "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+          "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+          "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+          "model.safetensors": "84d88b7df06b193530050fe1108eadf2ba25e1f0573a8acd1ac28d703a90aa65"
+        },
+        "campaign_verified": false,
+        "scope": "Public iGSM EXPORT pins base repo/revision; metadata git blobs and LFS SHA256 verified, model independently read back. Original small-scale template source manifests still pending."
+      }
+    ],
+    "max_parallel_downloads": 2,
+    "campaign_verified": false
+  },
+  "download_history_note": "Initial downloader stopped before weights on LFS tokenizer versus Git blob identity distinction; corrected metadata-type check, reverified cached files, and completed both snapshots. Original log retained.",
+  "130m_identity_limit": "Five sampled EXPORTs across three public model families have no source/base manifest or original base-weight hash; base_files_sha256 covers only config/tokenizer. Top-level model_safetensors_sha256 is finetuned step-682 output, not original base. Complete inventories (296,114,58 files) contain only export/weights/config/tokenizer/readme files. Original source SHA256 manifests can settle identity even without a revision."
+}

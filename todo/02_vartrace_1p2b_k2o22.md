@@ -68,7 +68,7 @@ As task 1, with one addition that matters for this task specifically.
 The paper reads VarTrace by **valid derivation**, which is **not** in `COMPLETE.json` — that file
 carries only `official` and `answer`. It has to be recomputed with `vt_rescore.score` over the
 final-step per-item jsonl, on the machine that holds the runs. Use
-`_e4f_readings/vt_final_rescore.py` from this repo:
+`tools/packaging/vt_final_rescore.py` as the reference for the serving-host copy:
 
 ```bash
 <venv>/bin/python -I vt_final_rescore.py <project root> 1.2b > vt_1p2b_final.json

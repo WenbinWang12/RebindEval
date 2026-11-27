@@ -3,6 +3,12 @@
 Written 2026-11-27 from the measured state of every host (`STATE_20261127.md`). Read that file first:
 every number below comes from it, and if it is more than a day or two old, re-measure before acting.
 
+**2026-11-27 source handoff:** the missing 1.2B inputs have now been recovered from OSU/A100
+into a private, hash-verified transfer bundle. Read
+[`H100X_SOURCE_HANDOFF_20261127.md`](H100X_SOURCE_HANDOFF_20261127.md) before continuing bootstrap.
+It also corrects the separate-storage queue handoff and records a fresh OSU audit; source recovery
+does not mean H100X has imported the bundle or passed smoke.
+
 ## What this folder is
 
 The experiment tooling that **runs** is on the servers, frozen and SHA256-checked at registration.

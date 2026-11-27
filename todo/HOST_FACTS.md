@@ -1,6 +1,13 @@
 # HOST_FACTS — the new 8×H100 host
 
-Measured 2026-11-27. **Bootstrap is blocked at step 3; tasks 01–03 have not started.** Hardware and persistent storage work, but the required frozen 1.2B source campaigns are unavailable. The operator will provide the missing experiment source files later; both base models are downloaded and verified against HF/public export provenance, and the prescribed environment and offline GPT-2 cache pass their checks.
+**Source-side follow-up, 2026-11-27:** the operator's Windows session has recovered and verified
+a complete private OSU/A100 input bundle. Its 93 template code/data checks and all 493 archive
+payload checks pass. See [`H100X_SOURCE_HANDOFF_20261127.md`](H100X_SOURCE_HANDOFF_20261127.md).
+This does not change the H100X-local facts below: import, aliases, campaign source checks and smoke
+still need to run there. The earlier statement that the operator must locate the source files is
+superseded by this handoff.
+
+Last measured on H100X, 2026-11-27: **bootstrap was blocked at step 3; tasks 01–03 had not started.** Hardware and persistent storage work. The source bundle is now available from the source-side handoff above, but its import on H100X has not been observed. Both base models are downloaded and verified against HF/public export provenance, and the prescribed environment and offline GPT-2 cache pass their checks.
 
 The initial restricted session could not write the persistent disk, access the GPU driver, or connect to GitHub. After session permissions changed, all three checks succeeded; the facts below supersede those initial failures.
 

@@ -4,6 +4,12 @@ Nothing in tasks 1–3 can start until this passes. Work through it in order and
 into `todo/HOST_FACTS.md` and commit it** — the rest of the plan branches on them, and the person
 who wrote this plan does not know them.
 
+**2026-11-27 follow-up:** a complete private source bundle is now available, including exact-hash
+recovery of stale/missing source references. Follow
+[`H100X_SOURCE_HANDOFF_20261127.md`](H100X_SOURCE_HANDOFF_20261127.md) for its receipt, import tools,
+the extra `/root/work/R` alias, cache wiring and OSU coordination. An operator can relay this bundle;
+H100X itself does not need direct OSU connectivity.
+
 ## Step 1 — identify the machine
 
 ```bash
@@ -53,11 +59,12 @@ OSU   reports/RR_SURFACE_V5_SCALE_20261024/1.2b/e1/CAMPAIGN.json             <- 
 OSU   reports/RR_VARTRACE_V1_20261024/1.2b/e1/CAMPAIGN.json                  <- needed by task 2
 ```
 
-Both 1.2B templates are site copies of the A800 archive on the OSU storage. **Tasks 1 and 2 are 1.2B,
-so if this machine is not on OSU storage it must be able to reach OSU.** If it can reach neither OSU
-nor A100, stop and report that — there is no way to register a 1.2B campaign without the template.
+Both 1.2B templates are site copies of the A800 archive on the OSU storage. Tasks 1 and 2 need
+these exact templates, either fetched directly or delivered in the verified private bundle linked
+above. Direct OSU connectivity from H100X is not required when an operator relays that bundle.
+If neither the original templates nor the verified bundle is available, stop and report the missing input.
 
-The proven pattern for this pull is `e4f_a800_tools_20261125/pull_igsm520_20261125.sh` in this repo,
+The reference pattern for this pull is `tools/bootstrap/pull_igsm520_20261125.sh` in this repo,
 written for the A800 container, which did exactly this from the A100. Read it before writing your
 own; the parts that matter are:
 

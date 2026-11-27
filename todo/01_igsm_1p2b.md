@@ -48,9 +48,11 @@ Follow the shape of `AMENDMENT_E4F_A800_20261125.md` in this repo. It is the sam
 ## Stop the OSU chain for these blocks first
 
 If both hosts could register the same block, two campaigns for one block would exist and neither
-would be the run of record. `e4f_chain.sh` leaves a campaign registered for another class to that
-class, so once the campaign here names `h100x`, h200 will skip it — but only when it reads it.
-Make it explicit:
+would be the run of record. H100X does **not** share OSU storage: registering `h100x` on H100X
+does not change what h200 sees. Keep the OSU registrations as historical evidence and explicitly
+release its queue items before creating the H100X registrations. Check the current process state;
+do not kill a PID copied from an old log. See `H100X_SOURCE_HANDOFF_20261127.md` for the latest audit
+and complete handoff rules. If a waiting wrapper still exists:
 
 ```bash
 # on OSU h200, before registering anything here

@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "archive": {
+    "archive": "osu-complete.tar.gz",
+    "sha256": "653ed0940728bf29a3fd0bf28618fa5440db2982d97ffb7d4ddca7afee0461bf",
+    "archive_bytes": 100778580,
+    "files": 493,
+    "payload_bytes": 950855195,
+    "archive_readback": "PASS",
+    "bootstrap_passed": false
+  },
+  "template_code_data_checks": 93,
+  "template_code_data_mismatches": 0,
+  "source_snapshots": [
+    {
+      "host_class": "h100",
+      "observed_utc": "2026-11-27T11:33:37.392357+00:00",
+      "blocks": {
+        "igsm/k0-o22": {
+          "campaign_sha256": "3beba7284ea30622b4ce00b265c98a17617d352dda1589e67e04d9644f0858ae",
+          "cells": 36,
+          "completed": 0,
+          "worker_status_files": 0,
+          "claims": 0,
+          "run_directories_on_node": 0,
+          "final_complete": 0
+        },
+        "igsm/k2-o22": {
+          "campaign_sha256": "deff0174fd461e16d318fefb6d1208a7ae9ea227971a8d37ec8390c72df53e63",
+          "cells": 36,
+          "completed": 0,
+          "worker_status_files": 0,
+          "claims": 0,
+          "run_directories_on_node": 0,
+          "final_complete": 0
+        },
+        "vartrace/k0-o22": {
+          "campaign_sha256": "00fb1d9b4c8f6288056e004410cdcc91afbf2773c1db695a39e32f9ec105e704",
+          "cells": 36,
+          "completed": 3,
+          "worker_status_files": 3,
+          "claims": 1,
+          "run_directories_on_node": 0,
+          "final_complete": 3
+        },
+        "vartrace/k2-o22": {
+          "campaign_sha256": "17b593dac0b9bd037c28a48b72988b39ce955c2c72eb0565842ecb06eefefd58",
+          "cells": 36,
+          "completed": 0,
+          "worker_status_files": 0,
+          "claims": 0,
+          "run_directories_on_node": 0,
+          "final_complete": 0
+        }
+      },
+      "failed_markers": [
+        "chain_h200_520m_vartrace_spectral_select.FAILED"
+      ],
+      "queue_released": false,
+      "process_count": 12
+    },
+    {
+      "host_class": "h200",
+      "observed_utc": "2026-11-27T11:32:59.247663+00:00",
+      "blocks": {
+        "igsm/k0-o22": {
+          "campaign_sha256": "3beba7284ea30622b4ce00b265c98a17617d352dda1589e67e04d9644f0858ae",
+          "cells": 36,
+          "completed": 0,
+          "worker_status_files": 0,
+          "claims": 0,
+          "run_directories_on_node": 0,
+          "final_complete": 0
+        },
+        "igsm/k2-o22": {
+          "campaign_sha256": "deff0174fd461e16d318fefb6d1208a7ae9ea227971a8d37ec8390c72df53e63",
+          "cells": 36,
+          "completed": 0,
+          "worker_status_files": 0,
+          "claims": 0,
+          "run_directories_on_node": 0,
+          "final_complete": 0
+        },
+        "vartrace/k0-o22": {
+          "campaign_sha256": "00fb1d9b4c8f6288056e004410cdcc91afbf2773c1db695a39e32f9ec105e704",
+          "cells": 36,
+          "completed": 3,
+          "worker_status_files": 3,
+          "claims": 1,
+          "run_directories_on_node": 3,
+          "final_complete": 3
+        },
+        "vartrace/k2-o22": {
+          "campaign_sha256": "17b593dac0b9bd037c28a48b72988b39ce955c2c72eb0565842ecb06eefefd58",
+          "cells": 36,
+          "completed": 0,
+          "worker_status_files": 0,
+          "claims": 0,
+          "run_directories_on_node": 0,
+          "final_complete": 0
+        }
+      },
+      "failed_markers": [
+        "chain_h200_520m_vartrace_spectral_select.FAILED"
+      ],
+      "queue_released": false,
+      "process_count": 0
+    }
+  ],
+  "frozen_sources_modified": false,
+  "training_started": false,
+  "h100x_import_observed": false,
+  "h100x_smoke_passed": false,
+  "local_tests_passed": 8
+}

@@ -5,6 +5,14 @@ was written. Without an entry for this machine, `--profile` rejects it and **the
 packaged** — which by rule 5 in `README.md` means they are not results yet. Add the entry before the
 first block finishes, not after.
 
+2026-11-27: the private source bundle and canonical target layout are documented in
+[`H100X_SOURCE_HANDOFF_20261127.md`](H100X_SOURCE_HANDOFF_20261127.md). With that layout, use
+`root='/gemini/user/private/RebindEval-frozen/project'` and
+`RUNS=/gemini/user/private/RebindEval-runs`. Include all three preserved aliases:
+`/research/nfs_liu_1736/wang.21020/Muon_reasoning`, `/home/wenbin/Muon_reasoning`, and
+`/root/work/R`. The last alias comes from the original VarTrace manifest. Keep the original
+packager unchanged; make a separate H100X derivative and record both file hashes.
+
 ## What a profile is for
 
 `repl` is a list of literal string replacements applied to every path and every string that goes into
@@ -47,8 +55,9 @@ ap.add_argument('--profile', choices=('osu', 'a100', 'a800', 'h100x'), required=
   put the run-root line **first**, before the project-root line.
 - **both hostname forms** — `hostname` may print the short name while a STATUS file carries the FQDN,
   or the reverse. The `osu` entry lists both forms of both hosts; do the same.
-- **username** — if the path contains a login name, as OSU's `/local/scratch/wang.21020` does, map it
-  to `<USER>`. The `a800` entry does this.
+- **username** — map a distinctive login name or, preferably, complete path prefixes. H100X runs
+  as `root`: **never replace the bare string `root`**. That would corrupt JSON keys such as `root`
+  and `run_root`. Replacing `/root/work/R` and any remaining `/root/` prefix is sufficient.
 - **If this machine used a path alias** (bootstrap step 3 — a local root symlinked to the real
   storage so frozen paths stay valid), **both** paths will appear in the data and both need a
   replacement to `<ROOT>`. The `a800` entry maps three different roots to `<ROOT>` for precisely this
@@ -60,10 +69,10 @@ Build a package and grep the result for anything that should not be there:
 
 ```bash
 python -I -B make_e4f_components_pkg_remote.py --profile h100x --sizes 1.2b \
-    --out /tmp/pkgtest --limit-mb 400 --name TEST
+    --out /gemini/user/private/RebindEval-assets/pkgtest --limit-mb 400 --name TEST
 
-cd /tmp/pkgtest && unzip -p TEST_h100x.zip '*' 2>/dev/null \
-  | grep -oE '/(home|research|local|dev|mnt|WUrbane)/[A-Za-z0-9._/-]+' | sort -u | head
+cd /gemini/user/private/RebindEval-assets/pkgtest && unzip -p TEST_h100x.zip '*' 2>/dev/null \
+  | grep -oE '/(home|research|local|dev|mnt|WUrbane|gemini|root)/[A-Za-z0-9._/-]+' | sort -u | head
 ```
 
 That should come back empty. Anything it prints is a real path that escaped the replacements; add it

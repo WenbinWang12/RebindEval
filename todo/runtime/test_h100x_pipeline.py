@@ -64,6 +64,32 @@ def fake_proc(proc_root, pid, command, state='S', start=123):
     (d / 'cmdline').write_bytes(b'\0'.join(x.encode() for x in command) + b'\0')
 
 
+def recovered_smoke(root):
+    report = root / 'reports' / p.E4F / 'igsm/1.2b/smoke_h100x'
+    cp = report / 'CAMPAIGN.json'
+    write(cp, {'phase': 'SMOKE', 'cells': [{'id': cid} for cid in sorted(p.AUTHORIZED_SMOKE_CELLS)]})
+    digest = p.sha(cp)
+    amendment = root / 'AMENDMENT.md'
+    amendment.write_text('Explicit operator authorization of the fixed smoke evaluation, attempt 3 only.\n')
+    graph = root / 'GRAPH_CHECK.json'
+    write(graph, {'status': 'PASS', 'networkx': '3.4.2', 'campaign_sha256': digest,
+                 'limit_rows': 0, 'failures': [], 'panels': {
+                     panel: {'rows': rows, 'stored_numeric_hash_matches': rows, 'builder_pass': rows}
+                     for panel, rows in {'M': 256, 'G1': 256, 'G2': 576}.items()}})
+    write(report / 'AUTHORIZED_ATTEMPT3.json', {
+        'campaign_sha256': digest, 'allowed_attempt': 3, 'allowed_cells': sorted(p.AUTHORIZED_SMOKE_CELLS),
+        'authorization': p.SMOKE_AUTHORIZATION, 'networkx_version': '3.4.2',
+        'amendment_path': str(amendment), 'amendment_sha256': p.sha(amendment),
+        'graph_preflight_path': str(graph), 'graph_preflight_sha256': p.sha(graph)})
+    for cid in p.AUTHORIZED_SMOKE_CELLS:
+        write(report / 'workers' / cid / 'STATUS.json', {
+            'status': 'complete', 'attempt': 3, 'host_class': 'h100x', 'campaign_sha256': digest,
+            'previous_attempts': [{'status': 'failed', 'attempt': n, 'campaign_sha256': digest} for n in (1, 2)]})
+    write(report / 'SMOKE_SUMMARY.json', {'status': 'pass', 'host_class': 'h100x',
+          'campaign_sha256': digest, 'cells': [{'cell': cid, 'ok': True} for cid in p.AUTHORIZED_SMOKE_CELLS]})
+    return report, digest
+
+
 class PipelineTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -151,6 +177,76 @@ class PipelineTests(unittest.TestCase):
         result = p.inspect(self.root, 'igsm')
         self.assertEqual(result['status'], 'FAIL')
         self.assertEqual(result['failures'][0]['returncode'], 7)
+
+    def test_authorized_recovered_smoke_retains_auditable_attempt_exception(self):
+        report, digest = recovered_smoke(self.root)
+        # Production pins the actual frozen campaign; synthetic bytes get their
+        # own pinned hash, so this test exercises all other validation unchanged.
+        with patch.object(p, 'AUTHORIZED_SMOKE_CAMPAIGN', digest):
+            result = p.inspect(self.root, 'igsm')
+        self.assertEqual(result['status'], 'PENDING')  # Formal work remains absent.
+        self.assertEqual(result['problems'], [])
+        self.assertEqual(len(result['attempt_exceptions']), 2)
+        for exception in result['attempt_exceptions']:
+            self.assertEqual(exception['scope'], 'smoke')
+            self.assertEqual(exception['attempt'], 3)
+            self.assertEqual(len(exception['previous_attempts']), 2)
+            self.assertEqual(exception['authorization']['sha256'], p.sha(report / 'AUTHORIZED_ATTEMPT3.json'))
+
+    def test_smoke_exception_rejects_missing_or_changed_evidence_and_later_attempts(self):
+        report, digest = recovered_smoke(self.root)
+        cid = sorted(p.AUTHORIZED_SMOKE_CELLS)[0]
+        sp = report / 'workers' / cid / 'STATUS.json'
+        receipt = report / 'AUTHORIZED_ATTEMPT3.json'
+        summary = report / 'SMOKE_SUMMARY.json'
+        mutations = [
+            (sp, lambda x: x.update(attempt=4)),
+            (sp, lambda x: x.update(status='failed')),
+            (sp, lambda x: x.update(previous_attempts=[])),
+            (sp, lambda x: x.update(campaign_sha256='other campaign')),
+            (receipt, lambda x: x.update(allowed_attempt=4)),
+            (receipt, lambda x: x.update(allowed_cells=[cid])),
+            (receipt, lambda x: x.update(authorization='no actual authorization')),
+            (receipt, lambda x: x.update(amendment_sha256='changed')),
+            (receipt, lambda x: x.update(graph_preflight_sha256='changed')),
+            (summary, lambda x: x.update(status='fail')),
+            (summary, lambda x: x.update(campaign_sha256='other campaign')),
+            (summary, lambda x: x['cells'][0].update(ok=False)),
+        ]
+        with patch.object(p, 'AUTHORIZED_SMOKE_CAMPAIGN', digest):
+            for path, mutate in mutations:
+                original = path.read_bytes()
+                value = json.loads(original)
+                mutate(value)
+                write(path, value)
+                self.assertEqual(p.inspect(self.root, 'igsm')['status'], 'FAIL', (path, value))
+                path.write_bytes(original)
+            original = receipt.read_bytes()
+            receipt.unlink()
+            self.assertEqual(p.inspect(self.root, 'igsm')['status'], 'FAIL')
+            receipt.write_bytes(original)
+            # Even a correctly rehashed partial preflight cannot qualify.
+            graph = self.root / 'GRAPH_CHECK.json'
+            value = p.read(graph)
+            value['panels']['G2']['builder_pass'] = 575
+            write(graph, value)
+            value = p.read(receipt)
+            value['graph_preflight_sha256'] = p.sha(graph)
+            write(receipt, value)
+            self.assertEqual(p.inspect(self.root, 'igsm')['status'], 'FAIL')
+        self.assertEqual(p.inspect(self.root, 'igsm')['status'], 'FAIL')  # Unpinned campaign.
+
+    def test_authorized_smoke_does_not_allow_third_formal_attempt(self):
+        _, digest = recovered_smoke(self.root)
+        report, _ = campaign(self.root, task='igsm', complete=True)
+        sp = report / 'workers/cell0/STATUS.json'
+        value = p.read(sp)
+        value['attempt'] = 3
+        write(sp, value)
+        with patch.object(p, 'AUTHORIZED_SMOKE_CAMPAIGN', digest):
+            result = p.inspect(self.root, 'igsm')
+        self.assertEqual(result['status'], 'FAIL')
+        self.assertTrue(any('cell0: failed or exceeded attempt limit' in x for x in result['problems']))
 
     def test_safety_pauses_launchers_only_and_detects_pid_reuse(self):
         proc = self.root / 'proc'

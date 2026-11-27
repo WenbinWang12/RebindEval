@@ -20,6 +20,14 @@ import zipfile
 
 E4F = 'RR_E4F_20261121'
 BLOCKS = {'igsm': ('k0-o22', 'k2-o22'), 'vartrace': ('k2-o22',)}
+# This is the original, unchanged two-cell smoke. The operator authorized one
+# evaluation recovery after fixing NetworkX, preserving both earlier failures.
+AUTHORIZED_SMOKE_CAMPAIGN = 'cc367b1ccae4ddd50cd587906c8d0e9e6d2e24a045089267fc7c3589cab72b2f'
+AUTHORIZED_SMOKE_CELLS = {
+    'e4f-igsm-1p2b-smoke-M-ffn_every3-k0-o22-h100x',
+    'e4f-igsm-1p2b-smoke-M-spectral_p05-k0-o22-h100x',
+}
+SMOKE_AUTHORIZATION = 'operator explicitly authorized evaluation attempt 3 after NetworkX 3.4.2 fix'
 
 
 def process_info(pid, proc_root=Path('/proc')):
@@ -147,6 +155,62 @@ def failure_detail(status, report, cid):
                                                  and status.get('attempt', 0) >= 2)}
 
 
+def authorized_smoke_recovery(report, status, cid):
+    """Recognize only the documented, successful third attempt of this smoke.
+
+    The immutable registration, bounded authorization, hashed amendment/preflight,
+    passing original smoke summary and preserved failure history must all agree.
+    This exception cannot authorize formal cells, another smoke or attempt four.
+    """
+    report = Path(report)
+    if (report.parts[-3:] != ('igsm', '1.2b', 'smoke_h100x')
+            or status.get('status') != 'complete' or status.get('attempt') != 3
+            or status.get('host_class') != 'h100x' or cid not in AUTHORIZED_SMOKE_CELLS):
+        return None
+    try:
+        digest = sha(report / 'CAMPAIGN.json')
+        campaign = read(report / 'CAMPAIGN.json')
+        receipt_path = report / 'AUTHORIZED_ATTEMPT3.json'
+        receipt = read(receipt_path)
+        if (digest != AUTHORIZED_SMOKE_CAMPAIGN or status.get('campaign_sha256') != digest
+                or campaign.get('phase') != 'SMOKE'
+                or {c['id'] for c in campaign['cells']} != AUTHORIZED_SMOKE_CELLS
+                or receipt.get('campaign_sha256') != digest or receipt.get('allowed_attempt') != 3
+                or set(receipt.get('allowed_cells', [])) != AUTHORIZED_SMOKE_CELLS
+                or receipt.get('authorization') != SMOKE_AUTHORIZATION
+                or receipt.get('networkx_version') != '3.4.2'):
+            return None
+        for kind in ('amendment', 'graph_preflight'):
+            if sha(receipt[kind + '_path']) != receipt[kind + '_sha256']:
+                return None
+        graph = read(receipt['graph_preflight_path'])
+        expected_panels = {'M': 256, 'G1': 256, 'G2': 576}
+        if (graph.get('status') != 'PASS' or graph.get('networkx') != '3.4.2'
+                or graph.get('campaign_sha256') != digest or graph.get('limit_rows') != 0
+                or graph.get('failures') != []
+                or any(graph.get('panels', {}).get(panel) != {
+                    'rows': rows, 'stored_numeric_hash_matches': rows, 'builder_pass': rows}
+                    for panel, rows in expected_panels.items())):
+            return None
+        history = status.get('previous_attempts', [])
+        if (len(history) != 2 or {old.get('attempt') for old in history} != {1, 2}
+                or any(old.get('status') != 'failed' or old.get('campaign_sha256') != digest
+                       for old in history)):
+            return None
+        summary = read(report / 'SMOKE_SUMMARY.json')
+        cells = summary.get('cells', [])
+        if (summary.get('status') != 'pass' or summary.get('campaign_sha256') != digest
+                or summary.get('host_class') != 'h100x'
+                or {c['cell'] for c in cells} != AUTHORIZED_SMOKE_CELLS
+                or len(cells) != 2 or not all(c.get('ok') is True for c in cells)):
+            return None
+        return {'path': str(receipt_path), 'sha256': sha(receipt_path),
+                'amendment_sha256': receipt['amendment_sha256'],
+                'graph_preflight_sha256': receipt['graph_preflight_sha256']}
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
 def inspect(root, task, verify_files=True):
     """Read actual campaigns/status/evaluation/spectra evidence; no writes."""
     root = Path(root)
@@ -161,9 +225,14 @@ def inspect(root, task, verify_files=True):
     for sp in sorted((base / task / '1.2b').glob('smoke_h100x*/workers/*/STATUS.json')):
         try:
             st = read(sp)
-            if st.get('status') == 'failed' or st.get('attempt', 0) > 2:
+            recovery = authorized_smoke_recovery(sp.parents[2], st, sp.parent.name)
+            if st.get('status') == 'failed' or (st.get('attempt', 0) > 2 and not recovery):
                 result['failures'].append(failure_detail(st, sp.parents[2], sp.parent.name))
                 result['problems'].append(f'{sp.parent.name}: host smoke failed or exceeded attempt limit')
+            elif recovery:
+                result['attempt_exceptions'].append({'cell': sp.parent.name, 'scope': 'smoke',
+                    'attempt': st['attempt'], 'authorization': recovery,
+                    'previous_attempts': st.get('previous_attempts', [])})
         except (OSError, ValueError, TypeError) as exc:
             result['problems'].append(f'Cannot read host smoke status {sp}: {type(exc).__name__}')
     for block in BLOCKS[task]:

@@ -1,0 +1,54 @@
+{
+  "created_utc": "2026-11-27T19:38:28.191325+00:00",
+  "amendment": "/gemini/user/private/RebindEval/todo/AMENDMENT_H100X_NETWORKX_RECOVERY_20261128.md",
+  "old_campaign_sha256": "ba6056a31bd26dfcd30cc5bd43dcdef730a7fbae54a5a048d4be6fa0cc7fde42",
+  "new_campaign_sha256": "8e9606d8ecca071816bc6369a4547a18df1972bb59780725ebff3b053832eaf4",
+  "archived_report": "/gemini/user/private/RebindEval-results/registrations_before_current_hostname/igsm_1p2b_components_k0-o22",
+  "attempted_cells_before": 0,
+  "completed_cells_before": 0,
+  "differences": [
+    {
+      "path": "/created_utc",
+      "old": "2026-11-27T13:30:19.463555+00:00",
+      "new": "2026-11-27T19:38:28.178975+00:00"
+    },
+    {
+      "path": "/hosts/h100x/hostname",
+      "old": "feedc0547f7eb794b03ae6d006fc9b22-taskrole1-0",
+      "new": "48054ad87e6cfb9cc1b16add6cfb7d96-taskrole1-0"
+    }
+  ],
+  "command": [
+    "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+    "-I",
+    "/gemini/user/private/RebindEval-frozen/project/scripts/rr_e4f_stage_tools_20261121/prepare_e4f_campaign.py",
+    "--design",
+    "/gemini/user/private/RebindEval-frozen/project/reports/RR_E4F_20261121/DESIGN_E4F.json",
+    "--task",
+    "igsm",
+    "--size",
+    "1.2b",
+    "--template",
+    "/gemini/user/private/RebindEval-frozen/project/reports/RR_SURFACE_V5_SCALE_20261024/1.2b/e1/CAMPAIGN.json",
+    "--code-dir",
+    "/gemini/user/private/RebindEval-frozen/project/scripts/rr_e4f_igsm_h100x_20261127",
+    "--run-root",
+    "/gemini/user/private/RebindEval-runs/igsm/1.2b",
+    "--host-class",
+    "h100x",
+    "--hostname",
+    "48054ad87e6cfb9cc1b16add6cfb7d96-taskrole1-0",
+    "--gpus",
+    "0,1,2,3,4,5,6,7",
+    "--python",
+    "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+    "--microbatch",
+    "4",
+    "--stage",
+    "components",
+    "--block",
+    "0:20261022",
+    "--report",
+    "/gemini/user/private/RebindEval-frozen/project/reports/RR_E4F_20261121/igsm/1.2b/components/k0-o22"
+  ]
+}

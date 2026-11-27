@@ -40,41 +40,54 @@ as low as one GPU. At one GPU that queue is eight days. The new 8×H100 exists t
 Moving those three blocks is worth roughly **20 hours instead of 2–8 days**, and it completes the
 1.2B column of two tables in the paper, which is today the largest visible hole in the results.
 
+## Read this first: what changed since the plan was written
+
+This folder was written on 2026-11-27 without knowing what the new host was. Several things in it
+have since been corrected, twice because H100X was right and the plan was wrong. **The corrections
+are the current instructions**; where a task file and this list disagree, the task file wins.
+
+| | |
+|---|---|
+| **Task 3's premise was wrong.** | It said the iGSM spectral table was "empty at every scale". It is empty **above 130M**: `DESIGN_E4F.json` records `spectral_arms.reused = "igsm/130m (E4S, six blocks)"` and those numbers are already in the paper. **Start at 300M, not 130M.** H100X caught this; see [`08`](08_ANSWER_TO_TASK03_REQUEST.md). |
+| **Task 4 is done.** | The failed evaluation was re-run on an idle GPU on 2026-11-27: M, G1, G2 and CF batch checks all pass, `COMPLETE.json` `status: pass`, STATUS set to complete with the failed attempt preserved, and the `.FAILED` marker cleared. Five chains are unblocked. |
+| **The runtime files are not 5, they are 24.** | A SHA256 preflight cannot catch them: none is in any campaign's `code_files`/`data_files`. See [`07`](07_RUNTIME_DEPS.md), which also carries every authoritative hash. |
+| **`requirements.txt` was missing `networkx`.** | `same_family()` compares program graphs with it, and a wrong version fails a run whose data is correct. Now pinned at 3.4.2 — my omission. |
+| **Downloads from the mirror drop part-way.** | Not slow: they die. Use `curl -C -` retried until the SHA256 matches. Measured, after an earlier note in this folder claimed the opposite. |
+
 ## Priority order
 
-| # | task | cells | GPU-h | why now |
-|---|---|---|---|---|
-| 1 | [iGSM 1.2B, blocks k0-o22 and k2-o22](01_igsm_1p2b.md) | 72 | 131 | completes `tab:igsmcomp` 1.2B; the deepest part of the h200 queue |
-| 2 | [VarTrace 1.2B, block k2-o22](02_vartrace_1p2b_k2o22.md) | 36 | 31 | completes `tab:vtcomp` 1.2B |
-| 3 | [iGSM spectral selector](03_igsm_spectral_selector.md) | — | code | the only reason iGSM spectral arms are empty at **every** scale |
-| 4 | [the 520M spectral failure](04_blocked_spectral_decision.md) | 1 cell | minutes | one `.FAILED` marker stalls five chains; needs a re-run on a quiet GPU, not a decision |
+| # | task | state |
+|---|---|---|
+| 1 | [iGSM 1.2B, k0-o22 + k2-o22](01_igsm_1p2b.md) | 72 cells, ~131 GPU-h. Inputs delivered; the point of this machine |
+| 2 | [VarTrace 1.2B, k2-o22](02_vartrace_1p2b_k2o22.md) | 36 cells, ~31 GPU-h. Completes `tab:vtcomp` 1.2B |
+| 3 | [iGSM spectral selector](03_igsm_spectral_selector.md) | code, no GPU until its grid runs. **Start at 300M**; inputs delivered |
+| 4 | [the 520M spectral failure](04_blocked_spectral_decision.md) | **done 2026-11-27**, kept for the record |
 
-[`CODEX_PROMPT.md`](CODEX_PROMPT.md) is the prompt to hand an agent on the new host, together
-with what was checked about the two API credentials (neither is needed for the runs as
-configured). It is kept sanitised: this repository is public, so no key may be committed to it.
+## Delivered to this host, and where
 
-Two supporting files belong to tasks 1 and 2 and are not optional:
-[`HOST_FACTS.md`](HOST_FACTS.md), which the bootstrap fills in and whose values the env files need,
-and [`pkg_profile_h100x.patch.md`](pkg_profile_h100x.patch.md), which adds this machine to the
-packager — without it the results cannot be packaged, and by rule 5 below an unpackaged result on a
-machine that can go away is not a result.
+Everything below is in the private dataset `WUrbane/rebindeval-transfer-20261127`, fetched through
+`hf-mirror.com`. Each prefix carries a `RECEIPT.json` with per-file hashes.
 
-Tasks 1 and 2 are pure GPU work and can start as soon as the bootstrap passes. Task 3 is a code task
-that unblocks a whole family of experiments and needs no GPU until its grid runs. Task 4 turned out
-to be a re-run rather than a decision: the failing evaluation is a roughly one-in-1540 tie-break
-flip under GPU contention, and it passes when re-run.
+| prefix | what | sha256 of the archive |
+|---|---|---|
+| (root) | `osu-complete.tar.gz` — the two 1.2B templates and their full closure, 493 files | `653ed094…` |
+| `runtime_20261128/` | the 24 runtime files the builder reads, 324 MB raw | `69410e58…` |
+| `igsm300m_20261128/` | iGSM 300M template + closure + decisions + model identities, 92 files | `2554ac8e…` |
 
-Do task 1 first, pass its acceptance test, then do task 2. Each block uses all eight idle GPUs;
-task 1's two blocks run in order, as its task file specifies. Do not split the GPUs between these
-chains. Task 3 follows tasks 1 and 2; task 4 remains the user's decision.
+Still owed from the source side: the 130M `TEMPLATE_20261125` and the E4S spectral campaign audit.
+Both live only on OSU storage, which this machine's operator reaches intermittently. **It cannot be
+rebuilt from the A100** — the attempt and the assertion that stopped it are recorded in
+[`08`](08_ANSWER_TO_TASK03_REQUEST.md).
 
-For this host, the operator requires all files, including run directories and packages, under
-the persistent `/gemini/user/private` storage. Its availability and the bootstrap blockers are
-recorded in `HOST_FACTS.md`; neither the Git checkout nor base-model downloads substitute for the
-frozen experiment project and its 1.2B templates. The operator subsequently selected direct use
-of this storage and instructed us to stop investigating cross-directory links; use
-`RUNS=/gemini/user/private/RebindEval-runs`. Persistent session continuation starts at
-`/gemini/user/private/RebindEval-session/START_HERE.md`.
+## The other files here
+
+[`STATE_20261127.md`](STATE_20261127.md) is the measured state the plan rests on — re-measure before
+trusting it. [`00_BOOTSTRAP.md`](00_BOOTSTRAP.md) and [`HOST_FACTS.md`](HOST_FACTS.md) are the
+provisioning record. [`pkg_profile_h100x.patch.md`](pkg_profile_h100x.patch.md) adds this machine to
+the packager, and is **not optional**: by rule 5 below an unpackaged result on a machine that can go
+away is not a result. [`06_RELAY_STATUS.md`](06_RELAY_STATUS.md) covers the transfer route.
+[`CODEX_PROMPT.md`](CODEX_PROMPT.md) is the prompt for an agent here, sanitised — this repository is
+public, so no key may be committed to it.
 
 ## Rules that are not negotiable
 

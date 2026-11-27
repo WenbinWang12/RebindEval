@@ -34,6 +34,10 @@ Moving those three blocks is worth roughly **20 hours instead of 2–8 days**, a
 | 3 | [iGSM spectral selector](03_igsm_spectral_selector.md) | — | code | the only reason iGSM spectral arms are empty at **every** scale |
 | 4 | [the 520M spectral failure](04_blocked_spectral_decision.md) | — | decision | one `.FAILED` marker stalls five chains; needs the user, not a GPU |
 
+[`CODEX_PROMPT.md`](CODEX_PROMPT.md) is the prompt to hand an agent on the new host, together
+with what was checked about the two API credentials (neither is needed for the runs as
+configured). It is kept sanitised: this repository is public, so no key may be committed to it.
+
 Two supporting files belong to tasks 1 and 2 and are not optional:
 [`HOST_FACTS.md`](HOST_FACTS.md), which the bootstrap fills in and whose values the env files need,
 and [`pkg_profile_h100x.patch.md`](pkg_profile_h100x.patch.md), which adds this machine to the

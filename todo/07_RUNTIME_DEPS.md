@@ -25,6 +25,23 @@ sha256sum runtime-deps.tar.gz
 # must be 69410e588cd10d49b8f300b96f03456c501f6545542629c11e38de795ef55897
 ```
 
+### Expect this download to be slow, and do not take slowness for failure
+
+Measured from a host on the same network on 2026-11-28: the mirror serves the repository metadata
+itself, but redirects the LFS object to **`us.aws.cdn.hf.co`**, so the bytes come from the US CDN at
+roughly **230 KB/s**. 34.7 MB therefore takes about **2.5 minutes**, and a 10-minute
+`snapshot_download` that looks hung is usually still working — a first attempt here timed out at 600 s
+having written only `RECEIPT.json`, while a plain `curl` on the same URL was downloading steadily.
+
+If the python client stalls, fetch the part directly, which showed progress immediately:
+
+```bash
+curl -sS -L -H "Authorization: Bearer $HF_TOKEN" -o runtime-deps.tar.gz.part00   "https://hf-mirror.com/datasets/WUrbane/rebindeval-transfer-20261127/resolve/main/runtime_20261128/runtime-deps.tar.gz.part00"
+```
+
+Whatever route you use, **the SHA256 above is the test**, not the fact that a command exited.
+
+
 `RECEIPT.json` beside the parts lists every member with its own SHA256 and byte count, so a bad
 member can be found without re-downloading.
 

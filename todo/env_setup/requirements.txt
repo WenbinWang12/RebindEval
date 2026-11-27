@@ -1,0 +1,29 @@
+# Pinned to the A100 server's environment, read from `pip freeze` there on 2026-11-27.
+# torch is NOT here: install it first from the cu121 index (see 02_make_env.sh), because the plain
+# PyPI wheel is a different build.
+#
+# These versions are pinned rather than floated on purpose. A different transformers or tokenizers
+# can change how a prompt is tokenised, and a different torch or cuDNN can select different kernels
+# and sum tf32 products in a different order — over 682 steps that rounding diverges. Matching the
+# machine that produced the existing results is what keeps new runs comparable with them.
+#
+# The nvidia-* and triton wheels are omitted: pip installs them as torch's own dependencies.
+
+transformers==4.46.3
+tokenizers==0.20.3
+safetensors==0.8.0
+huggingface_hub==0.36.2
+numpy==2.2.6
+pandas==2.2.3
+matplotlib==3.9.2
+wandb==0.18.7
+regex==2026.9.29
+requests==2.34.2
+tqdm==4.70.1
+PyYAML==6.0.3
+psutil==7.2.2
+protobuf==5.29.6
+filelock==3.32.3
+fsspec==2026.7.0
+packaging==26.3
+typing_extensions==4.16.0

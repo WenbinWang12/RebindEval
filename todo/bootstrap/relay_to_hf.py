@@ -45,6 +45,8 @@ ap.add_argument("--repo", required=True, help="owner/name of the PRIVATE dataset
 ap.add_argument("--chunk-mb", type=int, default=400)
 ap.add_argument("--prefix", default="", help="path inside the repo")
 ap.add_argument("--dry-run", action="store_true", help="check and split only; needs no token")
+ap.add_argument("--endpoint", default=os.environ.get("HF_ENDPOINT", "").strip() or None,
+                help="e.g. https://hf-mirror.com when huggingface.co is unreachable")
 A = ap.parse_args()
 
 if not A.file.is_file():
@@ -91,9 +93,9 @@ if not token:
 
 from huggingface_hub import HfApi                                             # noqa: E402
 
-api = HfApi(token=token)
+api = HfApi(token=token, endpoint=A.endpoint) if A.endpoint else HfApi(token=token)
 who = api.whoami()["name"]
-print("authenticated as %s" % who, flush=True)
+print("authenticated as %s%s" % (who, " via " + A.endpoint if A.endpoint else ""), flush=True)
 
 try:
     info = api.repo_info(A.repo, repo_type="dataset")
@@ -114,6 +116,21 @@ for name in sorted(part_hashes) + ["RECEIPT.json"]:
     print("uploading %s -> %s" % (name, dst), flush=True)
     api.upload_file(path_or_fileobj=str(src), path_in_repo=dst,
                     repo_id=A.repo, repo_type="dataset")
+
+# a mirror can accept a write and not persist it, so list the repo back and check the sizes
+print("", flush=True)
+print("verifying what the repository actually holds", flush=True)
+want = {}
+for name in sorted(part_hashes):
+    want[(A.prefix.rstrip("/") + "/" + name).lstrip("/")] = (parts_dir / name).stat().st_size
+info = api.repo_info(A.repo, repo_type="dataset", files_metadata=True)
+have = {f.rfilename: (f.size or 0) for f in info.siblings}
+bad = [(k, v, have.get(k)) for k, v in want.items() if have.get(k) != v]
+if bad:
+    for k, v, g in bad:
+        print("  MISMATCH %s: expected %s, repo has %s" % (k, v, g))
+    sys.exit("the repository does not hold what was uploaded; do not rely on this transfer")
+print("  all %d parts present with the right size; repo private=%s" % (len(want), info.private))
 
 print("\ndone. On the receiving host:")
 print("  huggingface-cli download %s --repo-type dataset --local-dir ./in" % A.repo)

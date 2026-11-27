@@ -89,6 +89,30 @@ It exists only on OSU storage, which has been unreachable from here for the last
 (the two VPNs this machine needs are mutually exclusive, so OSU and the other hosts take turns).
 It will go up under its own prefix when OSU is next reachable.
 
+**It cannot be rebuilt elsewhere, and the attempt to do so is worth recording.** All four inputs
+`make_igsm130_e4f_template.py` needs are reachable — three on the A100, and the 1.2B scale-study
+campaign from the hash-verified `osu-complete.tar.gz` (`23c00fa7…`, identical in both copies) — so a
+rebuild was tried on the A100 with the script's root repointed, the one-line diff printed for audit.
+
+The script stopped on its **first** assertion:
+
+```
+assert v4['data_root'] == v5['data_root'], 'the two campaigns read different iGSM data'
+```
+
+```
+v4 data_root: /home/wenbin/Muon_reasoning/data/rr_surface_v4_E1s
+v5 data_root: /research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_surface_v4_E1s
+```
+
+Same data, different absolute prefix, because v4 is the A100's copy and v5 came from OSU. The
+assertion is doing its job: a template built from two differently-rooted campaigns would carry mixed
+absolute paths into every campaign registered from it. The original on OSU is internally consistent
+in a way a rebuild here would not be.
+
+So: **wait for OSU and ship the original bytes**, which is what request 1 asked for anyway. The
+sandbox was removed and nothing on the A100 was written.
+
 Worth knowing while you wait: that template was **built**, not inherited. `AMENDMENT_E4F_IGSM_130M_20261125.md`
 records why — the v4 main-experiment campaign `RR_SURFACE_V4_E1S_20261021/e1` cannot serve as an E4F
 template because it names no `evaluator` and no `trainer_protocol`, so the worker falls back to

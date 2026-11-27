@@ -367,7 +367,81 @@ def verify_package(out, name, task):
             'evaluation_steps': check['evaluation_steps']}
 
 
-def archive_package(package, repo, out):
+def verify_spectra_package(path, expected_manifest):
+    """Verify every exact spectra payload after ZIP creation, including its CRC."""
+    path = Path(path)
+    expected = {entry['path']: entry for entry in expected_manifest['files']}
+    with zipfile.ZipFile(path) as archive:
+        names = archive.namelist()
+        if (len(names) != len(set(names)) or set(names) != set(expected) | {'MANIFEST.json'}
+                or archive.testzip() is not None):
+            raise ValueError('Spectra ZIP members or CRC differ')
+        if json.loads(archive.read('MANIFEST.json')) != expected_manifest:
+            raise ValueError('Spectra ZIP manifest differs')
+        for name, entry in expected.items():
+            payload = archive.read(name)
+            if len(payload) != entry['bytes'] or hashlib.sha256(payload).hexdigest() != entry['sha256']:
+                raise ValueError('Spectra ZIP payload differs: ' + name)
+    return {'path': str(path), 'bytes': path.stat().st_size, 'sha256': sha(path), 'testzip': None,
+            'cells': expected_manifest['cells'], 'files': len(expected)}
+
+
+def package_spectra(root, task, out, name):
+    """Preserve both spectra artifacts per required cell, without sanitizing bytes.
+
+    This companion is for the private off-host archive. The source component
+    packager deliberately excludes singular-value arrays from its public format.
+    """
+    root, out = Path(root), Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    destination = out / (name + '_spectra_h100x.zip')
+    temporary = destination.with_suffix('.zip.tmp')
+    manifest = {'task': task, 'size': '1.2b', 'stage': 'components', 'host_class': 'h100x',
+                'cells': 0, 'campaigns': {}, 'files': []}
+    try:
+        with zipfile.ZipFile(temporary, 'w', zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
+            for block in BLOCKS[task]:
+                cp = root / 'reports' / E4F / task / '1.2b/components' / block / 'CAMPAIGN.json'
+                campaign, digest = read(cp), sha(cp)
+                identity = {'task': task, 'size': '1.2b', 'stage': 'components', 'block': block}
+                cells = campaign['cells']
+                if (any(campaign.get('e4f', {}).get(k) != v for k, v in identity.items())
+                        or set(campaign.get('hosts', {})) != {'h100x'}
+                        or len(cells) != 36 or len({c['id'] for c in cells}) != 36):
+                    raise ValueError('Spectra campaign identity/count differs: ' + block)
+                manifest['campaigns'][block] = {'sha256': digest, 'cells': sorted(c['id'] for c in cells)}
+                for cell in cells:
+                    cid = cell['id']
+                    if not cid or Path(cid).name != cid or cid in ('.', '..'):
+                        raise ValueError('Unsafe spectra cell name')
+                    relative = Path(task) / '1.2b/components' / block / cid
+                    directory = root / 'reports' / (E4F + '_DW_SPECTRA') / relative
+                    # Read once, check these exact bytes, then package them.
+                    metadata = (directory / 'DW_SPECTRA.json').read_bytes()
+                    sigma = (directory / 'DW_SIGMA.npz').read_bytes()
+                    record = json.loads(metadata)
+                    if (record.get('campaign_sha256') != digest or record.get('cell', {}).get('id') != cid
+                            or record.get('host_class') != 'h100x' or record.get('step') != 682
+                            or any(record.get(k) != v for k, v in identity.items())
+                            or hashlib.sha256(sigma).hexdigest() != record.get('sigma_file_sha256')):
+                        raise ValueError('Spectra provenance or array hash differs: ' + str(relative))
+                    for filename, payload in (('DW_SPECTRA.json', metadata), ('DW_SIGMA.npz', sigma)):
+                        arc = (relative / filename).as_posix()
+                        archive.writestr(arc, payload)
+                        manifest['files'].append({'path': arc, 'bytes': len(payload),
+                                                  'sha256': hashlib.sha256(payload).hexdigest()})
+                    manifest['cells'] += 1
+            archive.writestr('MANIFEST.json', json.dumps(manifest, indent=2) + '\n')
+        result = verify_spectra_package(temporary, manifest)
+        os.replace(temporary, destination)
+        result['path'] = str(destination)
+        return result
+    finally:
+        if temporary.exists():
+            temporary.unlink()
+
+
+def archive_package(package, repo, out, receipt_name='OFFHOST_RECEIPT.json'):
     """Optional private result archive, with independent downloaded-byte verification."""
     from huggingface_hub import HfApi, hf_hub_download
     api = HfApi(token=os.environ.get('HF_TOKEN'))
@@ -390,8 +464,26 @@ def archive_package(package, repo, out):
         raise ValueError('Off-host archive download SHA256 differs')
     receipt = {'repo': repo, 'repo_type': 'dataset', 'private': True, 'revision': commit.oid,
                'file': p.name, 'sha256': package['sha256'], 'readback_verified': True}
-    save(Path(out) / 'OFFHOST_RECEIPT.json', receipt)
+    save(Path(out) / receipt_name, receipt)
     return receipt
+
+
+def archive_result_packages(result, repo, out):
+    """Full acceptance needs independent readback receipts for both result ZIPs."""
+    result['acceptance_complete'] = False
+    for key, receipt_key, filename in (
+            ('package', 'offhost', 'OFFHOST_RECEIPT.json'),
+            ('spectra_package', 'spectra_offhost', 'SPECTRA_OFFHOST_RECEIPT.json')):
+        package = result[key]
+        receipt = archive_package(package, repo, out, receipt_name=filename)
+        # Check the persisted receipt too: acceptance survives controller restarts.
+        if (read(Path(out) / filename) != receipt or not receipt.get('readback_verified')
+                or not receipt.get('private') or receipt.get('repo') != repo
+                or receipt.get('file') != Path(package['path']).name
+                or receipt.get('sha256') != package['sha256'] or not receipt.get('revision')):
+            raise ValueError('Off-host receipt missing or inconsistent: ' + filename)
+        result[receipt_key] = receipt
+    result['acceptance_complete'] = True
 
 
 def check_chain(result, receipt_path, task):
@@ -494,16 +586,17 @@ def main():
                 subprocess.run([sys.executable, '-I', '-B', str(a.packager), '--profile', 'h100x', '--sizes', '1.2b',
                                 '--out', str(a.out), '--limit-mb', '400', '--name', name], stdout=f, stderr=subprocess.STDOUT, check=True)
             result['package'] = verify_package(a.out, name, a.task)
+            result['spectra_package'] = package_spectra(a.root, a.task, a.out, name)
             if a.archive_repo:
                 try:
-                    result['offhost'] = archive_package(result['package'], a.archive_repo, a.out)
+                    archive_result_packages(result, a.archive_repo, a.out)
                 except Exception as exc:
                     code = getattr(getattr(exc, 'response', None), 'status_code', None)
                     error = {'status': 'ARCHIVE_FAILED', 'error_type': type(exc).__name__, 'http_status': code,
-                             'package': result['package'], 'acceptance_complete': False}
+                             'package': result['package'], 'spectra_package': result['spectra_package'],
+                             'acceptance_complete': False}
                     save(a.out / 'ARCHIVE_FAILURE.json', error)
                     raise RuntimeError(f'Off-host archive failed: {type(exc).__name__}; HTTP {code}; local package retained') from None
-                result['acceptance_complete'] = True
         result['status'] = 'PASS' if result['acceptance_complete'] else 'LOCAL_CHECKS_PASS_PENDING_PACKAGE_OR_ARCHIVE'
         save(a.out / 'ACCEPTANCE.json', result)
         if a.next_env:

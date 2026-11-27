@@ -1,10 +1,13 @@
 """Acceptance tests use synthetic evidence only; never launch campaign processes."""
+import ast
 import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import re
 import signal
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 import zipfile
@@ -329,6 +332,107 @@ class PipelineTests(unittest.TestCase):
         build()
         with self.assertRaisesRegex(ValueError, 'manifest mismatch'):
             p.verify_package(self.root, 'TEST', 'vartrace')
+
+    def test_spectra_companion_requires_every_array_and_checks_exact_zip_bytes(self):
+        report, data = campaign(self.root)
+        digest = p.sha(report / 'CAMPAIGN.json')
+        base = self.root / 'reports' / (p.E4F + '_DW_SPECTRA') / 'vartrace/1.2b/components/k2-o22'
+        for cell in data['cells']:
+            directory = base / cell['id']
+            directory.mkdir(parents=True)
+            npz = directory / 'DW_SIGMA.npz'
+            npz.write_bytes(b'synthetic singular-value array: ' + cell['id'].encode())
+            write(directory / 'DW_SPECTRA.json', {**data['e4f'], 'host_class': 'h100x', 'step': 682,
+                  'cell': {'id': cell['id']}, 'campaign_sha256': digest, 'sigma_file_sha256': p.sha(npz)})
+        npz = base / 'cell0/DW_SIGMA.npz'
+        original = npz.read_bytes()
+        npz.unlink()
+        with self.assertRaises(FileNotFoundError):
+            p.package_spectra(self.root, 'vartrace', self.root, 'TEST')
+        npz.write_bytes(b'corrupt array')
+        with self.assertRaisesRegex(ValueError, 'array hash differs'):
+            p.package_spectra(self.root, 'vartrace', self.root, 'TEST')
+        npz.write_bytes(original)
+        package = p.package_spectra(self.root, 'vartrace', self.root, 'TEST')
+        self.assertEqual((package['cells'], package['files'], package['testzip']), (36, 72, None))
+        zp = Path(package['path'])
+        with zipfile.ZipFile(zp) as archive:
+            manifest = json.loads(archive.read('MANIFEST.json'))
+            contents = {name: archive.read(name) for name in archive.namelist()}
+        member = 'vartrace/1.2b/components/k2-o22/cell0/DW_SIGMA.npz'
+        self.assertEqual(contents[member], original)
+        self.assertEqual(manifest['campaigns']['k2-o22']['sha256'], digest)
+        # Rebuilding keeps ZIP CRCs valid, but payload-hash verification catches tampering.
+        contents[member] = b'tampered array in structurally valid ZIP'
+        with zipfile.ZipFile(zp, 'w') as archive:
+            for name, payload in contents.items():
+                archive.writestr(name, payload)
+        with self.assertRaisesRegex(ValueError, 'payload differs'):
+            p.verify_spectra_package(zp, manifest)
+        self.assertFalse(zp.with_suffix('.zip.tmp').exists())
+
+    def test_both_private_archive_receipts_required_before_acceptance(self):
+        def initial():
+            return {'package': {'path': 'results.zip', 'sha256': 'mainhash'},
+                    'spectra_package': {'path': 'spectra.zip', 'sha256': 'spectrahash'}}
+
+        def archived(package, repo, out, receipt_name):
+            receipt = {'repo': repo, 'file': Path(package['path']).name, 'sha256': package['sha256'],
+                       'private': True, 'readback_verified': True, 'revision': 'pinned-revision'}
+            p.save(Path(out) / receipt_name, receipt)
+            return receipt
+
+        result = initial()
+        with patch.object(p, 'archive_package', side_effect=archived) as mock:
+            p.archive_result_packages(result, 'owner/private-results', self.root)
+        self.assertTrue(result['acceptance_complete'])
+        self.assertEqual(mock.call_count, 2)
+        self.assertEqual(result['spectra_offhost'], p.read(self.root / 'SPECTRA_OFFHOST_RECEIPT.json'))
+
+        def second_fails(package, repo, out, receipt_name):
+            if receipt_name.startswith('SPECTRA'):
+                raise ValueError('Off-host archive download SHA256 differs')
+            return archived(package, repo, out, receipt_name)
+
+        result = initial()
+        with patch.object(p, 'archive_package', side_effect=second_fails):
+            with self.assertRaisesRegex(ValueError, 'download SHA256 differs'):
+                p.archive_result_packages(result, 'owner/private-results', self.root)
+        self.assertFalse(result['acceptance_complete'])
+        self.assertIn('offhost', result)
+        self.assertNotIn('spectra_offhost', result)
+
+        def inconsistent(package, repo, out, receipt_name):
+            receipt = archived(package, repo, out, receipt_name)
+            receipt['readback_verified'] = False
+            p.save(Path(out) / receipt_name, receipt)
+            return receipt
+
+        result = initial()
+        with patch.object(p, 'archive_package', side_effect=inconsistent):
+            with self.assertRaisesRegex(ValueError, 'receipt missing or inconsistent'):
+                p.archive_result_packages(result, 'owner/private-results', self.root)
+        self.assertFalse(result['acceptance_complete'])
+
+    def test_h100x_packager_sanitizes_container_hostname_and_original_paths(self):
+        # Load only the sanitizer and its constant dependencies, never the CLI.
+        path = Path(__file__).parents[1] / 'packaging/make_e4f_components_pkg_h100x.py'
+        tree = ast.parse(path.read_text())
+        namespace = {'re': re, 'A': SimpleNamespace(profile='h100x')}
+        names = {'PROFILES', 'P', 'REPL', 'ENTITY', 'HOSTID', 'H100X_HOSTID'}
+        for node in tree.body:
+            if ((isinstance(node, ast.Assign)
+                 and any(isinstance(target, ast.Name) and target.id in names for target in node.targets))
+                    or (isinstance(node, ast.FunctionDef) and node.name == 'clean')):
+                exec(compile(ast.Module(body=[node], type_ignores=[]), str(path), 'exec'), namespace)
+        current = '48054ad87e6cfb9cc1b16add6cfb7d96-taskrole1-0'
+        future = 'a' * 32 + '-taskrole22-13'
+        raw = json.dumps({'host': current, 'previous_host': future,
+              'path': '/research/nfs_liu_1736/wang.21020/Muon_reasoning/results',
+              'other_id': 'b' * 32, 'wandb_entity': 'example-account'})
+        cleaned = json.loads(namespace['clean'](raw))
+        self.assertEqual(cleaned, {'host': 'h100x-host', 'previous_host': 'h100x-host',
+                         'path': '<ROOT>/results', 'other_id': 'b' * 32, 'wandb_entity': '<WANDB_ENTITY>'})
 
 
 if __name__ == '__main__':

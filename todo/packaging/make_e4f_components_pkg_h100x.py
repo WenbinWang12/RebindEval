@@ -80,12 +80,15 @@ def check(arc, text, pattern=None):
 
 
 HOSTID = re.compile(r'bitahub-[a-z0-9]+', re.I)      # the container host name, a new one in every session
+H100X_HOSTID = re.compile(r'\b[0-9a-f]{32}-taskrole\d+-\d+\b', re.I)
 
 
 def clean(raw):
     for a, b in REPL:
         raw = raw.replace(a, b)
     raw = HOSTID.sub('a800-host', raw)
+    if A.profile == 'h100x':
+        raw = H100X_HOSTID.sub('h100x-host', raw)
     return ENTITY.sub(r'\1<WANDB_ENTITY>\2', raw)
 
 

@@ -1,0 +1,166 @@
+{
+  "evidence_read_errors": [],
+  "failed_marker_count": 0,
+  "host_class": "h100x",
+  "observed_utc": "2026-11-27T20:02:58.551191+00:00",
+  "processes_alive": {
+    "keep": true,
+    "supervisor": true,
+    "work": true
+  },
+  "retention_failed": false,
+  "schema": "h100x-live-status-v1",
+  "scope": "tasks01_and_02",
+  "status": "IN_PROGRESS",
+  "task03": {
+    "reference": "todo/TASK03_SELECTOR_PREPARATION.md",
+    "status": "NOT_TRACKED_BY_THIS_PUBLISHER"
+  },
+  "task04": {
+    "status": "USER_DECISION_NOT_PERFORMED_BY_THIS_PUBLISHER"
+  },
+  "tasks": {
+    "igsm": {
+      "acceptance_complete": false,
+      "active_training_steps": {
+        "max": 158,
+        "min": 132,
+        "observed_cells": 8
+      },
+      "attempt_counts": {
+        "1": 8
+      },
+      "blocks": {
+        "k0-o22": {
+          "campaign_sha256": "8e9606d8ecca071816bc6369a4547a18df1972bb59780725ebff3b053832eaf4",
+          "complete": 0,
+          "evaluations": 0,
+          "final_complete": 0,
+          "registered": 36,
+          "spectra": 0
+        },
+        "k2-o22": {
+          "campaign_sha256": null,
+          "complete": 0,
+          "evaluations": 0,
+          "final_complete": 0,
+          "registered": 0,
+          "spectra": 0
+        }
+      },
+      "completed_cell_stage_seconds": {
+        "evaluate": {
+          "median": null,
+          "observed_cells": 0
+        },
+        "train": {
+          "median": null,
+          "observed_cells": 0
+        }
+      },
+      "counts": {
+        "complete": 0,
+        "evaluations": 0,
+        "final_complete": 0,
+        "registered": 36,
+        "spectra": 0
+      },
+      "documented_smoke_attempt_exceptions": 2,
+      "expected_cells": 72,
+      "expected_evaluations": 720,
+      "failure_evidence": [],
+      "failures": [],
+      "package_checks": {
+        "scoring_conflicts": null,
+        "units_not_reproduced": null
+      },
+      "packages": {
+        "package": {
+          "bytes": null,
+          "offhost_readback_verified": false,
+          "sha256": null
+        },
+        "spectra_package": {
+          "bytes": null,
+          "offhost_readback_verified": false,
+          "sha256": null
+        }
+      },
+      "progress_checked_utc": "2026-11-27T20:02:26.810408+00:00",
+      "status": "RUNNING",
+      "workers": {
+        "active_stages": {
+          "train": 8
+        },
+        "statuses": {
+          "running": 8
+        }
+      }
+    },
+    "vartrace": {
+      "acceptance_complete": false,
+      "active_training_steps": {
+        "max": null,
+        "min": null,
+        "observed_cells": 0
+      },
+      "attempt_counts": {},
+      "blocks": {
+        "k2-o22": {
+          "campaign_sha256": null,
+          "complete": 0,
+          "evaluations": 0,
+          "final_complete": 0,
+          "registered": 0,
+          "spectra": 0
+        }
+      },
+      "completed_cell_stage_seconds": {
+        "evaluate": {
+          "median": null,
+          "observed_cells": 0
+        },
+        "train": {
+          "median": null,
+          "observed_cells": 0
+        }
+      },
+      "counts": {
+        "complete": 0,
+        "evaluations": 0,
+        "final_complete": 0,
+        "registered": 0,
+        "spectra": 0
+      },
+      "documented_smoke_attempt_exceptions": 0,
+      "expected_cells": 36,
+      "expected_evaluations": 360,
+      "failure_evidence": [],
+      "failures": [],
+      "package_checks": {
+        "scoring_conflicts": null,
+        "units_not_reproduced": null
+      },
+      "packages": {
+        "package": {
+          "bytes": null,
+          "offhost_readback_verified": false,
+          "sha256": null
+        },
+        "spectra_package": {
+          "bytes": null,
+          "offhost_readback_verified": false,
+          "sha256": null
+        }
+      },
+      "progress_checked_utc": null,
+      "status": "WAITING_FOR_TASK01_ACCEPTANCE",
+      "valid_derivation_scoring_conflicts": null,
+      "workers": {
+        "active_stages": {},
+        "statuses": {}
+      }
+    }
+  },
+  "terminal": false
+}

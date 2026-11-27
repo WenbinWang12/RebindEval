@@ -73,11 +73,20 @@ Everything below is in the private dataset `WUrbane/rebindeval-transfer-20261127
 | (root) | `osu-complete.tar.gz` — the two 1.2B templates and their full closure, 493 files | `653ed094…` |
 | `runtime_20261128/` | the 24 runtime files the builder reads, 324 MB raw | `69410e58…` |
 | `igsm300m_20261128/` | iGSM 300M template + closure + decisions + model identities, 92 files | `2554ac8e…` |
+| `igsm130m_20261128/` | iGSM 130M `TEMPLATE_20261125` + closure + amendment + the E4S/E4C spectral audit, 63 files | `88cc1df6…` |
 
-Still owed from the source side: the 130M `TEMPLATE_20261125` and the E4S spectral campaign audit.
-Both live only on OSU storage, which this machine's operator reaches intermittently. **It cannot be
-rebuilt from the A100** — the attempt and the assertion that stopped it are recorded in
-[`08`](08_ANSWER_TO_TASK03_REQUEST.md).
+**Nothing is now owed from the source side.** All five requests in
+`TASK03_SELECTOR_PREPARATION.md` are answered; see [`08`](08_ANSWER_TO_TASK03_REQUEST.md) for what
+each archive contains and for two findings that matter:
+
+- `scripts/rr_surface_v5_scale_20261024/` **does not exist on OSU**, confirming your report. The 16
+  affected files were located **by SHA256 across the whole tree**, not by name — and three of them
+  are *not* in `rr_e4f_igsm_20261121/`, while two files of that name there have different hashes.
+  Copying that directory wholesale would have given you the wrong `train_surface.py`. One file,
+  `TRAINER_CODE_SHA256.json`, is unresolved and listed as such in the receipt.
+- the design's "six blocks" for the reused 130M spectral arms spans **two** campaigns, E4S (four
+  blocks) and E4C (two). Reconciling "E4S" against a four-block campaign alone looks like a gap and
+  is not one.
 
 ## The other files here
 

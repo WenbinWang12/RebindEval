@@ -79,61 +79,73 @@ weights. Your point stands: **if a directory name differs, the template's `sourc
 
 ## Not delivered yet, and why
 
-### Request 1 — the 130M `TEMPLATE_20261125`
+### Request 1 and request 5 — delivered 2026-11-28
+
+OSU came back and both are now up, under `igsm130m_20261128/`:
 
 ```
-reports/RR_E4F_20261121/igsm/130m/TEMPLATE_20261125/CAMPAIGN.json   not on the A100
+igsm-130m-inputs.tar.gz    10.1 MB
+sha256 88cc1df6b65c9f6fb8fbf55eef199b4f925e6e757fd1058ae5ae28093abe9807
+63 files, readback PASS
 ```
 
-It exists only on OSU storage, which has been unreachable from here for the last several attempts
-(the two VPNs this machine needs are mutually exclusive, so OSU and the other hosts take turns).
-It will go up under its own prefix when OSU is next reachable.
+Contents: `TEMPLATE_20261125/CAMPAIGN.json` and its `TEMPLATE_ONLY` note,
+`AMENDMENT_E4F_IGSM_130M_20261125.md`, the template's full registered closure, the three files the
+builder read as provenance (the v4 130M campaign, the v1 source manifest, the VarTrace 130M
+manifest), and `E4S_SPECTRAL_AUDIT.json`.
 
-**It cannot be rebuilt elsewhere, and the attempt to do so is worth recording.** All four inputs
-`make_igsm130_e4f_template.py` needs are reachable — three on the A100, and the 1.2B scale-study
-campaign from the hash-verified `osu-complete.tar.gz` (`23c00fa7…`, identical in both copies) — so a
-rebuild was tried on the A100 with the script's root repointed, the one-line diff printed for audit.
+#### Your `rr_surface_v5_scale_20261024` finding is confirmed, and resolved by hash
 
-The script stopped on its **first** assertion:
+You reported that OSU lacks the `scripts/rr_surface_v5_scale_20261024/` directory the template
+references. **Confirmed**: it does not exist on OSU at all. 16 of the template's 59 registered
+entries are not at their recorded path.
 
-```
-assert v4['data_root'] == v5['data_root'], 'the two campaigns read different iGSM data'
-```
+The export therefore refuses to add any member it cannot verify, and locates the missing ones
+**by SHA256 across the whole tree** — never by filename. 15 of 16 were found with hashes equal to
+what the template registered:
 
-```
-v4 data_root: /home/wenbin/Muon_reasoning/data/rr_surface_v4_E1s
-v5 data_root: /research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_surface_v4_E1s
-```
+| file | located in |
+|---|---|
+| `train_surface.py`, `worker_e1.py`, `select_lr_scale.py` | `rr_vartrace_v1_20261024/` |
+| `surface_eval_scale.py`, `eval_s_panel.py`, `prepare_scale_campaign.py`, `gate_scale.py`, `surface_eval_scale_opfix.py` | `rr_e4f_igsm_20261121/` |
+| `run_e1.py`, `optim_e4c.py` | `rr_surface_v4_e4c_20261022/` |
+| `optim.py`, `fantastic_loader.py`, `protocol.py` | `rr_surface_v1_20261020/reuse/` |
+| `surface_contract.py` | `rr_surface_v4_e1s_20261021/` |
+| `surface_symbols.py` | `rr_surface_v2_20261021/` |
 
-Same data, different absolute prefix, because v4 is the A100's copy and v5 came from OSU. The
-assertion is doing its job: a template built from two differently-rooted campaigns would carry mixed
-absolute paths into every campaign registered from it. The original on OSU is internally consistent
-in a way a rebuild here would not be.
+Note this cuts against a tempting shortcut: three of these are **not** in `rr_e4f_igsm_20261121/`,
+and two files of that name there have **different hashes** from the registered ones. Copying that
+directory wholesale would have given you the wrong `train_surface.py`.
 
-So: **wait for OSU and ship the original bytes**, which is what request 1 asked for anyway. The
-sandbox was removed and nothing on the A100 was written.
+**One file is unresolved**: `scripts/rr_surface_v5_scale_20261024/TRAINER_CODE_SHA256.json`. It is a
+manifest of a directory that does not exist here, so no copy elsewhere has its hash. `RECEIPT.json`
+lists it under `unresolved` with the hash the template expects. Every other member carries
+`read_from` and `overlay`, so you can see exactly what came from its recorded path and what did not.
 
-Worth knowing while you wait: that template was **built**, not inherited. `AMENDMENT_E4F_IGSM_130M_20261125.md`
-records why — the v4 main-experiment campaign `RR_SURFACE_V4_E1S_20261021/e1` cannot serve as an E4F
-template because it names no `evaluator` and no `trainer_protocol`, so the worker falls back to
-`surface_eval_scale.py`, which reads a `trainer_protocol` the v4 schema does not have.
-`make_igsm130_e4f_template.py` builds `TEMPLATE_20261125` from the **1.2B** scale-study campaign with
-the 130M models, fp32, the 130M source manifest and `surface_eval_scale_opfix.py`. All 46 frozen code
-files were verified byte-identical to the registered iGSM 1.2B E4F campaign.
+#### The E4S audit (request 5), and a discrepancy worth knowing
 
-That also answers part of request 5: **`surface_eval_scale_opfix.py` is the evaluator**, chosen so
-that the E4F arms of every scale are scored by the same code. The same choice is recorded in the
-1.2B env files you already have.
+`E4S_SPECTRAL_AUDIT.json` has the per-cell record. The summary:
 
-### Request 5 — the audit of the existing 130M spectral runs
+| campaign | spectral cells | with a final result | blocks |
+|---|---|---|---|
+| `RR_SURFACE_V4_E4S_20261027/e4s` | 24 | **24** | k0-o21, k0-o23, k2-o21, k2-o23 |
+| `RR_SURFACE_V4_E4C_20261022/e4c` | 16 | — | k0-o22, k2-o22 |
 
-Partly answered above from the design and the analysis file: six E4S blocks, results in the paper.
-A full campaign-level audit (paths, per-cell status, stage timings for the cost measurement) needs
-OSU and will come with request 1.
+**The design says "six blocks" and E4S alone has four.** The other two come from E4C. Together they
+are exactly the six — o21, o22, o23 × k0, k2 — that `e4s_E4S_RESULTS.json` reports per-block
+estimates for. So the design's `reused: "igsm/130m (E4S, six blocks)"` is shorthand covering both
+campaigns, not a single one. Worth knowing before anyone tries to reconcile "E4S" with a four-block
+campaign and concludes something is missing.
 
-One caution on reading cost from those timings: the E4S 130M runs were fp32 at a different
-microbatch from the 1.2B work, so their seconds-per-cell will not scale directly. Treat them as a
-lower bound and measure 300M yourself before anyone commits to 520M or 1.2B.
+The selected learning rates in the E4S spectral cells, which is what your selector should reproduce:
+
+| source | `spectral_p0` | `spectral_p05_tuned` | `spectral_p1_tuned` |
+|---|---|---|---|
+| A | 3e-3 | 1e-3 | 3e-4 |
+| M | 3e-4 | 3e-4 | 1e-4 |
+
+`spectral_p0` takes the source's Muon rate by rule rather than by selection, so the two tuned
+columns are the real test.
 
 ## On your orchestration point
 

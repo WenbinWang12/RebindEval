@@ -7,7 +7,18 @@ an agent with the repo in front of it.
 
 ## The gap, exactly
 
-The iGSM half of Table `tab:vtspec` is **all dashes at every scale**. Not because the runs are
+> **Corrected 2026-11-28, after H100X challenged it.** This file originally said the iGSM half of
+> Table `tab:vtspec` was "all dashes at every scale". **That was wrong**, and the correction changes
+> where the work should start. `DESIGN_E4F.json` records
+> `spectral_arms.reused = "igsm/130m (E4S, six blocks)"`, and the results are in the paper already:
+> the iGSM 130M column reads Muon 38.8, p=0 38.7, p=0.5 41.5, p=1 51.8, AdamW 47.8 from the AdamW
+> source, and 45.5 / 42.9 / 51.6 / 58.5 / 52.6 from the Muon source, computed over **six** E4S
+> blocks (o21, o22, o23 × k0, k2) in `figs/data/e4s_E4S_RESULTS.json`. H100X was right to refuse the
+> premise rather than act on it.
+>
+> What is actually empty is iGSM **300M, 520M and 1.2B**. Start at 300M, not 130M — 130M is done.
+
+The iGSM half of Table `tab:vtspec` is empty **above 130M**. Not because the runs are
 expensive or queued behind something — because two gates in the tooling make them impossible to
 register:
 
@@ -72,11 +83,18 @@ cells), run the selection, run any extension rounds it asks for, write
 `E4F_SPECTRAL_LR_DECISION.FINAL`, then run `--stage spectral` on the remaining blocks (6 cells a
 block: p0, p05, p1 × 2 sources).
 
-**Start at 130M.** It is the cheapest scale, its component arms are long finished, and the result
-there tells you whether the rule behaves before you spend 1.2B hours on it. The design's own note is
-worth heeding: it left open "whether the exact-SVD spectral arms are affordable at 520M and 1.2B: the
-cost per run is measured in the 130M and 300M runs and reported to the user before the larger scales
-are registered." Measure and report before going large.
+**Start at 300M**, the smallest scale that is actually empty. Its component arms are finished on the
+A100, so the grid has somewhere to sit, and the result there tells you whether the rule behaves
+before 1.2B hours go into it.
+
+**Before registering anything, reproduce the 130M decision as a test of the selector.** The E4S
+130M runs exist with their learning rates already chosen, so running the new selector against that
+grid and checking it returns the rates E4S used is a free correctness check on a known answer.
+If it disagrees, the selector is wrong and nothing further should be registered.
+
+The design's own note still applies: it left open "whether the exact-SVD spectral arms are
+affordable at 520M and 1.2B: the cost per run is measured in the 130M and 300M runs and reported to
+the user before the larger scales are registered." Measure and report before going large.
 
 ## Acceptance
 
@@ -86,8 +104,10 @@ are registered." Measure and report before going large.
   extend-low, unresolved-edge, unresolved-no-eligible-point, tie-goes-to-smaller, and
   ineligible-best-is-skipped. **Add the iGSM equivalents.** A selection rule with no tests is how a
   wrong learning rate gets into forty runs;
-- the 130M iGSM grid completes and its decision is `final` for at least some cases, with the per-case
-  status reported;
+- **the selector reproduces the E4S 130M decision** when run against that existing grid — the
+  cheapest possible check, against an answer that is already known;
+- the 300M iGSM grid completes and its decision is `final` for at least some cases, with the
+  per-case status reported;
 - the cost per run at 130M and 300M is measured and reported to the user **before** 520M or 1.2B
   spectral arms are registered.
 

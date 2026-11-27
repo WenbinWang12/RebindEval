@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-27",
+  "status": "BLOCKED_MISSING_ORIGINAL_IGSM_RUNTIME_DATA",
+  "observation": "Both H100X iGSM smoke cells trained successfully on attempt 1, then evaluation returned 1 before scoring because data/rr_formal_v5/dev.jsonl was absent.",
+  "root_cause": "The v3 input bundle preserved every explicit campaign code/data entry but omitted five transitive data dependencies of the frozen official-problem builder. A successful bundle hash check or old static input check did not prove evaluator readiness.",
+  "source_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning",
+  "target_root": "/gemini/user/private/RebindEval-frozen/project",
+  "old_archive": {
+    "name": "osu-complete.tar.gz",
+    "sha256": "653ed0940728bf29a3fd0bf28618fa5440db2982d97ffb7d4ddca7afee0461bf",
+    "missing_all_five_files": true
+  },
+  "call_chain": [
+    "scripts/rr_surface_v5_scale_20261024/surface_eval_scale_opfix.py: BuilderV2(root, eval_plan)",
+    "scripts/rr_surface_v3_20261021/surface_compile_v3.py: BuilderV2.__init__",
+    "scripts/rr_surface_v1_20261020/surface_compile.py: JointSurfaceBuilder.__init__",
+    "scripts/review_eval_20261020/surface_panels.py: SurfaceProblemBuilder.__init__"
+  ],
+  "frozen_hash_basis": {
+    "manifest": "data/rr_surface_v1/manifest.json",
+    "manifest_sha256": "7fe817cbba7c8d83d441bacd5aaa311f2288f5cf9e01780459f421f4d3a3d8ad",
+    "field": "provenance.source_files_sha256",
+    "independent_inventory": [
+      "scripts/reeval_v2_20261020/inventory_h100.json",
+      "scripts/reeval_v2_20261020/inventory_h200.json"
+    ]
+  },
+  "required_files": [
+    {
+      "path": "data/rr_formal_v5/dev.jsonl",
+      "sha256": "3c9b36f847311d5dd2659c8c0f43811a0e842d92388883357047bd650fb243f4",
+      "rows": 1024
+    },
+    {
+      "path": "data/rr_formal_v5/runner_v1/dev.jsonl",
+      "sha256": "79d419bf34801589c2e61a005d926df0d7d398c3dc2e1faf9415171aa531d658",
+      "rows": 1024
+    },
+    {
+      "path": "data/rr_formal_v5/train.jsonl",
+      "sha256": "bdbfa41e90b965db62e2e4c58db81a5c7c2e892f850bb68aec5bc3297638fbc1",
+      "rows": 4096
+    },
+    {
+      "path": "data/rr_formal_v5/runner_v1/train_pool.jsonl",
+      "sha256": "a7ab3fe291a46d35d612dad291d9be88255315bd2f881a55fc064fce3029a801",
+      "rows": 4096
+    },
+    {
+      "path": "data/native80k/pool.jsonl",
+      "sha256": null,
+      "rows": null,
+      "hash_status": "No original pool digest found in the imported frozen manifests. Source operator must copy the original file and provide its freshly measured SHA256 and archive readback receipt. Do not synthesize the pool."
+    }
+  ],
+  "source_handoff": {
+    "tool_location_rule": "Use the updated public-repo exporter in a new transfer-tools directory. Never copy tools/ over any frozen serving-host scripts.",
+    "export_command": "python3 -I /path/to/new-transfer-tools/export_inputs.py --root /research/nfs_liu_1736/wang.21020/Muon_reasoning --profile igsm-runtime-support --out /research/nfs_liu_1736/wang.21020/Muon_reasoning/transfers/h100x_20261127_runtime_v1",
+    "export_behavior": "Exports exactly these five original files, verifies the four known frozen hashes, and computes and independently reads back every archived file including the native pool. Fails before writing a success receipt if any file is absent or a known hash differs.",
+    "required_return_files": [
+      "igsm-runtime-support.tar.gz",
+      "INPUT_MANIFEST.json",
+      "RECEIPT.json"
+    ],
+    "relay_command_template": "python3 -I /path/to/new-transfer-tools/relay_to_hf.py --file /path/to/igsm-runtime-support.tar.gz --sha256 <SHA256_FROM_EXPORT_RECEIPT> --repo WUrbane/rebindeval-transfer-20261127 --prefix igsm-runtime-support --chunk-mb 60",
+    "relay_rule": "Retain the existing private repository and original bundle; use the new prefix. HF_TOKEN belongs only in the process environment. Relay can run on the operator's machine if the source cannot reach HF.",
+    "target_download_command": "HF_ENDPOINT=https://hf-mirror.com huggingface-cli download WUrbane/rebindeval-transfer-20261127 --repo-type dataset --include 'igsm-runtime-support/*' --local-dir /gemini/user/private/RebindEval-incoming",
+    "target_import_command_template": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python -I /gemini/user/private/RebindEval/todo/bootstrap/import_inputs.py /path/on/permanent/storage/igsm-runtime-support.tar.gz --sha256 <SHA256_FROM_EXPORT_RECEIPT> --out /gemini/user/private/RebindEval-runtime-supplement",
+    "restore_rule": "Verify the separate import and every source digest first, then install only absent files into the frozen project, preserving original bytes. Do not overwrite campaign/code files or alter failed-attempt evidence. Re-run the fixed input checker and a CPU-only BuilderV2 reconstruction. The original chain FAILED marker must remain; restoring inputs does not authorize bypassing it or starting another attempt."
+  },
+  "local_search": "No rr_formal_v5/dev.jsonl, runner_v1/dev.jsonl, or native80k/pool.jsonl copy was found under /gemini/user/private. The downloaded private VarTrace data is unrelated to these iGSM source records.",
+  "retries_performed_for_this_investigation": 0,
+  "frozen_files_modified_for_this_investigation": 0
+}

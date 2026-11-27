@@ -7,10 +7,13 @@ import sys
 import tarfile
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).parent))
 from import_inputs import unpack
 from check_inputs import check, snapshot
+import check_inputs
+import export_inputs
 
 
 class TransferTests(unittest.TestCase):
@@ -81,6 +84,65 @@ class TransferTests(unittest.TestCase):
         report = check(self.root)
         self.assertEqual(report["status"], "FAIL")
         self.assertFalse(report["bootstrap_passed"])
+
+    def test_runtime_source_dependencies_are_required_even_outside_campaign_lists(self):
+        expected = {"data/rr_formal_v5/dev.jsonl", "data/rr_formal_v5/runner_v1/dev.jsonl",
+                    "data/rr_formal_v5/train.jsonl", "data/rr_formal_v5/runner_v1/train_pool.jsonl",
+                    "data/native80k/pool.jsonl"}
+        self.assertEqual(set(check_inputs.RUNTIME_DATA), expected)
+        self.assertEqual(export_inputs.RUNTIME_DATA, check_inputs.RUNTIME_DATA)
+        report = check(self.root)
+        for relative in expected:
+            self.assertIn("Runtime source data missing: " + relative, report["problems"])
+        out = self.root / "export"
+        with self.assertRaisesRegex(ValueError, "Incomplete source export"):
+            export_inputs.export(self.root, out, "a100-support")
+        failure = json.loads((out / "EXPORT_FAILED.json").read_text())
+        self.assertTrue(expected.issubset(failure["missing"]))
+        self.assertFalse((out / "RECEIPT.json").exists())
+
+    def test_changed_runtime_source_is_rejected_by_checker_and_exporter(self):
+        relative = "data/rr_formal_v5/dev.jsonl"
+        source = self.root / relative
+        source.parent.mkdir(parents=True)
+        source.write_bytes(b"changed source bytes\n")
+        report = check(self.root)
+        self.assertIn("Runtime source data changed: " + relative, report["problems"])
+        out = self.root / "export"
+        with self.assertRaisesRegex(ValueError, "Incomplete source export"):
+            export_inputs.export(self.root, out, "a100-support")
+        failure = json.loads((out / "EXPORT_FAILED.json").read_text())
+        entry = next(row for row in failure["checks"] if row["path"] == relative)
+        self.assertNotEqual(entry["actual"], entry["expected"])
+        self.assertFalse((out / "RECEIPT.json").exists())
+
+    def test_runtime_supplement_exports_only_required_original_payloads(self):
+        source_root = self.root / "source"
+        expected = {}
+        for relative in export_inputs.RUNTIME_DATA:
+            path = source_root / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            payload = (relative + " synthetic original\n").encode()
+            path.write_bytes(payload)
+            expected[relative] = hashlib.sha256(payload).hexdigest()
+        # The pool's digest is supplied by the new source receipt, not an invented
+        # frozen expected value. All four formal-file digests remain enforced.
+        expected["data/native80k/pool.jsonl"] = None
+        (source_root / "unrelated.txt").write_text("must not be transferred")
+        out = self.root / "supplement"
+        with patch.object(export_inputs, "RUNTIME_DATA", expected):
+            export_inputs.export(source_root, out, "igsm-runtime-support")
+        receipt = json.loads((out / "RECEIPT.json").read_text())
+        self.assertEqual(receipt["archive_readback"], "PASS")
+        self.assertEqual(receipt["files"], 5)
+        manifest = json.loads((out / "INPUT_MANIFEST.json").read_text())
+        self.assertEqual({row["path"] for row in manifest["files"]}, set(expected))
+        self.assertEqual(len(manifest["template_checks"]), 4)
+        archive = out / receipt["archive"]
+        unpack(archive, self.root / "supplement-import", receipt["sha256"])
+        for relative in expected:
+            self.assertEqual((source_root / relative).read_bytes(),
+                             (self.root / "supplement-import/project" / relative).read_bytes())
 
     def test_source_manifest_matches_frozen_loader(self):
         # Compare with the actual registered loader, including its aggregate-vs-raw

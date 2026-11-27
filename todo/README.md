@@ -9,6 +9,15 @@ into a private, hash-verified transfer bundle. Read
 It also corrects the separate-storage queue handoff and records a fresh OSU audit; source recovery
 does not mean H100X has imported the bundle or passed smoke.
 
+**2026-11-27 13:40 UTC H100X correction:** the 493-file bundle and 93 explicit
+template records verified, but actual iGSM smoke exposed five omitted indirect
+builder data files. Both smoke cells passed training and failed first-attempt
+evaluation; no component cell ran. The chain's FAILED marker is retained.
+See [the missing-input handoff](H100X_MISSING_RUNTIME_INPUTS_20261127.json),
+[failure evidence](H100X_SMOKE_FAILURE_20261127.json), and current
+[HOST_FACTS.md](HOST_FACTS.md). The exporter/checker now require those files;
+`--profile igsm-runtime-support` exports only the five original missing inputs.
+
 ## What this folder is
 
 The experiment tooling that **runs** is on the servers, frozen and SHA256-checked at registration.

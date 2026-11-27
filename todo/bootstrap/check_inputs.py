@@ -9,6 +9,18 @@ import json
 from pathlib import Path
 
 
+# Frozen surface-v1 provenance binds the first four bytestrings. The native pool
+# has no known digest in that manifest; require the original file and report its
+# actual digest so it can be compared with the source transfer receipt.
+RUNTIME_DATA = {
+    "data/rr_formal_v5/dev.jsonl": "3c9b36f847311d5dd2659c8c0f43811a0e842d92388883357047bd650fb243f4",
+    "data/rr_formal_v5/runner_v1/dev.jsonl": "79d419bf34801589c2e61a005d926df0d7d398c3dc2e1faf9415171aa531d658",
+    "data/rr_formal_v5/train.jsonl": "bdbfa41e90b965db62e2e4c58db81a5c7c2e892f850bb68aec5bc3297638fbc1",
+    "data/rr_formal_v5/runner_v1/train_pool.jsonl": "a7ab3fe291a46d35d612dad291d9be88255315bd2f881a55fc064fce3029a801",
+    "data/native80k/pool.jsonl": None,
+}
+
+
 def sha(path):
     h = hashlib.sha256()
     with Path(path).open("rb") as stream:
@@ -45,6 +57,17 @@ def check(root, check_tokenizer=False):
     result = {"status": "PASS", "templates": {}, "problems": [], "bootstrap_passed": False,
               "scope": "Frozen inputs only; smoke, source queue release and retention not tested"}
     source_cache = {}
+    result["runtime_data"] = []
+    for relative, expected in RUNTIME_DATA.items():
+        path = root / relative
+        actual = sha(path) if path.is_file() else None
+        result["runtime_data"].append({"path": relative, "expected_sha256": expected,
+                                      "actual_sha256": actual,
+                                      "frozen_hash_available": expected is not None})
+        if actual is None:
+            result["problems"].append("Runtime source data missing: " + relative)
+        elif expected is not None and actual != expected:
+            result["problems"].append("Runtime source data changed: " + relative)
     for task, report in (("igsm", "RR_SURFACE_V5_SCALE_20261024"), ("vartrace", "RR_VARTRACE_V1_20261024")):
         cp = root / "reports" / report / "1.2b/e1/CAMPAIGN.json"
         info = {"code_files": 0, "data_files": 0, "sources_checked": 0}

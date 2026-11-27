@@ -28,6 +28,18 @@ ALIASES = [
     "/home/wenbin/Muon_reasoning", "/WUrbane/Muon/Muon_reasoning",
     "/root/work/R",
 ]
+# BuilderV2 -> JointSurfaceBuilder -> SurfaceProblemBuilder reads these during
+# evaluation, although the old campaign data_files list omitted them. The first
+# four hashes are independently bound by rr_surface_v1/manifest.json provenance.
+# No frozen digest of the native pool is available here: export its original
+# bytes and bind their digest in INPUT_MANIFEST.json + archive readback instead.
+RUNTIME_DATA = {
+    "data/rr_formal_v5/dev.jsonl": "3c9b36f847311d5dd2659c8c0f43811a0e842d92388883357047bd650fb243f4",
+    "data/rr_formal_v5/runner_v1/dev.jsonl": "79d419bf34801589c2e61a005d926df0d7d398c3dc2e1faf9415171aa531d658",
+    "data/rr_formal_v5/train.jsonl": "bdbfa41e90b965db62e2e4c58db81a5c7c2e892f850bb68aec5bc3297638fbc1",
+    "data/rr_formal_v5/runner_v1/train_pool.jsonl": "a7ab3fe291a46d35d612dad291d9be88255315bd2f881a55fc064fce3029a801",
+    "data/native80k/pool.jsonl": None,
+}
 
 
 def sha(path):
@@ -95,22 +107,32 @@ def export(root, out, profile, overlay=None):
             raise ValueError(f"Dependency escapes source root: {rel}")
         selected[rel.as_posix()] = path
 
-    for directory in SCRIPTS:
-        add("scripts/" + directory)
-    for directory in ("iGSM_legacy_a1ed1d0", "Muon_Rare_Composition_Pilot_v1", "data/rr_surface_v1"):
-        add(directory)
-    for filename in ("DESIGN_E4F.json", "REGISTRATION_E4F.json"):
-        add("reports/RR_E4F_20261121/" + filename)
-    for model in ("adamw_1.2b_4", "muon_1.2b_4"):
-        add("models/" + model)  # skips weight files; keeps original model metadata
-    add("reports/RR_SURFACE_V4_E1S_20261021/DATA_AUDIT.json")
-    for p in sorted((root / "reports/RR_SURFACE_V4_E1S_20261021").glob("STOP_EQUIV_*.json")):
-        add(p)
+    if profile != "igsm-runtime-support":
+        for directory in SCRIPTS:
+            add("scripts/" + directory)
+        for directory in ("iGSM_legacy_a1ed1d0", "Muon_Rare_Composition_Pilot_v1", "data/rr_surface_v1"):
+            add(directory)
+    for relative_path, expected in RUNTIME_DATA.items():
+        add(relative_path)
+        source = selected.get(relative_path)
+        if source is None:
+            missing.append(relative_path)
+        elif expected is not None:
+            checks.append({"path": relative_path, "expected": expected, "actual": sha(source),
+                           "basis": "frozen rr_surface_v1 manifest source_files_sha256"})
+    if profile != "igsm-runtime-support":
+        for filename in ("DESIGN_E4F.json", "REGISTRATION_E4F.json"):
+            add("reports/RR_E4F_20261121/" + filename)
+        for model in ("adamw_1.2b_4", "muon_1.2b_4"):
+            add("models/" + model)  # skips weight files; keeps original model metadata
+        add("reports/RR_SURFACE_V4_E1S_20261021/DATA_AUDIT.json")
+        for p in sorted((root / "reports/RR_SURFACE_V4_E1S_20261021").glob("STOP_EQUIV_*.json")):
+            add(p)
 
     if profile == "a100-support":
         for directory in ("rr_surface_v4_E1s", "rr_surface_v3_SC_o20261022", "rr_surface_v4_E1s_selection", "rr_vartrace_v1_E1"):
             add("data/" + directory)
-    else:
+    elif profile == "osu-complete":
         # The original VarTrace manifest embeds /root/work/R/data/rr_vartrace_v1_E1.
         # Preserve that original directory too; do not rewrite the manifest bytes.
         add("data/rr_vartrace_v1_E1")
@@ -174,7 +196,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--root", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True, help="New private directory; must not already exist")
-    ap.add_argument("--profile", choices=("a100-support", "osu-complete"), required=True)
+    ap.add_argument("--profile", choices=("a100-support", "osu-complete", "igsm-runtime-support"), required=True)
     ap.add_argument("--overlay", type=Path, help="Separate recovery tree, never a live source edit; template hashes still enforced")
     args = ap.parse_args()
     export(args.root, args.out, args.profile, args.overlay)

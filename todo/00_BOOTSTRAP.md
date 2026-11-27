@@ -109,6 +109,18 @@ The A800 run found files the frozen list does not name but the evaluator needs. 
 - if the iGSM source tree is copied as root or another user, `git`'s ownership check will refuse it;
   set ownership to the running user. Contents must stay identical (`HEAD` a1ed1d04, clean).
 
+The actual H100X smoke on 2026-11-27 found five more indirect dependencies of
+`BuilderV2` that the original transfer allowlist omitted:
+`data/rr_formal_v5/dev.jsonl`, `data/rr_formal_v5/train.jsonl`,
+`data/rr_formal_v5/runner_v1/dev.jsonl`,
+`data/rr_formal_v5/runner_v1/train_pool.jsonl`, and `data/native80k/pool.jsonl`.
+Copy original bytes, never regenerate substitutes. Four exact hashes are in
+the frozen surface-v1 provenance; the native pool needs a source transfer
+receipt. The corrected exporter/checker enforce these dependencies. See
+[`H100X_MISSING_RUNTIME_INPUTS_20261127.json`](H100X_MISSING_RUNTIME_INPUTS_20261127.json)
+for a five-file supplement command and verified import procedure. The old
+493-file bundle is byte-correct but incomplete for actual iGSM evaluation.
+
 ## Step 4 (only if not shared) — build the python environment
 
 Mirror the serving host's versions rather than taking whatever `pip` offers today. A100 is

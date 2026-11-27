@@ -20,7 +20,10 @@ It requires all target cells, both reproduction checks equal to zero, a clean ZI
 CRC test, matching internal and external scoring checks, matching manifest hashes,
 and all final M/G1/G2 JSONL files. `--archive-repo` adds a private Hugging Face
 dataset copy and downloads the pinned uploaded revision to verify its SHA256.
-Supply `HF_TOKEN` only in the process environment. The controller needs online
+A companion ZIP preserves exact `DW_SPECTRA.json` and `DW_SIGMA.npz` bytes for
+every required cell, with campaign identities, per-file hashes and CRC checks.
+Both `OFFHOST_RECEIPT.json` and `SPECTRA_OFFHOST_RECEIPT.json` must verify before
+full acceptance or task02 launch. Supply `HF_TOKEN` only in the process environment. The controller needs online
 Hub access when it archives; do not set `HF_HUB_OFFLINE=1` for this process.
 
 `--next-env` also requires `--next-out`, `--launch-receipt`, and `--rescorer`.

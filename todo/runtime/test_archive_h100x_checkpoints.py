@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import tempfile
+import threading
 from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
@@ -39,16 +40,19 @@ class FakeApi:
         self.current, self.revisions, self.uploads = {}, {}, []
         self.sha = '0' * 40
         self.revisions[self.sha] = {}
+        self.lock = threading.RLock()
 
     def repo_info(self, *args, **kwargs):
         return SimpleNamespace(private=self.private, sha=self.sha)
 
     def upload_file(self, path_or_fileobj, path_in_repo, **kwargs):
-        self.current[path_in_repo] = Path(path_or_fileobj).read_bytes()
-        self.uploads.append(path_in_repo)
-        self.sha = f'{len(self.uploads):040x}'
-        self.revisions[self.sha] = dict(self.current)
-        return SimpleNamespace(oid=self.sha)
+        payload = Path(path_or_fileobj).read_bytes()
+        with self.lock:
+            self.current[path_in_repo] = payload
+            self.uploads.append(path_in_repo)
+            self.sha = f'{len(self.uploads):040x}'
+            self.revisions[self.sha] = dict(self.current)
+            return SimpleNamespace(oid=self.sha)
 
     def get_paths_info(self, repo, paths, revision=None, **kwargs):
         values = self.revisions[revision]
@@ -170,6 +174,15 @@ class ArchiveTests(unittest.TestCase):
         self.assertTrue(all(x['verification'] == 'pinned_download_sha256_and_size' for x in manifest['objects'][0]['parts']))
         self.assertTrue(receipt['parts_remote_verified'])
 
+    def test_legacy_fallback_readback_files_do_not_block_parallel_resume(self):
+        self.api.lfs = False
+        payload = (Path(self.cell['run_dir']) / 'checkpoint-0682.pt').read_bytes()[:7]
+        legacy = self.work / 'part-readback' / digest(payload)
+        legacy.parent.mkdir(parents=True)
+        legacy.write_bytes(payload)
+        self.archive()
+        self.assertEqual(legacy.read_bytes(), payload)
+
     def test_mutable_revision_refused(self):
         with self.assertRaisesRegex(ValueError, 'immutable'):
             a.remote_part_evidence(self.api, 'private/repo', 'part', 'main', 3, digest(b'abc'), self.work, 'x')
@@ -264,6 +277,140 @@ class ArchiveTests(unittest.TestCase):
         self.archive(progress=events.append)
         self.assertEqual(len(events), 4)
         self.assertEqual(events[-1]['verified_bytes'], events[-1]['total_bytes'])
+
+    def test_parallel_completion_keeps_manifest_order_and_contiguous_progress(self):
+        original = self.api.upload_file
+        release_first = threading.Event()
+        events = []
+        active = maximum = 0
+        guard = threading.Lock()
+        def upload(path_or_fileobj, path_in_repo, **kwargs):
+            nonlocal active, maximum
+            if '/objects/' not in path_in_repo:
+                return original(path_or_fileobj, path_in_repo, **kwargs)
+            with guard:
+                active += 1
+                maximum = max(maximum, active)
+            try:
+                if path_in_repo.endswith('/part0000'):
+                    if not release_first.wait(5):
+                        raise AssertionError('Second part never completed before first')
+                return original(path_or_fileobj, path_in_repo, **kwargs)
+            finally:
+                with guard:
+                    active -= 1
+        def progress(detail):
+            events.append(detail)
+            if detail['remote_verified_bytes'] > detail['verified_bytes']:
+                release_first.set()
+        self.api.upload_file = upload
+        receipt = self.archive(progress=progress)
+        manifest = a.read(self.cell_dir() / 'MANIFEST.json')
+        parts = manifest['objects'][0]['parts']
+        self.assertEqual(maximum, 2)
+        self.assertEqual(receipt['upload_workers'], 2)
+        self.assertEqual([part['offset'] for part in parts], [0, 7, 14, 21])
+        self.assertEqual(events[0]['verified_bytes'], 0)
+        self.assertGreater(events[0]['remote_verified_bytes'], 0)
+        self.assertEqual([e['verified_bytes'] for e in events], sorted(e['verified_bytes'] for e in events))
+        self.assertEqual(events[-1]['verified_bytes'], manifest['objects'][0]['bytes'])
+        self.assertTrue(all((self.work / 'objects' / manifest['objects'][0]['sha256'] / f'part{i:04d}').exists() for i in range(4)))
+
+    def test_pending_parts_are_bounded_by_configured_workers(self):
+        # More source parts than workers: an unbounded producer would stage a
+        # fifth part while all four upload threads are deliberately blocked.
+        run = Path(self.cell['run_dir'])
+        payload = b'synthetic bounded queue full checkpoint' * 3
+        for path in run.glob('checkpoint-*.pt'):
+            path.write_bytes(payload)
+        trainer = a.read(run / 'run_manifest.json')
+        trainer['checkpoint_reports'][0]['sha256'] = digest(payload)
+        trainer['best_checkpoint']['sha256'] = digest(payload)
+        write(run / 'run_manifest.json', trainer)
+        original, reached, release = a.upload_part, threading.Event(), threading.Event()
+        guard = threading.Lock()
+        active = maximum = 0
+        errors = []
+        def blocked(*args, **kwargs):
+            nonlocal active, maximum
+            with guard:
+                active += 1
+                maximum = max(maximum, active)
+                if active == 4:
+                    reached.set()
+            try:
+                if not release.wait(5):
+                    raise AssertionError('Test part release timed out')
+                return original(*args, **kwargs)
+            finally:
+                with guard:
+                    active -= 1
+        def run():
+            try:
+                self.archive(upload_workers=4)
+            except Exception as exc:
+                errors.append(exc)
+        with patch.object(a, 'upload_part', blocked):
+            thread = threading.Thread(target=run)
+            thread.start()
+            try:
+                self.assertTrue(reached.wait(5))
+                staged = [p for p in (self.work / 'objects').glob('*/part*') if p.suffix != '.json']
+                self.assertEqual(len(staged), 4)
+                self.assertLessEqual(sum(p.stat().st_size for p in staged), 4 * 7)
+            finally:
+                release.set()
+                thread.join(10)
+        self.assertFalse(thread.is_alive())
+        self.assertEqual(errors, [])
+        self.assertEqual(maximum, 4)
+
+    def test_failed_parallel_part_drains_running_work_and_resumes_saved_proofs(self):
+        original = a.upload_part
+        started, release, failure_seen = threading.Event(), threading.Event(), threading.Event()
+        submitted, errors = [], []
+        def worker(*args, **kwargs):
+            name = args[3].name
+            submitted.append(name)
+            if name == 'part0000':
+                if not started.wait(5):
+                    raise AssertionError('Second worker did not start')
+                failure_seen.set()
+                raise ValueError('Checkpoint synthetic part integrity failure')
+            started.set()
+            if not release.wait(5):
+                raise AssertionError('Running upload did not drain')
+            return original(*args, **kwargs)
+        def run():
+            try:
+                self.archive(upload_workers=2)
+            except Exception as exc:
+                errors.append(exc)
+        with patch.object(a, 'upload_part', worker):
+            thread = threading.Thread(target=run)
+            thread.start()
+            try:
+                self.assertTrue(failure_seen.wait(5))
+                self.assertTrue(thread.is_alive())
+                self.assertFalse((self.cell_dir() / 'COMPLETE.json').exists())
+                self.assertEqual(set(submitted), {'part0000', 'part0001'})
+            finally:
+                release.set()
+                thread.join(10)
+        self.assertFalse(thread.is_alive())
+        self.assertEqual(len(errors), 1)
+        self.assertIsInstance(errors[0], ValueError)
+        self.assertFalse((self.cell_dir() / 'COMPLETE.json').exists())
+        successful = next(p for p in self.api.uploads if p.endswith('/part0001'))
+        self.assertEqual(self.api.uploads.count(successful), 1)
+        self.archive(upload_workers=2)
+        self.assertEqual(self.api.uploads.count(successful), 1)
+
+    def test_worker_count_bounds_and_serial_mode(self):
+        for workers in (0, 5):
+            with self.assertRaisesRegex(ValueError, 'worker count'):
+                self.archive(upload_workers=workers)
+        self.assertEqual(self.archive(upload_workers=1)['upload_workers'], 1)
 
     def test_task_requires_36_verified_cells_and_persisted_exact_aggregate(self):
         self.cp, self.campaign = self.make_campaign(count=36)

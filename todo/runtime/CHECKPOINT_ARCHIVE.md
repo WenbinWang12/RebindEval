@@ -18,7 +18,13 @@ full-checkpoint archive. No checkpoint or staging payload is deleted, and no fro
 campaign, worker status or scientific retry is changed.
 
 Each object is streamed into at most 400,000,000-byte parts, hashed locally and
-uploaded serially to `checkpoints/objects/<full-sha256>/partNNNN`. Each part is
+uploaded to `checkpoints/objects/<full-sha256>/partNNNN`. One cell is active at a
+time, with two part uploads by default; `--upload-workers` accepts 1 through 4.
+Measured serial production traffic was about 20 MB/s, motivating two workers;
+higher concurrency still requires measurement. No more than the configured
+worker count of new/unverified parts can be pending. Every successful staged
+payload remains on disk alongside its immutable receipt and all source files.
+Each part is
 checked at an immutable HF commit using remote LFS size and SHA256. If the mirror
 does not return LFS evidence, the part is independently downloaded and hashed.
 The receipt records which method was used: LFS evidence is **not** described as a
@@ -40,17 +46,22 @@ export HF_ENDPOINT=https://hf-mirror.com
 
 "$PY" -I -B "$G/todo/runtime/archive_h100x_checkpoints.py" \
   --root "$R" --work "$OUT" \
-  --repo WUrbane/rebindeval-h100x-results-20261128 --watch
+  --repo WUrbane/rebindeval-h100x-results-20261128 --upload-workers 2 --watch
 ```
 
-`STATUS.json` reports the active cell, full object hash, `verified_bytes` and
-`total_bytes` after each part. The uploader validates trainer hashes before
+`STATUS.json` reports the active cell, full object hash, `upload_workers`,
+`verified_bytes` and `total_bytes` after each completed part. `verified_bytes`
+counts only contiguous verified bytes starting at offset zero; separately,
+`remote_verified_bytes` includes verified parts that finish out of order.
+Manifest parts always retain source order. The uploader validates trainer hashes before
 upload, verifies the full object hash again during splitting, and retains
 per-part immutable remote receipts. An interrupted upload can resume by
 validating existing part receipts/remote objects without reuploading successful
 parts. Read-only metadata and uploads allow three bounded transient network
 attempts; downloaded streams allow twelve bounded resumable attempts. Integrity
-failures stop immediately. Exhausted transport retries write a sanitized
+failures stop new staging immediately, cancel queued work and drain already
+running requests so their successful receipts remain reusable. Exhausted
+transport retries write a sanitized
 `FAILURE.json` and stop this uploader; active GPU work continues. Restart only
 after examining that failure. A transport retry never reruns a scientific cell.
 
@@ -88,10 +99,11 @@ leave reusable parts and optional uniquely named staging directories; retrying t
 same command does not require deleting checkpoints. Retrieve the per-cell receipt
 from the private dataset path above if the local host or source tree is lost.
 
-Validation is synthetic CPU-only: 22 focused tests cover deduplication, multiple
+Validation is synthetic CPU-only: 27 focused tests cover deduplication, multiple
 states, alias/hash corruption, private endpoint enforcement, pinned LFS evidence,
 download fallback, bounded transport errors, interrupted upload resume, exact
 coverage/aggregate binding, independently verified remote recovery receipts,
-restoration from their remote bytes, and corruption rejection. These
+restoration from their remote bytes, corruption rejection, out-of-order part
+completion, bounded concurrency/staging, and failure drain/resume. These
 checks do not establish that a real multi-GB upload has completed; report production
 archive counts and remote evidence separately after the first formal checkpoint.

@@ -1,4 +1,4 @@
-"""Archive completed H100X full checkpoints to a private HF dataset, serially.
+"""Archive full H100X checkpoints one cell at a time with bounded part uploads.
 
 All local checkpoints are retained. Byte-identical numbered/final/best aliases
 share content-addressed 400MB parts. A cell completes only when every part has
@@ -7,6 +7,7 @@ back. No GPU use, campaign/status edits, checkpoint deletion or public upload.
 """
 import argparse
 import base64
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 import datetime
 import fcntl
 import hashlib
@@ -143,7 +144,7 @@ def remote_part_evidence(api, repo, path, revision, expected_bytes, expected_sha
         method = 'pinned_remote_lfs_sha256_and_size'
     else:
         from huggingface_hub import hf_hub_url
-        target = Path(work) / 'part-readback' / expected_sha
+        target = Path(work) / 'part-readback' / (expected_sha + '-' + hashlib.sha256(path.encode()).hexdigest() + '.bin')
         url = hf_hub_url(repo, path, repo_type='dataset', revision=revision, endpoint=api.endpoint)
         (downloader or PIPELINE.download_readback)(url, target, expected_bytes, expected_sha, token)
         method = 'pinned_download_sha256_and_size'
@@ -181,36 +182,65 @@ def decode_provenance(record):
     return payload
 
 
-def archive_cell(api, repo, campaign_path, campaign, cell, work, token, *, part_bytes=400_000_000, progress=None):
-    work = Path(work)
-    if not 0 < part_bytes <= 400_000_000:
-        raise ValueError('Checkpoint part size must be positive and no more than400MB')
-    if api.endpoint.rstrip('/') != ENDPOINT:
-        raise ValueError('Checkpoint uploads must use the HF mirror endpoint')
-    registration = sha(campaign_path)
-    cell_dir = work / 'cells' / registration / cell['id']
-    done = cell_dir / 'COMPLETE.json'
-    if done.exists():
-        receipt = read(done)
-        verify_cell_receipt(campaign_path, campaign, cell, cell_dir)
-        if receipt.get('repo') != repo:
-            raise ValueError('Checkpoint receipt belongs to a different repository')
-        return receipt
-    if not bounded_remote(lambda: api.repo_info(repo, repo_type='dataset'), stage='repository metadata').private:
-        raise ValueError('Checkpoint archive must be private')
-    manifest = checkpoint_aliases(campaign_path, campaign, cell)
-    cell_dir.mkdir(parents=True, exist_ok=True)
-    run = Path(cell['run_dir'])
-    for obj in manifest['objects']:
-        digest = obj['sha256']
-        source = run / obj['aliases'][0]
-        before = identity(source)
-        staging = work / 'objects' / digest
-        staging.mkdir(parents=True, exist_ok=True)
-        part_records, offset, index = [], 0, 0
-        full = hashlib.sha256()
+def upload_part(api, repo, digest, part, part_size, part_sha, offset, work, token):
+    """One worker owns one immutable part and its distinct local remote receipt."""
+    remote_path = f'checkpoints/objects/{digest}/{part.name}'
+    local_receipt = part.with_suffix('.REMOTE.json')
+    prior = read(local_receipt) if local_receipt.exists() else None
+    if prior:
+        if (prior.get('path'), prior.get('bytes'), prior.get('sha256')) != (remote_path, part_size, part_sha):
+            raise ValueError('Checkpoint part receipt does not match local bytes')
+        evidence = remote_part_evidence(api, repo, remote_path, prior['revision'], part_size, part_sha, work, token)
+    else:
+        current = bounded_remote(lambda: api.repo_info(repo, repo_type='dataset'), stage='repository metadata')
+        if not current.private:
+            raise ValueError('Checkpoint archive became public')
+        existing = bounded_remote(lambda: api.get_paths_info(repo, [remote_path], repo_type='dataset', revision=current.sha), stage='part lookup')
+        if existing:
+            evidence = remote_part_evidence(api, repo, remote_path, current.sha, part_size, part_sha, work, token)
+        else:
+            commit = bounded_remote(lambda: api.upload_file(path_or_fileobj=str(part), path_in_repo=remote_path,
+                repo_id=repo, repo_type='dataset', commit_message='Archive verified H100X full checkpoint part'), stage='part upload')
+            evidence = remote_part_evidence(api, repo, remote_path, commit.oid, part_size, part_sha, work, token)
+        # Persist successful evidence immediately, even if another worker fails.
+        save(local_receipt, evidence)
+    return {**evidence, 'offset': offset}
+
+
+def archive_object(api, repo, obj, source, staging, work, token, cell_id, part_bytes, upload_workers, progress):
+    before = identity(source)
+    pending, records = {}, {}
+    offset = index = contiguous_index = verified_bytes = 0
+    full = hashlib.sha256()
+    executor = ThreadPoolExecutor(max_workers=upload_workers, thread_name_prefix='checkpoint-part')
+
+    def completed(block=False):
+        nonlocal contiguous_index, verified_bytes
+        ready = {future for future in pending if future.done()}
+        if block and not ready:
+            ready, _ = wait(pending, return_when=FIRST_COMPLETED)
+        for future in sorted(ready, key=lambda f: pending[f]):
+            part_index = pending.pop(future)
+            records[part_index] = future.result()
+            while contiguous_index in records:
+                verified_bytes += records[contiguous_index]['bytes']
+                contiguous_index += 1
+            detail = {'active_cell': cell_id, 'object_sha256': obj['sha256'],
+                      'verified_bytes': verified_bytes, 'total_bytes': obj['bytes'],
+                      'remote_verified_bytes': sum(record['bytes'] for record in records.values()),
+                      'upload_workers': upload_workers}
+            print(json.dumps({'checkpoint_archive': cell_id, **detail}), flush=True)
+            if progress:
+                progress(detail)
+
+    try:
         with source.open('rb') as stream:
             while offset < obj['bytes']:
+                completed()
+                if len(pending) >= upload_workers:
+                    completed(block=True)
+                # Never stage more than upload_workers new/unverified parts.
+                # Verified payloads remain on disk alongside all source files.
                 part = staging / f'part{index:04d}'
                 part_size = min(part_bytes, obj['bytes'] - offset)
                 h = hashlib.sha256()
@@ -231,36 +261,54 @@ def archive_cell(api, repo, campaign_path, campaign, cell, work, token, *, part_
                 if sha(temporary) != part_sha:
                     raise ValueError('Staged checkpoint part failed SHA256 verification')
                 os.replace(temporary, part)
-                remote_path = f'checkpoints/objects/{digest}/{part.name}'
-                local_receipt = part.with_suffix('.REMOTE.json')
-                prior = read(local_receipt) if local_receipt.exists() else None
-                if prior:
-                    if (prior.get('path'), prior.get('bytes'), prior.get('sha256')) != (remote_path, part_size, part_sha):
-                        raise ValueError('Checkpoint part receipt does not match local bytes')
-                    evidence = remote_part_evidence(api, repo, remote_path, prior['revision'], part_size, part_sha, work, token)
-                else:
-                    current = bounded_remote(lambda: api.repo_info(repo, repo_type='dataset'), stage='repository metadata')
-                    if not current.private:
-                        raise ValueError('Checkpoint archive became public')
-                    existing = bounded_remote(lambda: api.get_paths_info(repo, [remote_path], repo_type='dataset', revision=current.sha), stage='part lookup')
-                    if existing:
-                        evidence = remote_part_evidence(api, repo, remote_path, current.sha, part_size, part_sha, work, token)
-                    else:
-                        commit = bounded_remote(lambda: api.upload_file(path_or_fileobj=str(part), path_in_repo=remote_path,
-                            repo_id=repo, repo_type='dataset', commit_message='Archive verified H100X full checkpoint part'), stage='part upload')
-                        evidence = remote_part_evidence(api, repo, remote_path, commit.oid, part_size, part_sha, work, token)
-                    save(local_receipt, evidence)
-                part_records.append({**evidence, 'offset': offset})
+                completed()  # Observe a failure during disk staging before submitting more work.
+                future = executor.submit(upload_part, api, repo, obj['sha256'], part,
+                                         part_size, part_sha, offset, work, token)
+                pending[future] = index
                 offset += part_size
                 index += 1
-                print(json.dumps({'checkpoint_archive': cell['id'], 'object_sha256': digest,
-                                  'verified_bytes': offset, 'total_bytes': obj['bytes']}), flush=True)
-                if progress:
-                    progress({'active_cell': cell['id'], 'object_sha256': digest,
-                              'verified_bytes': offset, 'total_bytes': obj['bytes']})
-        if full.hexdigest() != digest or identity(source) != before:
+        while pending:
+            completed(block=True)
+        if full.hexdigest() != obj['sha256'] or identity(source) != before:
             raise ValueError('Full checkpoint changed while parts were archived')
-        obj['parts'] = part_records
+        return [records[part_index] for part_index in range(index)]
+    finally:
+        # A failed part prevents further staging. Cancel queued work and drain
+        # already-running requests, which can still preserve successful proofs.
+        for future in pending:
+            future.cancel()
+        executor.shutdown(wait=True, cancel_futures=True)
+
+
+def archive_cell(api, repo, campaign_path, campaign, cell, work, token, *, part_bytes=400_000_000, progress=None, upload_workers=2):
+    work = Path(work)
+    if not 0 < part_bytes <= 400_000_000:
+        raise ValueError('Checkpoint part size must be positive and no more than400MB')
+    if upload_workers not in (1, 2, 3, 4):
+        raise ValueError('Checkpoint upload worker count must be between 1 and 4')
+    if api.endpoint.rstrip('/') != ENDPOINT:
+        raise ValueError('Checkpoint uploads must use the HF mirror endpoint')
+    registration = sha(campaign_path)
+    cell_dir = work / 'cells' / registration / cell['id']
+    done = cell_dir / 'COMPLETE.json'
+    if done.exists():
+        receipt = read(done)
+        verify_cell_receipt(campaign_path, campaign, cell, cell_dir)
+        if receipt.get('repo') != repo:
+            raise ValueError('Checkpoint receipt belongs to a different repository')
+        return receipt
+    if not bounded_remote(lambda: api.repo_info(repo, repo_type='dataset'), stage='repository metadata').private:
+        raise ValueError('Checkpoint archive must be private')
+    manifest = checkpoint_aliases(campaign_path, campaign, cell)
+    cell_dir.mkdir(parents=True, exist_ok=True)
+    run = Path(cell['run_dir'])
+    for obj in manifest['objects']:
+        digest = obj['sha256']
+        source = run / obj['aliases'][0]
+        staging = work / 'objects' / digest
+        staging.mkdir(parents=True, exist_ok=True)
+        obj['parts'] = archive_object(api, repo, obj, source, staging, work, token,
+                                      cell['id'], part_bytes, upload_workers, progress)
     # Copy small provenance bytes exactly into the private manifest for restoration.
     manifest['provenance'] = {'CAMPAIGN.json': provenance_record(campaign_path),
                               'run_manifest.json': provenance_record(run / 'run_manifest.json'),
@@ -284,6 +332,7 @@ def archive_cell(api, repo, campaign_path, campaign, cell, work, token, *, part_
                'private': True, 'repo': repo, 'manifest_path': remote_manifest,
                'manifest_revision': commit.oid, 'manifest_sha256': sha(manifest_path),
                'manifest_bytes': manifest_path.stat().st_size, 'endpoint': ENDPOINT,
+               'upload_workers': upload_workers,
                'manifest_readback_verified': True, 'parts_remote_verified': True,
                'checkpoint_aliases': sum(len(x['aliases']) for x in manifest['objects']),
                'unique_checkpoint_objects': len(manifest['objects']),
@@ -456,6 +505,7 @@ def main():
     ap.add_argument('--work', type=Path, required=True)
     ap.add_argument('--repo', required=True)
     ap.add_argument('--watch', action='store_true')
+    ap.add_argument('--upload-workers', type=int, choices=range(1, 5), default=2)
     ap.add_argument('--poll-seconds', type=float, default=60)
     a = ap.parse_args()
     permanent = Path('/gemini/user/private').resolve()
@@ -476,13 +526,13 @@ def main():
                 try:
                     if not (key / 'COMPLETE.json').exists():
                         save(a.work / 'STATUS.json', {'status': 'UPLOADING', 'active_cell': cell['id'],
-                             'archived_cells_this_scan': len(completed),
+                             'archived_cells_this_scan': len(completed), 'upload_workers': a.upload_workers,
                              'checked_utc': datetime.datetime.now(datetime.timezone.utc).isoformat()})
                     def progress(detail):
                         save(a.work / 'STATUS.json', {'status': 'UPLOADING', **detail,
-                             'archived_cells_this_scan': len(completed),
+                             'archived_cells_this_scan': len(completed), 'upload_workers': a.upload_workers,
                              'checked_utc': datetime.datetime.now(datetime.timezone.utc).isoformat()})
-                    receipt = archive_cell(api, a.repo, cp, campaign, cell, a.work, token, progress=progress)
+                    receipt = archive_cell(api, a.repo, cp, campaign, cell, a.work, token, progress=progress, upload_workers=a.upload_workers)
                     completed.append(receipt)
                     for task in ('igsm', 'vartrace'):
                         aggregate = collect_task_receipt(a.root, task, a.work)
@@ -506,11 +556,11 @@ def main():
                     # No unbounded cell retry. Root can diagnose and explicitly
                     # resume archiving; this never reruns a scientific cell.
                     save(a.work / 'STATUS.json', {'status': 'FAILED', 'failures': failures,
-                         'archived_cells_this_scan': len(completed)})
+                         'archived_cells_this_scan': len(completed), 'upload_workers': a.upload_workers})
                     print(json.dumps(failure), flush=True)
                     return 1
             save(a.work / 'STATUS.json', {'status': 'WAITING' if a.watch else 'PASS',
-                 'archived_cells_this_scan': len(completed),
+                 'archived_cells_this_scan': len(completed), 'upload_workers': a.upload_workers,
                  'unique_checkpoint_bytes_this_scan': sum(x['unique_checkpoint_bytes'] for x in completed),
                  'checked_utc': datetime.datetime.now(datetime.timezone.utc).isoformat()})
             if not a.watch:

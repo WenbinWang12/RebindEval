@@ -1,0 +1,17 @@
+{
+  "checked_utc": "2026-11-27T21:03:48.178095+00:00",
+  "prior_status": {
+    "status": "UPLOADING",
+    "active_cell": "e4f-igsm-1p2b-M-none-k0-o22",
+    "object_sha256": "6c60f703394a2c885bf7b225b33178f8c1e242ccef297b80dcb111d01b9ddd2e",
+    "verified_bytes": 6800000000,
+    "total_bytes": 19225805274,
+    "archived_cells_this_scan": 0,
+    "checked_utc": "2026-11-27T21:01:14.002356+00:00"
+  },
+  "upload_workers": 2,
+  "code_sha256": "28b739e8d6bfadec0fe58cd1b7c8d430c88ce6e7c4532e446a8ac030ff88cdb6",
+  "source_and_staging_payloads_retained": true,
+  "tests": 27,
+  "independent_review": "pass"
+}

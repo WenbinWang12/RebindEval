@@ -137,3 +137,18 @@ operation fails with ENOENT. These changes affect orchestration/preservation
 only, are covered by 12 tests, and were not used by the failed smoke run.
 No frozen CAMPAIGN.json, trainer or evaluator was edited. Derived hashes are
 recorded in runtime/HOST_RUNTIME_PROVENANCE.json and RETENTION_PROVENANCE.json.
+
+## Runtime-input restoration and bounded evaluation recovery
+
+Following the operator's clarification that the A100/OSU runtime data are the
+same, the verified 24-member supplement installed six absent data files and
+preserved all eighteen existing files, including the OSU compiler and manifest.
+Input hashes and CPU BuilderV2 initialization pass after restoring lost aliases.
+The two existing smoke cells may execute evaluation attempt 2 using their
+completed training and unchanged campaign. The current container hostname is
+recorded separately in worker status; no frozen hostname or scientific input is
+edited for this evaluation-only recovery. The standalone evaluator does not
+claim a new training unit. GPU locks and fresh idle checks still apply. Attempt
+1 evidence and the chain FAILED marker remain intact. A second failure stops
+recovery; no third attempt is permitted. Weight files remain on disk until
+packaging/retention and smoke acceptance requirements are reconciled.

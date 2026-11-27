@@ -1,0 +1,208 @@
+{
+  "import": {
+    "utc": "2026-11-27T19:16:05.292439+00:00",
+    "authorization": "Operator clarified A100 and OSU equivalence; existing OSU files preserved, only absent members installed.",
+    "files": [
+      {
+        "path": "scripts/rr_surface_v3_20261021/surface_compile_v3.py",
+        "action": "preserved_existing",
+        "archive_sha256": "e606d79202cccc79521f59c01fd553ff90d6da842df2399967cd493d53b53571",
+        "installed_sha256": "8591d413e6621895380d34f69e46ae7dc2cec112433a39667f77ebca5ad4b12f"
+      },
+      {
+        "path": "scripts/rr_surface_v3_20261021/surface_symbols.py",
+        "action": "preserved_existing",
+        "archive_sha256": "d44159860f75dccd99982bf86571e5be2549aaadaf889dc815dbf13736670d24",
+        "installed_sha256": "d44159860f75dccd99982bf86571e5be2549aaadaf889dc815dbf13736670d24"
+      },
+      {
+        "path": "scripts/rr_surface_v1_20261020/surface_compile.py",
+        "action": "preserved_existing",
+        "archive_sha256": "1ec822a3f7b6f7d3640637fe397ffb848b9472e5fb0dc87ea54bedfbb714fa09",
+        "installed_sha256": "1ec822a3f7b6f7d3640637fe397ffb848b9472e5fb0dc87ea54bedfbb714fa09"
+      },
+      {
+        "path": "scripts/review_eval_20261020/surface_panels.py",
+        "action": "preserved_existing",
+        "archive_sha256": "ab56ecc9cfff58044fe8e4ba314e0e20c99ee218b79957b344945e53c29a2d39",
+        "installed_sha256": "ab56ecc9cfff58044fe8e4ba314e0e20c99ee218b79957b344945e53c29a2d39"
+      },
+      {
+        "path": "data/rr_formal_v5/train.jsonl",
+        "action": "installed_missing",
+        "archive_sha256": "bdbfa41e90b965db62e2e4c58db81a5c7c2e892f850bb68aec5bc3297638fbc1",
+        "installed_sha256": "bdbfa41e90b965db62e2e4c58db81a5c7c2e892f850bb68aec5bc3297638fbc1"
+      },
+      {
+        "path": "data/rr_formal_v5/dev.jsonl",
+        "action": "installed_missing",
+        "archive_sha256": "3c9b36f847311d5dd2659c8c0f43811a0e842d92388883357047bd650fb243f4",
+        "installed_sha256": "3c9b36f847311d5dd2659c8c0f43811a0e842d92388883357047bd650fb243f4"
+      },
+      {
+        "path": "data/rr_formal_v5/train_fit.jsonl",
+        "action": "installed_missing",
+        "archive_sha256": "aeac08851989b399e25040a06eda58eefc200137f5768e55e8ec489401915b29",
+        "installed_sha256": "aeac08851989b399e25040a06eda58eefc200137f5768e55e8ec489401915b29"
+      },
+      {
+        "path": "data/rr_formal_v5/runner_v1/train_pool.jsonl",
+        "action": "installed_missing",
+        "archive_sha256": "a7ab3fe291a46d35d612dad291d9be88255315bd2f881a55fc064fce3029a801",
+        "installed_sha256": "a7ab3fe291a46d35d612dad291d9be88255315bd2f881a55fc064fce3029a801"
+      },
+      {
+        "path": "data/rr_formal_v5/runner_v1/dev.jsonl",
+        "action": "installed_missing",
+        "archive_sha256": "79d419bf34801589c2e61a005d926df0d7d398c3dc2e1faf9415171aa531d658",
+        "installed_sha256": "79d419bf34801589c2e61a005d926df0d7d398c3dc2e1faf9415171aa531d658"
+      },
+      {
+        "path": "Muon_Rare_Composition_Pilot_v1/rrpilot/fixed_dag.py",
+        "action": "preserved_existing",
+        "archive_sha256": "dca86feb5a0c8335d14ad5c54537b5949052c9d23065e2de48d7692c3f5a42ef",
+        "installed_sha256": "dca86feb5a0c8335d14ad5c54537b5949052c9d23065e2de48d7692c3f5a42ef"
+      },
+      {
+        "path": "Muon_Rare_Composition_Pilot_v1/rrpilot/program.py",
+        "action": "preserved_existing",
+        "archive_sha256": "ee46927531824c1ac59c1266d131458a4514fd0f0e8a0e26263e00cf34c248fb",
+        "installed_sha256": "ee46927531824c1ac59c1266d131458a4514fd0f0e8a0e26263e00cf34c248fb"
+      },
+      {
+        "path": "iGSM_legacy_a1ed1d0/math_gen/problem_gen.py",
+        "action": "preserved_existing",
+        "archive_sha256": "c773fb10b660708fd94d9782a0d3110b1d12354a46fccd451b880344087e7ac7",
+        "installed_sha256": "c773fb10b660708fd94d9782a0d3110b1d12354a46fccd451b880344087e7ac7"
+      },
+      {
+        "path": "iGSM_legacy_a1ed1d0/tools/tools_test.py",
+        "action": "preserved_existing",
+        "archive_sha256": "f8c80197a3d8b3ffc2737ae703cb4b4293158b835facadb0138482ece56c0b84",
+        "installed_sha256": "f8c80197a3d8b3ffc2737ae703cb4b4293158b835facadb0138482ece56c0b84"
+      },
+      {
+        "path": "data/rr_surface_v1/manifest.json",
+        "action": "preserved_existing",
+        "archive_sha256": "24bc588061dad0c6482d14dc4a3431d3a28bff6da6d1db1484f445d90bc47a39",
+        "installed_sha256": "7fe817cbba7c8d83d441bacd5aaa311f2288f5cf9e01780459f421f4d3a3d8ad"
+      },
+      {
+        "path": "data/rr_surface_v1/family_surface_plan.json",
+        "action": "preserved_existing",
+        "archive_sha256": "84211844bff710c1dd815ff80922f5c274bc996af3bea1486730f656299b3287",
+        "installed_sha256": "84211844bff710c1dd815ff80922f5c274bc996af3bea1486730f656299b3287"
+      },
+      {
+        "path": "data/rr_surface_v1/fit.jsonl",
+        "action": "preserved_existing",
+        "archive_sha256": "3b56c357a5dc27e60153a9b42633fc19e05343f231f977f0e7df92abadc8d19a",
+        "installed_sha256": "3b56c357a5dc27e60153a9b42633fc19e05343f231f977f0e7df92abadc8d19a"
+      },
+      {
+        "path": "data/rr_surface_v1/token_lengths.jsonl",
+        "action": "preserved_existing",
+        "archive_sha256": "02db1c0a201f9653535f0340e66992d386ef0e5945efaa050bc57018ee2fbbea",
+        "installed_sha256": "02db1c0a201f9653535f0340e66992d386ef0e5945efaa050bc57018ee2fbbea"
+      },
+      {
+        "path": "data/rr_surface_v1/schedule_U.jsonl",
+        "action": "preserved_existing",
+        "archive_sha256": "1e4c03351677206a6ec35b95ca0372bc299de5564d4d173e0de2bd1ade05353d",
+        "installed_sha256": "1e4c03351677206a6ec35b95ca0372bc299de5564d4d173e0de2bd1ade05353d"
+      },
+      {
+        "path": "data/rr_surface_v1/schedule_L0.jsonl",
+        "action": "preserved_existing",
+        "archive_sha256": "74cd9211f9fd5eb21ba2bb91edfd2472b43307819134376f1d74a7c0952a8e4b",
+        "installed_sha256": "74cd9211f9fd5eb21ba2bb91edfd2472b43307819134376f1d74a7c0952a8e4b"
+      },
+      {
+        "path": "data/rr_surface_v1/dev_seen.jsonl",
+        "action": "preserved_existing",
+        "archive_sha256": "b01f1e9a69a89ff931c72ea88fe1509ed75f880a5a992c9c7196f00f9fa4c76b",
+        "installed_sha256": "b01f1e9a69a89ff931c72ea88fe1509ed75f880a5a992c9c7196f00f9fa4c76b"
+      },
+      {
+        "path": "data/rr_surface_v1/dev_name.jsonl",
+        "action": "preserved_existing",
+        "archive_sha256": "0e634a67d7d5873eefbfd07dde287a8bfe158b1aac939e0374b7d149a309c434",
+        "installed_sha256": "0e634a67d7d5873eefbfd07dde287a8bfe158b1aac939e0374b7d149a309c434"
+      },
+      {
+        "path": "data/rr_surface_v1/dev_order.jsonl",
+        "action": "preserved_existing",
+        "archive_sha256": "731427a1ab31a2d52bbd1cf4dbbab5f0473ca7d87f3dea20ffdc02849c8db894",
+        "installed_sha256": "731427a1ab31a2d52bbd1cf4dbbab5f0473ca7d87f3dea20ffdc02849c8db894"
+      },
+      {
+        "path": "data/rr_surface_v1/dev_both.jsonl",
+        "action": "preserved_existing",
+        "archive_sha256": "6f2e92703526195ae6b84a21e0be71d0d7151d463e16bcfb95ac052b1c257604",
+        "installed_sha256": "6f2e92703526195ae6b84a21e0be71d0d7151d463e16bcfb95ac052b1c257604"
+      },
+      {
+        "path": "data/native80k/pool.jsonl",
+        "action": "installed_missing",
+        "archive_sha256": "3329f2b91f2b7a6812cf60487bccdc95df22ebe317c7ea570619b9eece3aa751",
+        "installed_sha256": "3329f2b91f2b7a6812cf60487bccdc95df22ebe317c7ea570619b9eece3aa751"
+      }
+    ]
+  },
+  "input_check": {
+    "status": "PASS",
+    "templates": {
+      "igsm": {
+        "code_files": 47,
+        "data_files": 15,
+        "sources_checked": 2,
+        "campaign_sha256": "23c00fa7a16f0a071d280c7865722fd48f14ab78e48b7538ed189dba28046965",
+        "offline_tokenizer_vocab": 50257
+      },
+      "vartrace": {
+        "code_files": 16,
+        "data_files": 15,
+        "sources_checked": 2,
+        "campaign_sha256": "c21757c0515bc061dad35389409b1e86ebc1565b5fe4103f964939769533d707",
+        "offline_tokenizer_vocab": 50257
+      }
+    },
+    "problems": [],
+    "bootstrap_passed": false,
+    "scope": "Frozen inputs only; smoke, source queue release and retention not tested",
+    "runtime_data": [
+      {
+        "path": "data/rr_formal_v5/dev.jsonl",
+        "expected_sha256": "3c9b36f847311d5dd2659c8c0f43811a0e842d92388883357047bd650fb243f4",
+        "actual_sha256": "3c9b36f847311d5dd2659c8c0f43811a0e842d92388883357047bd650fb243f4",
+        "frozen_hash_available": true
+      },
+      {
+        "path": "data/rr_formal_v5/runner_v1/dev.jsonl",
+        "expected_sha256": "79d419bf34801589c2e61a005d926df0d7d398c3dc2e1faf9415171aa531d658",
+        "actual_sha256": "79d419bf34801589c2e61a005d926df0d7d398c3dc2e1faf9415171aa531d658",
+        "frozen_hash_available": true
+      },
+      {
+        "path": "data/rr_formal_v5/train.jsonl",
+        "expected_sha256": "bdbfa41e90b965db62e2e4c58db81a5c7c2e892f850bb68aec5bc3297638fbc1",
+        "actual_sha256": "bdbfa41e90b965db62e2e4c58db81a5c7c2e892f850bb68aec5bc3297638fbc1",
+        "frozen_hash_available": true
+      },
+      {
+        "path": "data/rr_formal_v5/runner_v1/train_pool.jsonl",
+        "expected_sha256": "a7ab3fe291a46d35d612dad291d9be88255315bd2f881a55fc064fce3029a801",
+        "actual_sha256": "a7ab3fe291a46d35d612dad291d9be88255315bd2f881a55fc064fce3029a801",
+        "frozen_hash_available": true
+      },
+      {
+        "path": "data/native80k/pool.jsonl",
+        "expected_sha256": null,
+        "actual_sha256": "3329f2b91f2b7a6812cf60487bccdc95df22ebe317c7ea570619b9eece3aa751",
+        "frozen_hash_available": false
+      }
+    ]
+  },
+  "builder_initialization": "PASS",
+  "smoke_recovery": "attempt2 evaluations running; chain FAILED retained"
+}

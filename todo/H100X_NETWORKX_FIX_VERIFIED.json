@@ -1,0 +1,385 @@
+{
+  "checked_utc": "2026-11-27T19:31:18.838594+00:00",
+  "solution_commit": "07c76c0",
+  "change": "networkx 3.7 -> 3.4.2; no other installed packages changed",
+  "old_cpu_check": {
+    "checked_utc": "2026-11-27T19:29:28.250028+00:00",
+    "networkx": "3.7",
+    "networkx_path": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/lib/python3.12/site-packages/networkx/__init__.py",
+    "campaign_sha256": "cc367b1ccae4ddd50cd587906c8d0e9e6d2e24a045089267fc7c3589cab72b2f",
+    "scope": "CPU graph hash and full BuilderV2 reconstruction; no model/evaluation/cell attempt",
+    "limit_rows": 8,
+    "panels": {
+      "M": {
+        "rows": 8,
+        "stored_numeric_hash_matches": 0,
+        "builder_pass": 0
+      },
+      "G1": {
+        "rows": 8,
+        "stored_numeric_hash_matches": 0,
+        "builder_pass": 0
+      },
+      "G2": {
+        "rows": 8,
+        "stored_numeric_hash_matches": 0,
+        "builder_pass": 0
+      }
+    },
+    "failures": [
+      {
+        "panel": "M",
+        "id": "fixed-a1ed1d04-igsm-a1ed1d04-443231-1200112::surface-v3-SC::v2",
+        "stored_hash": "fd44d20d90118640ed9fc7e8436cbcbf",
+        "recomputed_hash": "0748189f3eb82265e5c3b8df91f3bd0f",
+        "builder_error": "ValueError: rendered program graph changed"
+      },
+      {
+        "panel": "M",
+        "id": "fixed-a1ed1d04-igsm-a1ed1d04-443231-1200234::surface-v3-SC::v1",
+        "stored_hash": "9d7645da10913b80bbec918ff8d1572b",
+        "recomputed_hash": "03b28988c61316f09365b0b465edc914",
+        "builder_error": "ValueError: rendered program graph changed"
+      },
+      {
+        "panel": "M",
+        "id": "fixed-a1ed1d04-igsm-a1ed1d04-443231-1200085::surface-v3-SC::v0",
+        "stored_hash": "e169fbab85ba1e5b326f57133aa68e52",
+        "recomputed_hash": "b3e8dd6a58b499efe9bbf36da61aab37",
+        "builder_error": "ValueError: rendered program graph changed"
+      },
+      {
+        "panel": "M",
+        "id": "fixed-a1ed1d04-igsm-a1ed1d04-443231-1200239::surface-v3-SC::v0",
+        "stored_hash": "6670945a7e724910e81a4b2a10d89c75",
+        "recomputed_hash": "42524ab06fa804306a30dc39fa51604d",
+        "builder_error": "ValueError: rendered program graph changed"
+      },
+      {
+        "panel": "M",
+        "id": "fixed-a1ed1d04-igsm-a1ed1d04-443231-1200030::surface-v3-SC::v1",
+        "stored_hash": "071575dfd869d582c014efe698497835",
+        "recomputed_hash": "4ecaaed5dee9f0baa5e84041a6675eb8",
+        "builder_error": "ValueError: rendered program graph changed"
+      },
+      {
+        "panel": "M",
+        "id": "fixed-a1ed1d04-igsm-a1ed1d04-443231-1200054::surface-v3-SC::v2",
+        "stored_hash": "e57379f4d985fd689c64aa28232768b6",
+        "recomputed_hash": "e2a649978c0e48a9eaa41781e3b3da5b",
+        "builder_error": "ValueError: rendered program graph changed"
+      },
+      {
+        "panel": "M",
+        "id": "fixed-a1ed1d04-igsm-a1ed1d04-443231-1200082::surface-v3-SC::v2",
+        "stored_hash": "8454ed996d753185090caea59be1ce0c",
+        "recomputed_hash": "ccada83a58631878aaf5b4d138c0ccb1",
+        "builder_error": "ValueError: rendered program graph changed"
+      },
+      {
+        "panel": "M",
+        "id": "fixed-a1ed1d04-igsm-a1ed1d04-443231-1200242::surface-v3-SC::v1",
+        "stored_hash": "61bd43580503bc456da4e74366e2fdd7",
+        "recomputed_hash": "41f5f5099cfcdecdcdab66bdd8e6cc75",
+        "builder_error": "ValueError: rendered program graph changed"
+      },
+      {
+        "panel": "G1",
+        "id": "fixed-a1ed1d04-igsm-a1ed1d04-443231-1200289::surface-v3-SC::seen",
+        "stored_hash": "38d0b0cdf14db48fd1f77f5916b1de0d",
+        "recomputed_hash": "5687e1e28a4faf35f94e4514b25b3ab3",
+        "builder_error": "ValueError: rendered program graph changed"
+      },
+      {
+        "panel": "G1",
+        "id": "fixed-a1ed1d04-igsm-a1ed1d04-443231-1200298::surface-v3-SC::seen",
+        "stored_hash": "2d7631fe4d8f9d419ce38b5606606644",
+        "recomputed_hash": "623935fd99edd0ecca362073ebdc3508",
+        "builder_error": "ValueError: rendered program graph changed"
+      },
+      {
+        "panel": "G1",
+        "id": "fixed-a1ed1d04-igsm-a1ed1d04-443231-1200275::surface-v3-SC::seen",
+        "stored_hash": "da59701e987907ebc728570be21f97dc",
+        "recomputed_hash": "b56e9592b0509ae38304ed038a336601",
+        "builder_error": "ValueError: rendered program graph changed"
+      },
+      {
+        "panel": "G1",
+        "id": "fixed-a1ed1d04-igsm-a1ed1d04-443231-1200300::surface-v3-SC::seen",
+        "stored_hash": "93640d421e9fe34fdc5d293c76849f90",
+        "recomputed_hash": "d039ce887f38e9e148fadceee28235a8",
+        "builder_error": "ValueError: rendered program graph changed"
+      },
+      {
+        "panel": "G1",
+        "id": "fixed-a1ed1d04-igsm-a1ed1d04-443231-1200274::surface-v3-SC::seen",
+        "stored_hash": "9b03e86b87a8cd5e534283931a4dae8a",
+        "recomputed_hash": "87b34db96d3543b210d227e9a0f8d834",
+        "builder_error": "ValueError: rendered program graph changed"
+      },
+      {
+        "panel": "G1",
+        "id": "fixed-a1ed1d04-igsm-a1ed1d04-443231-1200292::surface-v3-SC::seen",
+        "stored_hash": "62ba6af1a4e7af10c7d742214cc73777",
+        "recomputed_hash": "4cd9c8c8ba00882a78df50e7cfa9a8f7",
+        "builder_error": "ValueError: rendered program graph changed"
+      },
+      {
+        "panel": "G1",
+        "id": "fixed-a1ed1d04-igsm-a1ed1d04-443231-1200302::surface-v3-SC::seen",
+        "stored_hash": "34c11a86d4a20046ed1def72b5e54393",
+        "recomputed_hash": "dbcc3ab3c0aea41a0d65dcd2fb786de6",
+        "builder_error": "ValueError: rendered program graph changed"
+      },
+      {
+        "panel": "G1",
+        "id": "fixed-a1ed1d04-igsm-a1ed1d04-443231-1200285::surface-v3-SC::seen",
+        "stored_hash": "d418b15b2fed45a6e4a0a35de8add345",
+        "recomputed_hash": "e0f5e9187b81f8f0a30cbb5124bdff06",
+        "builder_error": "ValueError: rendered program graph changed"
+      },
+      {
+        "panel": "G2",
+        "id": "fixed-a1ed1d04-igsm-a1ed1d04-443231-1200289::surface-v3-SC::name-n2-o1",
+        "stored_hash": "38d0b0cdf14db48fd1f77f5916b1de0d",
+        "recomputed_hash": "5687e1e28a4faf35f94e4514b25b3ab3",
+        "builder_error": "ValueError: rendered program graph changed"
+      },
+      {
+        "panel": "G2",
+        "id": "fixed-a1ed1d04-igsm-a1ed1d04-443231-1200298::surface-v3-SC::name-n2-o1",
+        "stored_hash": "2d7631fe4d8f9d419ce38b5606606644",
+        "recomputed_hash": "623935fd99edd0ecca362073ebdc3508",
+        "builder_error": "ValueError: rendered program graph changed"
+      },
+      {
+        "panel": "G2",
+        "id": "fixed-a1ed1d04-igsm-a1ed1d04-443231-1200275::surface-v3-SC::name-n2-o0",
+        "stored_hash": "da59701e987907ebc728570be21f97dc",
+        "recomputed_hash": "b56e9592b0509ae38304ed038a336601",
+        "builder_error": "ValueError: rendered program graph changed"
+      },
+      {
+        "panel": "G2",
+        "id": "fixed-a1ed1d04-igsm-a1ed1d04-443231-1200300::surface-v3-SC::name-n2-o1",
+        "stored_hash": "93640d421e9fe34fdc5d293c76849f90",
+        "recomputed_hash": "d039ce887f38e9e148fadceee28235a8",
+        "builder_error": "ValueError: rendered program graph changed"
+      },
+      {
+        "panel": "G2",
+        "id": "fixed-a1ed1d04-igsm-a1ed1d04-443231-1200274::surface-v3-SC::name-n2-o0",
+        "stored_hash": "9b03e86b87a8cd5e534283931a4dae8a",
+        "recomputed_hash": "87b34db96d3543b210d227e9a0f8d834",
+        "builder_error": "ValueError: rendered program graph changed"
+      },
+      {
+        "panel": "G2",
+        "id": "fixed-a1ed1d04-igsm-a1ed1d04-443231-1200292::surface-v3-SC::name-n2-o1",
+        "stored_hash": "62ba6af1a4e7af10c7d742214cc73777",
+        "recomputed_hash": "4cd9c8c8ba00882a78df50e7cfa9a8f7",
+        "builder_error": "ValueError: rendered program graph changed"
+      },
+      {
+        "panel": "G2",
+        "id": "fixed-a1ed1d04-igsm-a1ed1d04-443231-1200302::surface-v3-SC::name-n2-o1",
+        "stored_hash": "34c11a86d4a20046ed1def72b5e54393",
+        "recomputed_hash": "dbcc3ab3c0aea41a0d65dcd2fb786de6",
+        "builder_error": "ValueError: rendered program graph changed"
+      },
+      {
+        "panel": "G2",
+        "id": "fixed-a1ed1d04-igsm-a1ed1d04-443231-1200285::surface-v3-SC::name-n2-o0",
+        "stored_hash": "d418b15b2fed45a6e4a0a35de8add345",
+        "recomputed_hash": "e0f5e9187b81f8f0a30cbb5124bdff06",
+        "builder_error": "ValueError: rendered program graph changed"
+      }
+    ],
+    "status": "FAIL"
+  },
+  "fixed_cpu_check": {
+    "checked_utc": "2026-11-27T19:30:27.017042+00:00",
+    "networkx": "3.4.2",
+    "networkx_path": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/lib/python3.12/site-packages/networkx/__init__.py",
+    "campaign_sha256": "cc367b1ccae4ddd50cd587906c8d0e9e6d2e24a045089267fc7c3589cab72b2f",
+    "scope": "CPU graph hash and full BuilderV2 reconstruction; no model/evaluation/cell attempt",
+    "limit_rows": 0,
+    "panels": {
+      "M": {
+        "rows": 256,
+        "stored_numeric_hash_matches": 256,
+        "builder_pass": 256
+      },
+      "G1": {
+        "rows": 256,
+        "stored_numeric_hash_matches": 256,
+        "builder_pass": 256
+      },
+      "G2": {
+        "rows": 576,
+        "stored_numeric_hash_matches": 576,
+        "builder_pass": 576
+      }
+    },
+    "failures": [],
+    "status": "PASS"
+  },
+  "pip_check": "No broken requirements found.",
+  "source_manifest_checks": [
+    {
+      "path": "scripts/rr_surface_v3_20261021/surface_compile_v3.py",
+      "archive_match": true,
+      "installed_match": false,
+      "installed_sha256": "8591d413e6621895380d34f69e46ae7dc2cec112433a39667f77ebca5ad4b12f"
+    },
+    {
+      "path": "scripts/rr_surface_v3_20261021/surface_symbols.py",
+      "archive_match": true,
+      "installed_match": true,
+      "installed_sha256": "d44159860f75dccd99982bf86571e5be2549aaadaf889dc815dbf13736670d24"
+    },
+    {
+      "path": "scripts/rr_surface_v1_20261020/surface_compile.py",
+      "archive_match": true,
+      "installed_match": true,
+      "installed_sha256": "1ec822a3f7b6f7d3640637fe397ffb848b9472e5fb0dc87ea54bedfbb714fa09"
+    },
+    {
+      "path": "scripts/review_eval_20261020/surface_panels.py",
+      "archive_match": true,
+      "installed_match": true,
+      "installed_sha256": "ab56ecc9cfff58044fe8e4ba314e0e20c99ee218b79957b344945e53c29a2d39"
+    },
+    {
+      "path": "data/rr_formal_v5/train.jsonl",
+      "archive_match": true,
+      "installed_match": true,
+      "installed_sha256": "bdbfa41e90b965db62e2e4c58db81a5c7c2e892f850bb68aec5bc3297638fbc1"
+    },
+    {
+      "path": "data/rr_formal_v5/dev.jsonl",
+      "archive_match": true,
+      "installed_match": true,
+      "installed_sha256": "3c9b36f847311d5dd2659c8c0f43811a0e842d92388883357047bd650fb243f4"
+    },
+    {
+      "path": "data/rr_formal_v5/train_fit.jsonl",
+      "archive_match": true,
+      "installed_match": true,
+      "installed_sha256": "aeac08851989b399e25040a06eda58eefc200137f5768e55e8ec489401915b29"
+    },
+    {
+      "path": "data/rr_formal_v5/runner_v1/train_pool.jsonl",
+      "archive_match": true,
+      "installed_match": true,
+      "installed_sha256": "a7ab3fe291a46d35d612dad291d9be88255315bd2f881a55fc064fce3029a801"
+    },
+    {
+      "path": "data/rr_formal_v5/runner_v1/dev.jsonl",
+      "archive_match": true,
+      "installed_match": true,
+      "installed_sha256": "79d419bf34801589c2e61a005d926df0d7d398c3dc2e1faf9415171aa531d658"
+    },
+    {
+      "path": "Muon_Rare_Composition_Pilot_v1/rrpilot/fixed_dag.py",
+      "archive_match": true,
+      "installed_match": true,
+      "installed_sha256": "dca86feb5a0c8335d14ad5c54537b5949052c9d23065e2de48d7692c3f5a42ef"
+    },
+    {
+      "path": "Muon_Rare_Composition_Pilot_v1/rrpilot/program.py",
+      "archive_match": true,
+      "installed_match": true,
+      "installed_sha256": "ee46927531824c1ac59c1266d131458a4514fd0f0e8a0e26263e00cf34c248fb"
+    },
+    {
+      "path": "iGSM_legacy_a1ed1d0/math_gen/problem_gen.py",
+      "archive_match": true,
+      "installed_match": true,
+      "installed_sha256": "c773fb10b660708fd94d9782a0d3110b1d12354a46fccd451b880344087e7ac7"
+    },
+    {
+      "path": "iGSM_legacy_a1ed1d0/tools/tools_test.py",
+      "archive_match": true,
+      "installed_match": true,
+      "installed_sha256": "f8c80197a3d8b3ffc2737ae703cb4b4293158b835facadb0138482ece56c0b84"
+    },
+    {
+      "path": "data/rr_surface_v1/manifest.json",
+      "archive_match": true,
+      "installed_match": false,
+      "installed_sha256": "7fe817cbba7c8d83d441bacd5aaa311f2288f5cf9e01780459f421f4d3a3d8ad"
+    },
+    {
+      "path": "data/rr_surface_v1/family_surface_plan.json",
+      "archive_match": true,
+      "installed_match": true,
+      "installed_sha256": "84211844bff710c1dd815ff80922f5c274bc996af3bea1486730f656299b3287"
+    },
+    {
+      "path": "data/rr_surface_v1/fit.jsonl",
+      "archive_match": true,
+      "installed_match": true,
+      "installed_sha256": "3b56c357a5dc27e60153a9b42633fc19e05343f231f977f0e7df92abadc8d19a"
+    },
+    {
+      "path": "data/rr_surface_v1/token_lengths.jsonl",
+      "archive_match": true,
+      "installed_match": true,
+      "installed_sha256": "02db1c0a201f9653535f0340e66992d386ef0e5945efaa050bc57018ee2fbbea"
+    },
+    {
+      "path": "data/rr_surface_v1/schedule_U.jsonl",
+      "archive_match": true,
+      "installed_match": true,
+      "installed_sha256": "1e4c03351677206a6ec35b95ca0372bc299de5564d4d173e0de2bd1ade05353d"
+    },
+    {
+      "path": "data/rr_surface_v1/schedule_L0.jsonl",
+      "archive_match": true,
+      "installed_match": true,
+      "installed_sha256": "74cd9211f9fd5eb21ba2bb91edfd2472b43307819134376f1d74a7c0952a8e4b"
+    },
+    {
+      "path": "data/rr_surface_v1/dev_seen.jsonl",
+      "archive_match": true,
+      "installed_match": true,
+      "installed_sha256": "b01f1e9a69a89ff931c72ea88fe1509ed75f880a5a992c9c7196f00f9fa4c76b"
+    },
+    {
+      "path": "data/rr_surface_v1/dev_name.jsonl",
+      "archive_match": true,
+      "installed_match": true,
+      "installed_sha256": "0e634a67d7d5873eefbfd07dde287a8bfe158b1aac939e0374b7d149a309c434"
+    },
+    {
+      "path": "data/rr_surface_v1/dev_order.jsonl",
+      "archive_match": true,
+      "installed_match": true,
+      "installed_sha256": "731427a1ab31a2d52bbd1cf4dbbab5f0473ca7d87f3dea20ffdc02849c8db894"
+    },
+    {
+      "path": "data/rr_surface_v1/dev_both.jsonl",
+      "archive_match": true,
+      "installed_match": true,
+      "installed_sha256": "6f2e92703526195ae6b84a21e0be71d0d7151d463e16bcfb95ac052b1c257604"
+    },
+    {
+      "path": "data/native80k/pool.jsonl",
+      "archive_match": true,
+      "installed_match": true,
+      "installed_sha256": "3329f2b91f2b7a6812cf60487bccdc95df22ebe317c7ea570619b9eece3aa751"
+    }
+  ],
+  "frozen_files_modified": 0,
+  "campaigns_modified": 0,
+  "gpu_cell_attempts_added": 0,
+  "smoke_attempts_still": 2,
+  "failed_marker_preserved": true,
+  "formal_complete": 0,
+  "target_formal_cells": 108,
+  "units_not_reproduced": null,
+  "scoring_conflicts": null,
+  "recovery_status": "CPU fix verified. Original instructions prohibit a third cell attempt; explicit override needed before further GPU evaluation."
+}

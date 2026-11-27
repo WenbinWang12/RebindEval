@@ -1,5 +1,22 @@
 # HOST_FACTS — the new 8×H100 host
 
+## Latest: source NetworkX fix verified on CPU
+
+Applied source commit `07c76c0`: NetworkX 3.7 -> **3.4.2** in the persistent
+experiment environment. Before changing it, 24/24 sampled rows had mismatching
+numeric hashes and failed full builder reconstruction. Afterwards **1,088/1,088**
+registered M/G1/G2 probe rows matched their stored hashes and passed full
+BuilderV2 reconstruction; pip check passes. No frozen code/data/campaign changed.
+Archive member hashes pass 24/24; installed 22/24 match A100, with the two already
+documented OSU path variants retained. Legacy tracked files/index are clean,
+but untracked runtime __pycache__ directories exist.
+
+This confirms the graph-hash failure was caused by the NetworkX version for
+these probes. It does not establish GPU smoke acceptance. Both smoke cells
+remain at two failed attempts; no third attempt, no FAILED removal, and no
+component launch occurred. Original stop-rule override is required for another
+cell evaluation. See `H100X_NETWORKX_FIX_VERIFIED.json`.
+
 ## Latest: second smoke failure — recovery stopped
 
 Six missing original runtime data files were installed; eighteen existing files

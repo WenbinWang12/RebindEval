@@ -1,5 +1,14 @@
 # 08 — H100X needs a source-verified fix for graph-hash mismatch
 
+## Resolved cause; GPU recovery still stopped
+
+Source commit `07c76c0` identifies NetworkX 3.4.2. H100X installed it and verified
+all 1,088 probe hashes and full builder reconstructions pass. Prior NetworkX 3.7
+failed all 24 sampled rows. See `H100X_NETWORKX_FIX_VERIFIED.json`. No frozen
+input changed and no third cell attempt ran. The original two-failure stop rule
+still needs explicit override before another GPU evaluation; the source document
+asks to rerun but does not explicitly resolve that rule.
+
 ## Current stop condition
 
 Both existing iGSM 1.2B smoke cells failed **evaluation attempt 2**, return code

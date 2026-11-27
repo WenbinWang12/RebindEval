@@ -1,0 +1,90 @@
+{
+  "schema": "h100x-formal-checkpoint-first-transfer-v1",
+  "checked_utc": "2026-11-27T20:58:00.352036+00:00",
+  "cell": "e4f-igsm-1p2b-M-none-k0-o22",
+  "full_checkpoint_sha256": "6c60f703394a2c885bf7b225b33178f8c1e242ccef297b80dcb111d01b9ddd2e",
+  "full_checkpoint_bytes": 19225805274,
+  "verified_parts": [
+    {
+      "part": "part0000",
+      "revision": "9ea4f63535480d861c5e004e2d523ce8f818ab5e",
+      "bytes": 400000000,
+      "sha256": "6c99dff06e82dffed9001531a55ad748990a9a124be155e427d88ef537dd9fe5",
+      "verification": "pinned_remote_lfs_sha256_and_size",
+      "remote_verified": true,
+      "endpoint": "https://hf-mirror.com"
+    },
+    {
+      "part": "part0001",
+      "revision": "315b1122173431e5b7f5a153bf509de7280fa8a2",
+      "bytes": 400000000,
+      "sha256": "c30c45820e21ef2a85141a68c4d4ab482835cb61ca617a155517d4a1f3f126c5",
+      "verification": "pinned_remote_lfs_sha256_and_size",
+      "remote_verified": true,
+      "endpoint": "https://hf-mirror.com"
+    },
+    {
+      "part": "part0002",
+      "revision": "bf7ec33291ca5c678ec6060d26c924389c9e67ac",
+      "bytes": 400000000,
+      "sha256": "d30ee507951de3fedab61f237129823833a27e056937b102c5bccd4dcc424845",
+      "verification": "pinned_remote_lfs_sha256_and_size",
+      "remote_verified": true,
+      "endpoint": "https://hf-mirror.com"
+    },
+    {
+      "part": "part0003",
+      "revision": "810355d53c042eae110d23fe7a1fcca164f6ff4b",
+      "bytes": 400000000,
+      "sha256": "7f5fb347758ffdd57573751ca8d74fe7b1360679254849e7a7c3d37dc8aa6cb1",
+      "verification": "pinned_remote_lfs_sha256_and_size",
+      "remote_verified": true,
+      "endpoint": "https://hf-mirror.com"
+    },
+    {
+      "part": "part0004",
+      "revision": "64b7b74f49763bcbc32734771286ff35999a53e8",
+      "bytes": 400000000,
+      "sha256": "48819dc17b24c0ae14de902ad75fd19b1b089d1bcba0dee07b5eae5cd349b3a9",
+      "verification": "pinned_remote_lfs_sha256_and_size",
+      "remote_verified": true,
+      "endpoint": "https://hf-mirror.com"
+    },
+    {
+      "part": "part0005",
+      "revision": "a6b589b8d6dbf20e02be5df5fa883986765c2212",
+      "bytes": 400000000,
+      "sha256": "bec0e05da968e2a3f8ec1776633901a8a9dbfe90e9d1d9b186e2f58d986b2e51",
+      "verification": "pinned_remote_lfs_sha256_and_size",
+      "remote_verified": true,
+      "endpoint": "https://hf-mirror.com"
+    },
+    {
+      "part": "part0006",
+      "revision": "9ae35f7a54e53c99cc7271f68056006169ca9f8c",
+      "bytes": 400000000,
+      "sha256": "8c43f0e91d0f0ba9d8d0e4a0ef23ebd5073be64c57c408a23a340eb08edd3dcd",
+      "verification": "pinned_remote_lfs_sha256_and_size",
+      "remote_verified": true,
+      "endpoint": "https://hf-mirror.com"
+    },
+    {
+      "part": "part0007",
+      "revision": "9f196cc596efc0f9746373eede662ea9b13c3bf5",
+      "bytes": 400000000,
+      "sha256": "e3632db7b787cdd93431606bcfec7593ac2d9aa5d4f6fdd0d390b692e0a3de77",
+      "verification": "pinned_remote_lfs_sha256_and_size",
+      "remote_verified": true,
+      "endpoint": "https://hf-mirror.com"
+    }
+  ],
+  "verified_part_count": 8,
+  "verified_bytes": 3200000000,
+  "complete_checkpoint_archived": false,
+  "smoke_checkpoints_uploaded": 0,
+  "formal_cells_completed": 0,
+  "formal_cells_training_pass": 7,
+  "units_not_reproduced": null,
+  "scoring_conflicts": null,
+  "source_checkpoints_retained": true
+}

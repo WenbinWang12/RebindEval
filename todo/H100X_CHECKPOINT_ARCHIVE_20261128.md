@@ -42,3 +42,11 @@ claim of successful checkpoint upload. Real remote verification is pending the
 first formal checkpoint. The uploader was reloaded before any formal checkpoint
 was available to require a remotely saved and independently verified recovery
 receipt as well as the payload and manifest. Packager checks remain unmeasured.
+
+At measured **2026-11-27 20:58 UTC**, the first formal checkpoint
+(`e4f-igsm-1p2b-M-none-k0-o22`, 19,225,805,274 bytes) had **8 remote-verified
+400 MB parts, 3.2 GB total**, through the mirror. All eight pinned remote LFS
+SHA256/size checks passed. This is a partial transfer, not a complete checkpoint
+archive or task acceptance. Seven formal cells had passed training and entered
+evaluation; zero formal cells had completed all evaluation steps. Smoke uploads
+remain zero. `H100X_CHECKPOINT_FIRST_TRANSFER.json` records the pinned evidence.

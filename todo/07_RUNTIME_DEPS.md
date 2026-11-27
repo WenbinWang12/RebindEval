@@ -25,22 +25,37 @@ sha256sum runtime-deps.tar.gz
 # must be 69410e588cd10d49b8f300b96f03456c501f6545542629c11e38de795ef55897
 ```
 
-### Expect this download to be slow, and do not take slowness for failure
+### The download drops part-way. Use resume, and retry until the hash matches.
 
-Measured from a host on the same network on 2026-11-28: the mirror serves the repository metadata
-itself, but redirects the LFS object to **`us.aws.cdn.hf.co`**, so the bytes come from the US CDN at
-roughly **230 KB/s**. 34.7 MB therefore takes about **2.5 minutes**, and a 10-minute
-`snapshot_download` that looks hung is usually still working — a first attempt here timed out at 600 s
-having written only `RECEIPT.json`, while a plain `curl` on the same URL was downloading steadily.
+**Corrected after measuring it properly.** An earlier note here said the transfer was merely slow;
+that was inferred from the first 25 seconds and it was wrong. Measured end to end from a host on
+the same network on 2026-11-28:
 
-If the python client stalls, fetch the part directly, which showed progress immediately:
-
-```bash
-curl -sS -L -H "Authorization: Bearer $HF_TOKEN" -o runtime-deps.tar.gz.part00   "https://hf-mirror.com/datasets/WUrbane/rebindeval-transfer-20261127/resolve/main/runtime_20261128/runtime-deps.tar.gz.part00"
+```
+plain curl, 6m08s   ->  2,808,855 of 34,722,683 bytes, hash wrong
 ```
 
-Whatever route you use, **the SHA256 above is the test**, not the fact that a command exited.
+The mirror serves the repository metadata but redirects the LFS object to **`us.aws.cdn.hf.co`**,
+and that connection **dies part-way** rather than just running slowly. A `snapshot_download` fails
+the same way: 600 s produced only `RECEIPT.json`.
 
+What works is resume, retried until the file is whole:
+
+```bash
+cd /gemini/user/private/RebindEval-incoming/runtime_20261128
+for i in 1 2 3 4 5; do
+  curl -sS -L -C - -H "Authorization: Bearer $HF_TOKEN"     -o runtime-deps.tar.gz.part00 --max-time 120     "https://hf-mirror.com/datasets/WUrbane/rebindeval-transfer-20261127/resolve/main/runtime_20261128/runtime-deps.tar.gz.part00"
+  echo "round $i: $(stat -c %s runtime-deps.tar.gz.part00) / 34722683"
+done
+sha256sum runtime-deps.tar.gz.part00
+# must be 69410e588cd10d49b8f300b96f03456c501f6545542629c11e38de795ef55897
+```
+
+Verified on exactly that route: round 1 reached 5.4 MB, round 2 reached 6.9 MB, round 3 completed
+all 34,722,683 bytes and the hash matched. `-C -` is what makes the retries additive.
+
+**The SHA256 is the test, not whether a command exited.** The same applies to the main
+`osu-complete.tar.gz` parts if they ever need re-fetching.
 
 `RECEIPT.json` beside the parts lists every member with its own SHA256 and byte count, so a bad
 member can be found without re-downloading.

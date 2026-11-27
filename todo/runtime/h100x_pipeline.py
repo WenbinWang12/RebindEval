@@ -12,6 +12,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import signal
 import subprocess
 import sys
@@ -441,9 +442,102 @@ def package_spectra(root, task, out, name):
             temporary.unlink()
 
 
+def download_readback(url, destination, expected_bytes, expected_sha256, token, *,
+                      max_attempts=12, request_get=None, sleep_fn=time.sleep):
+    """Resume a pinned artifact after interrupted mirror streams, then verify it.
+
+    A range ignored with HTTP 200 restarts from zero, never appends a second copy.
+    Unexpected ranges, sizes, encodings and hashes are integrity failures, not
+    retryable transport errors. Exceptions/logs never include URLs or headers.
+    """
+    import requests
+    destination = Path(destination)
+    if expected_bytes <= 0 or not re.fullmatch(r'[0-9a-f]{64}', expected_sha256):
+        raise ValueError('Invalid archive readback size or SHA256')
+    if not 1 <= max_attempts <= 12:
+        raise ValueError('Archive readback permits 1 through 12 transport attempts')
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    partial = destination.with_name(destination.name + '.partial')
+    if destination.exists():
+        if destination.stat().st_size != expected_bytes or sha(destination) != expected_sha256:
+            raise ValueError('Existing archive readback differs from expected bytes')
+        return destination
+    get = request_get or requests.get
+    for attempt in range(1, max_attempts + 1):
+        offset = partial.stat().st_size if partial.exists() else 0
+        if offset > expected_bytes:
+            raise ValueError('Partial archive readback exceeds expected size')
+        if offset == expected_bytes:
+            if sha(partial) != expected_sha256:
+                raise ValueError('Off-host archive download SHA256 differs')
+            os.replace(partial, destination)
+            return destination
+        headers = {'Authorization': 'Bearer ' + token, 'Accept-Encoding': 'identity'}
+        if offset:
+            headers['Range'] = f'bytes={offset}-'
+        retry_reason = 'short stream'
+        try:
+            with get(url, headers=headers, stream=True, timeout=(20, 30)) as response:
+                status = response.status_code
+                if status in (408, 429) or 500 <= status < 600:
+                    retry_reason = 'HTTP ' + str(status)
+                elif status not in (200, 206):
+                    raise RuntimeError('Archive readback refused with HTTP ' + str(status))
+                else:
+                    if response.headers.get('Content-Encoding', 'identity').lower() != 'identity':
+                        raise ValueError('Archive readback response uses unexpected encoding')
+                    if status == 206:
+                        match = re.fullmatch(r'bytes (\d+)-(\d+)/(\d+)',
+                                             response.headers.get('Content-Range', ''))
+                        if not match:
+                            raise ValueError('Archive readback has invalid Content-Range')
+                        start, end, total = map(int, match.groups())
+                        if start != offset or total != expected_bytes or not start <= end < total:
+                            raise ValueError('Archive readback range differs from requested bytes')
+                        response_end = end + 1
+                    else:
+                        # Some mirrors ignore Range; discard partial bytes only
+                        # after validating this complete response's metadata.
+                        offset, response_end = 0, expected_bytes
+                    length = response.headers.get('Content-Length')
+                    if length is not None and (not length.isdigit() or
+                                               int(length) != response_end - offset):
+                        raise ValueError('Archive readback Content-Length differs')
+                    started = time.monotonic()
+                    with partial.open('ab' if offset else 'wb') as stream:
+                        for chunk in response.iter_content(chunk_size=1 << 20):
+                            if not chunk:
+                                continue
+                            if offset + len(chunk) > response_end:
+                                raise ValueError('Archive readback body exceeds declared size')
+                            stream.write(chunk)
+                            offset += len(chunk)
+                            if time.monotonic() - started >= 120:
+                                retry_reason = 'stream time budget'
+                                break
+                        stream.flush()
+                        os.fsync(stream.fileno())
+        except requests.RequestException as exc:
+            retry_reason = type(exc).__name__
+        # A connection may fail after all bytes were delivered. Hash them before
+        # issuing any further request (also handles completion on last attempt).
+        got = partial.stat().st_size if partial.exists() else 0
+        if got == expected_bytes:
+            if sha(partial) != expected_sha256:
+                raise ValueError('Off-host archive download SHA256 differs')
+            os.replace(partial, destination)
+            return destination
+        print(json.dumps({'archive_readback': destination.name, 'attempt': attempt,
+                          'bytes': got, 'expected_bytes': expected_bytes,
+                          'retry_reason': retry_reason}), flush=True)
+        if attempt < max_attempts:
+            sleep_fn(min(attempt, 5))
+    raise RuntimeError('Archive readback transport retries exhausted; partial bytes retained')
+
+
 def archive_package(package, repo, out, receipt_name='OFFHOST_RECEIPT.json'):
     """Optional private result archive, with independent downloaded-byte verification."""
-    from huggingface_hub import HfApi, hf_hub_download
+    from huggingface_hub import HfApi, hf_hub_url
     api = HfApi(token=os.environ.get('HF_TOKEN'))
     if not os.environ.get('HF_TOKEN'):
         raise ValueError('HF_TOKEN must be supplied in the process environment')
@@ -456,14 +550,18 @@ def archive_package(package, repo, out, receipt_name='OFFHOST_RECEIPT.json'):
     if not info.private:
         raise ValueError('Result archive destination must already be private')
     p = Path(package['path'])
+    if p.stat().st_size != package['bytes'] or sha(p) != package['sha256']:
+        raise ValueError('Local package changed before off-host upload')
     commit = api.upload_file(path_or_fileobj=str(p), path_in_repo=p.name, repo_id=repo, repo_type='dataset',
                              commit_message='Archive verified H100X component results')
-    remote = hf_hub_download(repo, p.name, repo_type='dataset', revision=commit.oid,
-                             local_dir=str(Path(out) / 'archive-readback'), force_download=True)
-    if sha(remote) != package['sha256']:
-        raise ValueError('Off-host archive download SHA256 differs')
+    if not re.fullmatch(r'[0-9a-f]{40}', commit.oid):
+        raise ValueError('Upload did not return an immutable commit revision')
+    url = hf_hub_url(repo, p.name, repo_type='dataset', revision=commit.oid, endpoint=api.endpoint)
+    remote = download_readback(url, Path(out) / 'archive-readback' / commit.oid / p.name,
+                               package['bytes'], package['sha256'], os.environ['HF_TOKEN'])
     receipt = {'repo': repo, 'repo_type': 'dataset', 'private': True, 'revision': commit.oid,
-               'file': p.name, 'sha256': package['sha256'], 'readback_verified': True}
+               'file': p.name, 'bytes': remote.stat().st_size,
+               'sha256': package['sha256'], 'readback_verified': True}
     save(Path(out) / receipt_name, receipt)
     return receipt
 

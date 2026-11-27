@@ -1,7 +1,9 @@
 """Acceptance tests use synthetic evidence only; never launch campaign processes."""
 import ast
+import contextlib
 import hashlib
 import importlib.util
+import io
 import json
 from pathlib import Path
 import re
@@ -9,7 +11,7 @@ import signal
 import tempfile
 from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 import zipfile
 
 spec = importlib.util.spec_from_file_location('pipeline', Path(__file__).with_name('h100x_pipeline.py'))
@@ -91,6 +93,23 @@ def recovered_smoke(root):
     write(report / 'SMOKE_SUMMARY.json', {'status': 'pass', 'host_class': 'h100x',
           'campaign_sha256': digest, 'cells': [{'cell': cid, 'ok': True} for cid in p.AUTHORIZED_SMOKE_CELLS]})
     return report, digest
+
+
+class DownloadResponse:
+    def __init__(self, status, headers, chunks):
+        self.status_code, self.headers, self.chunks = status, headers, chunks
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+    def iter_content(self, chunk_size):
+        for chunk in self.chunks:
+            if isinstance(chunk, Exception):
+                raise chunk
+            yield chunk
 
 
 class PipelineTests(unittest.TestCase):
@@ -399,6 +418,7 @@ class PipelineTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'download SHA256 differs'):
                 p.archive_result_packages(result, 'owner/private-results', self.root)
         self.assertFalse(result['acceptance_complete'])
+
         self.assertIn('offhost', result)
         self.assertNotIn('spectra_offhost', result)
 
@@ -414,6 +434,103 @@ class PipelineTests(unittest.TestCase):
                 p.archive_result_packages(result, 'owner/private-results', self.root)
         self.assertFalse(result['acceptance_complete'])
 
+
+    def test_archive_readback_resumes_exact_range_after_connection_drop(self):
+        import requests
+        payload = b'0123456789'
+        destination = self.root / 'download.zip'
+        getter = Mock(side_effect=[
+            DownloadResponse(200, {'Content-Length': '10'},
+                             [payload[:4], requests.ConnectionError('sensitive URL/token')]),
+            DownloadResponse(206, {'Content-Range': 'bytes 4-9/10', 'Content-Length': '6'}, [payload[4:]])])
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            actual = p.download_readback('https://example.invalid/pinned/artifact', destination, len(payload),
+                                         hashlib.sha256(payload).hexdigest(), 'test-secret',
+                                         request_get=getter, sleep_fn=lambda _: None)
+        self.assertEqual(actual.read_bytes(), payload)
+        self.assertNotIn('Range', getter.call_args_list[0].kwargs['headers'])
+        self.assertEqual(getter.call_args_list[1].kwargs['headers']['Range'], 'bytes=4-')
+        self.assertNotIn('sensitive', output.getvalue())
+        self.assertNotIn('test-secret', output.getvalue())
+        self.assertFalse(destination.with_name('download.zip.partial').exists())
+
+    def test_archive_readback_restarts_if_server_ignores_range(self):
+        payload = b'0123456789'
+        destination = self.root / 'download.zip'
+        destination.with_name('download.zip.partial').write_bytes(payload[:4])
+        getter = Mock(return_value=DownloadResponse(200, {'Content-Length': '10'}, [payload]))
+        actual = p.download_readback('https://example.invalid/pinned/artifact', destination, len(payload),
+                                     hashlib.sha256(payload).hexdigest(), 'test-secret', request_get=getter)
+        self.assertEqual(getter.call_args.kwargs['headers']['Range'], 'bytes=4-')
+        self.assertEqual(actual.read_bytes(), payload)  # Not old prefix + full body.
+
+    def test_archive_readback_rejects_wrong_ranges_sizes_and_hashes(self):
+        payload = b'0123456789'
+        responses = [
+            DownloadResponse(206, {'Content-Range': 'bytes 3-9/10'}, [payload[3:]]),
+            DownloadResponse(206, {'Content-Range': 'bytes 4-9/11'}, [payload[4:]]),
+            DownloadResponse(206, {'Content-Range': 'bytes 4-9/10', 'Content-Length': '7'}, [payload[4:]]),
+            DownloadResponse(200, {'Content-Length': '9'}, [payload]),
+            DownloadResponse(200, {'Content-Length': '10'}, [payload + b'overflow']),
+            DownloadResponse(200, {'Content-Length': '10'}, [b'corruption']),
+        ]
+        for number, response in enumerate(responses):
+            with self.subTest(number=number):
+                destination = self.root / f'bad{number}.zip'
+                destination.with_name(destination.name + '.partial').write_bytes(payload[:4])
+                getter = Mock(return_value=response)
+                with self.assertRaises(ValueError):
+                    p.download_readback('https://example.invalid/pinned/artifact', destination, len(payload),
+                                        hashlib.sha256(payload).hexdigest(), 'test-secret', request_get=getter)
+                self.assertEqual(getter.call_count, 1)  # Integrity failures are not transport retries.
+                self.assertFalse(destination.exists())
+
+    def test_archive_readback_bounds_retries_and_preserves_partial_bytes(self):
+        import requests
+        payload = b'0123456789'
+        destination = self.root / 'download.zip'
+        getter = Mock(side_effect=[
+            DownloadResponse(200, {'Content-Length': '10'}, [payload[:4]]),
+            requests.ConnectionError('sensitive URL/token')])
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            with self.assertRaisesRegex(RuntimeError, 'retries exhausted') as error:
+                p.download_readback('https://example.invalid/pinned/artifact', destination, len(payload),
+                                    hashlib.sha256(payload).hexdigest(), 'test-secret', max_attempts=2,
+                                    request_get=getter, sleep_fn=lambda _: None)
+        self.assertEqual(getter.call_count, 2)
+        self.assertEqual(destination.with_name('download.zip.partial').read_bytes(), payload[:4])
+        self.assertFalse(destination.exists())
+        self.assertNotIn('sensitive', output.getvalue() + str(error.exception))
+
+    def test_archive_upload_requires_private_repository_and_pinned_readback(self):
+        import huggingface_hub
+        artifact = self.root / 'result.zip'
+        artifact.write_bytes(b'verified archive bytes')
+        package = {'path': str(artifact), 'bytes': artifact.stat().st_size, 'sha256': p.sha(artifact)}
+        api = Mock(endpoint='https://hf-mirror.com')
+        api.repo_info.return_value = SimpleNamespace(private=False)
+        api.upload_file.return_value = SimpleNamespace(oid='a' * 40)
+        with patch.dict(p.os.environ, {'HF_TOKEN': 'test-secret'}), \
+                patch.object(huggingface_hub, 'HfApi', return_value=api), \
+                patch.object(p, 'download_readback', return_value=artifact) as download:
+            with self.assertRaisesRegex(ValueError, 'must already be private'):
+                p.archive_package(package, 'owner/private-results', self.root)
+            api.upload_file.assert_not_called()
+            download.assert_not_called()
+            api.repo_info.return_value = SimpleNamespace(private=True)
+            receipt = p.archive_package(package, 'owner/private-results', self.root)
+            self.assertIn('/resolve/' + 'a' * 40 + '/result.zip', download.call_args.args[0])
+            self.assertTrue(download.call_args.args[0].startswith('https://hf-mirror.com/'))
+            self.assertEqual(download.call_args.args[1], self.root / 'archive-readback' / ('a' * 40) / 'result.zip')
+            self.assertEqual(download.call_args.args[2:4], (package['bytes'], package['sha256']))
+            self.assertEqual(receipt['revision'], 'a' * 40)
+            self.assertTrue(receipt['private'] and receipt['readback_verified'])
+            self.assertEqual(p.read(self.root / 'OFFHOST_RECEIPT.json'), receipt)
+            api.upload_file.return_value = SimpleNamespace(oid='main')
+            download.reset_mock()
+            with self.assertRaisesRegex(ValueError, 'immutable commit'):
+                p.archive_package(package, 'owner/private-results', self.root)
+            download.assert_not_called()
     def test_h100x_packager_sanitizes_container_hostname_and_original_paths(self):
         # Load only the sanitizer and its constant dependencies, never the CLI.
         path = Path(__file__).parents[1] / 'packaging/make_e4f_components_pkg_h100x.py'

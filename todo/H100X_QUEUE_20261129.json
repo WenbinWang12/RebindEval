@@ -1,0 +1,114 @@
+{
+  "schema": "h100x-candidate-queue-v1",
+  "observed_utc": "2026-11-28T18:54:13.694822+00:00",
+  "source_commit": "df4a2d4",
+  "host_class": "h100x",
+  "execution_state": "NOT_RUNNING",
+  "note": "Planning queue, not a launched scheduler. Source snapshots are not current local measurements. No automatic retries or marker clearing. All seven OUTSTANDING categories are represented.",
+  "items": [
+    {
+      "id": "Q00",
+      "experiment": "iGSM 1.2B checkpoint archive",
+      "priority": "P0",
+      "status": "RECOVERY_PENDING",
+      "scope": "32 of 72 cells remain unarchived",
+      "next_action": "Verify persistent checkpoint objects and remote receipts; resume upload and finalizer; do not retrain."
+    },
+    {
+      "id": "Q01",
+      "experiment": "iGSM 1.2B components: k0-o22 and k2-o22",
+      "priority": "P0",
+      "status": "COMPUTE_COMPLETE_ARCHIVE_PENDING",
+      "scope": "72/72 complete, 720 evaluations, 72 spectra",
+      "next_action": "Publish existing verified packages into source paper aggregation; checkpoint archive Q00 required for full acceptance."
+    },
+    {
+      "id": "Q02",
+      "experiment": "iGSM 1.2B components: k2-o21",
+      "priority": "P1",
+      "status": "WAIT_SOURCE_RECONCILIATION",
+      "scope": "Source snapshot 29/36; current remainder unknown",
+      "next_action": "Source must remeasure and finish on original host class. Do not move remaining arms of a partially executed block to h100x."
+    },
+    {
+      "id": "Q03",
+      "experiment": "iGSM 130M missing 12 component arms, six blocks",
+      "priority": "P1",
+      "status": "WAIT_INPUT_IMPORT_AND_HOST_DESIGN",
+      "scope": "144 candidate cells",
+      "next_action": "Import 130M relay and full hash-verified runtime closure, weights, decisions, block ownership; resolve cross-host comparison with reused E4S arms before registration."
+    },
+    {
+      "id": "Q04",
+      "experiment": "Historical iGSM 130M selector reproduction",
+      "priority": "P1_CPU",
+      "status": "WAIT_INPUT_IMPORT",
+      "scope": "CPU known-answer validation",
+      "next_action": "Fetch announced igsm130m_20261128 relay; verify actual LR grid and S-panel records exist, not only selected rates/audit. Reproduce A p05=1e-3 p1=3e-4 and M p05=3e-4 p1=1e-4."
+    },
+    {
+      "id": "Q05",
+      "experiment": "iGSM 300M spectral",
+      "priority": "P2",
+      "status": "WAIT_Q04_AND_PREFLIGHT",
+      "scope": "16 initial LR-grid cells plus extensions and six spectral cells per approved block",
+      "next_action": "Q04 PASS; verify audit/STOP_EQUIV and closure; new-host amendment, registration at zero and smoke; preserve numbered checkpoints before pruning."
+    },
+    {
+      "id": "Q06",
+      "experiment": "Remaining VarTrace spectral 300M, 520M, 1.2B",
+      "priority": "P2",
+      "status": "WAIT_SOURCE_RECONCILIATION_AND_INPUTS",
+      "scope": "Summary: 300M grid 11/16, 520M grid done, 1.2B queued",
+      "next_action": "Get current campaigns, decisions, completed IDs and host ownership. Existing partial blocks remain original host class; only zero-start blocks eligible for migration."
+    },
+    {
+      "id": "Q07",
+      "experiment": "TwoHop 300M and 520M",
+      "priority": "P2",
+      "status": "WAIT_INPUTS_AND_HOST_AMENDMENT",
+      "scope": "48 formal cells plus smoke per source design",
+      "next_action": "Need DESIGN_BIOFACTS_TWOHOP_4SCALE.json, compiled data/audits, templates, full runtime closure, models and latest completed IDs. Re-register eligible whole blocks for h100x."
+    },
+    {
+      "id": "Q08",
+      "experiment": "iGSM multi-pass 300M, 520M, 1.2B",
+      "priority": "P3",
+      "status": "WAIT_INPUTS_AND_COUNT_RECONCILIATION",
+      "scope": "Source summary says 72 new cells; exact manifest needed",
+      "next_action": "Need DESIGN_E1X4_4SCALE.json and exact cell list. AdamW/Muon 2x/4x can run independently once prepared; spectral 4x waits for spectral decisions. Reuse 1x, never retrain it."
+    },
+    {
+      "id": "Q09",
+      "experiment": "Role-wise iGSM all four scales",
+      "priority": "P3_CODE_THEN_GPU",
+      "status": "WAIT_DESIGN_AND_COMPILER_INPUTS",
+      "scope": "16 main cells plus LR grid",
+      "next_action": "Import DESIGN_ROLEWISE_4SCALE.json and original compiler; implement holdout rule separately; audit no heldout training pairs and only heldout G2 pairs before any GPU run."
+    },
+    {
+      "id": "Q10",
+      "experiment": "130M one-epoch dW spectra",
+      "priority": "P1_CPU",
+      "status": "WAIT_WEIGHT_INVENTORY",
+      "scope": "8 missing table entries; no training",
+      "next_action": "Need existing checkpoint inventory, source/base identities, metric script and table mapping. Run CPU analysis only if weights exist."
+    },
+    {
+      "id": "Q11",
+      "experiment": "iGSM 520M and 1.2B spectral",
+      "priority": "P4",
+      "status": "WAIT_Q05_COST_REPORT",
+      "scope": "Exact grid/extensions/block counts from design",
+      "next_action": "Measure and report 130M/300M exact-SVD cost first; honor design decision gate before larger registrations."
+    },
+    {
+      "id": "Q12",
+      "experiment": "Legacy local VarTrace 1.2B k2-o22 components",
+      "priority": "HOLD",
+      "status": "FAILED_WAIT_SOURCE_DUPLICATE_CHECK",
+      "scope": "0/36 local; source summary says table complete",
+      "next_action": "Keep FAILED marker; source must confirm whether already completed elsewhere. If still required, restore missing smoke schedule and full closure, verify hashes and restart under documented recovery."
+    }
+  ]
+}

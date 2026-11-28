@@ -79,7 +79,13 @@ def task_priority(acceptances):
         for key, receipt, filename in (('package', 'offhost', 'OFFHOST_RECEIPT.json'),
                                       ('spectra_package', 'spectra_offhost', 'SPECTRA_OFFHOST_RECEIPT.json')):
             package, remote = result[key], result[receipt]
-            if (read(Path(path).parent / filename) != remote or not remote.get('private')
+            # The dated public-archive amendment authorizes this dataset only;
+            # receipts issued while an archive was private remain valid.
+            visibility_ok = (remote.get('private') is True or
+                             (remote.get('private') is False and remote.get('visibility') == 'public'
+                              and remote.get('repo') == 'WUrbane/rebindeval-h100x-results-20261128'
+                              and remote.get('repo_type') == 'dataset'))
+            if (read(Path(path).parent / filename) != remote or not visibility_ok
                     or not remote.get('readback_verified') or not remote.get('revision')
                     or remote.get('sha256') != package['sha256']
                     or remote.get('file') != Path(package['path']).name):

@@ -1,0 +1,239 @@
+{
+  "schema": "h100x-source-resolution-applied-v1",
+  "utc": "2026-11-28T20:24:26.643205+00:00",
+  "source_commit": "d3e8cad15c80bceb9129edb5567bc3c88a242460",
+  "transfer_verification": {
+    "utc": "2026-11-28T20:18:52.253476+00:00",
+    "source_commit": "d3e8cad15c80bceb9129edb5567bc3c88a242460",
+    "download": {
+      "repo": "WUrbane/rebindeval-transfer-20261127",
+      "private": true,
+      "revision": "8eababe418b9b7d7cdbedbd26dfb9d772f046469",
+      "files": [
+        {
+          "path": "q04_e4clr_decision_20261129/E4CLR_DECISION.md.part00",
+          "size": 1241,
+          "sha256": "f149ba2f3bba71113ce0f0a7cf095f72c035970a7750b8c4249c87f35f1c38cb"
+        },
+        {
+          "path": "q04_e4clr_decision_20261129/RECEIPT.json",
+          "size": 356,
+          "sha256": "c47b42334b78990a1ef988e992bc54d0db69084aad28f9c355314dca52e61826"
+        },
+        {
+          "path": "b01_vartrace_schedule_20261129/RECEIPT.json",
+          "size": 400,
+          "sha256": "87240115e3f5f38fa0177bc467c03c7281c7f8e8e7c94af5df2997e1d6773501"
+        },
+        {
+          "path": "b01_vartrace_schedule_20261129/schedule_k0_s20261022.jsonl.part00",
+          "size": 16207514,
+          "sha256": "c55863573778453d1c0fa69323fb1cbf66442e38672d11255c0cb56704128285"
+        }
+      ]
+    },
+    "assembled": [
+      {
+        "path": "/gemini/user/private/RebindEval-incoming/source_resolution_20261129/q04_e4clr_decision_20261129/E4CLR_DECISION.md",
+        "sha256": "f149ba2f3bba71113ce0f0a7cf095f72c035970a7750b8c4249c87f35f1c38cb",
+        "bytes": 1241,
+        "verified": true
+      },
+      {
+        "path": "/gemini/user/private/RebindEval-incoming/source_resolution_20261129/b01_vartrace_schedule_20261129/schedule_k0_s20261022.jsonl",
+        "sha256": "c55863573778453d1c0fa69323fb1cbf66442e38672d11255c0cb56704128285",
+        "bytes": 16207514,
+        "verified": true
+      }
+    ],
+    "existing_vartrace_schedule": {
+      "path": "/gemini/user/private/RebindEval-frozen/project/data/rr_vartrace_v1_E1_osu/schedules/schedule_k0_s20261022.jsonl",
+      "sha256": "c55863573778453d1c0fa69323fb1cbf66442e38672d11255c0cb56704128285",
+      "matches_authoritative_source": true
+    }
+  },
+  "input_preflight": {
+    "utc": "2026-11-28T20:20:34.861176+00:00",
+    "hostname": "1fd31bf050ef4d858831bb4c09ae81a1-taskrole1-0",
+    "checks": {
+      "igsm300m": {
+        "campaign": "/gemini/user/private/RebindEval-frozen/a100-project/reports/RR_SURFACE_V5_SCALE_20261024/300m/e1/CAMPAIGN.json",
+        "sha256": "0f0cbf4aa51bfd81e7591c8fff6bbdc1c24ac16e95f2b94bb4bc903331c0d348",
+        "code_count": 48,
+        "data_count": 15,
+        "closure_pass": true,
+        "mismatches": [],
+        "hosts": {
+          "a100": {
+            "hostname": "alibaba-10",
+            "gpus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "microbatch": 16,
+            "min_free_to_claim": 1,
+            "python": "/home/wenbin/Muon_reasoning/venv/bin/python"
+          }
+        },
+        "cell_count": 12,
+        "audit": {
+          "path": "/gemini/user/private/RebindEval-frozen/a100-project/reports/RR_SURFACE_V4_E1S_20261021/DATA_AUDIT.json",
+          "exists": false,
+          "required_manifest_sha256": "9302212ba8b54a65413434de4a1e371b59a957f949b7f309eed54df1c62fef96",
+          "stop_equiv_paths": []
+        }
+      },
+      "vartrace1p2b": {
+        "campaign": "/gemini/user/private/RebindEval-frozen/project/reports/RR_E4F_20261121/vartrace/1.2b/components/k2-o22/CAMPAIGN.json",
+        "sha256": "bcc576312126ad5cb7edd582cc606ab977faef9f7ed57c37d62eb06f0a3ec7ad",
+        "code_count": 17,
+        "data_count": 17,
+        "closure_pass": true,
+        "mismatches": [],
+        "hosts": {
+          "h100x": {
+            "hostname": "48054ad87e6cfb9cc1b16add6cfb7d96-taskrole1-0",
+            "gpus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "min_free_to_claim": 1,
+            "python": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+            "microbatch": 16
+          }
+        },
+        "cell_count": 36,
+        "claim_files": 0,
+        "worker_status_files": 0,
+        "gate_exists": false
+      }
+    },
+    "source_commit": "d3e8cad15c80bceb9129edb5567bc3c88a242460"
+  },
+  "historical_selector": {
+    "status": "PASS",
+    "grid_points": 20,
+    "expected_lrs": {
+      "A/spectral_p05": 0.001,
+      "A/spectral_p1": 0.0003,
+      "M/spectral_p05": 0.0003,
+      "M/spectral_p1": 0.0001
+    },
+    "reproduced_lrs": {
+      "A/spectral_p05": 0.001,
+      "A/spectral_p1": 0.0003,
+      "M/spectral_p05": 0.0003,
+      "M/spectral_p1": 0.0001
+    },
+    "mismatches": [],
+    "limitations": [
+      "Rounded aggregate measurements, not raw item or family results",
+      "Campaign loading and G1 family aggregation not tested",
+      "Original grid construction and extension history not tested",
+      "No larger-scale registration, GPU execution or acceptance"
+    ],
+    "result": {
+      "path": "/gemini/user/private/RebindEval-results/source_resolution_20261129/SPECTRAL_130M_RESULT.json",
+      "sha256": "17b926823cb6509457a0f497c4825fdf433badb3c4c1f0d07cd6eb3b5cb12ee1"
+    },
+    "receipt": {
+      "path": "/gemini/user/private/RebindEval-results/source_resolution_20261129/SPECTRAL_130M_KNOWN_ANSWER.json",
+      "sha256": "452e934093ed66a0a53d068d668f4e8d2eddd618e522964bc8caaaad26ec2bb2"
+    },
+    "consumer_check": {
+      "path": "/gemini/user/private/RebindEval-results/source_resolution_20261129/SPECTRAL_130M_CONSUMER_CHECK.json",
+      "sha256": "7b33674a94060215d7371e2ae592d6cbb11f3146991f4e62ff90b4fe3cf324f8"
+    }
+  },
+  "igsm130m_live": {
+    "utc": "2026-11-28T20:24:20.181248+00:00",
+    "counts": {
+      "registered": 144,
+      "complete": 0,
+      "running": 8,
+      "failed": 0,
+      "evaluations": 55,
+      "spectra": 8
+    },
+    "failed_markers": [],
+    "smoke_status": "pass"
+  },
+  "igsm130m_finalization": {
+    "utc": "2026-11-28T20:23:58.459844+00:00",
+    "status": "WAITING_FOR_OUTPUTS",
+    "counts": {
+      "registered": 144,
+      "workers_complete": 0,
+      "evaluations": 53,
+      "spectra": 8,
+      "checkpoints_archived": 8
+    },
+    "pending_count": 1667
+  },
+  "igsm1p2b_acceptance": {
+    "status": "LOCAL_CHECKS_PASS_PENDING_CHECKPOINT_ARCHIVE",
+    "acceptance_complete": false,
+    "complete": 72,
+    "evaluations": 720,
+    "spectra": 72,
+    "verified_checkpoint_cells": 52,
+    "expected_checkpoint_cells": 72
+  },
+  "source_confirmations": {
+    "igsm1p2b_72_imported_into_paper": true,
+    "vartrace_k2_o22_36_still_required": true,
+    "e1x4_cells": {
+      "adamw_muon_2x_4x": 48,
+      "spectral_4x": 24,
+      "total": 72
+    }
+  },
+  "no_new_gpu_jobs": true,
+  "frozen_campaigns_and_failures_preserved": true,
+  "validation": {
+    "historical_selector_regression_tests": {
+      "passed": 7,
+      "command": "python3 -I -B todo/runtime/test_verify_spectral_selector_130m.py -v"
+    },
+    "spectral_orchestrator_tests": {
+      "passed": 12,
+      "command": "python3 -I -B todo/runtime/test_igsm_spectral_h100x.py -v"
+    },
+    "real_known_answer": {
+      "cases_passed": 4,
+      "measured_points": 20,
+      "consumer_check": "PASS"
+    },
+    "public_archive_compatibility": "Only existing authorized dataset, explicit public visibility and all prior evidence checks retained",
+    "tested_files": [
+      {
+        "path": "/gemini/user/private/RebindEval/todo/runtime/verify_spectral_selector_130m.py",
+        "sha256": "07b8c60afb427685e38c22834941f7158d2bb8510329567dd397cdebc1639f55"
+      },
+      {
+        "path": "/gemini/user/private/RebindEval/todo/runtime/test_verify_spectral_selector_130m.py",
+        "sha256": "f80139fe75bf8be162ec4c76092a5faec3664937a231a396c27b8d8f15e6d785"
+      },
+      {
+        "path": "/gemini/user/private/RebindEval/todo/runtime/igsm_spectral_h100x.py",
+        "sha256": "f2beb68514f365fddf1d82892365510d461874251d714478ce9f3b81c8074b5c"
+      },
+      {
+        "path": "/gemini/user/private/RebindEval/todo/runtime/test_igsm_spectral_h100x.py",
+        "sha256": "8f9d5184e4f9d1ad2eabaa9fd730c1c88099398584f5f657bcd0721e65218598"
+      }
+    ]
+  }
+}

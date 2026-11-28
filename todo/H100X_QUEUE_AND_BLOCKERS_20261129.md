@@ -1,5 +1,11 @@
 # H100X queue and recovery handoff — 2026-11-29
 
+**Historical initial snapshot.** Current resolutions and remaining inputs are in
+`H100X_SOURCE_RESOLUTION_APPLIED_20261129.md`; measured current queue state is in
+`H100X_QUEUE_20261129.json`. Statements below about idle GPUs, missing schedules,
+missing historical grid scores and unknown VarTrace ownership describe the
+original handoff and have been superseded.
+
 Requested: queue every outstanding experiment on this machine and publish blockers for source-side resolution.
 Read together with `OUTSTANDING_20261129.md`; machine-readable queue: `H100X_QUEUE_20261129.json`.
 This is a **candidate/dependency queue, not a running scheduler**. All 8 GPUs are currently idle.

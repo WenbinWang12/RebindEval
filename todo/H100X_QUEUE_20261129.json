@@ -1,58 +1,71 @@
 {
   "schema": "h100x-candidate-queue-v1",
-  "observed_utc": "2026-11-28T19:08:07.552334+00:00",
-  "source_commit": "df4a2d4",
+  "observed_utc": "2026-11-28T20:24:26.643205+00:00",
+  "source_commit": "d3e8cad15c80bceb9129edb5567bc3c88a242460",
   "host_class": "h100x",
-  "execution_state": "130M_SMOKE_RUNNING_144_FORMAL_QUEUED_ARCHIVE_RUNNING",
-  "note": "No git pull this turn. Archive/finalizer running (41/72 observed). Both 130M models fully verified. Frozen campaigns and FAILED marker unchanged.",
+  "execution_state": "130M_FORMAL_RUNNING_ARCHIVES_RUNNING_Q04_PASS",
+  "note": "Pulled source resolution; verified B01 and Q04 transfer hashes; actual selector decision core reproduces all four known rates. VarTrace is needed and queued after the current 130M chain, with zero-start hostname re-registration and retention handoff still required. This file is a measured candidate/dependency queue, not an automatic scheduler.",
   "items": [
     {
       "id": "Q00",
       "experiment": "iGSM 1.2B checkpoint archive",
       "priority": "P0",
       "status": "RUNNING",
-      "scope": "32 of 72 cells remain unarchived",
-      "next_action": "Uploader restarted with 4 workers and exact prior receipts; finalizer running. 72/72 local checkpoint alias sets pass."
+      "scope": "52/72 checkpoint cells verified; 20 pending",
+      "next_action": "Continue existing 4-worker uploader and finalizer from verified receipts; keep all local weights until full acceptance."
     },
     {
       "id": "Q01",
       "experiment": "iGSM 1.2B components: k0-o22 and k2-o22",
       "priority": "P0",
-      "status": "COMPUTE_COMPLETE_ARCHIVE_PENDING",
+      "status": "COMPUTE_COMPLETE_SOURCE_IMPORTED_ARCHIVE_PENDING",
       "scope": "72/72 complete, 720 evaluations, 72 spectra",
-      "next_action": "Publish existing verified packages into source paper aggregation; checkpoint archive Q00 required for full acceptance."
+      "next_action": "Source confirms all 72 results imported into paper without overlap. Q00 still required for local full acceptance; no rerun."
     },
     {
       "id": "Q02",
       "experiment": "iGSM 1.2B components: k2-o21",
       "priority": "P1",
-      "status": "WAIT_SOURCE_RECONCILIATION",
-      "scope": "Source snapshot 29/36; current remainder unknown",
-      "next_action": "Source must remeasure and finish on original host class. Do not move remaining arms of a partially executed block to h100x."
+      "status": "SOURCE_OWNED_WAIT_REMEASUREMENT",
+      "scope": "One 36-cell OSU block; exact remaining count unknown; 29/36 snapshot is stale",
+      "next_action": "Source remeasures after VPN access returns. Do not claim 36 cells remain or move partially executed arms to H100X."
     },
     {
       "id": "Q03",
       "experiment": "iGSM 130M missing 12 component arms, six blocks",
       "priority": "P1",
-      "status": "REGISTERED_SMOKE_RUNNING",
-      "scope": "144 candidate cells",
-      "next_action": "Operator waived same-hardware constraint. Six frozen 24-cell campaigns registered; smoke and all 1088 graph preflight checks enabled. Formal chain auto-starts only after smoke PASS; retention and separate formal checkpoint watcher running."
+      "status": "FORMAL_RUNNING",
+      "scope": "144 registered new component cells",
+      "next_action": "Continue existing formal chain after both attempt1 smoke tests passed. Observe evaluation/spectra, checkpoint archiving and finalization. Current observed failures: 0.",
+      "measured": {
+        "registered": 144,
+        "complete": 0,
+        "running": 8,
+        "failed": 0,
+        "evaluations": 55,
+        "spectra": 8
+      },
+      "measured_utc": "2026-11-28T20:24:20.181248+00:00"
     },
     {
       "id": "Q04",
       "experiment": "Historical iGSM 130M selector reproduction",
       "priority": "P1_CPU",
-      "status": "BLOCKED_MISSING_HISTORICAL_GRID_SCORES",
-      "scope": "CPU known-answer validation",
-      "next_action": "Downloaded relay contains selected-LR audit only, no historical grid campaign or candidate S scores. 8 selector tests pass but no production reproduction claim."
+      "status": "PASS_REAL_MEASUREMENTS_DECISION_CORE",
+      "scope": "20 E4CLR points; 4/4 rates reproduced by actual selector; CPU only",
+      "next_action": "Known-answer evidence and historical_check consumer receipt verified. Keep limitations: rounded aggregates; campaign loading, G1 aggregation and historical extension construction not covered.",
+      "receipt": {
+        "path": "/gemini/user/private/RebindEval-results/source_resolution_20261129/SPECTRAL_130M_KNOWN_ANSWER.json",
+        "sha256": "452e934093ed66a0a53d068d668f4e8d2eddd618e522964bc8caaaad26ec2bb2"
+      }
     },
     {
       "id": "Q05",
       "experiment": "iGSM 300M spectral",
       "priority": "P2",
-      "status": "WAIT_Q04_AND_PREFLIGHT",
+      "status": "WAIT_ORIGINAL_A100_AUDIT_STOP_EQUIV_AND_GPU_PRIORITY",
       "scope": "16 initial LR-grid cells plus extensions and six spectral cells per approved block",
-      "next_action": "Q04 PASS; verify audit/STOP_EQUIV and closure; new-host amendment, registration at zero and smoke; preserve numbered checkpoints before pruning."
+      "next_action": "Q04 passed and template closure 63/63. Relay original A100 DATA_AUDIT bound to manifest 9302212ba8b54a65413434de4a1e371b59a957f949b7f309eed54df1c62fef96 and STOP_EQUIV records. Then finish source/model gates, current-host registration/smoke and higher-priority acceptance; preserve all checkpoints."
     },
     {
       "id": "Q06",
@@ -74,9 +87,9 @@
       "id": "Q08",
       "experiment": "iGSM multi-pass 300M, 520M, 1.2B",
       "priority": "P3",
-      "status": "WAIT_INPUTS_AND_COUNT_RECONCILIATION",
-      "scope": "Source summary says 72 new cells; exact manifest needed",
-      "next_action": "Need DESIGN_E1X4_4SCALE.json and exact cell list. AdamW/Muon 2x/4x can run independently once prepared; spectral 4x waits for spectral decisions. Reuse 1x, never retrain it."
+      "status": "COUNT_RECONCILED_WAIT_DESIGN_AND_RUNTIME_INPUTS",
+      "scope": "72 new cells: 48 AdamW/Muon 2x/4x plus 24 spectral 4x",
+      "next_action": "Relay offered DESIGN_E1X4_4SCALE.json plus compiled data/audits/templates/models/runtime closure. 48 optimizer cells have no spectral dependency but are not executable here yet. Reuse 1x; spectral4x waits for spectral decisions."
     },
     {
       "id": "Q09",
@@ -105,10 +118,16 @@
     {
       "id": "Q12",
       "experiment": "Legacy local VarTrace 1.2B k2-o22 components",
-      "priority": "HOLD",
-      "status": "MISSING_DATA_FIXED_WAIT_DUPLICATE_AND_HOST_REVIEW",
-      "scope": "0/36 local; source summary says table complete",
-      "next_action": "All 9 missing OSU schedules restored from local original files matching original manifest SHA256. FAILED marker preserved; no smoke retry. Need source duplicate-block/host identity resolution."
+      "priority": "P1_AFTER_Q03",
+      "status": "INPUTS_VERIFIED_QUEUED_ZERO_START_REREGISTRATION",
+      "scope": "36 required k2-o22 cells; 0 scientific attempts; not duplicate per source",
+      "next_action": "After 130M priority: preserve legacy campaign/FAILED; dated zero-start registration under current hostname in isolated report/run roots, original frozen runtime and authorized host class. Safe keep/work retention handoff before smoke and formal. No automatic launcher installed.",
+      "dependencies": [
+        "Q03",
+        "safe_retention_handoff",
+        "current_hostname_registration",
+        "source_model_gate_and_smoke"
+      ]
     }
   ]
 }

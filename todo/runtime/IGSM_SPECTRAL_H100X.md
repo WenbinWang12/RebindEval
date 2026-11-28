@@ -9,11 +9,20 @@ starting scale: **only a new 300M grid is supported**. Existing E4S 130M results
 already fill the paper's 130M column; they are a CPU known-answer check, not a
 request for another 130M GPU grid.
 
-Source inputs are still required. The corrected plan requires reproducing the
-historical E4S 130M decision from its actual grid, chosen rates and scores before
-registering anything at 300M. No E4S source-format adapter or production PASS
-receipt has been fabricated. The historical campaign/decision/score payloads
-must arrive before that adapter can be written against their actual format.
+The historical 130M known-answer check **passed on 2026-11-29**. Source supplied
+`E4CLR_DECISION.md` (SHA256
+`f149ba2f3bba71113ce0f0a7cf095f72c035970a7750b8c4249c87f35f1c38cb`),
+containing all 20 per-rate measurements that selected the rates reused by E4S.
+`verify_spectral_selector_130m.py` checks all four cases and calls the actual
+derived selector's `decide()` implementation: A p05=1e-3, A p1=3e-4,
+M p05=3e-4, M p1=1e-4. Results and the verified consumer receipt are in
+`/gemini/user/private/RebindEval-results/source_resolution_20261129/`
+(`SPECTRAL_130M_RESULT.json` and `SPECTRAL_130M_KNOWN_ANSWER.json`).
+The source has rounded aggregate percentages; this validates selection from
+those measurements, not campaign loading, G1 family aggregation, original grid
+construction or extension history. No historical campaign or per-family result
+was synthesized. Original A100 `DATA_AUDIT.json` and `STOP_EQUIV_*.json` gate
+evidence is still missing, so this PASS alone does not satisfy registration prerequisites.
 The 130M component-template panel omission is no longer a reason to build a
 new 130M spectral template. The reviewed 300M template must itself freeze its
 selection panel and supporting files. The original
@@ -50,7 +59,12 @@ Only after source review and tasks 01/02 pass full acceptance, append:
 ```
 
 The priority check requires all 72/36 cells, all registered evaluations, spectra,
-and both independently verified private archive receipts. Existing `.FAILED`
+and both independently verified archive receipts. Private receipts remain valid.
+Under `../AMENDMENT_H100X_PUBLIC_ARCHIVE_20261128.md`, explicit public receipts
+(`private: false`, `visibility: public`) are also accepted for the HF dataset
+`WUrbane/rebindeval-h100x-results-20261128` only. Other public repositories are
+rejected. Receipt-file equality, package name/hash, pinned revision, readback
+verification and full prior-task acceptance checks remain required. Existing `.FAILED`
 markers or unhealthy retention stop further launches. The original iGSM smoke
 gate/summary run before the grid. The registrar's k0-o22 assertion is unchanged.
 The initial grid has 16 cells; subsequent points come only from the new selector,
@@ -75,8 +89,8 @@ the source's historical 130M timing evidence. New 130M grids and 520M/1.2B grids
 are intentionally unavailable in this runner. Running selected rates
 on the other blocks also remains a separate, reviewed step.
 
-The historical reproduction receipt is an explicit consumer contract for the
-future source-format adapter, **not existing experimental evidence**. It must
+The historical reproduction receipt binds the E4CLR aggregate source, adapter,
+actual selector and measured result used to validate the E4S reused rates. It must
 have schema `igsm-e4s-130m-known-answer-v1`, status `PASS`, task `igsm`, size
 `130m`, experiment `E4S`, mode `cpu_known_answer`, zero `gpu_attempts`, and the
 exact derived `selector_sha256`. Its `inputs` list records `path`, `sha256` and
@@ -86,9 +100,11 @@ real file by path and SHA256. The result file records all four source/arm
 `expected_lrs` and `reproduced_lrs` plus an empty `mismatches` list. All four
 finite positive learning rates must agree exactly, and every referenced byte
 hash is rechecked before registration. A changed selector invalidates the
-receipt. Summary table accuracies or ordinary E1 optimizer rates alone cannot
-satisfy this prerequisite. No producer is implemented until the historical
-source format can be inspected and its selection semantics verified.
+receipt. The same delivered decision file legitimately supplies the three input
+roles because it contains the tested grid, per-rate scores and chosen rates;
+the source receipt and limitations record that these are aggregate records.
+Summary table accuracies or ordinary E1 optimizer rates alone cannot satisfy
+this prerequisite.
 
 CPU/filesystem tests use synthetic results and mocked GPU queries/processes:
 
@@ -97,7 +113,8 @@ TMPDIR=/gemini/user/private/RebindEval-assets/tmp \
   "$PY" -I -B "$G/todo/runtime/test_igsm_spectral_h100x.py" -v
 ```
 
-Ten tests cover prerequisite receipts, missing/unregistered panels, nonexecuting
+Twelve tests cover prerequisite receipts, authorized public archives and rejection
+of other public repositories, missing/unregistered panels, nonexecuting
 ROOT inspection, bounded extensions, full S row/score verification, holding the
 GPU lock before the idle check, checkpoint retention, and failure history without
 automatic retry. They also reject new 130M runs, changed historical inputs or

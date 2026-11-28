@@ -27,7 +27,7 @@ class SpectralRunnerTests(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def test_task_priority_requires_both_complete_archived_results(self):
+    def acceptance_fixture(self, public=False):
         acceptances = []
         for task, count in [('igsm', 72), ('vartrace', 36)]:
             directory = self.root / task
@@ -38,10 +38,17 @@ class SpectralRunnerTests(unittest.TestCase):
                 result[key] = {'path': '/synthetic/' + key + '.zip', 'sha256': key + '-hash'}
                 result[receipt] = {'private': True, 'readback_verified': True, 'revision': 'pinned',
                                    'file': key + '.zip', 'sha256': key + '-hash'}
+                if public:
+                    result[receipt].update(private=False, visibility='public', repo_type='dataset',
+                                           repo='WUrbane/rebindeval-h100x-results-20261128')
                 write(directory / filename, result[receipt])
             target = directory / 'ACCEPTANCE.json'
             write(target, result)
             acceptances.append(target)
+        return acceptances
+
+    def test_task_priority_requires_both_complete_archived_results(self):
+        acceptances = self.acceptance_fixture()
         p.task_priority(acceptances)
         value = p.read(acceptances[1])
         value['acceptance_complete'] = False
@@ -54,6 +61,41 @@ class SpectralRunnerTests(unittest.TestCase):
         write(receipt, {'readback_verified': False})
         with self.assertRaisesRegex(ValueError, 'off-host result copy'):
             p.task_priority(acceptances)
+
+    def test_task_priority_accepts_only_authorized_explicit_public_dataset(self):
+        acceptances = self.acceptance_fixture(public=True)
+        p.task_priority(acceptances)
+        for change in ({'repo': 'someone/another-public-dataset'}, {'visibility': None},
+                       {'repo_type': 'model'}, {'private': None}):
+            with self.subTest(change=change):
+                acceptances = self.acceptance_fixture(public=True)
+                value = p.read(acceptances[1])
+                value['spectra_offhost'].update(change)
+                write(acceptances[1], value)
+                # Both stored copies agree; rejection must come from authorization.
+                write(acceptances[1].parent / 'SPECTRA_OFFHOST_RECEIPT.json', value['spectra_offhost'])
+                with self.assertRaisesRegex(ValueError, 'off-host result copy'):
+                    p.task_priority(acceptances)
+
+    def test_public_visibility_does_not_relax_archive_or_coverage_evidence(self):
+        for change in ({'sha256': 'different'}, {'revision': ''}, {'readback_verified': False},
+                       {'file': 'another.zip'}):
+            with self.subTest(change=change):
+                acceptances = self.acceptance_fixture(public=True)
+                value = p.read(acceptances[0])
+                value['offhost'].update(change)
+                write(acceptances[0], value)
+                write(acceptances[0].parent / 'OFFHOST_RECEIPT.json', value['offhost'])
+                with self.assertRaisesRegex(ValueError, 'off-host result copy'):
+                    p.task_priority(acceptances)
+        for key in ('complete', 'evaluations', 'spectra'):
+            with self.subTest(coverage=key):
+                acceptances = self.acceptance_fixture(public=True)
+                value = p.read(acceptances[0])
+                value[key] -= 1
+                write(acceptances[0], value)
+                with self.assertRaisesRegex(ValueError, 'not passed full acceptance'):
+                    p.task_priority(acceptances)
 
     def test_missing_or_unregistered_selection_panel_fails_before_any_launch(self):
         template = self.root / 'CAMPAIGN.json'

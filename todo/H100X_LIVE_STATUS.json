@@ -10,7 +10,7 @@
   "evidence_read_errors": [],
   "failed_marker_count": 0,
   "host_class": "h100x",
-  "observed_utc": "2026-11-28T04:45:20.774598+00:00",
+  "observed_utc": "2026-11-28T05:15:35.870423+00:00",
   "processes_alive": {
     "checkpoint_archiver": false,
     "keep": true,
@@ -44,9 +44,9 @@
       "blocks": {
         "k0-o22": {
           "campaign_sha256": "8e9606d8ecca071816bc6369a4547a18df1972bb59780725ebff3b053832eaf4",
-          "complete": 32,
-          "evaluations": 329,
-          "final_complete": 32,
+          "complete": 35,
+          "evaluations": 357,
+          "final_complete": 35,
           "registered": 36,
           "spectra": 36
         },
@@ -70,18 +70,18 @@
       },
       "completed_cell_stage_seconds": {
         "evaluate": {
-          "median": 2497.699,
-          "observed_cells": 32
+          "median": 2495.025,
+          "observed_cells": 35
         },
         "train": {
-          "median": 4214.402,
-          "observed_cells": 32
+          "median": 4226.149,
+          "observed_cells": 35
         }
       },
       "counts": {
-        "complete": 32,
-        "evaluations": 329,
-        "final_complete": 32,
+        "complete": 35,
+        "evaluations": 357,
+        "final_complete": 35,
         "registered": 36,
         "spectra": 36
       },
@@ -106,15 +106,15 @@
           "sha256": null
         }
       },
-      "progress_checked_utc": "2026-11-28T04:44:45.948354+00:00",
+      "progress_checked_utc": "2026-11-28T05:14:58.940288+00:00",
       "status": "RUNNING",
       "workers": {
         "active_stages": {
-          "evaluate": 4
+          "evaluate": 1
         },
         "statuses": {
-          "complete": 32,
-          "running": 4
+          "complete": 35,
+          "running": 1
         }
       }
     },

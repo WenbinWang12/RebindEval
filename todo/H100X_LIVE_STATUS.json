@@ -10,7 +10,7 @@
   "evidence_read_errors": [],
   "failed_marker_count": 0,
   "host_class": "h100x",
-  "observed_utc": "2026-11-28T01:13:42.572387+00:00",
+  "observed_utc": "2026-11-28T01:43:56.704613+00:00",
   "processes_alive": {
     "checkpoint_archiver": false,
     "keep": true,
@@ -34,19 +34,19 @@
     "igsm": {
       "acceptance_complete": false,
       "active_training_steps": {
-        "max": null,
-        "min": null,
-        "observed_cells": 0
+        "max": 194,
+        "min": 32,
+        "observed_cells": 7
       },
       "attempt_counts": {
-        "1": 24
+        "1": 32
       },
       "blocks": {
         "k0-o22": {
           "campaign_sha256": "8e9606d8ecca071816bc6369a4547a18df1972bb59780725ebff3b053832eaf4",
-          "complete": 16,
-          "evaluations": 193,
-          "final_complete": 16,
+          "complete": 24,
+          "evaluations": 240,
+          "final_complete": 24,
           "registered": 36,
           "spectra": 24
         },
@@ -70,18 +70,18 @@
       },
       "completed_cell_stage_seconds": {
         "evaluate": {
-          "median": 2555.381,
-          "observed_cells": 16
+          "median": 2540.991,
+          "observed_cells": 24
         },
         "train": {
-          "median": 4225.612,
-          "observed_cells": 16
+          "median": 4214.056,
+          "observed_cells": 24
         }
       },
       "counts": {
-        "complete": 16,
-        "evaluations": 193,
-        "final_complete": 16,
+        "complete": 24,
+        "evaluations": 240,
+        "final_complete": 24,
         "registered": 36,
         "spectra": 24
       },
@@ -106,14 +106,14 @@
           "sha256": null
         }
       },
-      "progress_checked_utc": "2026-11-28T01:13:31.284033+00:00",
+      "progress_checked_utc": "2026-11-28T01:43:40.207378+00:00",
       "status": "RUNNING",
       "workers": {
         "active_stages": {
-          "evaluate": 8
+          "train": 8
         },
         "statuses": {
-          "complete": 16,
+          "complete": 24,
           "running": 8
         }
       }

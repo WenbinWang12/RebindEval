@@ -10,7 +10,7 @@
   "evidence_read_errors": [],
   "failed_marker_count": 0,
   "host_class": "h100x",
-  "observed_utc": "2026-11-28T06:46:23.473083+00:00",
+  "observed_utc": "2026-11-28T07:16:37.905257+00:00",
   "processes_alive": {
     "checkpoint_archiver": false,
     "keep": true,
@@ -34,12 +34,12 @@
     "igsm": {
       "acceptance_complete": false,
       "active_training_steps": {
-        "max": null,
-        "min": null,
-        "observed_cells": 0
+        "max": 57,
+        "min": 8,
+        "observed_cells": 3
       },
       "attempt_counts": {
-        "1": 44
+        "1": 50
       },
       "blocks": {
         "k0-o22": {
@@ -52,9 +52,9 @@
         },
         "k2-o22": {
           "campaign_sha256": "0087ae668e6b45f38d78cf7207269c7d1216f6a62c29a3af4d3ce44ce6910117",
-          "complete": 0,
-          "evaluations": 12,
-          "final_complete": 0,
+          "complete": 6,
+          "evaluations": 78,
+          "final_complete": 6,
           "registered": 36,
           "spectra": 8
         }
@@ -70,18 +70,18 @@
       },
       "completed_cell_stage_seconds": {
         "evaluate": {
-          "median": 2497.699,
-          "observed_cells": 36
+          "median": 2482.072,
+          "observed_cells": 43
         },
         "train": {
-          "median": 4226.686,
-          "observed_cells": 36
+          "median": 4233.926,
+          "observed_cells": 43
         }
       },
       "counts": {
-        "complete": 36,
-        "evaluations": 372,
-        "final_complete": 36,
+        "complete": 42,
+        "evaluations": 438,
+        "final_complete": 42,
         "registered": 72,
         "spectra": 44
       },
@@ -106,15 +106,16 @@
           "sha256": null
         }
       },
-      "progress_checked_utc": "2026-11-28T06:45:40.645367+00:00",
+      "progress_checked_utc": "2026-11-28T07:15:56.326741+00:00",
       "status": "RUNNING",
       "workers": {
         "active_stages": {
-          "evaluate": 8
+          "evaluate": 1,
+          "train": 6
         },
         "statuses": {
-          "complete": 36,
-          "running": 8
+          "complete": 43,
+          "running": 7
         }
       }
     },

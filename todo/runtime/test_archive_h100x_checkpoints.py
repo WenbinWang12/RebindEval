@@ -39,6 +39,7 @@ class FakeApi:
     def __init__(self):
         self.private, self.lfs = True, True
         self.current, self.revisions, self.uploads = {}, {}, []
+        self.blobs, self.commits = {}, []
         self.sha = '0' * 40
         self.revisions[self.sha] = {}
         self.lock = threading.RLock()
@@ -52,6 +53,26 @@ class FakeApi:
             self.current[path_in_repo] = payload
             self.uploads.append(path_in_repo)
             self.sha = f'{len(self.uploads):040x}'
+            self.revisions[self.sha] = dict(self.current)
+            return SimpleNamespace(oid=self.sha)
+
+    def preupload_lfs_files(self, repo, additions, **kwargs):
+        with self.lock:
+            for op in additions:
+                if op._is_uploaded:
+                    continue
+                self.blobs[op.path_in_repo] = Path(op.path_or_fileobj).read_bytes()
+                self.uploads.append(op.path_in_repo)
+                op._upload_mode, op._is_uploaded = 'lfs', True
+
+    def create_commit(self, repo, operations, **kwargs):
+        with self.lock:
+            for op in operations:
+                if not op._is_uploaded:
+                    raise AssertionError('Commit of a part that was never preuploaded')
+                self.current[op.path_in_repo] = self.blobs[op.path_in_repo]
+            self.commits.append([op.path_in_repo for op in operations])
+            self.sha = f'{len(self.uploads) + len(self.commits) * 7919:040x}'
             self.revisions[self.sha] = dict(self.current)
             return SimpleNamespace(oid=self.sha)
 
@@ -309,6 +330,142 @@ class ArchiveTests(unittest.TestCase):
         self.assertNotIn('SECRET', str(caught.exception))
         self.assertNotIn('SECRET', '\n'.join(logged.output))
         self.assertTrue(any('details withheld' in line for line in logged.output))
+
+    def big_checkpoint(self, payload):
+        run = Path(self.cell['run_dir'])
+        for path in run.glob('checkpoint-*.pt'):
+            path.write_bytes(payload)
+        trainer = a.read(run / 'run_manifest.json')
+        trainer['checkpoint_reports'][0]['sha256'] = digest(payload)
+        trainer['best_checkpoint']['sha256'] = digest(payload)
+        write(run / 'run_manifest.json', trainer)
+
+    def test_rate_limit_backs_off_honours_retry_after_and_shares_cooldown(self):
+        import requests
+        clock = [0.0]
+        gate = a.RateLimitGate(clock=lambda: clock[0])
+        def pause(seconds):
+            clock[0] += seconds
+        sleeps = Mock(side_effect=pause)
+        throttled = lambda headers=None: requests.HTTPError('SECRET URL', response=SimpleNamespace(status_code=429, headers=headers or {}))
+        call = Mock(side_effect=[throttled(), throttled({'Retry-After': '42'}), 7])
+        with contextlib.redirect_stdout(self.output):
+            self.assertEqual(a.bounded_remote(call, sleep_fn=sleeps, gate=gate, jitter_fn=lambda: 0), 7)
+        self.assertEqual([c.args[0] for c in sleeps.call_args_list], [60, 42])
+        # A second worker arriving during a cooldown waits it out first.
+        gate.extend(30)
+        sleeps.reset_mock()
+        self.assertEqual(a.bounded_remote(lambda: 9, sleep_fn=sleeps, gate=gate), 9)
+        self.assertEqual(sleeps.call_args.args[0], 30)
+        self.assertNotIn('SECRET', self.output.getvalue())
+
+    def test_rate_limit_exhaustion_is_transient_and_sanitized(self):
+        import requests
+        gate = a.RateLimitGate(clock=lambda: 0.0)
+        error = requests.HTTPError('SECRET URL', response=SimpleNamespace(status_code=429, headers={}))
+        call = Mock(side_effect=error)
+        with contextlib.redirect_stdout(self.output), self.assertRaisesRegex(RuntimeError, 'rate-limit retries exhausted') as caught:
+            a.bounded_remote(call, sleep_fn=Mock(), gate=gate, rate_limit_attempts=4)
+        self.assertEqual(call.call_count, 4)
+        self.assertNotIn('SECRET', str(caught.exception))
+        self.assertTrue(a.is_transient_failure(caught.exception))
+        self.assertFalse(a.is_transient_failure(RuntimeError('Checkpoint part upload refused with HTTP 403')))
+        self.assertFalse(a.is_transient_failure(ValueError('Checkpoint retries exhausted')))
+        self.assertEqual(a.rate_limit_delay(10, error, jitter_fn=lambda: 0), a.RATE_LIMIT_MAX_SECONDS)
+        capped = SimpleNamespace(response=SimpleNamespace(headers={'Retry-After': '999999'}))
+        self.assertEqual(a.retry_after_seconds(capped), a.RETRY_AFTER_MAX_SECONDS)
+
+    def test_batched_commits_keep_receipt_format_and_verify(self):
+        payload = b'synthetic batched full checkpoint payload' * 2
+        self.big_checkpoint(payload)
+        receipt = self.archive(upload_workers=2, commit_batch=3)
+        parts = -(-len(payload) // 7)
+        self.assertEqual(len(self.api.commits), -(-parts // 3))
+        self.assertTrue(all(len(batch) <= 3 for batch in self.api.commits))
+        a.verify_cell_receipt(self.cp, self.campaign, self.cell, self.cell_dir())
+        manifest = a.read(self.cell_dir() / 'MANIFEST.json')
+        records = manifest['objects'][0]['parts']
+        self.assertEqual([r['offset'] for r in records], list(range(0, len(payload), 7)))
+        self.assertTrue(all(r['verification'] == 'pinned_remote_lfs_sha256_and_size' for r in records))
+        self.assertEqual(receipt['unique_checkpoint_bytes'], len(payload))
+        out = self.root / 'restored'
+        r.restore_manifest(manifest, 'private/repo', out, self.root / 'restore-work', 'x', downloader=self.api.download)
+        for name in manifest['objects'][0]['aliases']:
+            self.assertEqual((out / name).read_bytes(), payload)
+
+    def test_batched_resume_after_commit_failure_reuses_uploaded_blobs(self):
+        import requests
+        payload = b'synthetic resumable batched checkpoint' * 2
+        self.big_checkpoint(payload)
+        original = self.api.create_commit
+        calls = []
+        def flaky(*args, **kwargs):
+            calls.append(1)
+            if len(calls) == 2:
+                raise requests.HTTPError('SECRET', response=SimpleNamespace(status_code=403, headers={}))
+            return original(*args, **kwargs)
+        with patch.object(self.api, 'create_commit', flaky), self.assertRaisesRegex(RuntimeError, 'part commit refused'):
+            self.archive(upload_workers=2, commit_batch=3)
+        self.assertEqual(len(calls), 2)  # no extra best-effort commit after a commit failure
+        first_batch = set(self.api.commits[0])
+        self.archive(upload_workers=2, commit_batch=3)
+        # Committed parts resume from receipts; the fake server, like HF, does
+        # not deduplicate, so only parts never committed are uploaded again.
+        for path in first_batch:
+            self.assertEqual(self.api.uploads.count(path), 1)
+        a.verify_cell_receipt(self.cp, self.campaign, self.cell, self.cell_dir())
+
+    def test_batched_part_failure_commits_finished_blobs_for_resume(self):
+        payload = b'synthetic failing batched checkpoint' * 2
+        self.big_checkpoint(payload)
+        original = a.upload_part
+        def worker(*args, **kwargs):
+            if args[3].name == 'part0003':
+                raise ValueError('Checkpoint synthetic part integrity failure')
+            return original(*args, **kwargs)
+        with patch.object(a, 'upload_part', worker), self.assertRaises(ValueError):
+            self.archive(upload_workers=1, commit_batch=10)
+        committed = [p for batch in self.api.commits for p in batch]
+        self.assertEqual(sorted(p.rsplit('/', 1)[1] for p in committed), ['part0000', 'part0001', 'part0002'])
+        self.assertFalse((self.cell_dir() / 'COMPLETE.json').exists())
+        self.archive(upload_workers=1, commit_batch=10)
+        for path in committed:
+            self.assertEqual(self.api.uploads.count(path), 1)
+        a.verify_cell_receipt(self.cp, self.campaign, self.cell, self.cell_dir())
+
+    def test_public_mode_requires_public_repo_and_keeps_private_receipts_valid(self):
+        # A cell archived while private stays valid after the operator flips
+        # the repository public; new public evidence records its visibility.
+        self.archive()
+        old = a.read(self.cell_dir() / 'COMPLETE.json')
+        self.assertEqual((old['private'], old['visibility']), (True, 'private'))
+        campaign_cp, campaign = self.make_campaign(count=2, block='k0-o22')
+        second = campaign['cells'][1]
+        self.addCleanup(setattr, a, 'VISIBILITY', a.VISIBILITY)
+        a.VISIBILITY = 'public'
+        with self.assertRaisesRegex(ValueError, 'must be public'):
+            self.archive(cp=campaign_cp, campaign=campaign, cell=second)
+        self.api.private = False
+        a.verify_cell_receipt(self.cp, self.campaign, self.cell, self.cell_dir())
+        receipt = self.archive(cp=campaign_cp, campaign=campaign, cell=second, commit_batch=2)
+        self.assertEqual((receipt['private'], receipt['visibility']), (False, 'public'))
+        cell_dir = self.work / 'cells' / a.sha(campaign_cp) / second['id']
+        a.verify_cell_receipt(campaign_cp, campaign, second, cell_dir)
+        proof = a.read(cell_dir / 'RECEIPT_OFFHOST.json')
+        self.assertEqual((proof['private'], proof['visibility']), (False, 'public'))
+        # Public evidence is rejected unless it says so explicitly.
+        self.assertFalse(a.archived_visibility_ok({'private': False}))
+        self.assertFalse(a.archived_visibility_ok({'private': 'yes', 'visibility': 'public'}))
+        # Flipping back to private mid-run is detected rather than silently accepted.
+        a.VISIBILITY = 'private'
+        third_cp, third_campaign = self.make_campaign(count=3, block='k0-o22')
+        with self.assertRaisesRegex(ValueError, 'must be private'):
+            self.archive(cp=third_cp, campaign=third_campaign, cell=third_campaign['cells'][2])
+
+    def test_commit_batch_bounds(self):
+        for batch in (0, 26):
+            with self.assertRaisesRegex(ValueError, 'commit batch'):
+                self.archive(commit_batch=batch)
 
     def test_discovery_formal_only_and_future_spectral(self):
         smoke = self.cp.parents[2] / 'smoke_h100x/CAMPAIGN.json'

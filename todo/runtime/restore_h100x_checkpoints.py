@@ -109,16 +109,17 @@ def main():
         ap.error('HF_TOKEN must be supplied only in process environment')
     receipt = ARCHIVE.read(a.receipt)
     if (receipt.get('schema') != 'h100x-checkpoint-archive-receipt-v1'
-            or receipt.get('status') != 'pass' or not receipt.get('private')
+            or receipt.get('status') != 'pass' or not ARCHIVE.archived_visibility_ok(receipt)
             or not receipt.get('manifest_readback_verified') or not receipt.get('parts_remote_verified')
             or receipt.get('endpoint') != ARCHIVE.ENDPOINT
             or not ARCHIVE.SHA_RE.fullmatch(str(receipt.get('manifest_sha256')))
             or receipt.get('manifest_bytes', 0) <= 0):
-        raise ValueError('Checkpoint receipt is not verified private archive evidence')
+        raise ValueError('Checkpoint receipt is not verified archive evidence')
     from huggingface_hub import HfApi, hf_hub_url
     api = HfApi(token=token, endpoint='https://hf-mirror.com')
-    if not ARCHIVE.bounded_remote(lambda: api.repo_info(receipt['repo'], repo_type='dataset'), stage='restore repository metadata').private:
-        raise ValueError('Restoration source must remain private')
+    # Restoration only reads pinned revisions; it works whether the source is
+    # still private or was later made public by the operator.
+    ARCHIVE.bounded_remote(lambda: api.repo_info(receipt['repo'], repo_type='dataset'), stage='restore repository metadata')
     if not ARCHIVE.REV_RE.fullmatch(receipt['manifest_revision']):
         raise ValueError('Manifest revision is not immutable')
     downloaded = a.work / 'MANIFEST.readback.json'

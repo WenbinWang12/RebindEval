@@ -15,9 +15,11 @@ import importlib.util
 import json
 import logging
 import os
+import random
 from pathlib import Path
 import re
 import sys
+import threading
 import time
 
 SPEC = importlib.util.spec_from_file_location('h100x_pipeline_archive', Path(__file__).with_name('h100x_pipeline.py'))
@@ -27,6 +29,19 @@ SHA_RE = re.compile(r'[0-9a-f]{64}')
 REV_RE = re.compile(r'[0-9a-f]{40}')
 NAME_RE = re.compile(r'checkpoint-(?:[0-9]{4}|final|best)\.pt')
 ENDPOINT = 'https://hf-mirror.com'
+# Operator-selected archive visibility. 'public' was authorized 2026-11-28 after
+# the private storage quota was exhausted; the default stays private.
+VISIBILITY = 'private'
+
+
+def visibility_matches(info):
+    """The live repository must match the selected visibility exactly."""
+    return bool(info.private) == (VISIBILITY == 'private')
+
+
+def archived_visibility_ok(record):
+    """Evidence is valid if written while private, or explicitly as public."""
+    return record.get('private') is True or (record.get('private') is False and record.get('visibility') == 'public')
 HF_HTTP_TIMEOUT = (20, 120)
 
 
@@ -191,18 +206,106 @@ def remote_part_evidence(api, repo, path, revision, expected_bytes, expected_sha
             'verification': method, 'remote_verified': True, 'endpoint': ENDPOINT}
 
 
-def bounded_remote(call, *, attempts=3, sleep_fn=time.sleep, stage='remote request'):
+class RateLimitGate:
+    """Process-wide HTTP 429 cooldown shared by every upload thread.
+
+    One throttled request pauses all workers, so concurrent parts do not keep
+    hitting the mirror while it is rate limiting this repository.
+    """
+
+    def __init__(self, clock=time.monotonic):
+        self.clock, self.until, self.lock = clock, 0.0, threading.Lock()
+
+    def remaining(self):
+        with self.lock:
+            return max(0.0, self.until - self.clock())
+
+    def extend(self, delay):
+        with self.lock:
+            self.until = max(self.until, self.clock() + delay)
+
+
+RATE_LIMIT_GATE = RateLimitGate()
+RATE_LIMIT_BASE_SECONDS = 60
+RATE_LIMIT_MAX_SECONDS = 900
+RETRY_AFTER_MAX_SECONDS = 1800
+
+
+def retry_after_seconds(exc):
+    """Parse a bounded Retry-After header (delta seconds or HTTP date)."""
+    headers = getattr(getattr(exc, 'response', None), 'headers', None)
+    if not headers:
+        return None
+    try:
+        value = headers.get('Retry-After')
+    except AttributeError:
+        return None
+    if value is None:
+        return None
+    value = str(value).strip()
+    try:
+        seconds = float(value)
+    except ValueError:
+        import email.utils
+        try:
+            when = email.utils.parsedate_to_datetime(value)
+        except (TypeError, ValueError):
+            return None
+        if when is None:
+            return None
+        if when.tzinfo is None:
+            when = when.replace(tzinfo=datetime.timezone.utc)
+        seconds = (when - datetime.datetime.now(datetime.timezone.utc)).total_seconds()
+    if seconds != seconds:  # NaN
+        return None
+    return min(max(seconds, 1.0), RETRY_AFTER_MAX_SECONDS)
+
+
+def rate_limit_delay(failures, exc, jitter_fn=random.random):
+    hinted = retry_after_seconds(exc)
+    base = hinted if hinted is not None else min(RATE_LIMIT_BASE_SECONDS * 2 ** (failures - 1), RATE_LIMIT_MAX_SECONDS)
+    return base * (1 + 0.1 * jitter_fn())
+
+
+def bounded_remote(call, *, attempts=3, rate_limit_attempts=10, sleep_fn=time.sleep,
+                   stage='remote request', gate=None, jitter_fn=random.random):
+    """Retry transient transport errors briefly and HTTP 429 with long backoff.
+
+    429 honours Retry-After when present, otherwise backs off exponentially
+    (60s doubling, capped at 15 min; ~1.5h across 10 attempts) and pauses
+    every worker through the shared gate. Other 4xx refusals are never retried.
+    """
     import requests
-    for attempt in range(attempts):
+    gate = RATE_LIMIT_GATE if gate is None else gate
+    transport_failures = rate_failures = 0
+    while True:
+        cooldown = gate.remaining()
+        if cooldown > 0:
+            sleep_fn(cooldown)
         try:
             return call()
         except requests.RequestException as exc:
             status = getattr(getattr(exc, 'response', None), 'status_code', None)
             if status is not None and status not in (408, 409, 429) and status < 500:
                 raise RuntimeError(f'Checkpoint {stage} refused with HTTP {status}') from None
-            if attempt + 1 == attempts:
+            if status == 429:
+                rate_failures += 1
+                if rate_failures >= rate_limit_attempts:
+                    raise RuntimeError(f'Checkpoint {stage} rate-limit retries exhausted (HTTP 429); local files retained') from None
+                delay = rate_limit_delay(rate_failures, exc, jitter_fn)
+                print(json.dumps({'checkpoint_rate_limited': stage, 'retry': rate_failures,
+                                  'cooldown_seconds': round(delay, 1)}), flush=True)
+                gate.extend(delay)
+                continue
+            transport_failures += 1
+            if transport_failures >= attempts:
                 raise RuntimeError(f'Checkpoint {stage} transport retries exhausted (HTTP {status}); local files retained') from None
-            sleep_fn(min(5 * (attempt + 1), 10))
+            sleep_fn(min(5 * transport_failures, 10))
+
+
+def is_transient_failure(exc):
+    """Only our own exhausted-retry diagnostics qualify for a cell-level cooldown."""
+    return type(exc) is RuntimeError and str(exc).startswith('Checkpoint ') and 'retries exhausted' in str(exc)
 
 
 def provenance_record(path):
@@ -221,8 +324,42 @@ def decode_provenance(record):
     return payload
 
 
-def upload_part(api, repo, digest, part, part_size, part_sha, offset, work, token):
-    """One worker owns one immutable part and its distinct local remote receipt."""
+def preupload_part(api, repo, remote_path, part):
+    """Upload one part's LFS blob without creating a commit."""
+    from huggingface_hub import CommitOperationAdd
+
+    def push():
+        # A fresh operation per attempt; the server deduplicates LFS blobs,
+        # so a retried part never re-sends bytes it already holds.
+        operation = CommitOperationAdd(path_in_repo=remote_path, path_or_fileobj=str(part))
+        api.preupload_lfs_files(repo, additions=[operation], repo_type='dataset')
+        return operation
+    operation = bounded_remote(push, stage='part upload')
+    if getattr(operation, '_upload_mode', None) != 'lfs':
+        raise ValueError('Checkpoint part was not accepted as LFS content')
+    return operation
+
+
+def commit_parts(api, repo, entries, work, token):
+    """Commit preuploaded parts together, then pin and persist per-part evidence."""
+    commit = bounded_remote(lambda: api.create_commit(repo, operations=[entry['operation'] for entry in entries],
+        repo_type='dataset', commit_message=f'Archive {len(entries)} verified H100X full checkpoint parts'),
+        stage='part commit')
+    records = []
+    for entry in entries:
+        evidence = remote_part_evidence(api, repo, entry['path'], commit.oid, entry['bytes'],
+                                        entry['sha256'], work, token)
+        save(Path(entry['receipt']), evidence)
+        records.append({**evidence, 'offset': entry['offset']})
+    return records
+
+
+def upload_part(api, repo, digest, part, part_size, part_sha, offset, work, token, defer_commit=False):
+    """One worker owns one immutable part and its distinct local remote receipt.
+
+    With defer_commit the worker only uploads the LFS blob and returns a pending
+    entry; the caller commits several parts at once and records their receipts.
+    """
     remote_path = f'checkpoints/objects/{digest}/{part.name}'
     local_receipt = part.with_suffix('.REMOTE.json')
     prior = read(local_receipt) if local_receipt.exists() else None
@@ -232,11 +369,15 @@ def upload_part(api, repo, digest, part, part_size, part_sha, offset, work, toke
         evidence = remote_part_evidence(api, repo, remote_path, prior['revision'], part_size, part_sha, work, token)
     else:
         current = bounded_remote(lambda: api.repo_info(repo, repo_type='dataset'), stage='repository metadata')
-        if not current.private:
-            raise ValueError('Checkpoint archive became public')
+        if not visibility_matches(current):
+            raise ValueError('Checkpoint archive visibility changed')
         existing = bounded_remote(lambda: api.get_paths_info(repo, [remote_path], repo_type='dataset', revision=current.sha), stage='part lookup')
         if existing:
             evidence = remote_part_evidence(api, repo, remote_path, current.sha, part_size, part_sha, work, token)
+        elif defer_commit:
+            return {'deferred': True, 'operation': preupload_part(api, repo, remote_path, part),
+                    'path': remote_path, 'bytes': part_size, 'sha256': part_sha,
+                    'offset': offset, 'receipt': str(local_receipt)}
         else:
             commit = bounded_remote(lambda: api.upload_file(path_or_fileobj=str(part), path_in_repo=remote_path,
                 repo_id=repo, repo_type='dataset', commit_message='Archive verified H100X full checkpoint part'), stage='part upload')
@@ -246,31 +387,61 @@ def upload_part(api, repo, digest, part, part_size, part_sha, offset, work, toke
     return {**evidence, 'offset': offset}
 
 
-def archive_object(api, repo, obj, source, staging, work, token, cell_id, part_bytes, upload_workers, progress):
+def archive_object(api, repo, obj, source, staging, work, token, cell_id, part_bytes, upload_workers, progress,
+                   commit_batch=1):
     before = identity(source)
-    pending, records = {}, {}
+    pending, records, uncommitted = {}, {}, {}
+    defer = commit_batch > 1
+    commit_failed = False
     offset = index = contiguous_index = verified_bytes = 0
     full = hashlib.sha256()
     executor = ThreadPoolExecutor(max_workers=upload_workers, thread_name_prefix='checkpoint-part')
 
     def completed(block=False):
-        nonlocal contiguous_index, verified_bytes
         ready = {future for future in pending if future.done()}
         if block and not ready:
             ready, _ = wait(pending, return_when=FIRST_COMPLETED)
         for future in sorted(ready, key=lambda f: pending[f]):
             part_index = pending.pop(future)
-            records[part_index] = future.result()
-            while contiguous_index in records:
-                verified_bytes += records[contiguous_index]['bytes']
-                contiguous_index += 1
-            detail = {'active_cell': cell_id, 'object_sha256': obj['sha256'],
-                      'verified_bytes': verified_bytes, 'total_bytes': obj['bytes'],
-                      'remote_verified_bytes': sum(record['bytes'] for record in records.values()),
-                      'upload_workers': upload_workers}
-            print(json.dumps({'checkpoint_archive': cell_id, **detail}), flush=True)
-            if progress:
-                progress(detail)
+            result = future.result()
+            if result.get('deferred'):
+                uncommitted[part_index] = result
+            else:
+                records[part_index] = result
+            report()
+        if len(uncommitted) >= commit_batch:
+            flush()
+
+    def flush():
+        # Uploaded but uncommitted parts count only after their commit is
+        # pinned and every part's LFS size/SHA is verified at that revision.
+        nonlocal commit_failed
+        if not uncommitted:
+            return
+        order = sorted(uncommitted)
+        try:
+            committed = commit_parts(api, repo, [uncommitted[i] for i in order], work, token)
+        except Exception:
+            commit_failed = True
+            raise
+        for part_index, record in zip(order, committed):
+            records[part_index] = record
+            del uncommitted[part_index]
+        report()
+
+    def report():
+        nonlocal contiguous_index, verified_bytes
+        while contiguous_index in records:
+            verified_bytes += records[contiguous_index]['bytes']
+            contiguous_index += 1
+        detail = {'active_cell': cell_id, 'object_sha256': obj['sha256'],
+                  'verified_bytes': verified_bytes, 'total_bytes': obj['bytes'],
+                  'remote_verified_bytes': sum(record['bytes'] for record in records.values()),
+                  'uploaded_uncommitted_bytes': sum(entry['bytes'] for entry in uncommitted.values()),
+                  'upload_workers': upload_workers}
+        print(json.dumps({'checkpoint_archive': cell_id, **detail}), flush=True)
+        if progress:
+            progress(detail)
 
     try:
         with source.open('rb') as stream:
@@ -302,12 +473,13 @@ def archive_object(api, repo, obj, source, staging, work, token, cell_id, part_b
                 os.replace(temporary, part)
                 completed()  # Observe a failure during disk staging before submitting more work.
                 future = executor.submit(upload_part, api, repo, obj['sha256'], part,
-                                         part_size, part_sha, offset, work, token)
+                                         part_size, part_sha, offset, work, token, defer_commit=defer)
                 pending[future] = index
                 offset += part_size
                 index += 1
         while pending:
             completed(block=True)
+        flush()
         if full.hexdigest() != obj['sha256'] or identity(source) != before:
             raise ValueError('Full checkpoint changed while parts were archived')
         return [records[part_index] for part_index in range(index)]
@@ -317,10 +489,25 @@ def archive_object(api, repo, obj, source, staging, work, token, cell_id, part_b
         for future in pending:
             future.cancel()
         executor.shutdown(wait=True, cancel_futures=True)
+        # Best effort: commit blobs that finished uploading before the failure
+        # so a resume reuses their receipts. Never masks the original error.
+        if not commit_failed and (uncommitted or pending):
+            for future, part_index in list(pending.items()):
+                if future.done() and not future.cancelled() and future.exception() is None:
+                    result = future.result()
+                    if result.get('deferred'):
+                        uncommitted[part_index] = result
+            try:
+                flush()
+            except Exception:
+                pass
 
 
-def archive_cell(api, repo, campaign_path, campaign, cell, work, token, *, part_bytes=400_000_000, progress=None, upload_workers=2):
+def archive_cell(api, repo, campaign_path, campaign, cell, work, token, *, part_bytes=400_000_000, progress=None, upload_workers=2,
+                 commit_batch=1):
     work = Path(work)
+    if not 1 <= commit_batch <= 25:
+        raise ValueError('Checkpoint commit batch must be between 1 and 25 parts')
     if not 0 < part_bytes <= 400_000_000:
         raise ValueError('Checkpoint part size must be positive and no more than400MB')
     if upload_workers not in (1, 2, 3, 4):
@@ -336,8 +523,8 @@ def archive_cell(api, repo, campaign_path, campaign, cell, work, token, *, part_
         if receipt.get('repo') != repo:
             raise ValueError('Checkpoint receipt belongs to a different repository')
         return receipt
-    if not bounded_remote(lambda: api.repo_info(repo, repo_type='dataset'), stage='repository metadata').private:
-        raise ValueError('Checkpoint archive must be private')
+    if not visibility_matches(bounded_remote(lambda: api.repo_info(repo, repo_type='dataset'), stage='repository metadata')):
+        raise ValueError(f'Checkpoint archive must be {VISIBILITY}')
     manifest = checkpoint_aliases(campaign_path, campaign, cell)
     cell_dir.mkdir(parents=True, exist_ok=True)
     run = Path(cell['run_dir'])
@@ -347,7 +534,7 @@ def archive_cell(api, repo, campaign_path, campaign, cell, work, token, *, part_
         staging = work / 'objects' / digest
         staging.mkdir(parents=True, exist_ok=True)
         obj['parts'] = archive_object(api, repo, obj, source, staging, work, token,
-                                      cell['id'], part_bytes, upload_workers, progress)
+                                      cell['id'], part_bytes, upload_workers, progress, commit_batch)
     # Copy small provenance bytes exactly into the private manifest for restoration.
     manifest['provenance'] = {'CAMPAIGN.json': provenance_record(campaign_path),
                               'run_manifest.json': provenance_record(run / 'run_manifest.json'),
@@ -368,7 +555,8 @@ def archive_cell(api, repo, campaign_path, campaign, cell, work, token, *, part_
                               endpoint=api.endpoint), target, manifest_path.stat().st_size, sha(manifest_path), token)
     receipt = {'schema': 'h100x-checkpoint-archive-receipt-v1', 'status': 'pass',
                'campaign_sha256': registration, 'cell': cell['id'], 'step': cell['steps'],
-               'private': True, 'repo': repo, 'manifest_path': remote_manifest,
+               'private': VISIBILITY == 'private', 'visibility': VISIBILITY,
+               'repo': repo, 'manifest_path': remote_manifest,
                'manifest_revision': commit.oid, 'manifest_sha256': sha(manifest_path),
                'manifest_bytes': manifest_path.stat().st_size, 'endpoint': ENDPOINT,
                'upload_workers': upload_workers,
@@ -396,7 +584,8 @@ def archive_cell(api, repo, campaign_path, campaign, cell, work, token, *, part_
         receipt_bytes, receipt_sha, token)
     save(cell_dir / 'RECEIPT_OFFHOST.json', {
         'schema': 'h100x-checkpoint-receipt-offhost-v1', 'status': 'pass',
-        'private': True, 'endpoint': ENDPOINT, 'repo': repo, 'path': remote_receipt,
+        'private': VISIBILITY == 'private', 'visibility': VISIBILITY,
+        'endpoint': ENDPOINT, 'repo': repo, 'path': remote_receipt,
         'revision': receipt_commit.oid, 'bytes': receipt_bytes, 'sha256': receipt_sha,
         'readback_verified': True, 'readback_file': readback_name})
     os.replace(pending, done)
@@ -413,7 +602,7 @@ def verify_cell_receipt(campaign_path, campaign, cell, cell_dir):
     if (receipt.get('schema') != 'h100x-checkpoint-archive-receipt-v1'
             or receipt.get('status') != 'pass' or receipt.get('campaign_sha256') != digest
             or receipt.get('cell') != cell['id'] or receipt.get('step') != cell['steps']
-            or not receipt.get('private') or not receipt.get('manifest_readback_verified')
+            or not archived_visibility_ok(receipt) or not receipt.get('manifest_readback_verified')
             or not receipt.get('parts_remote_verified') or not receipt.get('local_checkpoints_retained')
             or receipt.get('endpoint') != ENDPOINT or not receipt.get('repo')
             or receipt.get('manifest_path') != f'checkpoints/cells/{digest}/{cell["id"]}/MANIFEST.json'
@@ -476,7 +665,7 @@ def verify_cell_receipt(campaign_path, campaign, cell, cell_dir):
     proof, receipt_sha = read(proof_path), sha(receipt_path)
     readback_name = f'COMPLETE.readback.{receipt_sha}.json'
     if (proof.get('schema') != 'h100x-checkpoint-receipt-offhost-v1'
-            or proof.get('status') != 'pass' or not proof.get('private')
+            or proof.get('status') != 'pass' or not archived_visibility_ok(proof)
             or proof.get('endpoint') != ENDPOINT or proof.get('repo') != receipt['repo']
             or proof.get('path') != f'checkpoints/cells/{digest}/{cell["id"]}/COMPLETE.json'
             or not REV_RE.fullmatch(str(proof.get('revision')))
@@ -546,7 +735,17 @@ def main():
     ap.add_argument('--watch', action='store_true')
     ap.add_argument('--upload-workers', type=int, choices=range(1, 5), default=2)
     ap.add_argument('--poll-seconds', type=float, default=60)
+    ap.add_argument('--visibility', choices=('private', 'public'), default='private',
+                    help='Required visibility of the archive repository (public only when operator-authorized)')
+    ap.add_argument('--commit-parts', type=int, choices=range(1, 26), default=12,
+                    help='Preupload LFS parts and commit this many per HF commit (1 = legacy per-part commits)')
+    ap.add_argument('--transient-cooldown-seconds', type=float, default=900,
+                    help='Watch mode: wait this long after exhausted 429/transport retries, then resume the cell')
+    ap.add_argument('--max-transient-retries', type=int, default=8,
+                    help='Watch mode: consecutive cooldowns allowed for one cell before exiting')
     a = ap.parse_args()
+    global VISIBILITY
+    VISIBILITY = a.visibility
     permanent = Path('/gemini/user/private').resolve()
     if not a.work.resolve().is_relative_to(permanent):
         ap.error('--work must be under /gemini/user/private')
@@ -557,10 +756,12 @@ def main():
     configure_hf_transport()
     from huggingface_hub import HfApi
     api = HfApi(token=token, endpoint=ENDPOINT)
+    transient = {}
     with (a.work / 'archiver.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         while True:
             failures, completed = [], []
+            cooled_down = False
             for cp, campaign, cell in completed_candidates(a.root):
                 key = a.work / 'cells' / sha(cp) / cell['id']
                 try:
@@ -572,7 +773,9 @@ def main():
                         save(a.work / 'STATUS.json', {'status': 'UPLOADING', **detail,
                              'archived_cells_this_scan': len(completed), 'upload_workers': a.upload_workers,
                              'checked_utc': datetime.datetime.now(datetime.timezone.utc).isoformat()})
-                    receipt = archive_cell(api, a.repo, cp, campaign, cell, a.work, token, progress=progress, upload_workers=a.upload_workers)
+                    receipt = archive_cell(api, a.repo, cp, campaign, cell, a.work, token, progress=progress,
+                                           upload_workers=a.upload_workers, commit_batch=a.commit_parts)
+                    transient.pop(cell['id'], None)
                     completed.append(receipt)
                     for task in ('igsm', 'vartrace'):
                         aggregate = collect_task_receipt(a.root, task, a.work)
@@ -592,6 +795,21 @@ def main():
                     previous = read(key / 'FAILURE.json') if (key / 'FAILURE.json').exists() else {}
                     failure['attempt'] = previous.get('attempt', 0) + 1
                     save(key / 'FAILURE.json', failure)
+                    if a.watch and is_transient_failure(exc) and transient.get(cell['id'], 0) < a.max_transient_retries:
+                        # Remote throttling/transport only: resume the same cell
+                        # from its saved part receipts after a cooldown.
+                        transient[cell['id']] = transient.get(cell['id'], 0) + 1
+                        cooldown = a.transient_cooldown_seconds * (1 + 0.1 * random.random())
+                        save(a.work / 'STATUS.json', {'status': 'UPLOADING', 'active_cell': cell['id'],
+                             'cooldown': {'reason': failure.get('reason'), 'retry': transient[cell['id']],
+                                          'max_retries': a.max_transient_retries, 'seconds': round(cooldown, 1)},
+                             'archived_cells_this_scan': len(completed), 'upload_workers': a.upload_workers,
+                             'checked_utc': datetime.datetime.now(datetime.timezone.utc).isoformat()})
+                        print(json.dumps({**failure, 'cooldown_seconds': round(cooldown, 1),
+                                          'transient_retry': transient[cell['id']]}), flush=True)
+                        time.sleep(cooldown)
+                        cooled_down = True
+                        break
                     failures.append(failure)
                     # No unbounded cell retry. Root can diagnose and explicitly
                     # resume archiving; this never reruns a scientific cell.
@@ -599,6 +817,8 @@ def main():
                          'archived_cells_this_scan': len(completed), 'upload_workers': a.upload_workers})
                     print(json.dumps(failure), flush=True)
                     return 1
+            if cooled_down:
+                continue
             save(a.work / 'STATUS.json', {'status': 'WAITING' if a.watch else 'PASS',
                  'archived_cells_this_scan': len(completed), 'upload_workers': a.upload_workers,
                  'unique_checkpoint_bytes_this_scan': sum(x['unique_checkpoint_bytes'] for x in completed),

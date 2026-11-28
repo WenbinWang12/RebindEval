@@ -395,7 +395,7 @@ class PipelineTests(unittest.TestCase):
             return {'package': {'path': 'results.zip', 'sha256': 'mainhash'},
                     'spectra_package': {'path': 'spectra.zip', 'sha256': 'spectrahash'}}
 
-        def archived(package, repo, out, receipt_name):
+        def archived(package, repo, out, receipt_name, visibility='private'):
             receipt = {'repo': repo, 'file': Path(package['path']).name, 'sha256': package['sha256'],
                        'private': True, 'readback_verified': True, 'revision': 'pinned-revision'}
             p.save(Path(out) / receipt_name, receipt)
@@ -409,7 +409,7 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(mock.call_count, 2)
         self.assertEqual(result['spectra_offhost'], p.read(self.root / 'SPECTRA_OFFHOST_RECEIPT.json'))
 
-        def second_fails(package, repo, out, receipt_name):
+        def second_fails(package, repo, out, receipt_name, visibility='private'):
             if receipt_name.startswith('SPECTRA'):
                 raise ValueError('Off-host archive download SHA256 differs')
             return archived(package, repo, out, receipt_name)
@@ -422,7 +422,7 @@ class PipelineTests(unittest.TestCase):
         self.assertIn('offhost', result)
         self.assertNotIn('spectra_offhost', result)
 
-        def inconsistent(package, repo, out, receipt_name):
+        def inconsistent(package, repo, out, receipt_name, visibility='private'):
             receipt = archived(package, repo, out, receipt_name)
             receipt['readback_verified'] = False
             p.save(Path(out) / receipt_name, receipt)
@@ -504,6 +504,100 @@ class PipelineTests(unittest.TestCase):
         self.assertFalse(accepted['acceptance_complete'])
         self.assertEqual(accepted['status'], 'LOCAL_CHECKS_PASS_PENDING_CHECKPOINT_ARCHIVE')
         self.assertFalse((out / 'TASK02_LAUNCH.json').exists())
+
+    def early_next_args(self, out, extra=()):
+        return ['pipeline', '--root', str(self.root), '--task', 'igsm', '--out', str(out), '--wait',
+                '--package', '--archive-repo', 'owner/repo', '--archive-visibility', 'public',
+                '--checkpoint-out', str(self.root / 'archive'),
+                '--next-env', str(self.root / 'task02.env'), '--next-out', str(self.root / 'next'),
+                '--launch-receipt', str(self.root / 'launch.json'), '--rescorer', str(self.root / 'rescore.py'), *extra]
+
+    def run_early_next(self, out, extra=(), coverage='PENDING'):
+        result = {'status': 'PASS', 'task': 'igsm', 'registered': 72, 'complete': 72,
+                  'final_complete': 72, 'evaluations': 720, 'spectra': 72}
+        write(self.root / 'launch.json', {'processes': {'igsm_chain': {'command': ['bash', '/frozen/chain.sh', 'igsm.env']}}})
+        (self.root / 'reports' / p.E4F).mkdir(parents=True, exist_ok=True)
+
+        def archive_result(result, *args):
+            result['result_archives_verified'] = True
+            result['acceptance_complete'] = False
+
+        def acceptance(result, *args):
+            result['checkpoint_archive'] = {'status': coverage, 'archived_cells': 22, 'expected_cells': 72}
+            result['acceptance_complete'] = coverage == 'PASS'
+            result['status'] = 'PASS' if coverage == 'PASS' else 'LOCAL_CHECKS_PASS_PENDING_CHECKPOINT_ARCHIVE'
+            return result['acceptance_complete']
+
+        procs = [SimpleNamespace(pid=4242), SimpleNamespace(pid=4343)]
+        with patch.object(p.sys, 'argv', self.early_next_args(out, extra)), patch.object(p, 'inspect', return_value=result), \
+                patch.object(p, 'safety_check', return_value=None), patch.object(p, 'check_chain'), \
+                patch.object(p, 'verify_package', return_value={}), patch.object(p, 'package_spectra', return_value={}), \
+                patch.object(p, 'archive_result_packages', side_effect=archive_result) as archived, \
+                patch.object(p, 'checkpoint_acceptance', side_effect=acceptance), \
+                patch.object(p.time, 'sleep', side_effect=AssertionError('should not wait')), \
+                patch.object(p.subprocess, 'run'), patch.object(p.subprocess, 'Popen', side_effect=procs) as launch, \
+                patch.object(p.os, 'execv') as execute, contextlib.redirect_stdout(io.StringIO()):
+            p.main()
+        return launch, execute, archived
+
+    def test_early_next_launches_task02_and_checkpoint_finalizer(self):
+        out = self.root / 'out'
+        launch, execute, archived = self.run_early_next(out, ['--next-on-result-archive'])
+        self.assertEqual(archived.call_args.args[3], 'public')
+        self.assertEqual(launch.call_count, 2)
+        chain_cmd, finalizer_cmd = launch.call_args_list[0].args[0], launch.call_args_list[1].args[0]
+        self.assertEqual(chain_cmd, ['bash', '/frozen/chain.sh', str(self.root / 'task02.env')])
+        self.assertIn('--finalize-checkpoint-acceptance', finalizer_cmd)
+        self.assertEqual(finalizer_cmd[finalizer_cmd.index('--task') + 1], 'igsm')
+        record = p.read(out / 'TASK02_LAUNCH.json')
+        self.assertFalse(record['task01_acceptance_complete_at_launch'])
+        self.assertEqual(record['task01_checkpoint_finalizer']['pid'], 4343)
+        accepted = p.read(out / 'ACCEPTANCE.json')
+        self.assertFalse(accepted['acceptance_complete'])
+        self.assertTrue(accepted['task02_launched_before_checkpoint_archive'])
+        next_cmd = execute.call_args.args[1]
+        self.assertEqual(next_cmd[next_cmd.index('--task') + 1], 'vartrace')
+        self.assertEqual(next_cmd[next_cmd.index('--archive-visibility') + 1], 'public')
+
+    def test_full_acceptance_launch_spawns_no_finalizer_and_keeps_visibility(self):
+        out = self.root / 'out'
+        launch, execute, _ = self.run_early_next(out, ['--next-on-result-archive'], coverage='PASS')
+        self.assertEqual(launch.call_count, 1)
+        record = p.read(out / 'TASK02_LAUNCH.json')
+        self.assertTrue(record['task01_acceptance_complete_at_launch'])
+        self.assertNotIn('task01_checkpoint_finalizer', record)
+        next_cmd = execute.call_args.args[1]
+        self.assertEqual(next_cmd[next_cmd.index('--archive-visibility') + 1], 'public')
+
+    def test_without_early_flag_pending_checkpoints_still_block_task02(self):
+        out = self.root / 'out'
+        with self.assertRaisesRegex(AssertionError, 'should not wait'):
+            self.run_early_next(out)
+        self.assertFalse((out / 'TASK02_LAUNCH.json').exists())
+
+    def test_finalizer_requires_verified_results_and_completes_on_coverage(self):
+        out = self.root / 'out'
+        args = ['pipeline', '--root', str(self.root), '--task', 'igsm', '--out', str(out),
+                '--checkpoint-out', str(self.root / 'archive'), '--finalize-checkpoint-acceptance']
+        write(out / 'ACCEPTANCE.json', {'task': 'igsm', 'result_archives_verified': False})
+        with patch.object(p.sys, 'argv', args), self.assertRaisesRegex(ValueError, 'verified result archives'):
+            p.main()
+        write(out / 'ACCEPTANCE.json', {'task': 'igsm', 'result_archives_verified': True,
+                                        'task02_launched_before_checkpoint_archive': True})
+        states = iter(['PENDING', 'PASS'])
+        def acceptance(result, *args):
+            state = next(states)
+            result['checkpoint_archive'] = {'status': state, 'archived_cells': 72 if state == 'PASS' else 30, 'expected_cells': 72}
+            result['acceptance_complete'] = state == 'PASS'
+            result['status'] = 'PASS' if state == 'PASS' else 'LOCAL_CHECKS_PASS_PENDING_CHECKPOINT_ARCHIVE'
+            return result['acceptance_complete']
+        with patch.object(p.sys, 'argv', args + ['--wait']), patch.object(p, 'checkpoint_acceptance', side_effect=acceptance), \
+                patch.object(p.time, 'sleep'), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(p.main(), 0)
+        final = p.read(out / 'ACCEPTANCE.json')
+        self.assertTrue(final['acceptance_complete'])
+        self.assertEqual(final['status'], 'PASS')
+        self.assertTrue(final['task02_launched_before_checkpoint_archive'])
 
     def test_archive_readback_resumes_exact_range_after_connection_drop(self):
         import requests
@@ -601,6 +695,31 @@ class PipelineTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'immutable commit'):
                 p.archive_package(package, 'owner/private-results', self.root)
             download.assert_not_called()
+
+    def test_public_archive_requires_public_repository_and_records_visibility(self):
+        import huggingface_hub
+        artifact = self.root / 'result.zip'
+        artifact.write_bytes(b'verified public archive bytes')
+        package = {'path': str(artifact), 'bytes': artifact.stat().st_size, 'sha256': p.sha(artifact)}
+        api = Mock(endpoint='https://hf-mirror.com')
+        api.repo_info.return_value = SimpleNamespace(private=True)
+        api.upload_file.return_value = SimpleNamespace(oid='b' * 40)
+        with patch.dict(p.os.environ, {'HF_TOKEN': 'test-secret'}), \
+                patch.object(huggingface_hub, 'HfApi', return_value=api), \
+                patch.object(p, 'download_readback', return_value=artifact):
+            with self.assertRaisesRegex(ValueError, 'must already be public'):
+                p.archive_package(package, 'owner/results', self.root, visibility='public')
+            api.upload_file.assert_not_called()
+            api.repo_info.return_value = SimpleNamespace(private=False)
+            receipt = p.archive_package(package, 'owner/results', self.root, visibility='public')
+            self.assertEqual((receipt['private'], receipt['visibility']), (False, 'public'))
+            self.assertTrue(p.receipt_visibility_ok(receipt))
+            with self.assertRaisesRegex(ValueError, 'visibility must be'):
+                p.archive_package(package, 'owner/results', self.root, visibility='internal')
+        self.assertFalse(p.receipt_visibility_ok({'private': False}))
+        self.assertFalse(p.receipt_visibility_ok({'private': None, 'visibility': 'public'}))
+        self.assertTrue(p.receipt_visibility_ok({'private': True}))
+
     def test_h100x_packager_sanitizes_container_hostname_and_original_paths(self):
         # Load only the sanitizer and its constant dependencies, never the CLI.
         path = Path(__file__).parents[1] / 'packaging/make_e4f_components_pkg_h100x.py'

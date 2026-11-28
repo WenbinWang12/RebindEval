@@ -209,7 +209,8 @@ def snapshot(root, igsm_out, vartrace_out, launch_receipt, checkpoint_out=None, 
                 ('spectra_package', 'spectra_offhost', 'SPECTRA_OFFHOST_RECEIPT.json')):
             pkg = package_source.get(key, {})
             receipt = optional(out / receipt_name, task + ' archive receipt')
-            verified = (receipt.get('private') is True and receipt.get('readback_verified') is True
+            visible_ok = receipt.get('private') is True or (receipt.get('private') is False and receipt.get('visibility') == 'public')
+            verified = (visible_ok and receipt.get('readback_verified') is True
                         and sha_value(pkg.get('sha256')) is not None
                         and receipt.get('sha256') == pkg.get('sha256')
                         and isinstance(receipt.get('revision'), str)

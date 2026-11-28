@@ -536,8 +536,14 @@ def download_readback(url, destination, expected_bytes, expected_sha256, token, 
     raise RuntimeError('Archive readback transport retries exhausted; partial bytes retained')
 
 
-def archive_package(package, repo, out, receipt_name='OFFHOST_RECEIPT.json'):
-    """Optional private result archive, with independent downloaded-byte verification."""
+def receipt_visibility_ok(receipt):
+    return receipt.get('private') is True or (receipt.get('private') is False and receipt.get('visibility') == 'public')
+
+
+def archive_package(package, repo, out, receipt_name='OFFHOST_RECEIPT.json', visibility='private'):
+    """Optional result archive, with independent downloaded-byte verification."""
+    if visibility not in ('private', 'public'):
+        raise ValueError('Result archive visibility must be private or public')
     from huggingface_hub import HfApi, hf_hub_url
     api = HfApi(token=os.environ.get('HF_TOKEN'))
     if not os.environ.get('HF_TOKEN'):
@@ -546,10 +552,10 @@ def archive_package(package, repo, out, receipt_name='OFFHOST_RECEIPT.json'):
     try:
         info = api.repo_info(repo, repo_type='dataset')
     except RepositoryNotFoundError:
-        api.create_repo(repo, repo_type='dataset', private=True, exist_ok=False)
+        api.create_repo(repo, repo_type='dataset', private=visibility == 'private', exist_ok=False)
         info = api.repo_info(repo, repo_type='dataset')
-    if not info.private:
-        raise ValueError('Result archive destination must already be private')
+    if bool(info.private) != (visibility == 'private'):
+        raise ValueError(f'Result archive destination must already be {visibility}')
     p = Path(package['path'])
     if p.stat().st_size != package['bytes'] or sha(p) != package['sha256']:
         raise ValueError('Local package changed before off-host upload')
@@ -560,14 +566,15 @@ def archive_package(package, repo, out, receipt_name='OFFHOST_RECEIPT.json'):
     url = hf_hub_url(repo, p.name, repo_type='dataset', revision=commit.oid, endpoint=api.endpoint)
     remote = download_readback(url, Path(out) / 'archive-readback' / commit.oid / p.name,
                                package['bytes'], package['sha256'], os.environ['HF_TOKEN'])
-    receipt = {'repo': repo, 'repo_type': 'dataset', 'private': True, 'revision': commit.oid,
+    receipt = {'repo': repo, 'repo_type': 'dataset', 'private': visibility == 'private',
+               'visibility': visibility, 'revision': commit.oid,
                'file': p.name, 'bytes': remote.stat().st_size,
                'sha256': package['sha256'], 'readback_verified': True}
     save(Path(out) / receipt_name, receipt)
     return receipt
 
 
-def archive_result_packages(result, repo, out):
+def archive_result_packages(result, repo, out, visibility='private'):
     """Archive both result ZIPs; checkpoint coverage is a separate acceptance gate."""
     result['acceptance_complete'] = False
     result['result_archives_verified'] = False
@@ -575,10 +582,10 @@ def archive_result_packages(result, repo, out):
             ('package', 'offhost', 'OFFHOST_RECEIPT.json'),
             ('spectra_package', 'spectra_offhost', 'SPECTRA_OFFHOST_RECEIPT.json')):
         package = result[key]
-        receipt = archive_package(package, repo, out, receipt_name=filename)
+        receipt = archive_package(package, repo, out, receipt_name=filename, visibility=visibility)
         # Check the persisted receipt too: acceptance survives controller restarts.
         if (read(Path(out) / filename) != receipt or not receipt.get('readback_verified')
-                or not receipt.get('private') or receipt.get('repo') != repo
+                or not receipt_visibility_ok(receipt) or receipt.get('repo') != repo
                 or receipt.get('file') != Path(package['path']).name
                 or receipt.get('sha256') != package['sha256'] or not receipt.get('revision')):
             raise ValueError('Off-host receipt missing or inconsistent: ' + filename)
@@ -693,6 +700,40 @@ def verify_rescore(root, rescore):
                 raise ValueError('VarTrace final rescore differs from registered row count: ' + key + '/' + probe)
 
 
+def finalize_checkpoint_acceptance(a):
+    """Complete a task's acceptance whose successor already launched early.
+
+    Requires the persisted ACCEPTANCE.json to have verified result archives;
+    then waits only for exact checkpoint coverage. Never runs GPU work,
+    packagers or uploads.
+    """
+    path = a.out / 'ACCEPTANCE.json'
+    with (a.out / 'checkpoint_finalizer.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        result = read(path)
+        if result.get('result_archives_verified') is not True or result.get('task') != a.task:
+            raise ValueError('Checkpoint finalization requires verified result archives for this task')
+        while True:
+            try:
+                checkpoint_acceptance(result, a.root, a.task, a.checkpoint_out)
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                result.update(status='CHECKPOINT_ARCHIVE_INVALID', acceptance_complete=False)
+                result['checkpoint_archive_error_type'] = type(exc).__name__
+                save(a.out / 'CHECKPOINT_ARCHIVE_FAILURE.json', result)
+                save(path, result)
+                return 1
+            save(path, result)
+            coverage = result['checkpoint_archive']
+            print(json.dumps({'task': a.task, 'status': result['status'], 'finalizer': True,
+                              'checkpoint_archived_cells': coverage['archived_cells'],
+                              'checkpoint_expected_cells': coverage['expected_cells']}), flush=True)
+            if result['acceptance_complete']:
+                return 0
+            if not a.wait:
+                return 2
+            time.sleep(min(60, max(1, a.poll_seconds)))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--root', type=Path, required=True)
@@ -703,14 +744,27 @@ def main():
     ap.add_argument('--package', action='store_true')
     ap.add_argument('--packager', type=Path, default=Path(__file__).parents[1] / 'packaging/make_e4f_components_pkg_h100x.py')
     ap.add_argument('--rescorer', type=Path, help='Required for VarTrace acceptance; serving-host final rescorer')
-    ap.add_argument('--archive-repo', help='Optional private HF dataset for required off-host result copy')
+    ap.add_argument('--archive-repo', help='Optional HF dataset for required off-host result copy')
+    ap.add_argument('--archive-visibility', choices=('private', 'public'), default='private',
+                    help='Required visibility of --archive-repo (public only when operator-authorized)')
     ap.add_argument('--checkpoint-out', type=Path,
                     help='Independent checkpoint uploader work directory; required for full acceptance')
     ap.add_argument('--next-env', type=Path, help='After full acceptance AND verified off-host archive, launch task02 env')
     ap.add_argument('--next-out', type=Path, help='Directory for the VarTrace supervisor after task02 launch')
     ap.add_argument('--launch-receipt', type=Path, help='Launch receipt with exact keep/work daemon PID and argv')
     ap.add_argument('--chain-receipt', type=Path, help='Active chain receipt, defaults to --launch-receipt')
+    ap.add_argument('--next-on-result-archive', action='store_true',
+                    help='Operator-authorized: launch task02 once task01 local checks and both result archives '
+                         'pass; task01 checkpoint coverage is finalized by a separate background process')
+    ap.add_argument('--finalize-checkpoint-acceptance', action='store_true',
+                    help='Only wait for checkpoint coverage on an existing ACCEPTANCE.json with verified result archives')
     a = ap.parse_args()
+    if a.finalize_checkpoint_acceptance:
+        if not a.checkpoint_out:
+            ap.error('--finalize-checkpoint-acceptance requires --checkpoint-out')
+        return finalize_checkpoint_acceptance(a)
+    if a.next_on_result_archive and not a.next_env:
+        ap.error('--next-on-result-archive requires --next-env')
     if a.archive_repo and not a.checkpoint_out:
         ap.error('--archive-repo requires --checkpoint-out for full acceptance')
     if a.next_env and (not a.launch_receipt or not a.next_out or not a.rescorer
@@ -762,7 +816,7 @@ def main():
             result['spectra_package'] = package_spectra(a.root, a.task, a.out, name)
             if a.archive_repo:
                 try:
-                    archive_result_packages(result, a.archive_repo, a.out)
+                    archive_result_packages(result, a.archive_repo, a.out, a.archive_visibility)
                 except Exception as exc:
                     code = getattr(getattr(exc, 'response', None), 'status_code', None)
                     error = {'status': 'ARCHIVE_FAILED', 'error_type': type(exc).__name__, 'http_status': code,
@@ -784,6 +838,14 @@ def main():
             save(a.out / 'ACCEPTANCE.json', result)
             if result['acceptance_complete']:
                 break
+            if (a.next_env and a.next_on_result_archive and a.task == 'igsm'
+                    and result.get('result_archives_verified') is True
+                    and result['checkpoint_archive']['status'] == 'PENDING'):
+                # Checkpoint coverage is still required; a finalizer keeps
+                # waiting for it while task02 uses the idle GPUs.
+                result['task02_launched_before_checkpoint_archive'] = True
+                save(a.out / 'ACCEPTANCE.json', result)
+                break
             if not a.wait or result.get('result_archives_verified') is not True:
                 print(json.dumps(result, indent=2), flush=True)
                 return 2
@@ -797,7 +859,9 @@ def main():
                               'checkpoint_expected_cells': coverage['expected_cells']}), flush=True)
             time.sleep(min(60, max(1, a.poll_seconds)))
         if a.next_env:
-            if a.task != 'igsm' or not result['acceptance_complete']:
+            early = (a.next_on_result_archive and result.get('result_archives_verified') is True
+                     and result.get('task02_launched_before_checkpoint_archive') is True)
+            if a.task != 'igsm' or not (result['acceptance_complete'] or early):
                 raise ValueError('Task02 launch requires task01 full acceptance and verified off-host archive')
             markers = list((a.root / 'reports' / E4F).glob('*.FAILED'))
             if markers:
@@ -816,13 +880,25 @@ def main():
             with log.open('a') as f:
                 proc = subprocess.Popen(command, stdin=subprocess.DEVNULL,
                                         stdout=f, stderr=subprocess.STDOUT, start_new_session=True)
-            save(launch_receipt, {'pid': proc.pid, 'command': command, 'env': str(a.next_env), 'log': str(log),
-                                  'task01_acceptance': str(a.out / 'ACCEPTANCE.json')})
+            task02 = {'pid': proc.pid, 'command': command, 'env': str(a.next_env), 'log': str(log),
+                      'task01_acceptance': str(a.out / 'ACCEPTANCE.json'),
+                      'task01_acceptance_complete_at_launch': result['acceptance_complete']}
+            if not result['acceptance_complete']:
+                finalizer = [sys.executable, '-I', '-B', str(Path(__file__).resolve()), '--root', str(a.root),
+                             '--task', a.task, '--out', str(a.out), '--wait', '--poll-seconds', str(a.poll_seconds),
+                             '--checkpoint-out', str(a.checkpoint_out), '--finalize-checkpoint-acceptance']
+                with (a.out / 'checkpoint_finalizer.log').open('a') as f:
+                    fin = subprocess.Popen(finalizer, stdin=subprocess.DEVNULL, stdout=f,
+                                           stderr=subprocess.STDOUT, start_new_session=True)
+                task02['task01_checkpoint_finalizer'] = {'pid': fin.pid, 'command': finalizer,
+                                                         'log': str(a.out / 'checkpoint_finalizer.log')}
+            save(launch_receipt, task02)
             next_command = [sys.executable, '-I', '-B', str(Path(__file__).resolve()), '--root', str(a.root),
                             '--task', 'vartrace', '--out', str(a.next_out), '--wait', '--package',
                             '--poll-seconds', str(a.poll_seconds), '--packager', str(a.packager),
                             '--rescorer', str(a.rescorer), '--launch-receipt', str(a.launch_receipt),
                             '--chain-receipt', str(launch_receipt), '--archive-repo', a.archive_repo,
+                            '--archive-visibility', a.archive_visibility,
                             '--checkpoint-out', str(a.checkpoint_out)]
             print(json.dumps({'task01_acceptance': str(a.out / 'ACCEPTANCE.json'),
                               'task02_launched': proc.pid, 'continuing_supervision': 'vartrace'}), flush=True)

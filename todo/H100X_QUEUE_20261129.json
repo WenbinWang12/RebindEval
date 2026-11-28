@@ -1,18 +1,18 @@
 {
   "schema": "h100x-candidate-queue-v1",
-  "observed_utc": "2026-11-28T18:54:13.694822+00:00",
+  "observed_utc": "2026-11-28T19:08:07.552334+00:00",
   "source_commit": "df4a2d4",
   "host_class": "h100x",
-  "execution_state": "NOT_RUNNING",
-  "note": "Planning queue, not a launched scheduler. Source snapshots are not current local measurements. No automatic retries or marker clearing. All seven OUTSTANDING categories are represented.",
+  "execution_state": "CPU_ARCHIVE_RUNNING_GPU_BLOCKED",
+  "note": "No git pull this turn. Archive/finalizer running (41/72 observed). Both 130M models fully verified. Frozen campaigns and FAILED marker unchanged.",
   "items": [
     {
       "id": "Q00",
       "experiment": "iGSM 1.2B checkpoint archive",
       "priority": "P0",
-      "status": "RECOVERY_PENDING",
+      "status": "RUNNING",
       "scope": "32 of 72 cells remain unarchived",
-      "next_action": "Verify persistent checkpoint objects and remote receipts; resume upload and finalizer; do not retrain."
+      "next_action": "Uploader restarted with 4 workers and exact prior receipts; finalizer running. 72/72 local checkpoint alias sets pass."
     },
     {
       "id": "Q01",
@@ -34,17 +34,17 @@
       "id": "Q03",
       "experiment": "iGSM 130M missing 12 component arms, six blocks",
       "priority": "P1",
-      "status": "WAIT_INPUT_IMPORT_AND_HOST_DESIGN",
+      "status": "INPUTS_PARTIALLY_READY_WAIT_HOST_DESIGN",
       "scope": "144 candidate cells",
-      "next_action": "Import 130M relay and full hash-verified runtime closure, weights, decisions, block ownership; resolve cross-host comparison with reused E4S arms before registration."
+      "next_action": "130M relay verified; closure now 59/59 after exact-hash trainer manifest recovery into isolated overlay; both pinned base models fully downloaded and source-hash verified. Need block/host design and component LR/runtime review."
     },
     {
       "id": "Q04",
       "experiment": "Historical iGSM 130M selector reproduction",
       "priority": "P1_CPU",
-      "status": "WAIT_INPUT_IMPORT",
+      "status": "BLOCKED_MISSING_HISTORICAL_GRID_SCORES",
       "scope": "CPU known-answer validation",
-      "next_action": "Fetch announced igsm130m_20261128 relay; verify actual LR grid and S-panel records exist, not only selected rates/audit. Reproduce A p05=1e-3 p1=3e-4 and M p05=3e-4 p1=1e-4."
+      "next_action": "Downloaded relay contains selected-LR audit only, no historical grid campaign or candidate S scores. 8 selector tests pass but no production reproduction claim."
     },
     {
       "id": "Q05",
@@ -106,9 +106,9 @@
       "id": "Q12",
       "experiment": "Legacy local VarTrace 1.2B k2-o22 components",
       "priority": "HOLD",
-      "status": "FAILED_WAIT_SOURCE_DUPLICATE_CHECK",
+      "status": "MISSING_DATA_FIXED_WAIT_DUPLICATE_AND_HOST_REVIEW",
       "scope": "0/36 local; source summary says table complete",
-      "next_action": "Keep FAILED marker; source must confirm whether already completed elsewhere. If still required, restore missing smoke schedule and full closure, verify hashes and restart under documented recovery."
+      "next_action": "All 9 missing OSU schedules restored from local original files matching original manifest SHA256. FAILED marker preserved; no smoke retry. Need source duplicate-block/host identity resolution."
     }
   ]
 }

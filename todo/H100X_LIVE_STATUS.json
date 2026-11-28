@@ -1,196 +1,196 @@
 {
-  "checkpoint_uploader": {
-    "archived_cells_this_scan": 21,
-    "process_alive": true,
-    "status": "UPLOADING",
-    "total_bytes": 18923809512,
-    "unique_checkpoint_bytes_this_scan": null,
-    "verified_bytes": 9200000000
-  },
-  "evidence_read_errors": [],
-  "failed_marker_count": 0,
-  "host_class": "h100x",
-  "observed_utc": "2026-11-28T13:14:25.157925+00:00",
-  "processes_alive": {
-    "checkpoint_archiver": true,
-    "keep": true,
-    "supervisor": true,
-    "work": true
-  },
-  "retention_failed": false,
   "schema": "h100x-live-status-v1",
   "scope": "tasks01_and_02",
-  "status": "IN_PROGRESS",
-  "task03": {
-    "reference": "todo/TASK03_SELECTOR_PREPARATION.md",
-    "status": "NOT_TRACKED_BY_THIS_PUBLISHER"
-  },
-  "task04": {
-    "reference": "todo/README.md",
-    "source_reported_date": "2026-11-27",
-    "status": "SOURCE_REPORTED_COMPLETE"
-  },
+  "host_class": "h100x",
+  "observed_utc": "2026-11-28T19:07:20.988738+00:00",
+  "status": "FAILED",
+  "terminal": true,
   "tasks": {
     "igsm": {
+      "expected_cells": 72,
+      "expected_evaluations": 720,
       "acceptance_complete": false,
-      "active_training_steps": {
-        "max": 310,
-        "min": 198,
-        "observed_cells": 4
+      "progress_checked_utc": "2026-11-28T14:53:31.775669+00:00",
+      "counts": {
+        "registered": 72,
+        "complete": 72,
+        "final_complete": 72,
+        "evaluations": 720,
+        "spectra": 72
+      },
+      "blocks": {
+        "k0-o22": {
+          "registered": 36,
+          "complete": 36,
+          "final_complete": 36,
+          "evaluations": 360,
+          "spectra": 36,
+          "campaign_sha256": "8e9606d8ecca071816bc6369a4547a18df1972bb59780725ebff3b053832eaf4"
+        },
+        "k2-o22": {
+          "registered": 36,
+          "complete": 36,
+          "final_complete": 36,
+          "evaluations": 360,
+          "spectra": 36,
+          "campaign_sha256": "0087ae668e6b45f38d78cf7207269c7d1216f6a62c29a3af4d3ce44ce6910117"
+        }
+      },
+      "workers": {
+        "statuses": {
+          "complete": 72
+        },
+        "active_stages": {}
       },
       "attempt_counts": {
         "1": 72
       },
-      "blocks": {
-        "k0-o22": {
-          "campaign_sha256": "8e9606d8ecca071816bc6369a4547a18df1972bb59780725ebff3b053832eaf4",
-          "complete": 36,
-          "evaluations": 360,
-          "final_complete": 36,
-          "registered": 36,
-          "spectra": 36
+      "failures": [],
+      "package_checks": {
+        "units_not_reproduced": 0,
+        "scoring_conflicts": 0
+      },
+      "packages": {
+        "package": {
+          "sha256": "22499aa783f19f4dec9382ac00e512809334c7f7a804a8df738c8dca22b30494",
+          "bytes": 19544787,
+          "offhost_readback_verified": true
         },
-        "k2-o22": {
-          "campaign_sha256": "0087ae668e6b45f38d78cf7207269c7d1216f6a62c29a3af4d3ce44ce6910117",
-          "complete": 32,
-          "evaluations": 320,
-          "final_complete": 32,
-          "registered": 36,
-          "spectra": 32
+        "spectra_package": {
+          "sha256": "cf19869c0c3cc9a07751719a0416bc282ff31f35b8fa812496f6ecad9fefbd7f",
+          "bytes": 94629066,
+          "offhost_readback_verified": true
         }
       },
-      "checkpoint_archive": {
-        "acceptance_receipt_matches": false,
-        "archived_cells": 21,
-        "expected_cells": 72,
-        "offhost_verified": false,
-        "receipt_sha256": null,
-        "status": "PENDING",
-        "unique_checkpoint_bytes": 374712545042
+      "active_training_steps": {
+        "observed_cells": 0,
+        "min": null,
+        "max": null
       },
       "completed_cell_stage_seconds": {
-        "evaluate": {
-          "median": 2422.722,
-          "observed_cells": 68
-        },
         "train": {
-          "median": 4271.859,
-          "observed_cells": 68
+          "observed_cells": 72,
+          "median": 4277.065
+        },
+        "evaluate": {
+          "observed_cells": 72,
+          "median": 2422.722
         }
-      },
-      "counts": {
-        "complete": 68,
-        "evaluations": 680,
-        "final_complete": 68,
-        "registered": 72,
-        "spectra": 68
       },
       "documented_smoke_attempt_exceptions": 2,
-      "expected_cells": 72,
-      "expected_evaluations": 720,
+      "checkpoint_archive": {
+        "status": "PENDING",
+        "expected_cells": 72,
+        "archived_cells": 40,
+        "unique_checkpoint_bytes": 711275482720,
+        "receipt_sha256": null,
+        "offhost_verified": false,
+        "acceptance_receipt_matches": false
+      },
       "failure_evidence": [],
-      "failures": [],
-      "package_checks": {
-        "scoring_conflicts": null,
-        "units_not_reproduced": null
-      },
-      "packages": {
-        "package": {
-          "bytes": null,
-          "offhost_readback_verified": false,
-          "sha256": null
-        },
-        "spectra_package": {
-          "bytes": null,
-          "offhost_readback_verified": false,
-          "sha256": null
-        }
-      },
-      "progress_checked_utc": "2026-11-28T13:13:45.519918+00:00",
-      "status": "RUNNING",
-      "workers": {
-        "active_stages": {
-          "train": 4
-        },
-        "statuses": {
-          "complete": 68,
-          "running": 4
-        }
-      }
+      "status": "PENDING_CHECKPOINT_ARCHIVE"
     },
     "vartrace": {
-      "acceptance_complete": false,
-      "active_training_steps": {
-        "max": null,
-        "min": null,
-        "observed_cells": 0
-      },
-      "attempt_counts": {},
-      "blocks": {
-        "k2-o22": {
-          "campaign_sha256": null,
-          "complete": 0,
-          "evaluations": 0,
-          "final_complete": 0,
-          "registered": 0,
-          "spectra": 0
-        }
-      },
-      "checkpoint_archive": {
-        "acceptance_receipt_matches": false,
-        "archived_cells": 0,
-        "expected_cells": 36,
-        "offhost_verified": false,
-        "receipt_sha256": null,
-        "status": "PENDING",
-        "unique_checkpoint_bytes": 0
-      },
-      "completed_cell_stage_seconds": {
-        "evaluate": {
-          "median": null,
-          "observed_cells": 0
-        },
-        "train": {
-          "median": null,
-          "observed_cells": 0
-        }
-      },
-      "counts": {
-        "complete": 0,
-        "evaluations": 0,
-        "final_complete": 0,
-        "registered": 0,
-        "spectra": 0
-      },
-      "documented_smoke_attempt_exceptions": 0,
       "expected_cells": 36,
       "expected_evaluations": 360,
-      "failure_evidence": [],
+      "acceptance_complete": false,
+      "progress_checked_utc": "2026-11-28T14:57:46.286782+00:00",
+      "counts": {
+        "registered": 36,
+        "complete": 0,
+        "final_complete": 0,
+        "evaluations": 0,
+        "spectra": 0
+      },
+      "blocks": {
+        "k2-o22": {
+          "registered": 36,
+          "complete": 0,
+          "final_complete": 0,
+          "evaluations": 0,
+          "spectra": 0,
+          "campaign_sha256": "bcc576312126ad5cb7edd582cc606ab977faef9f7ed57c37d62eb06f0a3ec7ad"
+        }
+      },
+      "workers": {
+        "statuses": {},
+        "active_stages": {}
+      },
+      "attempt_counts": {},
       "failures": [],
       "package_checks": {
-        "scoring_conflicts": null,
-        "units_not_reproduced": null
+        "units_not_reproduced": null,
+        "scoring_conflicts": null
       },
       "packages": {
         "package": {
+          "sha256": null,
           "bytes": null,
-          "offhost_readback_verified": false,
-          "sha256": null
+          "offhost_readback_verified": false
         },
         "spectra_package": {
+          "sha256": null,
           "bytes": null,
-          "offhost_readback_verified": false,
-          "sha256": null
+          "offhost_readback_verified": false
         }
       },
-      "progress_checked_utc": null,
-      "status": "WAITING_FOR_TASK01_ACCEPTANCE",
+      "active_training_steps": {
+        "observed_cells": 0,
+        "min": null,
+        "max": null
+      },
+      "completed_cell_stage_seconds": {
+        "train": {
+          "observed_cells": 0,
+          "median": null
+        },
+        "evaluate": {
+          "observed_cells": 0,
+          "median": null
+        }
+      },
+      "documented_smoke_attempt_exceptions": 0,
+      "checkpoint_archive": {
+        "status": "PENDING",
+        "expected_cells": 36,
+        "archived_cells": 0,
+        "unique_checkpoint_bytes": 0,
+        "receipt_sha256": null,
+        "offhost_verified": false,
+        "acceptance_receipt_matches": false
+      },
       "valid_derivation_scoring_conflicts": null,
-      "workers": {
-        "active_stages": {},
-        "statuses": {}
-      }
+      "failure_evidence": [
+        "FAILURE_REPORT.json"
+      ],
+      "status": "FAILED"
     }
   },
-  "terminal": false
+  "processes_alive": {
+    "keep": false,
+    "work": false,
+    "supervisor": false,
+    "checkpoint_archiver": true
+  },
+  "checkpoint_uploader": {
+    "status": "UPLOADING",
+    "process_alive": true,
+    "verified_bytes": 14400000000,
+    "total_bytes": 18923809512,
+    "archived_cells_this_scan": 40,
+    "unique_checkpoint_bytes_this_scan": null
+  },
+  "failed_marker_count": 1,
+  "retention_failed": false,
+  "evidence_read_errors": [],
+  "task03": {
+    "status": "NOT_TRACKED_BY_THIS_PUBLISHER",
+    "reference": "todo/TASK03_SELECTOR_PREPARATION.md"
+  },
+  "task04": {
+    "status": "SOURCE_REPORTED_COMPLETE",
+    "reference": "todo/README.md",
+    "source_reported_date": "2026-11-27"
+  },
+  "recovery_note": "Checkpoint uploader and finalizer restarted; GPU chains intentionally not running. VarTrace missing schedules now restored by exact manifest hashes; failure history remains pending source duplicate/host review."
 }

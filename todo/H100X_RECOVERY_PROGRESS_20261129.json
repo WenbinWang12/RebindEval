@@ -1,0 +1,273 @@
+{
+  "observed_utc": "2026-11-28T19:08:07.552334+00:00",
+  "aliases": {
+    "utc": "2026-11-28T19:03:45.319503+00:00",
+    "links": [
+      {
+        "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning",
+        "target": "/gemini/user/private/RebindEval-frozen/project",
+        "verified": true
+      },
+      {
+        "path": "/root/work/R",
+        "target": "/gemini/user/private/RebindEval-frozen/project",
+        "verified": true
+      },
+      {
+        "path": "/home/wenbin/Muon_reasoning",
+        "target": "/gemini/user/private/RebindEval-frozen/a100-project",
+        "verified": true
+      }
+    ]
+  },
+  "checkpoint_preflight": {
+    "formal_training_manifests": 72,
+    "checkpoint_alias_checks": 72,
+    "failures": [],
+    "verified_archive_cells": 40
+  },
+  "restored_files": {
+    "utc": "2026-11-28T19:06:04.295464+00:00",
+    "restored": [
+      {
+        "source": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_surface_v5_scale_20261024/TRAINER_CODE_SHA256.json",
+        "destination": "/gemini/user/private/RebindEval-incoming/igsm130m_20261128/verified_overlay/scripts/rr_surface_v5_scale_20261024/TRAINER_CODE_SHA256.json",
+        "sha256": "0735cd4633e84302d61aa0a340cf4fee0d9c4efc0952c69fdc8b58760e65c95a",
+        "action": "new isolated overlay; no frozen code modified"
+      },
+      {
+        "source": "/gemini/user/private/RebindEval-frozen/project/data/rr_vartrace_v1_E1/schedules/schedule_k0_s20261022.jsonl",
+        "destination": "/gemini/user/private/RebindEval-frozen/project/data/rr_vartrace_v1_E1_osu/schedules/schedule_k0_s20261022.jsonl",
+        "sha256": "c55863573778453d1c0fa69323fb1cbf66442e38672d11255c0cb56704128285",
+        "action": "restore missing original data, hash matches original OSU manifest"
+      },
+      {
+        "source": "/gemini/user/private/RebindEval-frozen/project/data/rr_vartrace_v1_E1/schedules/schedule_k0_s20261023.jsonl",
+        "destination": "/gemini/user/private/RebindEval-frozen/project/data/rr_vartrace_v1_E1_osu/schedules/schedule_k0_s20261023.jsonl",
+        "sha256": "d7ae7a4d41f1a2455e3e71b3f234772c4114d66d81d813682cf511139121960a",
+        "action": "restore missing original data, hash matches original OSU manifest"
+      },
+      {
+        "source": "/gemini/user/private/RebindEval-frozen/project/data/rr_vartrace_v1_E1/schedules/schedule_k1_s20261022.jsonl",
+        "destination": "/gemini/user/private/RebindEval-frozen/project/data/rr_vartrace_v1_E1_osu/schedules/schedule_k1_s20261022.jsonl",
+        "sha256": "160f464bf4e9957575b0b1e9ee1310a0e1e28f457238cb36253c0dc7d9fc8f52",
+        "action": "restore missing original data, hash matches original OSU manifest"
+      },
+      {
+        "source": "/gemini/user/private/RebindEval-frozen/project/data/rr_vartrace_v1_E1/schedules/schedule_k1_s20261021.jsonl",
+        "destination": "/gemini/user/private/RebindEval-frozen/project/data/rr_vartrace_v1_E1_osu/schedules/schedule_k1_s20261021.jsonl",
+        "sha256": "5b80be3be98ab36f807aba04e9228e08579dd7f535f3bca1ff1b243d12f26942",
+        "action": "restore missing original data, hash matches original OSU manifest"
+      },
+      {
+        "source": "/gemini/user/private/RebindEval-frozen/project/data/rr_vartrace_v1_E1/schedules/schedule_k1_s20261023.jsonl",
+        "destination": "/gemini/user/private/RebindEval-frozen/project/data/rr_vartrace_v1_E1_osu/schedules/schedule_k1_s20261023.jsonl",
+        "sha256": "e4340ceb00d1f638f2b7b151b5c97165c4b044ddafbaa6d35d75b439e5086db2",
+        "action": "restore missing original data, hash matches original OSU manifest"
+      },
+      {
+        "source": "/gemini/user/private/RebindEval-frozen/project/data/rr_vartrace_v1_E1/schedules/schedule_k2_s20261023.jsonl",
+        "destination": "/gemini/user/private/RebindEval-frozen/project/data/rr_vartrace_v1_E1_osu/schedules/schedule_k2_s20261023.jsonl",
+        "sha256": "15d4e14a42138176820bbfbb1e49e3386f130a82c4798fa7696d13dc0d97918a",
+        "action": "restore missing original data, hash matches original OSU manifest"
+      },
+      {
+        "source": "/gemini/user/private/RebindEval-frozen/project/data/rr_vartrace_v1_E1/schedules/schedule_k3_s20261022.jsonl",
+        "destination": "/gemini/user/private/RebindEval-frozen/project/data/rr_vartrace_v1_E1_osu/schedules/schedule_k3_s20261022.jsonl",
+        "sha256": "346a6dc7f124a02b92ef03c15b79d565fbb81565c5893c6a733f97267ae361ae",
+        "action": "restore missing original data, hash matches original OSU manifest"
+      },
+      {
+        "source": "/gemini/user/private/RebindEval-frozen/project/data/rr_vartrace_v1_E1/schedules/schedule_k3_s20261021.jsonl",
+        "destination": "/gemini/user/private/RebindEval-frozen/project/data/rr_vartrace_v1_E1_osu/schedules/schedule_k3_s20261021.jsonl",
+        "sha256": "395e7fe344dcc09d8de416c1fd79cb00a1350d795508fb989fc21525d067fa85",
+        "action": "restore missing original data, hash matches original OSU manifest"
+      },
+      {
+        "source": "/gemini/user/private/RebindEval-frozen/project/data/rr_vartrace_v1_E1/schedules/schedule_k3_s20261023.jsonl",
+        "destination": "/gemini/user/private/RebindEval-frozen/project/data/rr_vartrace_v1_E1_osu/schedules/schedule_k3_s20261023.jsonl",
+        "sha256": "5aaa4ea5cf01d652c0e97a125a6a3058e944dfa4d688bc6d80a9140d0ce12459",
+        "action": "restore missing original data, hash matches original OSU manifest"
+      }
+    ],
+    "unresolved_manifest_files": [],
+    "failed_marker_preserved": true,
+    "no_gpu_retry": true
+  },
+  "registered_campaign_checks": [
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/project/reports/RR_E4F_20261121/igsm/1.2b/smoke_h100x/CAMPAIGN.json",
+      "registered_entries": 66,
+      "failures": []
+    },
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/project/reports/RR_E4F_20261121/igsm/1.2b/components/k0-o22/CAMPAIGN.json",
+      "registered_entries": 66,
+      "failures": []
+    },
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/project/reports/RR_E4F_20261121/igsm/1.2b/components/k2-o22/CAMPAIGN.json",
+      "registered_entries": 65,
+      "failures": []
+    },
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/project/reports/RR_E4F_20261121/vartrace/1.2b/components/k2-o22/CAMPAIGN.json",
+      "registered_entries": 34,
+      "failures": []
+    }
+  ],
+  "130m_download": {
+    "repo": "WUrbane/rebindeval-transfer-20261127",
+    "revision": "8257711bc86d8c54a2da7d0dccdeb5f817fe92b5",
+    "private": true,
+    "archive": "igsm-130m-inputs.tar.gz",
+    "bytes": 10065005,
+    "sha256": "88cc1df6b65c9f6fb8fbf55eef199b4f925e6e757fd1058ae5ae28093abe9807",
+    "verified_utc": "2026-11-28T19:04:53.044384+00:00",
+    "download_attempts": [
+      {
+        "file": "igsm-130m-inputs.tar.gz.part00",
+        "attempt": 1,
+        "returncode": 0,
+        "before_bytes": 0,
+        "after_bytes": 10065005,
+        "utc": "2026-11-28T19:04:52.992261+00:00"
+      }
+    ]
+  },
+  "130m_closure": {
+    "registered_entries": 59,
+    "pass": 59,
+    "failures": [],
+    "historical_grid_present": false,
+    "historical_scores_present": false
+  },
+  "tests": {
+    "selector": {
+      "passed": 8
+    },
+    "spectral_orchestrator": {
+      "passed": 10
+    }
+  },
+  "launch": {
+    "utc": "2026-11-28T19:04:46.166645+00:00",
+    "processes": {
+      "checkpoint_archiver": {
+        "pid": 1394,
+        "command": [
+          "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+          "-I",
+          "-B",
+          "/gemini/user/private/RebindEval/todo/runtime/archive_h100x_checkpoints.py",
+          "--root",
+          "/gemini/user/private/RebindEval-frozen/project",
+          "--work",
+          "/gemini/user/private/RebindEval-results/checkpoints_20261128",
+          "--repo",
+          "WUrbane/rebindeval-h100x-results-20261128",
+          "--watch",
+          "--upload-workers",
+          "4",
+          "--commit-parts",
+          "12",
+          "--transient-cooldown-seconds",
+          "900",
+          "--max-transient-retries",
+          "8",
+          "--visibility",
+          "public"
+        ],
+        "log": "/gemini/user/private/RebindEval-results/recovery_20261129/checkpoint_archiver.log",
+        "exit_code": null,
+        "start_ticks": "159416611"
+      },
+      "checkpoint_finalizer": {
+        "pid": 1395,
+        "command": [
+          "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+          "-I",
+          "-B",
+          "/gemini/user/private/RebindEval/todo/runtime/h100x_pipeline.py",
+          "--root",
+          "/gemini/user/private/RebindEval-frozen/project",
+          "--task",
+          "igsm",
+          "--out",
+          "/gemini/user/private/RebindEval-results/igsm_20261128",
+          "--checkpoint-out",
+          "/gemini/user/private/RebindEval-results/checkpoints_20261128",
+          "--finalize-checkpoint-acceptance",
+          "--wait"
+        ],
+        "log": "/gemini/user/private/RebindEval-results/recovery_20261129/checkpoint_finalizer.log",
+        "exit_code": null,
+        "start_ticks": "159416711"
+      }
+    },
+    "no_gpu_launch": true
+  },
+  "models": {
+    "pid": 1451,
+    "script": "/gemini/user/private/RebindEval-assets/hf-models/download_130m_20261129.py",
+    "log": "/gemini/user/private/RebindEval-assets/hf-models/download_130m_20261129.log"
+  },
+  "git_pull_performed_this_turn": false,
+  "model_source_checks": [
+    {
+      "model": "adamw_130m_4",
+      "file": "model.safetensors",
+      "expected": "feb7ebb606d7fb96d3bee40bf30ce2b2b03136514bf68d46e9322b96b821dea0",
+      "actual": "feb7ebb606d7fb96d3bee40bf30ce2b2b03136514bf68d46e9322b96b821dea0",
+      "pass": true
+    },
+    {
+      "model": "muon_130m_4",
+      "file": "model.safetensors",
+      "expected": "105824d544a3dd137e1adcbc462ccad79292675516118ce4379156ce4e8fc51f",
+      "actual": "105824d544a3dd137e1adcbc462ccad79292675516118ce4379156ce4e8fc51f",
+      "pass": true
+    }
+  ],
+  "models_verified": [
+    {
+      "repo": "OptimizerStudy/adamw_130m_4",
+      "revision": "e904726c24e1d2e753a223822bd1a2d1e6c2b8a3",
+      "verified_utc": "2026-11-28T19:07:32.309705+00:00",
+      "weight_sha256": "feb7ebb606d7fb96d3bee40bf30ce2b2b03136514bf68d46e9322b96b821dea0",
+      "files": {
+        ".gitattributes": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930",
+        "README.md": "62b51e7ddf2c7df81fec147b12dac421e95252b739a9369a4f2cdb8fb3e8dc3a",
+        "config.json": "5620cd9d424b5b51294c324dbc3204b205f1c888bdfe54189ab8009c092b5d08",
+        "model.safetensors": "feb7ebb606d7fb96d3bee40bf30ce2b2b03136514bf68d46e9322b96b821dea0",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "7c13e62ab7c127945d8b0c26f301f8ea3b9bfdd054b2c431adf577aa827ab4d5"
+      },
+      "status": "PASS"
+    },
+    {
+      "repo": "OptimizerStudy/muon_130m_4",
+      "revision": "f28cd92dd492ebcba508f6ddbbd84c8314b8ed28",
+      "verified_utc": "2026-11-28T19:08:12.316294+00:00",
+      "weight_sha256": "105824d544a3dd137e1adcbc462ccad79292675516118ce4379156ce4e8fc51f",
+      "files": {
+        ".gitattributes": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930",
+        "README.md": "d33f7d1d2068e8a600fcb9e9d06f87907b125322572176176db0491e5f554150",
+        "config.json": "7ab29fbc274a737a9450089c9b1ce1c325204668f33f0aec834918907139d52c",
+        "model.safetensors": "105824d544a3dd137e1adcbc462ccad79292675516118ce4379156ce4e8fc51f",
+        "special_tokens_map.json": "849070cae53bd45439e64ce5b1ddd650a66081b1bd47895c5a58939a05055579",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "0f0fe367120fe9a9d41169e1a55796238ff2ea0bfef8e5bbb75d846e8f90ee8a"
+      },
+      "status": "PASS"
+    }
+  ],
+  "latest_uploader_status": {
+    "status": "UPLOADING",
+    "active_cell": "e4f-igsm-1p2b-M-qk-k2-o22",
+    "archived_cells_this_scan": 41,
+    "upload_workers": 4,
+    "checked_utc": "2026-11-28T19:07:51.183109+00:00"
+  }
+}

@@ -1,9 +1,12 @@
 # todo — work queued for the new 8×H100 host
 
+**2026-11-29 recovery work started:** [executed recovery and remaining source questions](H100X_RECOVERY_PROGRESS_20261129.md).
+Checkpoint uploader/finalizer resumed; missing schedules and trainer manifest recovered by exact hashes.
+
 **2026-11-29 H100X recovery:** see [current local queue and blockers](H100X_QUEUE_AND_BLOCKERS_20261129.md)
 and [machine-readable queue](H100X_QUEUE_20261129.json). Local iGSM is 72/72 compute-complete
 (40/72 checkpoints archived); local VarTrace is blocked at smoke registration.
-The older live-status file is stale; no experiment process is currently running.
+GPU chains are stopped; the live-status snapshot now distinguishes the active checkpoint uploader.
 
 Written 2026-11-27 from the measured state of every host (`STATE_20261127.md`). Read that file first:
 every number below comes from it, and if it is more than a day or two old, re-measure before acting.

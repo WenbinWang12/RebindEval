@@ -10,7 +10,7 @@
   "evidence_read_errors": [],
   "failed_marker_count": 0,
   "host_class": "h100x",
-  "observed_utc": "2026-11-28T05:15:35.870423+00:00",
+  "observed_utc": "2026-11-28T05:45:51.721442+00:00",
   "processes_alive": {
     "checkpoint_archiver": false,
     "keep": true,
@@ -34,28 +34,28 @@
     "igsm": {
       "acceptance_complete": false,
       "active_training_steps": {
-        "max": null,
-        "min": null,
-        "observed_cells": 0
+        "max": 212,
+        "min": 181,
+        "observed_cells": 8
       },
       "attempt_counts": {
-        "1": 36
+        "1": 44
       },
       "blocks": {
         "k0-o22": {
           "campaign_sha256": "8e9606d8ecca071816bc6369a4547a18df1972bb59780725ebff3b053832eaf4",
-          "complete": 35,
-          "evaluations": 357,
-          "final_complete": 35,
+          "complete": 36,
+          "evaluations": 360,
+          "final_complete": 36,
           "registered": 36,
           "spectra": 36
         },
         "k2-o22": {
-          "campaign_sha256": null,
+          "campaign_sha256": "0087ae668e6b45f38d78cf7207269c7d1216f6a62c29a3af4d3ce44ce6910117",
           "complete": 0,
           "evaluations": 0,
           "final_complete": 0,
-          "registered": 0,
+          "registered": 36,
           "spectra": 0
         }
       },
@@ -70,19 +70,19 @@
       },
       "completed_cell_stage_seconds": {
         "evaluate": {
-          "median": 2495.025,
-          "observed_cells": 35
+          "median": 2497.699,
+          "observed_cells": 36
         },
         "train": {
-          "median": 4226.149,
-          "observed_cells": 35
+          "median": 4226.686,
+          "observed_cells": 36
         }
       },
       "counts": {
-        "complete": 35,
-        "evaluations": 357,
-        "final_complete": 35,
-        "registered": 36,
+        "complete": 36,
+        "evaluations": 360,
+        "final_complete": 36,
+        "registered": 72,
         "spectra": 36
       },
       "documented_smoke_attempt_exceptions": 2,
@@ -106,15 +106,15 @@
           "sha256": null
         }
       },
-      "progress_checked_utc": "2026-11-28T05:14:58.940288+00:00",
+      "progress_checked_utc": "2026-11-28T05:45:12.569212+00:00",
       "status": "RUNNING",
       "workers": {
         "active_stages": {
-          "evaluate": 1
+          "train": 8
         },
         "statuses": {
-          "complete": 35,
-          "running": 1
+          "complete": 36,
+          "running": 8
         }
       }
     },

@@ -10,7 +10,7 @@
   "evidence_read_errors": [],
   "failed_marker_count": 0,
   "host_class": "h100x",
-  "observed_utc": "2026-11-28T00:43:29.812633+00:00",
+  "observed_utc": "2026-11-28T01:13:42.572387+00:00",
   "processes_alive": {
     "checkpoint_archiver": false,
     "keep": true,
@@ -34,9 +34,9 @@
     "igsm": {
       "acceptance_complete": false,
       "active_training_steps": {
-        "max": 660,
-        "min": 549,
-        "observed_cells": 4
+        "max": null,
+        "min": null,
+        "observed_cells": 0
       },
       "attempt_counts": {
         "1": 24
@@ -45,10 +45,10 @@
         "k0-o22": {
           "campaign_sha256": "8e9606d8ecca071816bc6369a4547a18df1972bb59780725ebff3b053832eaf4",
           "complete": 16,
-          "evaluations": 160,
+          "evaluations": 193,
           "final_complete": 16,
           "registered": 36,
-          "spectra": 18
+          "spectra": 24
         },
         "k2-o22": {
           "campaign_sha256": null,
@@ -80,10 +80,10 @@
       },
       "counts": {
         "complete": 16,
-        "evaluations": 160,
+        "evaluations": 193,
         "final_complete": 16,
         "registered": 36,
-        "spectra": 18
+        "spectra": 24
       },
       "documented_smoke_attempt_exceptions": 2,
       "expected_cells": 72,
@@ -106,12 +106,11 @@
           "sha256": null
         }
       },
-      "progress_checked_utc": "2026-11-28T00:43:23.639945+00:00",
+      "progress_checked_utc": "2026-11-28T01:13:31.284033+00:00",
       "status": "RUNNING",
       "workers": {
         "active_stages": {
-          "evaluate": 4,
-          "train": 4
+          "evaluate": 8
         },
         "statuses": {
           "complete": 16,

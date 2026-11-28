@@ -54,6 +54,14 @@ are the current instructions**; where a task file and this list disagree, the ta
 | **`requirements.txt` was missing `networkx`.** | `same_family()` compares program graphs with it, and a wrong version fails a run whose data is correct. Now pinned at 3.4.2 — my omission. |
 | **Downloads from the mirror drop part-way.** | Not slow: they die. Use `curl -C -` retried until the SHA256 matches. Measured, after an earlier note in this folder claimed the opposite. |
 
+## The full inventory of what is left
+
+[`OUTSTANDING_20261129.md`](OUTSTANDING_20261129.md) lists **every** experiment the design files
+specify and the project has not produced — seven items, checked against both the designs and the
+dashes left in the paper's generated tables. Read it before picking up work that is not in the
+priority order below; two of the items there are cheaper and more valuable than they look, and one
+(role-wise iGSM) is blocked by a data-compilation step rather than by compute.
+
 ## Priority order
 
 | # | task | state |

@@ -10,7 +10,7 @@
   "evidence_read_errors": [],
   "failed_marker_count": 0,
   "host_class": "h100x",
-  "observed_utc": "2026-11-28T02:44:23.826635+00:00",
+  "observed_utc": "2026-11-28T03:14:37.265020+00:00",
   "processes_alive": {
     "checkpoint_archiver": false,
     "keep": true,
@@ -34,21 +34,21 @@
     "igsm": {
       "acceptance_complete": false,
       "active_training_steps": {
-        "max": 666,
-        "min": 569,
-        "observed_cells": 4
+        "max": null,
+        "min": null,
+        "observed_cells": 0
       },
       "attempt_counts": {
-        "1": 32
+        "1": 33
       },
       "blocks": {
         "k0-o22": {
           "campaign_sha256": "8e9606d8ecca071816bc6369a4547a18df1972bb59780725ebff3b053832eaf4",
-          "complete": 24,
-          "evaluations": 242,
-          "final_complete": 24,
+          "complete": 25,
+          "evaluations": 295,
+          "final_complete": 25,
           "registered": 36,
-          "spectra": 28
+          "spectra": 32
         },
         "k2-o22": {
           "campaign_sha256": null,
@@ -70,20 +70,20 @@
       },
       "completed_cell_stage_seconds": {
         "evaluate": {
-          "median": 2540.991,
-          "observed_cells": 24
+          "median": 2532.15,
+          "observed_cells": 25
         },
         "train": {
-          "median": 4214.056,
-          "observed_cells": 24
+          "median": 4224.001,
+          "observed_cells": 25
         }
       },
       "counts": {
-        "complete": 24,
-        "evaluations": 242,
-        "final_complete": 24,
+        "complete": 25,
+        "evaluations": 295,
+        "final_complete": 25,
         "registered": 36,
-        "spectra": 28
+        "spectra": 32
       },
       "documented_smoke_attempt_exceptions": 2,
       "expected_cells": 72,
@@ -106,15 +106,15 @@
           "sha256": null
         }
       },
-      "progress_checked_utc": "2026-11-28T02:43:58.703989+00:00",
+      "progress_checked_utc": "2026-11-28T03:14:09.570558+00:00",
       "status": "RUNNING",
       "workers": {
         "active_stages": {
-          "evaluate": 4,
-          "train": 4
+          "evaluate": 7,
+          "train": 1
         },
         "statuses": {
-          "complete": 24,
+          "complete": 25,
           "running": 8
         }
       }

@@ -1,16 +1,16 @@
 {
   "checkpoint_uploader": {
-    "archived_cells_this_scan": 2,
+    "archived_cells_this_scan": 4,
     "process_alive": true,
     "status": "UPLOADING",
     "total_bytes": 18923808406,
     "unique_checkpoint_bytes_this_scan": null,
-    "verified_bytes": 10800000000
+    "verified_bytes": 4800000000
   },
   "evidence_read_errors": [],
   "failed_marker_count": 0,
   "host_class": "h100x",
-  "observed_utc": "2026-11-28T07:46:53.501305+00:00",
+  "observed_utc": "2026-11-28T08:17:08.324423+00:00",
   "processes_alive": {
     "checkpoint_archiver": true,
     "keep": true,
@@ -34,8 +34,8 @@
     "igsm": {
       "acceptance_complete": false,
       "active_training_steps": {
-        "max": 355,
-        "min": 253,
+        "max": 667,
+        "min": 553,
         "observed_cells": 8
       },
       "attempt_counts": {
@@ -61,12 +61,12 @@
       },
       "checkpoint_archive": {
         "acceptance_receipt_matches": false,
-        "archived_cells": 2,
+        "archived_cells": 4,
         "expected_cells": 72,
         "offhost_verified": false,
         "receipt_sha256": null,
         "status": "PENDING",
-        "unique_checkpoint_bytes": 38149613680
+        "unique_checkpoint_bytes": 75997230492
       },
       "completed_cell_stage_seconds": {
         "evaluate": {
@@ -106,7 +106,7 @@
           "sha256": null
         }
       },
-      "progress_checked_utc": "2026-11-28T07:46:12.870562+00:00",
+      "progress_checked_utc": "2026-11-28T08:16:29.866658+00:00",
       "status": "RUNNING",
       "workers": {
         "active_stages": {

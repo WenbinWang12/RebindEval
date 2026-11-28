@@ -1,16 +1,16 @@
 {
   "checkpoint_uploader": {
-    "archived_cells_this_scan": 12,
+    "archived_cells_this_scan": 14,
     "process_alive": true,
     "status": "UPLOADING",
-    "total_bytes": 16809833574,
+    "total_bytes": 16809861436,
     "unique_checkpoint_bytes_this_scan": null,
-    "verified_bytes": 4800000000
+    "verified_bytes": 0
   },
   "evidence_read_errors": [],
   "failed_marker_count": 0,
   "host_class": "h100x",
-  "observed_utc": "2026-11-28T10:39:51.089951+00:00",
+  "observed_utc": "2026-11-28T11:10:12.919631+00:00",
   "processes_alive": {
     "checkpoint_archiver": true,
     "keep": true,
@@ -34,12 +34,12 @@
     "igsm": {
       "acceptance_complete": false,
       "active_training_steps": {
-        "max": null,
-        "min": null,
-        "observed_cells": 0
+        "max": 146,
+        "min": 31,
+        "observed_cells": 6
       },
       "attempt_counts": {
-        "1": 60
+        "1": 67
       },
       "blocks": {
         "k0-o22": {
@@ -52,36 +52,36 @@
         },
         "k2-o22": {
           "campaign_sha256": "0087ae668e6b45f38d78cf7207269c7d1216f6a62c29a3af4d3ce44ce6910117",
-          "complete": 16,
-          "evaluations": 189,
-          "final_complete": 16,
+          "complete": 23,
+          "evaluations": 236,
+          "final_complete": 23,
           "registered": 36,
           "spectra": 24
         }
       },
       "checkpoint_archive": {
         "acceptance_receipt_matches": false,
-        "archived_cells": 12,
+        "archived_cells": 14,
         "expected_cells": 72,
         "offhost_verified": false,
         "receipt_sha256": null,
         "status": "PENDING",
-        "unique_checkpoint_bytes": 222216030748
+        "unique_checkpoint_bytes": 255835669992
       },
       "completed_cell_stage_seconds": {
         "evaluate": {
-          "median": 2484.489,
-          "observed_cells": 52
+          "median": 2482.072,
+          "observed_cells": 59
         },
         "train": {
-          "median": 4253.122,
-          "observed_cells": 52
+          "median": 4253.84,
+          "observed_cells": 59
         }
       },
       "counts": {
-        "complete": 52,
-        "evaluations": 549,
-        "final_complete": 52,
+        "complete": 59,
+        "evaluations": 596,
+        "final_complete": 59,
         "registered": 72,
         "spectra": 60
       },
@@ -106,14 +106,15 @@
           "sha256": null
         }
       },
-      "progress_checked_utc": "2026-11-28T10:39:49.531226+00:00",
+      "progress_checked_utc": "2026-11-28T11:10:10.934445+00:00",
       "status": "RUNNING",
       "workers": {
         "active_stages": {
-          "evaluate": 8
+          "evaluate": 1,
+          "train": 7
         },
         "statuses": {
-          "complete": 52,
+          "complete": 59,
           "running": 8
         }
       }

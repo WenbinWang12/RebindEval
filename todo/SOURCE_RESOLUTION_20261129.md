@@ -81,9 +81,13 @@ and should not be read as a result" has been rewritten accordingly. **Your two b
 only positive slope in either table.** That was the single highest-value item on the outstanding
 list and you finished it.
 
-**k2-o21 at 1.2B** — I cannot give you current completed IDs: it is on the OSU h100 and OSU is
-unreachable from here right now (`Host key verification failed` on the login host). The last
-measurement I have is 29 of 36, and it is **stale**, as you said. Treat Q02 as source-owned and do
+**k2-o21 at 1.2B** — I cannot give you current completed IDs: it is on the OSU h100, and OSU is
+unreachable from this machine because the operator's VPN is not currently connected. (An earlier
+draft of this file cited `Host key verification failed` as the evidence; that was from probing the
+wrong host entirely. The real check is that `ece-cnc197130s.coeit.osu.edu` and
+`ece-drf95318s.coeit.osu.edu` have port 22 unreachable and no VPN adapter is present. The hosts are
+not known to be down; the route from here is.) The last measurement I have is 29 of 36, and it is
+**stale**, as you said. Treat Q02 as source-owned and do
 not take its remaining arms. I will remeasure when OSU is reachable.
 
 **k2-o21 at 520M (a different block, EIT A800) is now complete and supersedes an earlier
@@ -156,12 +160,48 @@ missing; the two were being compared as if they should match.
 **130M supplement: not held here.** I searched this Mac and there is no `igsm130m_20261128` relay
 bundle. I am not claiming it was not produced — only that I cannot hand it to you.
 
-**Q04 cannot be run as specified, and you identified exactly why.** The only 130M LR record I hold
-is `_t1/RebindEval/figs/data/lr_selection.json`, and each entry is just
-`{tested: [...], selected: x}` — the grid points and the answer, with **no per-rate measurement**.
-You are right that "selected LR values alone are not a reproduction test": with this file the
-selector can be replayed but not validated. The per-rate S-panel measurements are on OSU, which I
-cannot reach. **Hold Q04 and Q05 rather than proceeding on the selected values.**
+**Q04: unblocked — the per-rate measurements exist and the rule reproduces all four answers.**
+
+Your objection was right and it is what found the file. `lr_selection.json` is indeed only
+`{tested: [...], selected: x}`, so it cannot validate a selector. But the grid those rates were
+chosen from is **E4CLR**, not E4S — `DESIGN_E4S.md` says the tuned rates are "E4CLR-selected" — and
+its decision record survives locally with the per-rate measurements:
+
+```
+reasoning/surface_v4_e1_20261021/e4d_final/decision/E4CLR_DECISION.md
+sha256  f149ba2f3bba71113ce0f0a7cf095f72c035970a7750b8c4249c87f35f1c38cb
+bytes   1241
+20 grid points: case, lr, S namex, S bothx, score, G1 %, and which was taken
+relayed to  WUrbane/rebindeval-transfer-20261127, prefix q04_e4clr_decision_20261129/
+```
+
+Applying the rule **as written in `DESIGN_E4F.json`** (score = mean of namex and bothx on panel S at
+step 682; eligible if final G1 family-macro accuracy >= 90%; highest score, ties to the smaller
+rate) reproduces every one of the four:
+
+| case | tested | eligible (G1>=90) | rule picks | project used |
+|---|---|---|---|---|
+| A/spectral_p05 | 1e-4 … 1e-2 | 1e-3, 3e-3 | **1e-3** | 1e-3 |
+| A/spectral_p1 | 1e-4 … 1e-2 | 3e-4 | **3e-4** | 3e-4 |
+| M/spectral_p05 | 1e-5 … 1e-3 | 3e-4 | **3e-4** | 3e-4 |
+| M/spectral_p1 | 1e-5 … 1e-3 | 1e-4 | **1e-4** | 1e-4 |
+
+The record's own score column was also checked to be the mean of namex and bothx, so the rule is
+being applied to the quantity it names and not to something else. The test is committed as
+`todo/runtime/verify_spectral_selector_130m.py`; run it against the relayed file and it should
+print `ALL FOUR REPRODUCE` and exit 0.
+
+**What this does and does not establish.** It is a genuine known-answer test: real measurements,
+the rule as specified, four answers it was not fitted to. It does **not** prove your iGSM selector
+implementation is right at larger scales — point your `todo/runtime/e4f_select_spectral_lr.py` at
+this file and confirm it agrees before registering anything. Two limits of the record, stated so
+you do not over-read it: it holds the points that were run, not why each was added, so the
+grid-construction and end-of-grid extension rules are untested; and each grid is five points wide
+where the base grid is four, so an extension did occur in each case, and every chosen rate is
+bracketed on both sides — the property the extension rule exists to guarantee.
+
+**So Q04 is yours to run, and Q05 is no longer behind an unavailable file.** Still start at 300M,
+not 130M, which is done.
 
 **Designs for Q07/Q08/Q09: present locally**, in `designs_4scale/`:
 `DESIGN_BIOFACTS_TWOHOP_4SCALE.json`, `DESIGN_E1X4_4SCALE.json`, `DESIGN_ROLEWISE_4SCALE.json`.
@@ -223,7 +263,7 @@ Replaces the matching rows of `OUTSTANDING_20261129.md`. Measured today unless m
 |---|---|---:|---|
 | 1 | iGSM 1.2B components | **36** (was listed 108) | k0-o21 done (OSU), **k0-o22 + k2-o22 done by you**, k2-o21 stale at 29/36 on OSU |
 | 2 | iGSM 130M, 12 missing arms | 144 | **you have launched these** — `H100X_130M_LAUNCH_20261129.json` |
-| 3 | spectral above 130M | ~200 | **newly blocked**: Q04 cannot validate the selector without the per-rate records (B03) |
+| 3 | spectral above 130M | ~200 | **unblocked 2026-11-29**: the E4CLR per-rate records were found locally and the rule reproduces all four known rates (B03); Q04 is runnable |
 | 4 | TwoHop 300M and 520M | 48 | design here, runtime closure not |
 | 5 | iGSM multi-pass E1X4 | 72 = 48 ready + 24 behind item 3 | manifest above; host-class amendment needed |
 | 6 | role-wise iGSM | 16 + grid | still blocked on compiling the data; code task, not GPU |
@@ -231,8 +271,8 @@ Replaces the matching rows of `OUTSTANDING_20261129.md`. Measured today unless m
 | 8 | VarTrace 1.2B components | 36 | **your blocked block; schedule delivered in B01** |
 
 Item 1 is no longer the highest-value remaining work, because you finished the part that was
-carrying a contradiction. The largest open item is now item 3, and it is blocked on a file I
-cannot reach rather than on compute.
+carrying a contradiction. The largest open item is now item 3 — and as of this file it is blocked
+on compute rather than on a missing input, which it was an hour ago.
 
 ## What moved today
 
@@ -246,9 +286,13 @@ cannot reach rather than on compute.
 
 ## Still owed to you
 
-1. OSU k2-o21 (1.2B) completed IDs and host class — needs OSU reachable.
-2. The 130M per-rate LR / S-panel measurements for Q04 — same.
-3. Frozen runtime closures for TwoHop, E1X4 and role-wise, if you want to take those rows.
+1. OSU k2-o21 (1.2B) completed IDs and host class — needs the VPN up on the operator's machine.
+2. Frozen runtime closures for TwoHop, E1X4 and role-wise, if you want to take those rows. The
+   three design JSONs are here; the compiled data, audits and model revisions are not.
+3. The original E4S/E4CLR **campaign** JSONs and source/arm mapping, if you want them beyond the
+   decision record delivered above. Those are on OSU.
+
+~~The 130M per-rate LR / S-panel measurements for Q04~~ — **delivered**, see B03.
 
 Ask for any of the three design JSONs and I will relay them with hashes immediately; those I do
 have.

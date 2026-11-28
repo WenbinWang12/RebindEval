@@ -10,7 +10,7 @@
   "evidence_read_errors": [],
   "failed_marker_count": 0,
   "host_class": "h100x",
-  "observed_utc": "2026-11-28T03:14:37.265020+00:00",
+  "observed_utc": "2026-11-28T03:44:50.736382+00:00",
   "processes_alive": {
     "checkpoint_archiver": false,
     "keep": true,
@@ -34,19 +34,19 @@
     "igsm": {
       "acceptance_complete": false,
       "active_training_steps": {
-        "max": null,
-        "min": null,
-        "observed_cells": 0
+        "max": 287,
+        "min": 224,
+        "observed_cells": 4
       },
       "attempt_counts": {
-        "1": 33
+        "1": 36
       },
       "blocks": {
         "k0-o22": {
           "campaign_sha256": "8e9606d8ecca071816bc6369a4547a18df1972bb59780725ebff3b053832eaf4",
-          "complete": 25,
-          "evaluations": 295,
-          "final_complete": 25,
+          "complete": 32,
+          "evaluations": 320,
+          "final_complete": 32,
           "registered": 36,
           "spectra": 32
         },
@@ -70,18 +70,18 @@
       },
       "completed_cell_stage_seconds": {
         "evaluate": {
-          "median": 2532.15,
-          "observed_cells": 25
+          "median": 2497.699,
+          "observed_cells": 32
         },
         "train": {
-          "median": 4224.001,
-          "observed_cells": 25
+          "median": 4214.402,
+          "observed_cells": 32
         }
       },
       "counts": {
-        "complete": 25,
-        "evaluations": 295,
-        "final_complete": 25,
+        "complete": 32,
+        "evaluations": 320,
+        "final_complete": 32,
         "registered": 36,
         "spectra": 32
       },
@@ -106,16 +106,15 @@
           "sha256": null
         }
       },
-      "progress_checked_utc": "2026-11-28T03:14:09.570558+00:00",
+      "progress_checked_utc": "2026-11-28T03:44:21.396931+00:00",
       "status": "RUNNING",
       "workers": {
         "active_stages": {
-          "evaluate": 7,
-          "train": 1
+          "train": 4
         },
         "statuses": {
-          "complete": 25,
-          "running": 8
+          "complete": 32,
+          "running": 4
         }
       }
     },

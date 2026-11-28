@@ -3,7 +3,7 @@
   "observed_utc": "2026-11-28T19:08:07.552334+00:00",
   "source_commit": "df4a2d4",
   "host_class": "h100x",
-  "execution_state": "CPU_ARCHIVE_RUNNING_GPU_BLOCKED",
+  "execution_state": "130M_SMOKE_RUNNING_144_FORMAL_QUEUED_ARCHIVE_RUNNING",
   "note": "No git pull this turn. Archive/finalizer running (41/72 observed). Both 130M models fully verified. Frozen campaigns and FAILED marker unchanged.",
   "items": [
     {
@@ -34,9 +34,9 @@
       "id": "Q03",
       "experiment": "iGSM 130M missing 12 component arms, six blocks",
       "priority": "P1",
-      "status": "INPUTS_PARTIALLY_READY_WAIT_HOST_DESIGN",
+      "status": "REGISTERED_SMOKE_RUNNING",
       "scope": "144 candidate cells",
-      "next_action": "130M relay verified; closure now 59/59 after exact-hash trainer manifest recovery into isolated overlay; both pinned base models fully downloaded and source-hash verified. Need block/host design and component LR/runtime review."
+      "next_action": "Operator waived same-hardware constraint. Six frozen 24-cell campaigns registered; smoke and all 1088 graph preflight checks enabled. Formal chain auto-starts only after smoke PASS; retention and separate formal checkpoint watcher running."
     },
     {
       "id": "Q04",

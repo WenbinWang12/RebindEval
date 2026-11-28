@@ -1,5 +1,8 @@
 # todo — work queued for the new 8×H100 host
 
+**130M execution authorized and started:** [144-cell run](H100X_130M_RUN_20261129.md).
+Operator waived same-hardware restriction; six campaigns registered, smoke running before formal chain.
+
 **2026-11-29 recovery work started:** [executed recovery and remaining source questions](H100X_RECOVERY_PROGRESS_20261129.md).
 Checkpoint uploader/finalizer resumed; missing schedules and trainer manifest recovered by exact hashes.
 

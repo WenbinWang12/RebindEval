@@ -1,0 +1,133 @@
+{
+  "observed_utc": "2026-11-28T19:24:08.657819+00:00",
+  "status": "SMOKE_RUNNING_FORMAL_QUEUED",
+  "operator_waived_same_host_class": true,
+  "registration": {
+    "formal_cells": 144,
+    "campaigns": [
+      {
+        "campaign": "/gemini/user/private/RebindEval-frozen/igsm130m-h100x-20261129/reports/RR_E4F_20261121/igsm/130m/components/k0-o21/CAMPAIGN.json",
+        "sha256": "2e756d4537ce2e11c88c4195a986f4745c16163c1ab3d0c73c7568943bbc50a2",
+        "cells": 24
+      },
+      {
+        "campaign": "/gemini/user/private/RebindEval-frozen/igsm130m-h100x-20261129/reports/RR_E4F_20261121/igsm/130m/components/k0-o22/CAMPAIGN.json",
+        "sha256": "1af309a610467beaaa3758e6a50ffdaee3ce577dcb57cea9361b001310cca7a3",
+        "cells": 24
+      },
+      {
+        "campaign": "/gemini/user/private/RebindEval-frozen/igsm130m-h100x-20261129/reports/RR_E4F_20261121/igsm/130m/components/k0-o23/CAMPAIGN.json",
+        "sha256": "76194a2b253a78d462c435cf1d06dff6639a43588c4294919637fccfffb8d483",
+        "cells": 24
+      },
+      {
+        "campaign": "/gemini/user/private/RebindEval-frozen/igsm130m-h100x-20261129/reports/RR_E4F_20261121/igsm/130m/components/k2-o21/CAMPAIGN.json",
+        "sha256": "0fa3ed142e11267bd9e7fc286adc72699f688533611b16b77299b89e0f15d24c",
+        "cells": 24
+      },
+      {
+        "campaign": "/gemini/user/private/RebindEval-frozen/igsm130m-h100x-20261129/reports/RR_E4F_20261121/igsm/130m/components/k2-o22/CAMPAIGN.json",
+        "sha256": "dd336a6936d7327de5b2a7557ac831e378ce5f9184dbde00f4804cbb13d8717b",
+        "cells": 24
+      },
+      {
+        "campaign": "/gemini/user/private/RebindEval-frozen/igsm130m-h100x-20261129/reports/RR_E4F_20261121/igsm/130m/components/k2-o23/CAMPAIGN.json",
+        "sha256": "140d798ff2c9e97302b75f8210acf39dcdae4511710297174c16cf93aad05e62",
+        "cells": 24
+      }
+    ],
+    "smoke": "/gemini/user/private/RebindEval-frozen/igsm130m-h100x-20261129/reports/RR_E4F_20261121/igsm/130m/smoke_h100x/CAMPAIGN.json"
+  },
+  "graph_preflight": {
+    "checked_utc": "2026-11-28T19:20:14.819062+00:00",
+    "networkx": "3.4.2",
+    "networkx_path": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/lib/python3.12/site-packages/networkx/__init__.py",
+    "campaign_sha256": "774d8af4c1cc5bea39e72d0832dfaf8e261327b8fc1503534cf36f8ce1a58781",
+    "scope": "CPU graph hash and full BuilderV2 reconstruction; no model/evaluation/cell attempt",
+    "limit_rows": 0,
+    "panels": {
+      "M": {
+        "rows": 256,
+        "stored_numeric_hash_matches": 256,
+        "builder_pass": 256
+      },
+      "G1": {
+        "rows": 256,
+        "stored_numeric_hash_matches": 256,
+        "builder_pass": 256
+      },
+      "G2": {
+        "rows": 576,
+        "stored_numeric_hash_matches": 576,
+        "builder_pass": 576
+      }
+    },
+    "failures": [],
+    "status": "PASS"
+  },
+  "launch": {
+    "utc": "2026-11-28T19:21:51.495415+00:00",
+    "processes": {
+      "keep": {
+        "pid": 4846,
+        "command": [
+          "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+          "-I",
+          "-B",
+          "/gemini/user/private/RebindEval/todo/runtime/e4f_keep_spectra_h100x.py",
+          "--root",
+          "/gemini/user/private/RebindEval-frozen/igsm130m-h100x-20261129",
+          "--mode",
+          "keep",
+          "--threads",
+          "8"
+        ],
+        "start_ticks": "159519143",
+        "log": "/gemini/user/private/RebindEval-results/igsm130m_20261129/keep.log"
+      },
+      "work": {
+        "pid": 4847,
+        "command": [
+          "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+          "-I",
+          "-B",
+          "/gemini/user/private/RebindEval/todo/runtime/e4f_keep_spectra_h100x.py",
+          "--root",
+          "/gemini/user/private/RebindEval-frozen/igsm130m-h100x-20261129",
+          "--mode",
+          "work",
+          "--threads",
+          "8"
+        ],
+        "start_ticks": "159519144",
+        "log": "/gemini/user/private/RebindEval-results/igsm130m_20261129/work.log"
+      },
+      "smoke_driver": {
+        "pid": 4848,
+        "command": [
+          "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+          "/gemini/user/private/RebindEval-frozen/igsm130m-h100x-20261129/scripts/rr_e4f_igsm_h100x_20261127/run_e1.py",
+          "--campaign",
+          "/gemini/user/private/RebindEval-frozen/igsm130m-h100x-20261129/reports/RR_E4F_20261121/igsm/130m/smoke_h100x/CAMPAIGN.json",
+          "--campaign-sha256",
+          "774d8af4c1cc5bea39e72d0832dfaf8e261327b8fc1503534cf36f8ce1a58781",
+          "--host-class",
+          "h100x"
+        ],
+        "start_ticks": "159519144",
+        "log": "/gemini/user/private/RebindEval-results/igsm130m_20261129/smoke_driver.log"
+      }
+    }
+  },
+  "archiver": {
+    "pid": 5428,
+    "start_ticks": "159525282"
+  },
+  "launcher_preworker_recovery": {
+    "reason": "driver disk-space check required precreated run directory",
+    "scientific_worker_attempts_before_recovery": 0,
+    "campaigns_modified": false,
+    "old_launch_preserved": true
+  },
+  "old_vartrace_failed_marker_preserved": true
+}

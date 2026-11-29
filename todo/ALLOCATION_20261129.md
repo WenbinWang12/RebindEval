@@ -38,10 +38,11 @@ iGSM 1.2B k0-o22 and k2-o22 are **done** — h100x finished them and they are in
 | h100x | 8 | 3.2 days |
 | OSU h200 | 4 (GPUs 4–7) | 6.4 days |
 | OSU h100 | 4 | 6.4 days |
-| A100 | 4 (GPUs 4–7) | 6.4 days |
+| A100 | 4 (GPUs 4–7) | 6.4 days — **currently all four busy** |
 
-20 GPUs between them. The whole remainder is about **1.6 days of wall clock** if everything could
-run at once, so the schedule is set by dependencies and by who holds which inputs, not by capacity.
+20 GPUs between them, of which **4 (the A100's) are already working** and the OSU h200 has one
+cell running. The whole remainder is about **1.6 days of wall clock** if everything could run at
+once, so the schedule is set by dependencies and by who holds which inputs, not by capacity.
 
 ---
 
@@ -80,14 +81,24 @@ at 1.2B is the best rate anyone has recorded on that scale.
 OSU keeps the spectral path because the 520M grid, its extension and the selector all live there,
 and because the three waiting chains are already wired to continue automatically.
 
-### A100 (4 GPUs) — iGSM spectral, now that it is unblocked
+### A100 (4 GPUs) — busy; do not add to it yet
+
+**Measured 2026-11-29 19:40, not assumed: GPUs 4–7 are all in use**, three drivers and six workers,
+and its VarTrace 300M spectral decision was written today at 16:38. It is working through
+`vartrace/300m/spectral/k2-o22` (0/6) with the rest-chain queued behind it. An earlier draft of this
+file called the A100 free and gave it the iGSM spectral grid; that was wrong.
+
+Queue it only after the 300M spectral rest-chain finishes:
 
 1. **iGSM spectral 300M grid, 16 cells.** Q04 passed on 2026-11-29: the E4CLR per-rate record
    reproduces all four known 130M rates, and h100x has confirmed it against the selector
-   implementation as well as the written rule. Start at 300M, not 130M, which is done.
+   implementation as well as the written rule. Start at 300M, not 130M, which is done. The A100 is
+   the right host because the VarTrace 300M spectral tooling and decision already live there.
 2. **iGSM spectral 300M rest, 24 cells** — behind its own grid.
 3. **TwoHop 300M + 520M, 48 cells** — the A100 already holds the BioFacts/TwoHop analysis tooling
    (`supp_analyze.py`) and the compiled data.
+
+If the iGSM spectral grid should start sooner than that, it goes to OSU h100, which is idle.
 
 ### OSU h100 (4 GPUs) — currently the reserve
 

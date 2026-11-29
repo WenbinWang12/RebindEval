@@ -207,10 +207,33 @@ The selector then converged with no extension needed:
   M/spectral_p05  best_lr = 3e-5      M/spectral_p1  best_lr = 3e-5
 ```
 
-`E4F_SPECTRAL_LR_DECISION.json` is written and `e4f_spectral_followup.sh` is running the official
-path to the `.FINAL` marker, after which the three parked chains resume on their own. The three
-options an earlier draft of this file offered are moot: nothing needed to be declared unresolved,
-retrained at another rate, or changed in the evaluator. It needed a clean card.
+**One more obstacle, and it was the same mistake in miniature.** `e4f_spectral_followup.sh`, run
+to write the marker, does not look at artefacts — it re-runs any cell whose STATUS is not
+`complete`. The cell's STATUS still said `failed` from the contended attempt, so the followup
+re-ran it on a busy card and failed a fourth time, while the passing step-682 and S-panel results
+sat on disk untouched.
+
+The fix was to make STATUS agree with the artefacts, not to re-run anything: both files exist and
+both say `pass`, the evaluation is for step 682, and the training is the original 2026-11-25 run.
+STATUS was set to `complete` with the failed attempts kept in `previous_attempts` and a note
+recording exactly this. **That is not what happened on 2026-11-28** — then, a step-30 pass was used
+to mark the cell complete while no step-682 artefact existed at all. Here the artefact is the one
+the selector reads.
+
+The followup then ran clean:
+
+```
+selection final after 1 extension round(s): A/spectral_p05 final 1e-4; A/spectral_p1 final 1e-4;
+                                            M/spectral_p05 final 3e-5; M/spectral_p1 final 3e-5
+E4F_SPECTRAL_LR_DECISION.FINAL  written
+chain_h200_520m_vartrace_spectral_select.DONE  written
+```
+
+**The three parked chains have resumed.** The h200 is running `e4f_chain.sh` on the 520M spectral
+rest, and the h100 still holds its waiting jobs for the 1.2B spectral rest and the iGSM 130M chain
+behind it. The three options an earlier draft of this file offered are moot: nothing needed to be
+declared unresolved, retrained at another rate, or changed in the evaluator. It needed a clean
+card and a STATUS that matched the evidence.
 
 **Operating rule, from the operator, 2026-11-29: on the OSU h200 use only GPUs 4–7. If they are
 busy, queue and wait — do not use 0–3.** They belong to another project. `run_e1.py` already works

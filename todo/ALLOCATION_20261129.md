@@ -63,8 +63,8 @@ that no table column mixes hardware within a block.
 3. **VarTrace spectral 1.2B, grid + rest, 40 cells** — once the 520M decision exists (below). The
    1.2B spectral work is the single largest remaining item and h100x is the only host that can
    absorb it without displacing something else.
-4. **E1X4 adamw/muon 2× and 4×, 48 cells** — no spectral dependency. Needs the runtime closure,
-   which is the next thing I owe you.
+4. ~~E1X4~~ — **reassigned to the OSU h100** on 2026-11-29, which already holds the E1X4 tooling
+   and compiled data. See that section.
 
 Why h100x gets the 1.2B work: it has 8 GPUs against everyone else's 4, and its measured 1.86 h/cell
 at 1.2B is the best rate anyone has recorded on that scale.
@@ -100,11 +100,47 @@ Queue it only after the 300M spectral rest-chain finishes:
 
 If the iGSM spectral grid should start sooner than that, it goes to OSU h100, which is idle.
 
-### OSU h100 (4 GPUs) — currently the reserve
+### OSU h100 (4 GPUs) — **E1X4, 48 cells**
 
-Its three chained jobs were all parked behind the same missing decision file. Once that clears they
-resume on their own. Beyond them it is the natural place for **E1X4** if h100x is still on 1.2B, or
-for whatever slips.
+Assigned by the operator on 2026-11-29, and it is the right host for a reason beyond having free
+GPUs: **E1X4 already ran here.** `RR_SURFACE_V4_E1X4_20261027` is on this machine, with
+`scripts/rr_surface_v4_e1x4_20261027/` (`prepare_e1x4_campaign.py`, `compile_e1x4.py`,
+`audit_e1x4.py`, `gate_e1x4.py`, `run_e1x4_chain.sh`) and the compiled data
+`data/rr_surface_v4_E1x4` and `data/rr_surface_v4_E1long`. Nothing has to be ported.
+
+**Scope: the 48 adamw/muon cells at 2× and 4×.** Per scale, 8 at 2× and 8 at 4×, over 300M, 520M
+and 1.2B — 2 sources × 2 blocks (k0, k2 of order seed 20261022) × 2 arms. The 24 spectral 4× cells
+are *not* in scope: they wait on the spectral decisions, which are the thing currently stuck.
+About 92 GPU-hours, so roughly a day on four GPUs.
+
+**The 1× arms are never retrained.** `DESIGN_E1X4_4SCALE.json` `cells.reused_not_rerun` reuses the
+main-experiment cells of the same blocks: k0-o22 the selected-LR grid cell, k2-o22 the E1 cell.
+Learning rates are the one-pass selected values, not retuned for the longer horizon.
+
+**What was missing and has been fixed.** `prepare_e1x4_campaign.py` does not hard-code a scale — it
+copies the frozen 682-step cell of the same (source, arm) and changes only the schedule, steps,
+evaluation steps, rotation, id, unit and run directory. So it needs the 1× template campaign at
+each scale. OSU had only 1.2B (`RR_SURFACE_V5_SCALE_20261024/1.2b/e1`, a site copy from 11-25);
+300M and 520M lived on the A100. Both have now been copied over and verified — 12 cells each in
+`e1`, 16 in `lr`, protocol `RR-surface-v5-SCALE`, sizes `300m` and `520m` — and sit at
+`reports/RR_SURFACE_V5_SCALE_20261024/{300m,520m}_{e1,lr}_CAMPAIGN.json`.
+
+**Before the first run, two things.**
+
+1. `DESIGN_E1X4_4SCALE.json` records `execution.host_class: "a100 for 300m, 520m and 1.2b"`. Moving
+   it to the OSU h100 is a host change, so it needs a **dated amendment written before the run**,
+   the project's standing rule. These are zero-start blocks with no claims, which is the case where
+   migration is allowed.
+2. **Disk.** The NFS root is at **97% (353 GB free)** and `/local/scratch` at **97% (50 GB free)**.
+   A 1.2B cell writes three ~7.4 GB checkpoints, so 48 cells cannot be held at once. Use
+   `/dev/shm` for run directories, which has **586 GB free**, exactly as the E4F campaigns on this
+   host already do (`RUNS=/dev/shm/wang.21020/rr_e4f`), and keep the retention daemon running so
+   checkpoints are removed once the spectra exist. `run_e1_lowdisk.py` is in the e1x4 tool
+   directory for this.
+
+Its three parked chains resume by themselves once the spectral decision is written, and they will
+compete for the same four GPUs. Start E1X4 at 300M, the cheapest scale, so that the first cells
+finish before that happens.
 
 ### Nobody — until a person does something
 
@@ -137,9 +173,36 @@ The cell has now been voided into `voided_20261129/` with a `WHY.md` and re-run 
 It could not be fixed by repeating the evaluation alone: the retention policy had already deleted
 `checkpoint-0682.pt`, `-best` and `-final`, and no weights for it survive anywhere on the host.
 
-When it finishes, `e4f_select_spectral_lr.py` can write the decision, and **three chains resume by
-themselves** — VarTrace spectral 520M rest, then 1.2B spectral rest, then the iGSM 130M chain
-behind it.
+**The re-run then failed the same way, and that settles what the problem is.** It trained all 682
+steps again and its evaluation again raised
+`ValueError: Greedy generation changes with evaluation batch size` (`vt_eval.py:257`). That guard
+generates the first four S-panel items at batch size 1 and again inside the production batch and
+refuses the result if the greedy token ids differ — a correctness check, not a flake. It fires
+**reproducibly for this cell and for no other**: all 16 base-grid cells and the sibling extension
+cell `A/spectral_p1` at the same rate pass it. So it is a property of the model this configuration
+trains to, a near-tie in the greedy argmax, and not GPU contention as the 2026-11-28 note guessed.
+A third attempt is not expected to differ.
+
+The driver is stopped, the cell is left `failed`, and
+`vartrace/520m/spectral_lr_x1/k0-o22/EVALUATOR_GUARD_20261129.md` records this. **No marker was
+cleared this time and nothing is reported as resolved.**
+
+**This needs an operator decision, because measurement cannot settle it.** The point existed only
+because `A/spectral_p05` scored best at 1e-4, the low end of the tested grid (26.4, against 20.9 at
+3e-4, 5.1 at 1e-3, 0.2 at 3e-3), so the rule asked for one half-decade below. The sibling arm
+suggests the low side is already falling — `A/spectral_p1` scores 26.2 at 1e-4 and **18.0 at
+3e-5** — but that is not this arm's measurement and the rule is about this arm. The options:
+
+1. **Declare `A/spectral_p05` unresolved at 520M.** The design already provides for this: an
+   unresolved case has its arm left out on the other blocks. The selector can then write the
+   decision for the other three cases, whose grids are complete, and the three waiting chains
+   resume. Nothing registered changes.
+2. **Train a nearby rate instead** (2e-5, 5e-5). A new grid point, so it needs an amendment first.
+3. **Relax the guard.** This touches frozen code that every other result was scored with. Not for
+   one cell.
+
+Option 1 is the only one that changes nothing already registered. Until it is taken, the three
+chains stay parked and 8 OSU GPUs stay idle.
 
 ## Also landed in the paper today
 

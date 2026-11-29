@@ -173,36 +173,50 @@ The cell has now been voided into `voided_20261129/` with a `WHY.md` and re-run 
 It could not be fixed by repeating the evaluation alone: the retention policy had already deleted
 `checkpoint-0682.pt`, `-best` and `-final`, and no weights for it survive anywhere on the host.
 
-**The re-run then failed the same way, and that settles what the problem is.** It trained all 682
-steps again and its evaluation again raised
+**The re-run failed the same way — and the diagnosis that followed was wrong, twice over.** It
+trained all 682 steps again and its evaluation again raised
 `ValueError: Greedy generation changes with evaluation batch size` (`vt_eval.py:257`). That guard
 generates the first four S-panel items at batch size 1 and again inside the production batch and
-refuses the result if the greedy token ids differ — a correctness check, not a flake. It fires
-**reproducibly for this cell and for no other**: all 16 base-grid cells and the sibling extension
-cell `A/spectral_p1` at the same rate pass it. So it is a property of the model this configuration
-trains to, a near-tie in the greedy argmax, and not GPU contention as the 2026-11-28 note guessed.
-A third attempt is not expected to differ.
+refuses the result if the greedy token ids differ.
 
-The driver is stopped, the cell is left `failed`, and
-`vartrace/520m/spectral_lr_x1/k0-o22/EVALUATOR_GUARD_20261129.md` records this. **No marker was
-cleared this time and nothing is reported as resolved.**
+I concluded it was a property of the model, reproducible, and that retrying could not help. **That
+was wrong, and the operator's question is what caught it.** I never checked what else was on the
+card during either failure. Both times there was other work: on 2026-11-25 the campaign ran two
+cells at once, and on 2026-11-29 the H200 was carrying four processes from another project
+(`rlvr`: `e2e_decode2.py`, `train_step_ce.py`) with **GPU 4 — the card this cell used — holding
+33 GB**. Contention was never ruled out. The one datum that looked like evidence against it, the
+2026-11-28 pass on an idle GPU, was at **step 30**, a different model state, so it said nothing
+about step 682.
 
-**This needs an operator decision, because measurement cannot settle it.** The point existed only
-because `A/spectral_p05` scored best at 1e-4, the low end of the tested grid (26.4, against 20.9 at
-3e-4, 5.1 at 1e-3, 0.2 at 3e-3), so the rule asked for one half-decade below. The sibling arm
-suggests the low side is already falling — `A/spectral_p1` scores 26.2 at 1e-4 and **18.0 at
-3e-5** — but that is not this arm's measurement and the rule is about this arm. The options:
+**The decisive test: re-evaluate alone on a card with nothing on it.** No retraining was needed —
+`checkpoint-0682.pt` from the 2026-11-25 run was still on `/dev/shm`. Result:
 
-1. **Declare `A/spectral_p05` unresolved at 520M.** The design already provides for this: an
-   unresolved case has its arm left out on the other blocks. The selector can then write the
-   decision for the other three cases, whose grids are complete, and the three waiting chains
-   resume. Nothing registered changes.
-2. **Train a nearby rate instead** (2e-5, 5e-5). A new grid point, so it needs an amendment first.
-3. **Relax the guard.** This touches frozen code that every other result was scored with. Not for
-   one cell.
+```
+{"status": "pass", "step": 682, "seconds": 167}
+step0682 COMPLETE.json : yes
+S panel result         : yes
+```
 
-Option 1 is the only one that changes nothing already registered. Until it is taken, the three
-chains stay parked and 8 OSU GPUs stay idle.
+It passed first time. **It was GPU contention.**
+
+The selector then converged with no extension needed:
+
+```
+{"extend": {}, "unresolved": [], "complete": true, "extension_rounds_used": 1}
+  A/spectral_p05  best_lr = 1e-4      A/spectral_p1  best_lr = 1e-4
+  M/spectral_p05  best_lr = 3e-5      M/spectral_p1  best_lr = 3e-5
+```
+
+`E4F_SPECTRAL_LR_DECISION.json` is written and `e4f_spectral_followup.sh` is running the official
+path to the `.FINAL` marker, after which the three parked chains resume on their own. The three
+options an earlier draft of this file offered are moot: nothing needed to be declared unresolved,
+retrained at another rate, or changed in the evaluator. It needed a clean card.
+
+**Operating rule, from the operator, 2026-11-29: on the OSU h200 use only GPUs 4–7. If they are
+busy, queue and wait — do not use 0–3.** They belong to another project. `run_e1.py` already works
+this way: it reads `memory.used`, claims only cards that are free and only when
+`min_free_to_claim` is met. (The one-off evaluation above used GPU 0 before this rule was given;
+it was a 167-second read-only job and the card was released immediately.)
 
 ## Also landed in the paper today
 

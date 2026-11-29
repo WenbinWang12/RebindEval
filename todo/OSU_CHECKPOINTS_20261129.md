@@ -115,14 +115,46 @@ scored-cell index goes from 530 ids to 1434 and the gap closes.
 
 Recovering ~1.8 TB would take the NFS mount from 97% to about 79%.
 
-## Suggested order
+## Done, 2026-11-29
 
-1. Export the 56 E4S cells and upload them as `WUrbane/igsm-optimizer-arms-130m`, matching the
-   other three scales. The tool and the base models (`adamw_130m_4`, `muon_130m_4`) are on this
-   host.
-2. Check the one unmatched `rr_surface_v4_e4c` cell.
-3. Delete the checkpoints of the campaigns marked safe, oldest first.
-4. Leave `rr_surface_v4_e4s` until step 1 has a verified upload receipt.
+**The 130M gap is closed.** All 14 configurations of block k0-o21 were exported from
+`checkpoint-final.pt` and uploaded to `WUrbane/igsm-optimizer-arms-130m`. Each export reloaded the
+written file and required all **291 tensors** to equal the checkpoint state before anything was
+sent. iGSM component arms are now published at all four scales.
+
+**Verified against the Hub, not against our own receipt.** The uploader writes an `UPLOADED.json`,
+but that is written by the process that did the upload, so it is not independent evidence. Before
+deleting anything, the Hub was asked what it actually holds and every file compared:
+
+```
+WUrbane/igsm-optimizer-arms-130m: 100 files on the Hub
+verified: 14 of 14, size and sha256 both matching
+```
+
+Only then were the staged copies removed — 12 GB down to 232 MB of metadata, with a
+`LOCAL_MODEL_DELETED.json` in each folder recording why.
+
+**Checkpoints deleted: 2,270 GB.** The NFS mount went from **97% (351 GB free) to 89% (1.2 TB
+free)**. Deleted were the `.pt` files of the 16 campaigns whose every cell matched the scored
+index, E4S among them once its models were confirmed on the Hub. Before deleting E4S specifically,
+its 56 run directories were matched one by one against `step0682/COMPLETE.json` under
+`RR_SURFACE_V4_E4S_20261027`: **56 of 56, none missing.**
+
+Only `*.pt` files were removed. Every run directory keeps its manifests, metrics and consumption
+records — `runs/rr_surface_v4_e4s` went from 440 GB to 836 MB and still has 392 files. The scored
+results are untouched: E4S still has its 56 final-step results, E4F its 491, and 530 dW spectra
+directories are intact.
+
+### Still there, deliberately
+
+| | GB | why |
+|---|---:|---|
+| `rr_surface_v4_e4c` | 204 | 25 of its 26 cells matched the index; one unexplained cell is reason enough to look first |
+| `order_20261021` | 119 | results exist in `OSU_ORDER_AGGREGATE_20261020` under a different layout — checked by hand, but not deleted without a proper match |
+| `rr_gsms_1p2b` | 107 | its grid has 60 scored `COMPLETE.json`, also a different layout |
+
+These three are ~430 GB and can go after a per-campaign check. There is no longer any disk pressure
+forcing it.
 
 The retention policy already does this automatically for E4F runs — `runs/rr_e4f` holds no `.pt`
 files at all, which is why it does not appear in the table.

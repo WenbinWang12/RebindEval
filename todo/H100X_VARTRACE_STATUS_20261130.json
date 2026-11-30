@@ -1,0 +1,65 @@
+{
+  "checked_utc": "2026-11-30T15:54:07.016835+00:00",
+  "upstream_reviewed": "8dc281f",
+  "status": "RUNNING_NOT_ACCEPTED",
+  "components": {
+    "registered": 36,
+    "complete": 24,
+    "final_complete": 24,
+    "evaluations": 250,
+    "spectra": 27,
+    "problems": [],
+    "failures": [],
+    "failed_markers": []
+  },
+  "worker_states": {
+    "complete": 24,
+    "running": 4,
+    "not_started": 8
+  },
+  "active_workers": [
+    {
+      "cell": "e4f-vt-1p2b-A-vo-k2-o22",
+      "stage": "evaluate",
+      "pid_alive": true
+    },
+    {
+      "cell": "e4f-vt-1p2b-A-attn-k2-o22",
+      "stage": "evaluate",
+      "pid_alive": true
+    },
+    {
+      "cell": "e4f-vt-1p2b-A-gate-k2-o22",
+      "stage": "evaluate",
+      "pid_alive": true
+    },
+    {
+      "cell": "e4f-vt-1p2b-A-up-k2-o22",
+      "stage": "evaluate",
+      "pid_alive": true
+    }
+  ],
+  "checkpoint_archive": {
+    "status": "PENDING",
+    "archived_cells": 25,
+    "expected_cells": 36,
+    "unique_checkpoint_bytes": 449793004224
+  },
+  "background_process_identity_checks": {
+    "LAUNCH.json:keep": true,
+    "LAUNCH.json:work": true,
+    "LAUNCH.json:chain": true,
+    "ARCHIVER_RESTART_20261130.json:main": true,
+    "FINALIZER_LAUNCH.json:main": true
+  },
+  "spectral_registered_campaigns": 0,
+  "queued_after_components": {
+    "spectral_lr": 16,
+    "spectral_p0": 2
+  },
+  "final_packager_checks": {
+    "units_not_reproduced": null,
+    "scoring_conflicts": null,
+    "reason": "Component campaign still running; final packaging/rescore not yet executed."
+  }
+}

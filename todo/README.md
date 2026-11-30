@@ -1,5 +1,7 @@
 # todo — work queued for the new 8×H100 host
 
+**2026-11-30:** [VarTrace activation and verified prior uploads](H100X_VARTRACE_START_20261130.md). Previous iGSM 72 + 144 cells are accepted and archived; this container currently has four H100s.
+
 **130M execution authorized and started:** [144-cell run](H100X_130M_RUN_20261129.md).
 Operator waived same-hardware restriction; six campaigns registered, smoke running before formal chain.
 

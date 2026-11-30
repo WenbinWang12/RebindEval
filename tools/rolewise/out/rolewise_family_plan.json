@@ -1,0 +1,8028 @@
+{
+ "protocol": "RR-rolewise-v1",
+ "salt": "rolewise-v1",
+ "selection_uses_model_results": false,
+ "official_commit": "a1ed1d04600add811beb08b58d9912ed30999642",
+ "families": {
+  "q0_f0": {
+   "family_id": "q0_f0",
+   "tier": 2,
+   "prototype_id": "igsm-a1ed1d04-443231",
+   "surface_schema": {
+    "N": [
+     [
+      "Victorian District",
+      "Cultural Heritage District"
+     ],
+     [
+      "Peapod",
+      "Bigbasket",
+      "Shipt"
+     ]
+    ],
+    "unique": [],
+    "premise_parameters": [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      2
+     ],
+     [
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      1,
+      2
+     ]
+    ],
+    "question_parameter": [
+     0,
+     0,
+     1,
+     2
+    ]
+   },
+   "surface_schema_sha256": "3243d000e944b3e099a1c4ad2e214c108b5c0d08cc4597de0bda14849b6777a4",
+   "seen_vocabulary": [
+    "Bigbasket",
+    "Cultural Heritage District",
+    "Peapod",
+    "Shipt",
+    "Victorian District"
+   ],
+   "names": [
+    {
+     "index": 0,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       2
+      ]
+     ],
+     "effective_mapping_sha256": "a54eab0d423f9e97eba2a7bbc1b4b7042ff4090ba4a450547f571dd239fce3c2",
+     "full_mapping_sha256": "cf450cdedd9f4078b2ad318424828d11c67aaa87b3e925d853ccdf58ef1ff954",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 1,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       1,
+       0
+      ]
+     ],
+     "effective_mapping_sha256": "05c2ec155d7256d3c0251207d4ea45a613d918c96598538a39f6842aef5411ec",
+     "full_mapping_sha256": "37d16afeede9dd0a5d7836d5b547c604c4f0fd5d12adcf54c94d65d41a1334f2",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 2,
+     "role": "G2_trained_pairs",
+     "layer_permutations": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       2
+      ]
+     ],
+     "effective_mapping_sha256": "a54eab0d423f9e97eba2a7bbc1b4b7042ff4090ba4a450547f571dd239fce3c2",
+     "full_mapping_sha256": "cf450cdedd9f4078b2ad318424828d11c67aaa87b3e925d853ccdf58ef1ff954",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 3,
+     "role": "G2_heldout_pairs",
+     "layer_permutations": [
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       2,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "cd6c1347bab2321d9e4ab9531dc2edce2ef4fbfaf93acf1e69e9a570b48cae40",
+     "full_mapping_sha256": "de808021e6b82bc0ea170a20a1584e57ee5e4a63b52b746399210e737274c1d1",
+     "gold_official": true,
+     "official_check": true
+    }
+   ],
+   "orders": [
+    {
+     "index": 0,
+     "role": "train",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       0,
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "absolute_order_sha256": "802790e13936f310f6f7d83ef35eeb4dc5382f3d45b9b6f870dca462be8cd76d"
+    },
+    {
+     "index": 1,
+     "role": "train",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "absolute_order_sha256": "7d8c9c7df01003e08e0f15e75182f3b7d6a5ba6496472700d1c33ca391c246a1"
+    },
+    {
+     "index": 2,
+     "role": "heldout",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ]
+     ],
+     "absolute_order_sha256": "de4ae1278efd323eb0818b98aaf8eab14c1054e913585dfcd1ccbafa526b6a6e"
+    },
+    {
+     "index": 3,
+     "role": "heldout",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ]
+     ],
+     "absolute_order_sha256": "7381f5cfce9b4d696aae48ece2c83b0689efc43e62d47c5a514f67dba9cbb97c"
+    }
+   ],
+   "train_variant_pairs": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "rolewise": {
+    "held_out_assignment": [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      2,
+      1
+     ]
+    ],
+    "supports_full_contrast": false,
+    "n_admissible": 2,
+    "n_train": 2,
+    "trained_panel_is_a_training_assignment": true
+   }
+  },
+  "q0_f1": {
+   "family_id": "q0_f1",
+   "tier": 3,
+   "prototype_id": "igsm-a1ed1d04-410066",
+   "surface_schema": {
+    "N": [
+     [
+      "Westridge Elementary",
+      "North Star Elementary",
+      "Springfield Primary"
+     ],
+     [
+      "Trigonometry Room",
+      "Statistics Lab",
+      "Control Systems Lab"
+     ],
+     [
+      "Hardshell Backpack",
+      "Tool Backpack",
+      "Commuter Backpack"
+     ],
+     [
+      "Box File",
+      "Document Wallet",
+      "Magazine Holder"
+     ]
+    ],
+    "unique": [],
+    "premise_parameters": [
+     [
+      0,
+      0,
+      2,
+      0
+     ],
+     [
+      0,
+      0,
+      2,
+      1
+     ],
+     [
+      0,
+      0,
+      2,
+      2
+     ],
+     [
+      0,
+      1,
+      0,
+      1
+     ],
+     [
+      0,
+      1,
+      0,
+      2
+     ],
+     [
+      0,
+      1,
+      2,
+      0
+     ],
+     [
+      0,
+      2,
+      0,
+      0
+     ],
+     [
+      0,
+      2,
+      0,
+      1
+     ],
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ],
+    "question_parameter": [
+     0,
+     1,
+     0,
+     2
+    ]
+   },
+   "surface_schema_sha256": "b8a5a44da7b52ed08e14c7aae6db49c9a26f7ef3563bc0e7112ecd77e1a53c09",
+   "seen_vocabulary": [
+    "Box File",
+    "Commuter Backpack",
+    "Control Systems Lab",
+    "Document Wallet",
+    "Hardshell Backpack",
+    "Magazine Holder",
+    "Springfield Primary",
+    "Statistics Lab",
+    "Tool Backpack",
+    "Trigonometry Room",
+    "Westridge Elementary"
+   ],
+   "names": [
+    {
+     "index": 0,
+     "role": "train",
+     "layer_permutations": [
+      [
+       2,
+       1,
+       0
+      ],
+      [
+       2,
+       0,
+       1
+      ],
+      [
+       0,
+       2,
+       1
+      ],
+      [
+       0,
+       2,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "ec2dab22086b5596c91e504c4b7f7f405e1b277bab2ac8aaeca3c0562c353a03",
+     "full_mapping_sha256": "a3b798e380ae1f05ec91cfc220ad4d334ee8440d309d01e2585b9d0ad90021c2",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 1,
+     "role": "train",
+     "layer_permutations": [
+      [
+       2,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       2,
+       1,
+       0
+      ]
+     ],
+     "effective_mapping_sha256": "a76c77b8b43dab12d8021213085c088e473e0a6e7ae425765d54e211b437f8c7",
+     "full_mapping_sha256": "e0560e114e84b83e0704f3b3d655a02017c4905c331ae07a0c261ab68f31faac",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 2,
+     "role": "train",
+     "layer_permutations": [
+      [
+       2,
+       1,
+       0
+      ],
+      [
+       2,
+       0,
+       1
+      ],
+      [
+       0,
+       2,
+       1
+      ],
+      [
+       2,
+       1,
+       0
+      ]
+     ],
+     "effective_mapping_sha256": "a506376acf345bea087d6c75b085aeb8e27a2cd49098a96903d114919423b3c2",
+     "full_mapping_sha256": "5914627bd48ae9678bdaad69a802764a2c1224a8d140fc0f64d44afe66023794",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 3,
+     "role": "train",
+     "layer_permutations": [
+      [
+       2,
+       1,
+       0
+      ],
+      [
+       2,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       2,
+       1,
+       0
+      ]
+     ],
+     "effective_mapping_sha256": "8538bebfa65fa338e7d991eacb6cdcd6f23bf0153c0b5e69a1e7d03c37673ac8",
+     "full_mapping_sha256": "1b0274b99acbd3686f31819579746db93cde9a526cf1e727d7b6ee07b9ab89bd",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 4,
+     "role": "train",
+     "layer_permutations": [
+      [
+       2,
+       1,
+       0
+      ],
+      [
+       2,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       2,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "eedc2cd1caed22efa81094f3a8751df872d315553a64bdf3e27b4ab35a5054c6",
+     "full_mapping_sha256": "5f52e11f303f040b26c24e28c1a4217ea3c5bea1d42c68bd7ac3da2a38e775c2",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 5,
+     "role": "train",
+     "layer_permutations": [
+      [
+       2,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       2,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "758d70b70f5b0274be87ebfe6dfb11ee25c885255ec9450434cc542226210bcd",
+     "full_mapping_sha256": "09e953018d5c3ddb13c746fcfea03ab1b7b86b71fdae6594dd9a65f69e6220f5",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 6,
+     "role": "train",
+     "layer_permutations": [
+      [
+       2,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       2,
+       1
+      ],
+      [
+       2,
+       1,
+       0
+      ]
+     ],
+     "effective_mapping_sha256": "d83109e91aae93771d1870db22f0b49fbfc07825a87bc6183868199cd76f7748",
+     "full_mapping_sha256": "7de2e89846ef341d74278b874d0a12d8536058b3131489af9aa10e79c06cdd73",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 7,
+     "role": "G2_trained_pairs",
+     "layer_permutations": [
+      [
+       2,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       2,
+       1
+      ],
+      [
+       0,
+       2,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "093b2c92e88ed28ec0813ce265cd48cfbe37f41f2d95885142f25c5bcdbc29f3",
+     "full_mapping_sha256": "043c4d055a26d0ec03bbd90cd4ab39e1a8f905ec30a9dc6b016f15faae2777d2",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 8,
+     "role": "G2_heldout_pairs",
+     "layer_permutations": [
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       1,
+       2,
+       0
+      ],
+      [
+       2,
+       1,
+       0
+      ],
+      [
+       1,
+       0,
+       2
+      ]
+     ],
+     "effective_mapping_sha256": "33748316eddb141cfdc41c74667ca0c2cf7ab594e45d80fdafbf2ee5a9f1c3dc",
+     "full_mapping_sha256": "772688dcd9c13f3355f39cd7c331dae4ce25a9554f4aba09f12be77230f4b71e",
+     "gold_official": true,
+     "official_check": true
+    }
+   ],
+   "orders": [
+    {
+     "index": 0,
+     "role": "train",
+     "absolute_parameter_order": [
+      [
+       0,
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       2,
+       0
+      ],
+      [
+       0,
+       2,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       2,
+       2
+      ],
+      [
+       0,
+       1,
+       2,
+       0
+      ],
+      [
+       0,
+       0,
+       2,
+       1
+      ],
+      [
+       0,
+       2,
+       0,
+       2
+      ],
+      [
+       0,
+       2,
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       0,
+       1
+      ]
+     ],
+     "absolute_order_sha256": "8d39f5186c5ad6721c420ed65432d0be505eeb1c4896565f608ba611eb8d1c4f"
+    },
+    {
+     "index": 1,
+     "role": "train",
+     "absolute_parameter_order": [
+      [
+       0,
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       2,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       2,
+       2
+      ],
+      [
+       0,
+       1,
+       2,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       2,
+       1
+      ],
+      [
+       0,
+       2,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       2,
+       0
+      ],
+      [
+       0,
+       2,
+       0,
+       1
+      ]
+     ],
+     "absolute_order_sha256": "2c58c8d8d553d970824c52560849faedc26f2167c1e0be1556a7f089c2b0ad1b"
+    },
+    {
+     "index": 2,
+     "role": "heldout",
+     "absolute_parameter_order": [
+      [
+       0,
+       1,
+       2,
+       0
+      ],
+      [
+       0,
+       0,
+       2,
+       2
+      ],
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      [
+       0,
+       2,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       2,
+       0
+      ],
+      [
+       0,
+       0,
+       2,
+       1
+      ],
+      [
+       0,
+       2,
+       0,
+       2
+      ],
+      [
+       0,
+       2,
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       0,
+       2
+      ]
+     ],
+     "absolute_order_sha256": "6b4a94deddfe0dd6101107f01728d09c34a817507f78facd741b946c6cd0dc2f"
+    },
+    {
+     "index": 3,
+     "role": "heldout",
+     "absolute_parameter_order": [
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      [
+       0,
+       2,
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       2,
+       0
+      ],
+      [
+       0,
+       2,
+       0,
+       0
+      ],
+      [
+       0,
+       2,
+       0,
+       2
+      ],
+      [
+       0,
+       1,
+       2,
+       0
+      ],
+      [
+       0,
+       0,
+       2,
+       1
+      ],
+      [
+       0,
+       0,
+       2,
+       2
+      ]
+     ],
+     "absolute_order_sha256": "7a73eafcba7d3d9a8a8f465f9efb07c93cd2e26510e11b1aa1b220bc3994248e"
+    }
+   ],
+   "train_variant_pairs": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "rolewise": {
+    "held_out_assignment": [
+     [
+      1,
+      0,
+      2
+     ],
+     [
+      1,
+      2,
+      0
+     ],
+     [
+      2,
+      1,
+      0
+     ],
+     [
+      1,
+      0,
+      2
+     ]
+    ],
+    "supports_full_contrast": true,
+    "n_admissible": 8,
+    "n_train": 7,
+    "trained_panel_is_a_training_assignment": false
+   }
+  },
+  "q0_f2": {
+   "family_id": "q0_f2",
+   "tier": 0,
+   "prototype_id": "igsm-a1ed1d04-413416",
+   "surface_schema": {
+    "N": [
+     [
+      "Fiesta Mart",
+      "Seabra Foods",
+      "Galleria Supermarket",
+      "Seafood City Supermarket"
+     ],
+     [
+      "Cookies",
+      "White Bread",
+      "Cinnamon Rolls",
+      "Sourdough Bread"
+     ]
+    ],
+    "unique": [],
+    "premise_parameters": [
+     [
+      0,
+      0,
+      0,
+      3
+     ],
+     [
+      0,
+      0,
+      2,
+      0
+     ],
+     [
+      0,
+      0,
+      2,
+      2
+     ],
+     [
+      0,
+      0,
+      3,
+      1
+     ]
+    ],
+    "question_parameter": [
+     0,
+     0,
+     2,
+     2
+    ]
+   },
+   "surface_schema_sha256": "6ca2ea32bc138578799e508194278d45e90fbc46bf1582815117daef36db62b3",
+   "seen_vocabulary": [
+    "Cinnamon Rolls",
+    "Cookies",
+    "Fiesta Mart",
+    "Galleria Supermarket",
+    "Seafood City Supermarket",
+    "Sourdough Bread",
+    "White Bread"
+   ],
+   "names": [
+    {
+     "index": 0,
+     "role": "train",
+     "layer_permutations": [
+      [
+       2,
+       1,
+       0,
+       3
+      ],
+      [
+       3,
+       0,
+       2,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "748d9707828892b5d5e11230656ed9ff40c35cfad9dbea39954a56b5c76c6f48",
+     "full_mapping_sha256": "c728415a65bb7bfec8fe2b51b0f366f23e019a97e840a5f9135ae199c61df4c4",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 1,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1,
+       3,
+       2
+      ],
+      [
+       1,
+       3,
+       0,
+       2
+      ]
+     ],
+     "effective_mapping_sha256": "f680e063e6cbd1913d289775248581b61284289fb2f0ff32c5c4436532874cb8",
+     "full_mapping_sha256": "e7349c5469655b7fd55963f0eedeeb58ced4bd0f2ddc65cdf3bbecc1f3330a65",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 2,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1,
+       3,
+       2
+      ],
+      [
+       3,
+       2,
+       0,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "c2f43b2cce4e326bb25ee1225494b7945af1c70bccaf9b6e6993ef5256cddfc7",
+     "full_mapping_sha256": "c431603904ee754d4be218b54835eb71c692f5fdfb908833a6216b214f720b01",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 3,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1,
+       3,
+       2
+      ],
+      [
+       0,
+       3,
+       2,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "79140fa10d968466bdc57c1efb30c26fdf158e5e4921f7835484cf742e5726c1",
+     "full_mapping_sha256": "06d03728eb7a7a269fccb60f0d8be230c42d023f0768adc651fda53ca6c2d855",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 4,
+     "role": "train",
+     "layer_permutations": [
+      [
+       2,
+       1,
+       3,
+       0
+      ],
+      [
+       0,
+       3,
+       2,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "a2af3cf628f4857ab51ee3439fc1a7cc4b944ca3fca9a0d0a5bb78f8d3e9b34a",
+     "full_mapping_sha256": "eecf5b01a87db24b09111a737b138857059b8eb1d37d984f45badd034037ff9b",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 5,
+     "role": "train",
+     "layer_permutations": [
+      [
+       2,
+       1,
+       0,
+       3
+      ],
+      [
+       1,
+       2,
+       0,
+       3
+      ]
+     ],
+     "effective_mapping_sha256": "5b51c6931fa32ff207693f1424e2c1f46389e969fffbdbe297d093237602466c",
+     "full_mapping_sha256": "50792a3d7a282d7770e0d15111449a1a91169a90a1814b1f9e121869a4cf5c1b",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 6,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1,
+       3,
+       2
+      ],
+      [
+       1,
+       0,
+       2,
+       3
+      ]
+     ],
+     "effective_mapping_sha256": "f1a267576487ca6e39e58aa08e215df8edab0499e82f5b33f08a486d409f12b7",
+     "full_mapping_sha256": "f6c2a0db8143d51b025a26955d63581c6adbda53d555617101d6f9927171e210",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 7,
+     "role": "train",
+     "layer_permutations": [
+      [
+       2,
+       1,
+       0,
+       3
+      ],
+      [
+       0,
+       3,
+       2,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "be7703be7b15e57de415e4e1cad6259e79974afa337e618793f6d1233f7eedc4",
+     "full_mapping_sha256": "19729cd1154e57ed2453e952157f5636e3afff9dd9ff00869f303a93bf0cd071",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 8,
+     "role": "G2_trained_pairs",
+     "layer_permutations": [
+      [
+       2,
+       1,
+       3,
+       0
+      ],
+      [
+       1,
+       3,
+       0,
+       2
+      ]
+     ],
+     "effective_mapping_sha256": "e2008e1f68a63d5ec157b58f07dcb3c0eb22148bb031d1a62f89e765205293c9",
+     "full_mapping_sha256": "fbcaf28301ab091794769f167df7b943dc3f1d762f65811473a02fe79495bb68",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 9,
+     "role": "G2_heldout_pairs",
+     "layer_permutations": [
+      [
+       3,
+       0,
+       2,
+       1
+      ],
+      [
+       2,
+       1,
+       3,
+       0
+      ]
+     ],
+     "effective_mapping_sha256": "e7a9520a107874d0aaa54bec76c40a8bee99bba6d289fb02cf3b9c6d983f4a7c",
+     "full_mapping_sha256": "9533187e32a963fcdc8541c783bb930717f67a3d87e60021518fa289365abf62",
+     "gold_official": true,
+     "official_check": true
+    }
+   ],
+   "orders": [
+    {
+     "index": 0,
+     "role": "train",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       0,
+       3
+      ],
+      [
+       0,
+       0,
+       2,
+       0
+      ],
+      [
+       0,
+       0,
+       3,
+       1
+      ],
+      [
+       0,
+       0,
+       2,
+       2
+      ]
+     ],
+     "absolute_order_sha256": "f43956104e2d48b21034aabf74274dec1af89f9c75f219e8851e56e2867c59ad"
+    },
+    {
+     "index": 1,
+     "role": "train",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       2,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       3
+      ],
+      [
+       0,
+       0,
+       3,
+       1
+      ],
+      [
+       0,
+       0,
+       2,
+       2
+      ]
+     ],
+     "absolute_order_sha256": "638cbfea829406369c9b1a850417b06b2095bd4cc54086853228eae90881a559"
+    },
+    {
+     "index": 2,
+     "role": "heldout",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       2,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       3
+      ],
+      [
+       0,
+       0,
+       2,
+       2
+      ],
+      [
+       0,
+       0,
+       3,
+       1
+      ]
+     ],
+     "absolute_order_sha256": "f0ed19321734bd5c6ef34fd315d7c9469285df2b2f26f5a8c399e36237da521a"
+    },
+    {
+     "index": 3,
+     "role": "heldout",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       0,
+       3
+      ],
+      [
+       0,
+       0,
+       3,
+       1
+      ],
+      [
+       0,
+       0,
+       2,
+       0
+      ],
+      [
+       0,
+       0,
+       2,
+       2
+      ]
+     ],
+     "absolute_order_sha256": "43eb791036d85a303b315f2f714c703a010660a62bb06cd97fd76d8404f3821a"
+    }
+   ],
+   "train_variant_pairs": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "rolewise": {
+    "held_out_assignment": [
+     [
+      3,
+      0,
+      2,
+      1
+     ],
+     [
+      2,
+      1,
+      3,
+      0
+     ]
+    ],
+    "supports_full_contrast": true,
+    "n_admissible": 27,
+    "n_train": 8,
+    "trained_panel_is_a_training_assignment": false
+   }
+  },
+  "q0_f3": {
+   "family_id": "q0_f3",
+   "tier": 1,
+   "prototype_id": "igsm-a1ed1d04-431121",
+   "surface_schema": {
+    "N": [
+     [
+      "Piranha Pond",
+      "Seahorse Sanctuary",
+      "Sealion Show Pool",
+      "Kelp Forest Tank"
+     ],
+     [
+      "Tiger",
+      "Hippopotamus",
+      "Panda",
+      "Squirrel"
+     ],
+     [
+      "Anal Fin Rays",
+      "Distal Radials",
+      "Postzygapophyses",
+      "Caudal Fin Rays"
+     ]
+    ],
+    "unique": [],
+    "premise_parameters": [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      3
+     ],
+     [
+      0,
+      0,
+      2,
+      2
+     ],
+     [
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      1,
+      2
+     ],
+     [
+      0,
+      1,
+      1,
+      3
+     ],
+     [
+      0,
+      1,
+      3,
+      1
+     ]
+    ],
+    "question_parameter": [
+     0,
+     1,
+     1,
+     2
+    ]
+   },
+   "surface_schema_sha256": "d3907b80f5171d74ad02bf723002cd60954bd6887f67a4cbe9c90c82d40d3704",
+   "seen_vocabulary": [
+    "Anal Fin Rays",
+    "Caudal Fin Rays",
+    "Distal Radials",
+    "Hippopotamus",
+    "Kelp Forest Tank",
+    "Panda",
+    "Piranha Pond",
+    "Postzygapophyses",
+    "Seahorse Sanctuary",
+    "Sealion Show Pool",
+    "Squirrel",
+    "Tiger"
+   ],
+   "names": [
+    {
+     "index": 0,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1,
+       3,
+       2
+      ],
+      [
+       3,
+       1,
+       0,
+       2
+      ],
+      [
+       1,
+       3,
+       0,
+       2
+      ]
+     ],
+     "effective_mapping_sha256": "732f5360aa54ec5eb8a0ab990a3a60df3c5af87df167cffc1be2cbed33559052",
+     "full_mapping_sha256": "04527739c7ecdc73cefcde47eaf395015e1daf1b7f63db6227d2f9f5f7c0963d",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 1,
+     "role": "train",
+     "layer_permutations": [
+      [
+       2,
+       0,
+       1,
+       3
+      ],
+      [
+       2,
+       3,
+       1,
+       0
+      ],
+      [
+       1,
+       3,
+       0,
+       2
+      ]
+     ],
+     "effective_mapping_sha256": "ba0f16bb67e6b60571b007c3c1fdb19be48fdc4ab5d715d942beffae8a0d61c6",
+     "full_mapping_sha256": "5c0108234c7fc9f6f158ed8c742bb37b0d1077e8dd0e75f0561161ef4283ade1",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 2,
+     "role": "train",
+     "layer_permutations": [
+      [
+       1,
+       0,
+       3,
+       2
+      ],
+      [
+       3,
+       2,
+       0,
+       1
+      ],
+      [
+       0,
+       3,
+       1,
+       2
+      ]
+     ],
+     "effective_mapping_sha256": "30933de81e82224710243e2c19b96f1fad6bf5172ed4564ab6b1e1f6003e8f5a",
+     "full_mapping_sha256": "ba141652d1a99e6399f9e45c4569f60261d47b682b14e3b5a63fbf9d8af38c4f",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 3,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1,
+       2,
+       3
+      ],
+      [
+       3,
+       2,
+       1,
+       0
+      ],
+      [
+       1,
+       2,
+       0,
+       3
+      ]
+     ],
+     "effective_mapping_sha256": "e289d789bcbb85d6242f3f2caa4b5a22a7c600b83553c4cfb277988f5cf26601",
+     "full_mapping_sha256": "358f9fdd1ab858790f2927e42c94f1fa7900e45b9d8539be17f66e0ba64fd0bb",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 4,
+     "role": "train",
+     "layer_permutations": [
+      [
+       1,
+       0,
+       3,
+       2
+      ],
+      [
+       0,
+       2,
+       3,
+       1
+      ],
+      [
+       3,
+       0,
+       2,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "0507ceb7d59033f3f7a0588d45c73886d5f6a6e34592ad4dee17b28ed3c0d801",
+     "full_mapping_sha256": "42462ea4c44906c1b2478a33d03d232f1747460c1e6d531dd478fa5c7e7f39d8",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 5,
+     "role": "train",
+     "layer_permutations": [
+      [
+       1,
+       0,
+       3,
+       2
+      ],
+      [
+       2,
+       3,
+       1,
+       0
+      ],
+      [
+       3,
+       2,
+       0,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "a5b0ee9d829da77726597d50936bc7896e0b6a2c332db0201a251ce571064a9c",
+     "full_mapping_sha256": "9a57a70ca44e990a08608e935661afffac2678cc59ecebe3460501d06a583598",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 6,
+     "role": "train",
+     "layer_permutations": [
+      [
+       1,
+       0,
+       3,
+       2
+      ],
+      [
+       0,
+       1,
+       3,
+       2
+      ],
+      [
+       0,
+       2,
+       1,
+       3
+      ]
+     ],
+     "effective_mapping_sha256": "acd32c27f4e975a23964ebc73d86db457a5e77ce56a91661b006530043c7a57c",
+     "full_mapping_sha256": "005282b90a38c6f7ff73ecc8a100cd6fafd371e3cee0402910c5badfc5023f7b",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 7,
+     "role": "train",
+     "layer_permutations": [
+      [
+       2,
+       1,
+       3,
+       0
+      ],
+      [
+       3,
+       2,
+       1,
+       0
+      ],
+      [
+       0,
+       2,
+       1,
+       3
+      ]
+     ],
+     "effective_mapping_sha256": "131dfe377a79478ca4153002897ce1e211bf3b530ae2c57df9c8ab22fd049eb3",
+     "full_mapping_sha256": "56e34f56eea899cb3fd3dff54d7becb6fddc713dd74481aaa4588285b5e37b01",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 8,
+     "role": "G2_trained_pairs",
+     "layer_permutations": [
+      [
+       2,
+       1,
+       3,
+       0
+      ],
+      [
+       2,
+       3,
+       0,
+       1
+      ],
+      [
+       3,
+       0,
+       2,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "1cbfa81a5f0891b23cbdea487e334cb78335aeb4f370ef95f40909f85dcfe424",
+     "full_mapping_sha256": "11b3b1489d1b44b901f5beeb735435ba0586e53bb4f9c6c38d2c784295843c73",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 9,
+     "role": "G2_heldout_pairs",
+     "layer_permutations": [
+      [
+       3,
+       2,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       2,
+       3
+      ],
+      [
+       2,
+       1,
+       3,
+       0
+      ]
+     ],
+     "effective_mapping_sha256": "a6a7aa7f8510d8754537874c3adfab1eacc2ed9baf6c67590eb8c63d9976694d",
+     "full_mapping_sha256": "68299b74d1495b5bc248abb3ddd7cdcc36d7262f5b3c76054f6ba0f2d8ccecf2",
+     "gold_official": true,
+     "official_check": true
+    }
+   ],
+   "orders": [
+    {
+     "index": 0,
+     "role": "train",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       3,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       3
+      ],
+      [
+       0,
+       0,
+       2,
+       2
+      ],
+      [
+       0,
+       1,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       1,
+       3
+      ],
+      [
+       0,
+       1,
+       0,
+       0
+      ]
+     ],
+     "absolute_order_sha256": "5f7c1cec7e62ecfe07b8a0793df50885b9a0811630c44ffcc98b37d82e902b2a"
+    },
+    {
+     "index": 1,
+     "role": "train",
+     "absolute_parameter_order": [
+      [
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       3
+      ],
+      [
+       0,
+       1,
+       3,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       3
+      ],
+      [
+       0,
+       0,
+       2,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       2
+      ]
+     ],
+     "absolute_order_sha256": "370d26e753a8ba62f08335db114738821080177efe05e84debaeb906e9b0b7c8"
+    },
+    {
+     "index": 2,
+     "role": "heldout",
+     "absolute_parameter_order": [
+      [
+       0,
+       1,
+       1,
+       2
+      ],
+      [
+       0,
+       0,
+       2,
+       2
+      ],
+      [
+       0,
+       1,
+       1,
+       3
+      ],
+      [
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       3,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       3
+      ]
+     ],
+     "absolute_order_sha256": "0cd0a6e9abbbe522415a47b0e86da45bf479fb8df3e3e108bcc566cf0f94894d"
+    },
+    {
+     "index": 3,
+     "role": "heldout",
+     "absolute_parameter_order": [
+      [
+       0,
+       1,
+       3,
+       1
+      ],
+      [
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       3
+      ],
+      [
+       0,
+       0,
+       0,
+       3
+      ],
+      [
+       0,
+       1,
+       1,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       2,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "absolute_order_sha256": "6978c60c2a1e3e9503409e276a375008ba4a0c7bc48c7257b13e71a959ee9b65"
+    }
+   ],
+   "train_variant_pairs": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "rolewise": {
+    "held_out_assignment": [
+     [
+      3,
+      2,
+      0,
+      1
+     ],
+     [
+      1,
+      0,
+      2,
+      3
+     ],
+     [
+      2,
+      1,
+      3,
+      0
+     ]
+    ],
+    "supports_full_contrast": true,
+    "n_admissible": 729,
+    "n_train": 8,
+    "trained_panel_is_a_training_assignment": false
+   }
+  },
+  "q1_f0": {
+   "family_id": "q1_f0",
+   "tier": 0,
+   "prototype_id": "igsm-a1ed1d04-446441",
+   "surface_schema": {
+    "N": [
+     [
+      "San Antonio Zoo",
+      "Pittsburgh National Aviary"
+     ],
+     [
+      "Aquarium",
+      "Seahorse Sanctuary"
+     ]
+    ],
+    "unique": [],
+    "premise_parameters": [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      1
+     ]
+    ],
+    "question_parameter": [
+     0,
+     0,
+     1,
+     0
+    ]
+   },
+   "surface_schema_sha256": "6a32ce87e7c00ecdbfbd0dd0842e75a88a1989d5ad1362afab0e87ac99da5f85",
+   "seen_vocabulary": [
+    "Aquarium",
+    "Pittsburgh National Aviary",
+    "San Antonio Zoo",
+    "Seahorse Sanctuary"
+   ],
+   "names": [
+    {
+     "index": 0,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "5a8983a3910a8ec4b4f9e64c885f5b7a7477683addc26e3dd9d478d10f28293f",
+     "full_mapping_sha256": "63f79e7d6b264c4899074106c71902877b255266517a5176ca109ab9dc90e5ab",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 1,
+     "role": "G2_trained_pairs",
+     "layer_permutations": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "5a8983a3910a8ec4b4f9e64c885f5b7a7477683addc26e3dd9d478d10f28293f",
+     "full_mapping_sha256": "63f79e7d6b264c4899074106c71902877b255266517a5176ca109ab9dc90e5ab",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 2,
+     "role": "G2_heldout_pairs",
+     "layer_permutations": [
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "effective_mapping_sha256": "f029da210e167aabf93b079d53d64bd1f51d846cc430f8f14be71ba24ce641fe",
+     "full_mapping_sha256": "4da956adb05678cf2c18c2a36964f2ece01ada6042fd85ef4bb8723816f2bb34",
+     "gold_official": true,
+     "official_check": true
+    }
+   ],
+   "orders": [
+    {
+     "index": 0,
+     "role": "train",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "absolute_order_sha256": "6d2273b7115d73f1ebf2b3339ceb72143b3b217e5d8578a582eca31d4d375147"
+    },
+    {
+     "index": 1,
+     "role": "train",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "absolute_order_sha256": "21229dffc8ebb62dc1e2d39ad681452230823e59bc24e7b2d6767882cd204378"
+    },
+    {
+     "index": 2,
+     "role": "heldout",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       1
+      ]
+     ],
+     "absolute_order_sha256": "674cb45f9193759ef9c3adf2dbe7c7150ce5ce39889e2059757990b8151ace66"
+    },
+    {
+     "index": 3,
+     "role": "heldout",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "absolute_order_sha256": "59e42f04fcfbd257c54b395de97291bbf1f06939ab29fa2e716e582d12f60d5e"
+    }
+   ],
+   "train_variant_pairs": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "rolewise": {
+    "held_out_assignment": [
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "supports_full_contrast": false,
+    "n_admissible": 1,
+    "n_train": 1,
+    "trained_panel_is_a_training_assignment": true
+   }
+  },
+  "q1_f1": {
+   "family_id": "q1_f1",
+   "tier": 3,
+   "prototype_id": "igsm-a1ed1d04-410836",
+   "surface_schema": {
+    "N": [
+     [
+      "Diplomatic District",
+      "Court District",
+      "Federal District"
+     ],
+     [
+      "Family Dollar",
+      "Dollar General",
+      "Save Mart"
+     ],
+     [
+      "Hot Chocolate",
+      "Bottled Water",
+      "Protein Shakes"
+     ]
+    ],
+    "unique": [],
+    "premise_parameters": [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      2,
+      1
+     ],
+     [
+      0,
+      0,
+      2,
+      2
+     ],
+     [
+      0,
+      1,
+      0,
+      1
+     ],
+     [
+      0,
+      1,
+      1,
+      0
+     ],
+     [
+      0,
+      1,
+      1,
+      1
+     ],
+     [
+      0,
+      1,
+      1,
+      2
+     ],
+     [
+      0,
+      1,
+      2,
+      1
+     ]
+    ],
+    "question_parameter": [
+     0,
+     1,
+     1,
+     0
+    ]
+   },
+   "surface_schema_sha256": "508b488fae9528bd01af593ad026a4946db5e1aac2d836728a5d9812c45088c1",
+   "seen_vocabulary": [
+    "Bottled Water",
+    "Court District",
+    "Diplomatic District",
+    "Dollar General",
+    "Family Dollar",
+    "Federal District",
+    "Hot Chocolate",
+    "Protein Shakes",
+    "Save Mart"
+   ],
+   "names": [
+    {
+     "index": 0,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       2,
+       1,
+       0
+      ],
+      [
+       0,
+       2,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "fa68f68429d1cc0ad9511e702b94effa592149a5d2cf3670970c7c87ad1c1394",
+     "full_mapping_sha256": "b100cbea70c47889cd7bf75b2ab521841658bd419d0de8d95624b19819a78395",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 1,
+     "role": "train",
+     "layer_permutations": [
+      [
+       2,
+       0,
+       1
+      ],
+      [
+       0,
+       2,
+       1
+      ],
+      [
+       0,
+       2,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "51e229800d01a7ec0fc534cd00ff30191124fd57133d7c8cb67cf8e74443f27c",
+     "full_mapping_sha256": "b168c3c957fc7ef202e6c5366595cb793565711e634710f6a40dd7a310c04eb1",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 2,
+     "role": "train",
+     "layer_permutations": [
+      [
+       2,
+       0,
+       1
+      ],
+      [
+       0,
+       2,
+       1
+      ],
+      [
+       1,
+       0,
+       2
+      ]
+     ],
+     "effective_mapping_sha256": "12b329d94b5fc983ed012076404fef35b3d1340a8c16badcc4a77f800902271c",
+     "full_mapping_sha256": "a927d167fc55e0eb3ade6ac9bc77b0565a71988eedc80347efca589b06405255",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 3,
+     "role": "train",
+     "layer_permutations": [
+      [
+       2,
+       0,
+       1
+      ],
+      [
+       2,
+       1,
+       0
+      ],
+      [
+       0,
+       2,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "6edf3a0f84cc73679934179b66413a4401d177f0f77f7ce802f805a9beef1bcc",
+     "full_mapping_sha256": "179604fd7ce0b48f2f1af91a11828cf69afbff0c322a7e6053ec38168b4ef046",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 4,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       2,
+       1
+      ],
+      [
+       1,
+       0,
+       2
+      ]
+     ],
+     "effective_mapping_sha256": "f594b01c0e984f0132d16ee27898af458ac5cb330a215e31c77b5bf1dbe73bc3",
+     "full_mapping_sha256": "5d9cc6c0f81fb198d99dec47b50f1939782966793efdba60d9c86c22eefd95d8",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 5,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       2,
+       1
+      ],
+      [
+       0,
+       2,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "aab8fa4aca6014419440b3b6902c8b443bcbbc3ddaa92235047ecaa2e66d6c66",
+     "full_mapping_sha256": "09b6acdc7fb925d9193d366934fc51ec362440272e47f063c957657a07527802",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 6,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       2,
+       1,
+       0
+      ],
+      [
+       1,
+       0,
+       2
+      ]
+     ],
+     "effective_mapping_sha256": "942e36ff0ae99470e2cdd40f8bdf78a0c18b670ccd1e208d71a05537e3806a5b",
+     "full_mapping_sha256": "10cc8551895643ff8e16ce332e0a50a83a910b5bf8070c90626ea194dcfb4059",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 7,
+     "role": "G2_trained_pairs",
+     "layer_permutations": [
+      [
+       2,
+       0,
+       1
+      ],
+      [
+       2,
+       1,
+       0
+      ],
+      [
+       1,
+       0,
+       2
+      ]
+     ],
+     "effective_mapping_sha256": "83086e3ccb2951978bac8a37c43e0ea0ba08f43f5cfe394923eebc670c4240a6",
+     "full_mapping_sha256": "73449b2f1a97152e5fd6f1b46568b1f3155be86f5e65557a2aab5fa16a0e3983",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 8,
+     "role": "G2_heldout_pairs",
+     "layer_permutations": [
+      [
+       1,
+       2,
+       0
+      ],
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       2,
+       1,
+       0
+      ]
+     ],
+     "effective_mapping_sha256": "b1bff3b27841e54b49048b88c94afc48cb03c9acdc093e828782e295bacdbac4",
+     "full_mapping_sha256": "45349d2b6488734e828e7fdc89f1a083e988cd494cfb6233490a294d1df44651",
+     "gold_official": true,
+     "official_check": true
+    }
+   ],
+   "orders": [
+    {
+     "index": 0,
+     "role": "train",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       2,
+       2
+      ],
+      [
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       0,
+       1,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       1,
+       2
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       2,
+       1
+      ],
+      [
+       0,
+       0,
+       2,
+       1
+      ]
+     ],
+     "absolute_order_sha256": "1bf3cff05c4175f8ebdbc780f98604c998f04ba474629bcea67c02b73d4cfc9a"
+    },
+    {
+     "index": 1,
+     "role": "train",
+     "absolute_parameter_order": [
+      [
+       0,
+       1,
+       2,
+       1
+      ],
+      [
+       0,
+       0,
+       2,
+       1
+      ],
+      [
+       0,
+       1,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       0,
+       1,
+       1,
+       2
+      ],
+      [
+       0,
+       0,
+       2,
+       2
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       1
+      ]
+     ],
+     "absolute_order_sha256": "cce92e0452d8dfc7497f0fe4eaa40e3f7e3b18c06b4ac8fdc63253ef0ea99af4"
+    },
+    {
+     "index": 2,
+     "role": "heldout",
+     "absolute_parameter_order": [
+      [
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       0,
+       1,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       2,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       2,
+       2
+      ],
+      [
+       0,
+       1,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       2,
+       1
+      ]
+     ],
+     "absolute_order_sha256": "5ad194338c92049f40dd8b291b83f8625c84d2a31dcee839637c7ec32cb91243"
+    },
+    {
+     "index": 3,
+     "role": "heldout",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       0,
+       0,
+       2,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       2,
+       1
+      ],
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       2,
+       2
+      ],
+      [
+       0,
+       1,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       1,
+       0
+      ]
+     ],
+     "absolute_order_sha256": "f3dd70e2afe2201406061bcc5c5edd3c8dfa516bbc04b6bcf34e3a78ae1c7623"
+    }
+   ],
+   "train_variant_pairs": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "rolewise": {
+    "held_out_assignment": [
+     [
+      1,
+      2,
+      0
+     ],
+     [
+      1,
+      0,
+      2
+     ],
+     [
+      2,
+      1,
+      0
+     ]
+    ],
+    "supports_full_contrast": true,
+    "n_admissible": 8,
+    "n_train": 7,
+    "trained_panel_is_a_training_assignment": false
+   }
+  },
+  "q1_f2": {
+   "family_id": "q1_f2",
+   "tier": 2,
+   "prototype_id": "igsm-a1ed1d04-415306",
+   "surface_schema": {
+    "N": [
+     [
+      "Wetland",
+      "Tidal Pool",
+      "Mangrove Ecosystem"
+     ],
+     [
+      "Gorgon",
+      "Pegasus",
+      "Werewolf",
+      "Hydra"
+     ]
+    ],
+    "unique": [],
+    "premise_parameters": [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      3
+     ],
+     [
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      1,
+      2
+     ],
+     [
+      0,
+      0,
+      1,
+      3
+     ],
+     [
+      0,
+      0,
+      2,
+      0
+     ],
+     [
+      0,
+      0,
+      2,
+      1
+     ],
+     [
+      0,
+      0,
+      2,
+      2
+     ],
+     [
+      0,
+      0,
+      2,
+      3
+     ]
+    ],
+    "question_parameter": [
+     0,
+     0,
+     0,
+     2
+    ]
+   },
+   "surface_schema_sha256": "b7bfc8f67dfcd047b0725edb8a9e7d02597b55c797729d39d2f3f6555801f15f",
+   "seen_vocabulary": [
+    "Gorgon",
+    "Hydra",
+    "Mangrove Ecosystem",
+    "Pegasus",
+    "Tidal Pool",
+    "Werewolf",
+    "Wetland"
+   ],
+   "names": [
+    {
+     "index": 0,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       2,
+       1
+      ],
+      [
+       0,
+       3,
+       1,
+       2
+      ]
+     ],
+     "effective_mapping_sha256": "c11a3f74ffeaffef01c86064781e2aa47f0e1f386f2c037d33ad3d9e7d88fc02",
+     "full_mapping_sha256": "de6bcdcd48ffa09f6d662ecea3e8f9fbd67e349031eaba667389306360eec34a",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 1,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       2,
+       1
+      ],
+      [
+       0,
+       2,
+       3,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "b2530d1a3742155ba027977a3474b07b19201082161461d5360065b6b742972c",
+     "full_mapping_sha256": "9a461fa9ca9c403ac40f3e70e3f4109874c45e7fe7e156621deb946c2615812d",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 2,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       2,
+       1
+      ],
+      [
+       1,
+       0,
+       3,
+       2
+      ]
+     ],
+     "effective_mapping_sha256": "5828e67ffdf82a1399e8a1cb81285c2acb88b395c628c341be876940afc3b0a1",
+     "full_mapping_sha256": "1be7018657719c326497fb6b6aa00a6c10a72bd7ad7659a8e41e8861db4f5a56",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 3,
+     "role": "train",
+     "layer_permutations": [
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       1,
+       2,
+       3,
+       0
+      ]
+     ],
+     "effective_mapping_sha256": "b873bb227eb6a1654afeea3c78d80ab1c703830c0547a1e728628b991031f3b9",
+     "full_mapping_sha256": "46dfa68ace44845737a92fa9dccd0ff7e8dc7dc35d553591e48c2d476f7c995f",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 4,
+     "role": "train",
+     "layer_permutations": [
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       3,
+       2,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "4fc238e7f722ff6d924ab02e381f1059b88ade09eac9ab1c8fd506989b0264ca",
+     "full_mapping_sha256": "6afa38689f4beb3d5b6e3ec45b2323acb41b5d9a1462c92506eb0cb65f33e114",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 5,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       2,
+       1
+      ],
+      [
+       3,
+       0,
+       2,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "d0d841fe4c5efb36d6d5a6646b517121cf50c0cb1b67b4d21193f40b545e7fef",
+     "full_mapping_sha256": "5a560f6adbec3dac07d426f8719fe461052ab0e5b52e9563e2ba7fd8c9c75dc3",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 6,
+     "role": "train",
+     "layer_permutations": [
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       1,
+       3,
+       2,
+       0
+      ]
+     ],
+     "effective_mapping_sha256": "a41f40126ca01221e740a227335d4419434cc71992b84e48c0afa7f893b4130f",
+     "full_mapping_sha256": "44f23f63e90557b786ef910c46bfcdcb56aa66a2910507541817bdf6289a486e",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 7,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       2,
+       1
+      ],
+      [
+       1,
+       2,
+       3,
+       0
+      ]
+     ],
+     "effective_mapping_sha256": "aed4f3af394dfcfce15dd848710c4ff65e5214e9ef33419d148cb7e1256db3e2",
+     "full_mapping_sha256": "c6ee424743ae89e010794c448e2b703710d3de16e8ea05918c586721a061f6fb",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 8,
+     "role": "G2_trained_pairs",
+     "layer_permutations": [
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       3,
+       1,
+       2
+      ]
+     ],
+     "effective_mapping_sha256": "6c797b549fb13a926932ec3f75cb8d62d049011161b758aef40c1719db84024c",
+     "full_mapping_sha256": "cd0903865836e350b62c0b4f7509ff490e7f9f63defbc069decf72e067086d27",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 9,
+     "role": "G2_heldout_pairs",
+     "layer_permutations": [
+      [
+       2,
+       1,
+       0
+      ],
+      [
+       2,
+       1,
+       0,
+       3
+      ]
+     ],
+     "effective_mapping_sha256": "64e3f3d9d0e8041458967b016848ea17a798ef36527a0a2a946ecef52fcb3581",
+     "full_mapping_sha256": "3bcb9e6974add9613af9b1af5b292a0372d65d5947a22e73f7933db5a90394ae",
+     "gold_official": true,
+     "official_check": true
+    }
+   ],
+   "orders": [
+    {
+     "index": 0,
+     "role": "train",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       2,
+       3
+      ],
+      [
+       0,
+       0,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       3
+      ],
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       0,
+       0,
+       2,
+       2
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       2,
+       1
+      ],
+      [
+       0,
+       0,
+       1,
+       3
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       2,
+       0
+      ]
+     ],
+     "absolute_order_sha256": "73f7884639945b62dffb7986f0ba0ffd521f5c16da763c1a486988daab409eec"
+    },
+    {
+     "index": 1,
+     "role": "train",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       0,
+       3
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       2,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       2,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       2,
+       1
+      ],
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       0,
+       0,
+       1,
+       3
+      ],
+      [
+       0,
+       0,
+       2,
+       3
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "absolute_order_sha256": "ffed7ac2754f5901386298fa853b8b381fc6b145dcca5550f2e731efa2a185bb"
+    },
+    {
+     "index": 2,
+     "role": "heldout",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       2,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       3
+      ],
+      [
+       0,
+       0,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       0,
+       0,
+       2,
+       2
+      ],
+      [
+       0,
+       0,
+       2,
+       3
+      ],
+      [
+       0,
+       0,
+       1,
+       3
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       0,
+       2,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "absolute_order_sha256": "14d3ca93a2cdc604a82f4fa866f9ae8a48bb4b7f999e403e3cbad9df447c8741"
+    },
+    {
+     "index": 3,
+     "role": "heldout",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       3
+      ],
+      [
+       0,
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       0,
+       2,
+       3
+      ],
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       2,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       2,
+       1
+      ],
+      [
+       0,
+       0,
+       2,
+       2
+      ],
+      [
+       0,
+       0,
+       1,
+       3
+      ]
+     ],
+     "absolute_order_sha256": "cab1c5bf5517e93359e69edf92f600dbde45bd8ff8e4b65b8cb205c8c2b51a0c"
+    }
+   ],
+   "train_variant_pairs": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "rolewise": {
+    "held_out_assignment": [
+     [
+      2,
+      1,
+      0
+     ],
+     [
+      2,
+      1,
+      0,
+      3
+     ]
+    ],
+    "supports_full_contrast": true,
+    "n_admissible": 18,
+    "n_train": 8,
+    "trained_panel_is_a_training_assignment": false
+   }
+  },
+  "q1_f3": {
+   "family_id": "q1_f3",
+   "tier": 1,
+   "prototype_id": "igsm-a1ed1d04-463211",
+   "surface_schema": {
+    "N": [
+     [
+      "Rosewood University",
+      "Lakeside University"
+     ],
+     [
+      "Track and Field",
+      "Tennis Court"
+     ],
+     [
+      "Backpacking Pack",
+      "Hiking Backpack"
+     ],
+     [
+      "Ballpoint Pen",
+      "Pencil"
+     ]
+    ],
+    "unique": [],
+    "premise_parameters": [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      1,
+      0,
+      1
+     ],
+     [
+      0,
+      1,
+      1,
+      0
+     ],
+     [
+      0,
+      2,
+      0,
+      0
+     ],
+     [
+      0,
+      2,
+      0,
+      1
+     ]
+    ],
+    "question_parameter": [
+     1,
+     0,
+     0,
+     1
+    ]
+   },
+   "surface_schema_sha256": "8363fa621825b18b1309cc7c51d57454c73de1f6672634603ce1d7217b2c644f",
+   "seen_vocabulary": [
+    "Backpacking Pack",
+    "Ballpoint Pen",
+    "Hiking Backpack",
+    "Lakeside University",
+    "Pencil",
+    "Rosewood University",
+    "Tennis Court",
+    "Track and Field"
+   ],
+   "names": [
+    {
+     "index": 0,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "2790d356ef4cb7a9d5bda9422fafd957db37b0f337da8fce69c47b53668dcba0",
+     "full_mapping_sha256": "e98c8f6b4e7f127dce669bd104fe5079616de45947ba3484822cd8fdbed6a5d1",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 1,
+     "role": "G2_trained_pairs",
+     "layer_permutations": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "2790d356ef4cb7a9d5bda9422fafd957db37b0f337da8fce69c47b53668dcba0",
+     "full_mapping_sha256": "e98c8f6b4e7f127dce669bd104fe5079616de45947ba3484822cd8fdbed6a5d1",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 2,
+     "role": "G2_heldout_pairs",
+     "layer_permutations": [
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "effective_mapping_sha256": "4ef5fc5803de4f4aba9dd544cc5fedae169c35b026e9c34351371784c5fdd431",
+     "full_mapping_sha256": "aebd010e6a1727d0821454eb07dd661c1101287b18f9f3eb056b2f5daea39ff6",
+     "gold_official": true,
+     "official_check": true
+    }
+   ],
+   "orders": [
+    {
+     "index": 0,
+     "role": "train",
+     "absolute_parameter_order": [
+      [
+       0,
+       2,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      [
+       0,
+       2,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "absolute_order_sha256": "8de694359d9e926aad2c930c8f5acbc5f7353199f993da192074a7bd9cfaef98"
+    },
+    {
+     "index": 1,
+     "role": "train",
+     "absolute_parameter_order": [
+      [
+       0,
+       1,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       2,
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       2,
+       0,
+       0
+      ]
+     ],
+     "absolute_order_sha256": "c1f4712e934f9e4c6659a581e85f74688daf08052b4ef9991b9e983a540e9e94"
+    },
+    {
+     "index": 2,
+     "role": "heldout",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      [
+       0,
+       2,
+       0,
+       0
+      ],
+      [
+       0,
+       2,
+       0,
+       1
+      ]
+     ],
+     "absolute_order_sha256": "826e1cf892d2139d0e17444838f67fddb7fa638481172e7369ac511aef4b8f2e"
+    },
+    {
+     "index": 3,
+     "role": "heldout",
+     "absolute_parameter_order": [
+      [
+       0,
+       1,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       2,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      [
+       0,
+       2,
+       0,
+       1
+      ]
+     ],
+     "absolute_order_sha256": "7a88cfea668696ba6e678ee579d183501bfb878035c6dbac769259a7884610f2"
+    }
+   ],
+   "train_variant_pairs": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "rolewise": {
+    "held_out_assignment": [
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "supports_full_contrast": false,
+    "n_admissible": 1,
+    "n_train": 1,
+    "trained_panel_is_a_training_assignment": true
+   }
+  },
+  "q2_f0": {
+   "family_id": "q2_f0",
+   "tier": 3,
+   "prototype_id": "igsm-a1ed1d04-419726",
+   "surface_schema": {
+    "N": [
+     [
+      "Houston Insectarium",
+      "Insectarium of Victoria"
+     ],
+     [
+      "Parrot Paradise",
+      "Hawk Haven",
+      "Eagle Eyrie",
+      "Owl Forest"
+     ]
+    ],
+    "unique": [],
+    "premise_parameters": [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      3
+     ],
+     [
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      1,
+      2
+     ],
+     [
+      0,
+      0,
+      1,
+      3
+     ]
+    ],
+    "question_parameter": [
+     0,
+     0,
+     1,
+     1
+    ]
+   },
+   "surface_schema_sha256": "687f156428ac011bc2b6be68325ec01c824cf6986960fbe708fe9846d4616a81",
+   "seen_vocabulary": [
+    "Eagle Eyrie",
+    "Hawk Haven",
+    "Houston Insectarium",
+    "Insectarium of Victoria",
+    "Owl Forest",
+    "Parrot Paradise"
+   ],
+   "names": [
+    {
+     "index": 0,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       0,
+       1,
+       2
+      ]
+     ],
+     "effective_mapping_sha256": "387de57f7b1f0de24d33c1178285263fbf572f8ec6e01910d674b9533382d3ee",
+     "full_mapping_sha256": "0448355ed95472c0676aedfa62331f0572e0cad8c1452df7a0a92fdd6e14d93e",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 1,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3,
+       2,
+       0
+      ]
+     ],
+     "effective_mapping_sha256": "1c98429d962aa44c4ebafe30c2e6bfbaa3b13d6857f077a9f14960e03e5967ff",
+     "full_mapping_sha256": "8668b5d85cf2ef67de11aad8fbd21d178155225b79021ae61216c6bffd0b64a1",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 2,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2,
+       3,
+       0
+      ]
+     ],
+     "effective_mapping_sha256": "0897e4eada1cdb2c317849c3925f5632cc51c14842cbf325570e4d1482104242",
+     "full_mapping_sha256": "8c25e04c0c8ff69a835da8814fe588f62b8c02b1a3a97d52e4b71b4f6c172ee5",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 3,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       2,
+       1,
+       0
+      ]
+     ],
+     "effective_mapping_sha256": "641b8e4595dac48face518d14695d7046b6c043a71da941286a4cf975cb6000c",
+     "full_mapping_sha256": "a1eca8efed13ab01e1c4cd61d4a604a03ee84da88ee016e313cbfb2e8f0f8141",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 4,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       3,
+       2,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "4bf04d0f8d99ccab06b2302dc60aa0585fe8665efef24b8d5b7d9d1b074a1cc9",
+     "full_mapping_sha256": "fa4708d9400220ab1232254e15e978afa6243de0d78e2b5464c587c05bb90baf",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 5,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       3,
+       2
+      ]
+     ],
+     "effective_mapping_sha256": "eec45ce0a5860f95e5be65f06bb81701cefa6a60111ec7a8abee12efad66226f",
+     "full_mapping_sha256": "a478929022ea903359bdf8dc236c228e21a07ee718874f33090b3f9765413194",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 6,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       3,
+       1,
+       2
+      ]
+     ],
+     "effective_mapping_sha256": "9b4a19fe07e1f24b05c650c70175f33088685022f9e794b4a5a2eac1f14c9412",
+     "full_mapping_sha256": "b71a244ef91bbfa94404460718b9c88ca93a6bcdcf7ec1eff7feb806e45ba5bf",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 7,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2,
+       3,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "097239361adf521ee341b8b345c3a09d9d3ac30951fc8b2e91e7a0586baf461c",
+     "full_mapping_sha256": "3f8941d4c4d10601ed430e0f8884a4c6daa55ed24178ec71e9b6b8cbd7894419",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 8,
+     "role": "G2_trained_pairs",
+     "layer_permutations": [
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       0,
+       2,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "468dcb31314f42921b253bcad7c35b4c8a2437a34586c2c0b6c411aefc59d776",
+     "full_mapping_sha256": "7c1741e3524b001dc2ae5f0c2f1b54a2e974e7a599e152486a8ac1206b7dcb89",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 9,
+     "role": "G2_heldout_pairs",
+     "layer_permutations": [
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       1,
+       0,
+       3
+      ]
+     ],
+     "effective_mapping_sha256": "bf22bd2bcc9a2a9d79e1c54ee77cb6bf0793669523606006ecf1d76867087df7",
+     "full_mapping_sha256": "cdac910f9364a3aadec8599ad02cf5bcf052d49ea86db2a4ec94a27cad5c48f1",
+     "gold_official": true,
+     "official_check": true
+    }
+   ],
+   "orders": [
+    {
+     "index": 0,
+     "role": "train",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       3
+      ],
+      [
+       0,
+       0,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       0,
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       0,
+       1,
+       3
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "absolute_order_sha256": "a8f938dbac69e2472c2b437adfa7638fc99d2cd0e1d3503859a3d5605f641ebb"
+    },
+    {
+     "index": 1,
+     "role": "train",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       0,
+       3
+      ],
+      [
+       0,
+       0,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       1,
+       3
+      ],
+      [
+       0,
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ]
+     ],
+     "absolute_order_sha256": "f56e0248c45d5b184d7e3e30a318df1362b5fe8f750a709e7507a425ff7c7b74"
+    },
+    {
+     "index": 2,
+     "role": "heldout",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       0,
+       0,
+       1,
+       3
+      ],
+      [
+       0,
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       3
+      ],
+      [
+       0,
+       0,
+       0,
+       2
+      ]
+     ],
+     "absolute_order_sha256": "a3809ec64b48c4c07cf8d8340907d661cd0540c26d11d8062d79b128c5b63581"
+    },
+    {
+     "index": 3,
+     "role": "heldout",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       0,
+       0,
+       1,
+       3
+      ],
+      [
+       0,
+       0,
+       0,
+       3
+      ],
+      [
+       0,
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "absolute_order_sha256": "241cf784f0bc0e47a05ee31f398104ca675d1c8035ffa1d0ff014b0ebc24c5e4"
+    }
+   ],
+   "train_variant_pairs": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "rolewise": {
+    "held_out_assignment": [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      1,
+      0,
+      3
+     ]
+    ],
+    "supports_full_contrast": true,
+    "n_admissible": 9,
+    "n_train": 8,
+    "trained_panel_is_a_training_assignment": false
+   }
+  },
+  "q2_f1": {
+   "family_id": "q2_f1",
+   "tier": 1,
+   "prototype_id": "igsm-a1ed1d04-481036",
+   "surface_schema": {
+    "N": [
+     [
+      "DigitalEd School",
+      "GlobalNet University",
+      "WebMasters Academy"
+     ],
+     [
+      "Electrical Engineering Lab",
+      "Fluid Mechanics Lab",
+      "Computer Engineering Lab"
+     ],
+     [
+      "Fashion School Backpack",
+      "Student Rucksack",
+      "Waterproof School Backpack"
+     ]
+    ],
+    "unique": [],
+    "premise_parameters": [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      2
+     ],
+     [
+      0,
+      1,
+      0,
+      1
+     ],
+     [
+      0,
+      1,
+      0,
+      2
+     ],
+     [
+      0,
+      1,
+      1,
+      0
+     ],
+     [
+      0,
+      1,
+      1,
+      1
+     ],
+     [
+      0,
+      1,
+      1,
+      2
+     ]
+    ],
+    "question_parameter": [
+     0,
+     1,
+     0,
+     1
+    ]
+   },
+   "surface_schema_sha256": "71597a51c5c747a1dd694bf49c8552a5d2083eb858e6a422865028a4b408e083",
+   "seen_vocabulary": [
+    "Computer Engineering Lab",
+    "DigitalEd School",
+    "Electrical Engineering Lab",
+    "Fashion School Backpack",
+    "Fluid Mechanics Lab",
+    "GlobalNet University",
+    "Student Rucksack",
+    "Waterproof School Backpack",
+    "WebMasters Academy"
+   ],
+   "names": [
+    {
+     "index": 0,
+     "role": "train",
+     "layer_permutations": [
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       1,
+       2,
+       0
+      ],
+      [
+       1,
+       2,
+       0
+      ]
+     ],
+     "effective_mapping_sha256": "3d13dad998372bd3ab1664c1bf0e284bd62a8fb2a913aaa72906d4a92bf48454",
+     "full_mapping_sha256": "3123ec55058ce1448a76f9a1f39e01301de0f70350123f0c6bf0cfccc2786c09",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 1,
+     "role": "train",
+     "layer_permutations": [
+      [
+       2,
+       1,
+       0
+      ],
+      [
+       1,
+       2,
+       0
+      ],
+      [
+       1,
+       2,
+       0
+      ]
+     ],
+     "effective_mapping_sha256": "a139d6bd49a147cd3184acc57f718fb64e31e7f6e96c800baf5ab5a6f2c5f67b",
+     "full_mapping_sha256": "37b5dd233fdeed02ed9fed6877c3fdd6447a377f4535d63397752a83168ea2a7",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 2,
+     "role": "train",
+     "layer_permutations": [
+      [
+       2,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       1,
+       2,
+       0
+      ]
+     ],
+     "effective_mapping_sha256": "50541a66b191e667cb0436c24b5a26d5a0b4ccf16d64e8ec4b4d11952a7ba446",
+     "full_mapping_sha256": "98d6f71d74076462d08adaca9825b93c14abdcb0176a1f4a4f59271f07fd9d0b",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 3,
+     "role": "train",
+     "layer_permutations": [
+      [
+       2,
+       1,
+       0
+      ],
+      [
+       1,
+       2,
+       0
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     "effective_mapping_sha256": "ae58452e4d2053dc845977176a360b4228cf9499e77dc81cd84eff6e1b6caaec",
+     "full_mapping_sha256": "66c7d36e61c3356faf635f7073b4cf179710d65ffbf624eba7047f29974c7568",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 4,
+     "role": "train",
+     "layer_permutations": [
+      [
+       2,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     "effective_mapping_sha256": "b3837572758cff38f0fe841ffe5cdffd841c8a9d439d0f7bfdf8207b5cb4f423",
+     "full_mapping_sha256": "a0a417ee1284b5ed1805a057103dd0d056258af2e62d11617549927b6a595d8a",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 5,
+     "role": "train",
+     "layer_permutations": [
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       1,
+       2,
+       0
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     "effective_mapping_sha256": "46e3c27c55e4fce51006e3bfa1d3f68d75e2c4c3e71a1420e65c0a8a7cf324db",
+     "full_mapping_sha256": "1bbc35fbe2b605cd9540267e2a48cff5ffe4704f2f9a8713d2d82b5c879648e5",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 6,
+     "role": "train",
+     "layer_permutations": [
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       1,
+       2,
+       0
+      ]
+     ],
+     "effective_mapping_sha256": "229c1293ceae897ba052a5faddc3eddfe24d89291d7cb1a90ac9b35a7391576a",
+     "full_mapping_sha256": "565bca0807954976167ec57cc8805a3914fd44294103dc22ff7e34de4c5ebc2c",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 7,
+     "role": "G2_trained_pairs",
+     "layer_permutations": [
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     "effective_mapping_sha256": "c1354950911fee11593c336576a09f3dfb21d5feb752d3217fb4969b854187dc",
+     "full_mapping_sha256": "77d2099ef90ab1548699bc3d9654bcb6ed56a425a904cea93de50209c53c046d",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 8,
+     "role": "G2_heldout_pairs",
+     "layer_permutations": [
+      [
+       0,
+       2,
+       1
+      ],
+      [
+       2,
+       0,
+       1
+      ],
+      [
+       2,
+       0,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "97dc5d0a16244a297bfbeae2e0cb03052e633b3fa296d798a09c143b6ac7e7a4",
+     "full_mapping_sha256": "6f550871f0662e88362eb37eadd99221232c97fd465f6bf45c49515a5fa71c3e",
+     "gold_official": true,
+     "official_check": true
+    }
+   ],
+   "orders": [
+    {
+     "index": 0,
+     "role": "train",
+     "absolute_parameter_order": [
+      [
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       0,
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       1,
+       2
+      ],
+      [
+       0,
+       0,
+       1,
+       2
+      ]
+     ],
+     "absolute_order_sha256": "4e23e6ae3390beaa7415d0cbeee9e991f623e0a0c1e28a3c0fa2bbd33d82f178"
+    },
+    {
+     "index": 1,
+     "role": "train",
+     "absolute_parameter_order": [
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       2
+      ],
+      [
+       0,
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       1
+      ]
+     ],
+     "absolute_order_sha256": "42669a27a146660d9e9547b88e4ca54a2d5543b2972665e8e5e84b5399e4c773"
+    },
+    {
+     "index": 2,
+     "role": "heldout",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       1,
+       1,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       1
+      ]
+     ],
+     "absolute_order_sha256": "a34f67a8691b214c28928bd94810153a787266785041a72c88e22341733f80ab"
+    },
+    {
+     "index": 3,
+     "role": "heldout",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       1,
+       0
+      ]
+     ],
+     "absolute_order_sha256": "def4d9195e18b7382e2cdfb4237ed82417edd2d8bdf71bf2065eeb68df1e1838"
+    }
+   ],
+   "train_variant_pairs": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "rolewise": {
+    "held_out_assignment": [
+     [
+      0,
+      2,
+      1
+     ],
+     [
+      2,
+      0,
+      1
+     ],
+     [
+      2,
+      0,
+      1
+     ]
+    ],
+    "supports_full_contrast": true,
+    "n_admissible": 8,
+    "n_train": 7,
+    "trained_panel_is_a_training_assignment": false
+   }
+  },
+  "q2_f2": {
+   "family_id": "q2_f2",
+   "tier": 0,
+   "prototype_id": "igsm-a1ed1d04-418961",
+   "surface_schema": {
+    "N": [
+     [
+      "Lion Exhibit",
+      "Lemur Island"
+     ],
+     [
+      "Swordfish",
+      "Marlin"
+     ],
+     [
+      "Metacarpal V",
+      "Accessory Carpal",
+      "Radial Carpal",
+      "Metacarpal III"
+     ]
+    ],
+    "unique": [],
+    "premise_parameters": [
+     [
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0,
+      2
+     ],
+     [
+      0,
+      1,
+      0,
+      3
+     ],
+     [
+      0,
+      1,
+      1,
+      1
+     ],
+     [
+      0,
+      1,
+      1,
+      2
+     ],
+     [
+      0,
+      1,
+      1,
+      3
+     ]
+    ],
+    "question_parameter": [
+     0,
+     1,
+     1,
+     1
+    ]
+   },
+   "surface_schema_sha256": "071bba5c9518d10b686c0e211701e9c0efe769e17870756312eac9ec48b587f6",
+   "seen_vocabulary": [
+    "Accessory Carpal",
+    "Lemur Island",
+    "Marlin",
+    "Metacarpal III",
+    "Metacarpal V",
+    "Radial Carpal",
+    "Swordfish"
+   ],
+   "names": [
+    {
+     "index": 0,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       0,
+       1,
+       2
+      ]
+     ],
+     "effective_mapping_sha256": "4573bf4a9966224b18a2f422243b49c3f2b2de3aa2d9712c1890a0f60ceee638",
+     "full_mapping_sha256": "7b4cb777380ecb624e6d4150932e1b612fee9a748473df6cb6ce231b5d157622",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 1,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2,
+       1,
+       3
+      ]
+     ],
+     "effective_mapping_sha256": "7d6186d56ce71f45d6fa6405b0f9a2e4a24160176ad8fc8bc25ba759d0fabb56",
+     "full_mapping_sha256": "09601afa291bcb0ce305866a6dd17aebe90951c970603c28459bac151be42076",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 2,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       2,
+       3
+      ]
+     ],
+     "effective_mapping_sha256": "78815073f3cb47acc56d80cefc1103298e9232249a18b9c5bb5bfbc2854fec3c",
+     "full_mapping_sha256": "b5c1bf55396258442bc0efeea63889285112f1f4ee0a8e17b064d4ed7f5c8bbe",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 3,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       3,
+       2
+      ]
+     ],
+     "effective_mapping_sha256": "7943f3dfd10c95daff20e017334d420700b74358b97b79c87338fb16e12c5983",
+     "full_mapping_sha256": "71a1355591075d5c9467edd061b14ea4a2bf6ad89fd3204b8e4ac91ab749c813",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 4,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       3,
+       2
+      ]
+     ],
+     "effective_mapping_sha256": "37c6f51f363a12d1c1536aac846a9ea69da9a683d8f98ff22bded5a15f962507",
+     "full_mapping_sha256": "3201f2e00ed70436e62bdaf56f8559049d25e28de86be3f67d48e42a8aac5615",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 5,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       2,
+       1,
+       0
+      ]
+     ],
+     "effective_mapping_sha256": "50ce42e37c7e7699879319accaa8797e5c266a9477915100e6afa0e3286b3ea7",
+     "full_mapping_sha256": "f8739c01dfaa723d4dc25d6801aba06fe91d8b86e0996d1e7ae2164835bec449",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 6,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       2,
+       3
+      ]
+     ],
+     "effective_mapping_sha256": "b1c9435fda419d193add3039f769ffe4c4ee586cc55c8042e296139aed4ddf52",
+     "full_mapping_sha256": "fdd65c01c37f35939a3d2cd1a43d00ab1e4a51674736ab7fd5644901a0b4ef21",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 7,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       1,
+       2,
+       0
+      ]
+     ],
+     "effective_mapping_sha256": "f409220889112a51d63e3afcb276f0f0fd552473c980d6ab37b1f2075ebccc09",
+     "full_mapping_sha256": "7f7873534da98b36b7b6337e407d36a169ba3ba1bbc7c4213a7cf384bf4f924b",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 8,
+     "role": "G2_trained_pairs",
+     "layer_permutations": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2,
+       3,
+       0
+      ]
+     ],
+     "effective_mapping_sha256": "a2ef23b1db1bf8077f95ead315c1dea6ba1c49160e40a13d2d1dc40af3c84688",
+     "full_mapping_sha256": "1c4b97fb4383321efc6704eafb6c955ecd1d53ed9ccf4ae42ab81699873ead6e",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 9,
+     "role": "G2_heldout_pairs",
+     "layer_permutations": [
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       3,
+       0,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "d1b067ae350104675bf9a5d5b0233084c4ba33744034a86805b95b10af118fee",
+     "full_mapping_sha256": "09bd85b215cf758a197690bb5e0f043d14d2f0e7c4444cf195286bdfef5d039a",
+     "gold_official": true,
+     "official_check": true
+    }
+   ],
+   "orders": [
+    {
+     "index": 0,
+     "role": "train",
+     "absolute_parameter_order": [
+      [
+       0,
+       1,
+       0,
+       3
+      ],
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       0,
+       1,
+       1,
+       3
+      ],
+      [
+       0,
+       1,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       1,
+       1,
+       1
+      ]
+     ],
+     "absolute_order_sha256": "f1964f1b8a259f88f91253355b6b3af71b37c43516b7d09b72905819f52bb4b6"
+    },
+    {
+     "index": 1,
+     "role": "train",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       1,
+       1,
+       3
+      ],
+      [
+       0,
+       1,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       0,
+       1,
+       0,
+       3
+      ],
+      [
+       0,
+       1,
+       0,
+       0
+      ]
+     ],
+     "absolute_order_sha256": "9ab76b01e1e4780608d00e65e0bf0435e70dbaefdd16b861b2f327f795708b48"
+    },
+    {
+     "index": 2,
+     "role": "heldout",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       0,
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       1,
+       1,
+       3
+      ],
+      [
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       0,
+       3
+      ],
+      [
+       0,
+       1,
+       0,
+       0
+      ]
+     ],
+     "absolute_order_sha256": "be021817faf6b2a39788eac723a1e3f05f03a2f21690ac6709b0c5fac64ace50"
+    },
+    {
+     "index": 3,
+     "role": "heldout",
+     "absolute_parameter_order": [
+      [
+       0,
+       1,
+       1,
+       2
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       3
+      ],
+      [
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       0,
+       1,
+       1,
+       3
+      ],
+      [
+       0,
+       0,
+       1,
+       1
+      ]
+     ],
+     "absolute_order_sha256": "52dafb111598ae737efe9b402b880c48d6e6f5864d71fbe930f788a0a1cdc91d"
+    }
+   ],
+   "train_variant_pairs": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "rolewise": {
+    "held_out_assignment": [
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      3,
+      0,
+      1
+     ]
+    ],
+    "supports_full_contrast": true,
+    "n_admissible": 9,
+    "n_train": 8,
+    "trained_panel_is_a_training_assignment": false
+   }
+  },
+  "q2_f3": {
+   "family_id": "q2_f3",
+   "tier": 2,
+   "prototype_id": "igsm-a1ed1d04-439281",
+   "surface_schema": {
+    "N": [
+     [
+      "Genetics Lab",
+      "Geology Lab"
+     ],
+     [
+      "Expandable Backpack",
+      "Slim Work Backpack"
+     ]
+    ],
+    "unique": [],
+    "premise_parameters": [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      1
+     ]
+    ],
+    "question_parameter": [
+     0,
+     0,
+     1,
+     0
+    ]
+   },
+   "surface_schema_sha256": "9cd5fbfff44d4e358468f44291d6fc822e42e5cbf5d020eb152a723dba740624",
+   "seen_vocabulary": [
+    "Expandable Backpack",
+    "Genetics Lab",
+    "Geology Lab",
+    "Slim Work Backpack"
+   ],
+   "names": [
+    {
+     "index": 0,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "108854288e728afb6d2d9beb4906e7834ec4a72f38ba3a526b601d68bd95a31e",
+     "full_mapping_sha256": "7fc471907025d493ccd4476cde8b885a3013dc0292fb074ee79010f72e6c92c3",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 1,
+     "role": "G2_trained_pairs",
+     "layer_permutations": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "108854288e728afb6d2d9beb4906e7834ec4a72f38ba3a526b601d68bd95a31e",
+     "full_mapping_sha256": "7fc471907025d493ccd4476cde8b885a3013dc0292fb074ee79010f72e6c92c3",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 2,
+     "role": "G2_heldout_pairs",
+     "layer_permutations": [
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "effective_mapping_sha256": "31256c1a4ffb09fb4cbfa33e8bc481eb5a8ccc4c84fa6e705d62081a42372e53",
+     "full_mapping_sha256": "a6f655a0522f6a7873dd4c6c373d328bcc3727243551f32ed6ce6b753bfaded1",
+     "gold_official": true,
+     "official_check": true
+    }
+   ],
+   "orders": [
+    {
+     "index": 0,
+     "role": "train",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "absolute_order_sha256": "6dfe97648eb6557f5b457c7bcba9d53b1ada8f7e3744f788449704cc6a34c4b6"
+    },
+    {
+     "index": 1,
+     "role": "train",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "absolute_order_sha256": "e9c307de6938e3dcb0b602e4e80da6cbfa832e6779799b0e7bfbed3074ccf347"
+    },
+    {
+     "index": 2,
+     "role": "heldout",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "absolute_order_sha256": "29e28862e22ebcd698f62b73b5f01b86e55877e54f976939f0301eea4f3657d7"
+    },
+    {
+     "index": 3,
+     "role": "heldout",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       1,
+       1
+      ]
+     ],
+     "absolute_order_sha256": "75e81ead408766c97da21222ea79e287e11c6300c85dea30909226fdfcd45654"
+    }
+   ],
+   "train_variant_pairs": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "rolewise": {
+    "held_out_assignment": [
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "supports_full_contrast": false,
+    "n_admissible": 1,
+    "n_train": 1,
+    "trained_panel_is_a_training_assignment": true
+   }
+  },
+  "q3_f0": {
+   "family_id": "q3_f0",
+   "tier": 2,
+   "prototype_id": "igsm-a1ed1d04-480876",
+   "surface_schema": {
+    "N": [
+     [
+      "Jungle Jim's International Market",
+      "Whole Foods Market",
+      "Nature's Food Patch",
+      "Earth Fare"
+     ],
+     [
+      "Hot Chocolate",
+      "Sodas",
+      "Milk",
+      "Beer"
+     ]
+    ],
+    "unique": [],
+    "premise_parameters": [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      2
+     ],
+     [
+      0,
+      0,
+      1,
+      2
+     ],
+     [
+      0,
+      0,
+      1,
+      3
+     ],
+     [
+      0,
+      0,
+      2,
+      1
+     ],
+     [
+      0,
+      0,
+      2,
+      2
+     ],
+     [
+      0,
+      0,
+      3,
+      0
+     ],
+     [
+      0,
+      0,
+      3,
+      1
+     ]
+    ],
+    "question_parameter": [
+     1,
+     0,
+     0,
+     1
+    ]
+   },
+   "surface_schema_sha256": "e2737e39a745407d6cdebb1cb8830156429071d2e880b283e99abc60905e29e8",
+   "seen_vocabulary": [
+    "Beer",
+    "Earth Fare",
+    "Hot Chocolate",
+    "Jungle Jim's International Market",
+    "Milk",
+    "Nature's Food Patch",
+    "Sodas",
+    "Whole Foods Market"
+   ],
+   "names": [
+    {
+     "index": 0,
+     "role": "train",
+     "layer_permutations": [
+      [
+       3,
+       0,
+       2,
+       1
+      ],
+      [
+       0,
+       1,
+       3,
+       2
+      ]
+     ],
+     "effective_mapping_sha256": "80a20f6c09191aeccc44a11dff6cf652da796f38c11847a0227016fb6e0a47ed",
+     "full_mapping_sha256": "3469b0f90c740ffdb440143e8b81369611f2f665ba762027e58777cc963483ff",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 1,
+     "role": "train",
+     "layer_permutations": [
+      [
+       1,
+       2,
+       3,
+       0
+      ],
+      [
+       0,
+       1,
+       3,
+       2
+      ]
+     ],
+     "effective_mapping_sha256": "5b9bfd815cb99bac8a36503c8b06f09e4884ffacef4495eee532628807427fe9",
+     "full_mapping_sha256": "bc4d493d6f5321779815fd78e9567c391ea14fb30fa1119ec0f977cda98067e6",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 2,
+     "role": "train",
+     "layer_permutations": [
+      [
+       1,
+       2,
+       0,
+       3
+      ],
+      [
+       2,
+       1,
+       3,
+       0
+      ]
+     ],
+     "effective_mapping_sha256": "53cfdcb0e36f2dfb09f91e5326d69f2f370b726cd49b72cbc24c35821996471f",
+     "full_mapping_sha256": "2af00faf78eff1ef4479c91f1d0dce859749f24a61d8972a46881931b14c45a3",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 3,
+     "role": "train",
+     "layer_permutations": [
+      [
+       3,
+       0,
+       2,
+       1
+      ],
+      [
+       3,
+       0,
+       2,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "38e67237182eef6152ed72976a5a859022323af0550ddaabecafe98a2f7b7464",
+     "full_mapping_sha256": "b66181e35659a1ee0d5c96f30782f17275d1bcd2cac1a43ba51180df338edf77",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 4,
+     "role": "train",
+     "layer_permutations": [
+      [
+       2,
+       1,
+       3,
+       0
+      ],
+      [
+       0,
+       1,
+       3,
+       2
+      ]
+     ],
+     "effective_mapping_sha256": "15e3537bdd2279695bcf65c9a7438e0ca7dc75284fd097fbd1e040b81c0ac67b",
+     "full_mapping_sha256": "cc5b179f2c36b17814a2b59108d8293ce62ccc9acf52d5481ac8d51bfe8f03bc",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 5,
+     "role": "train",
+     "layer_permutations": [
+      [
+       1,
+       2,
+       3,
+       0
+      ],
+      [
+       2,
+       0,
+       3,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "42b089b3c2bff670cff42cdc4d2d7cf01cedf59f530a0667918136b3ad25f320",
+     "full_mapping_sha256": "4446a9c707fa9e7c59f60b6a866dc4784255a3bd42a7cf27f75afb01fca2e33a",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 6,
+     "role": "train",
+     "layer_permutations": [
+      [
+       3,
+       1,
+       2,
+       0
+      ],
+      [
+       0,
+       3,
+       1,
+       2
+      ]
+     ],
+     "effective_mapping_sha256": "95c9ad75af9be7249d240205662392fba99307a6df774ed4df925dc6dae6592a",
+     "full_mapping_sha256": "dd9028ff7e3d8303d89d7e917073fd3e6372bf9442aac03f862e7103ecdfeee6",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 7,
+     "role": "train",
+     "layer_permutations": [
+      [
+       1,
+       0,
+       2,
+       3
+      ],
+      [
+       3,
+       1,
+       2,
+       0
+      ]
+     ],
+     "effective_mapping_sha256": "32ce02deec8e88cb58dc0b7bd30e00e6346a96bdf614c677a7a2e02f0345c5de",
+     "full_mapping_sha256": "313a2f9d9d5aff5ef5485f381b922cdea7f512ef2c288d538ef2401c7e820dea",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 8,
+     "role": "G2_trained_pairs",
+     "layer_permutations": [
+      [
+       1,
+       0,
+       2,
+       3
+      ],
+      [
+       0,
+       3,
+       2,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "ffd888d285dc107d4c0c985cdaa6aa0b7c23403eb38139858070a624e7236087",
+     "full_mapping_sha256": "5317bc9f384b4c4bfe099e1ef13d4d66aa90fbc8b342b75a1d8b759f25f1181c",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 9,
+     "role": "G2_heldout_pairs",
+     "layer_permutations": [
+      [
+       0,
+       3,
+       1,
+       2
+      ],
+      [
+       1,
+       2,
+       0,
+       3
+      ]
+     ],
+     "effective_mapping_sha256": "438d1c758ba7ce0dc6d700a6b1e63430c258b48055849c564292ddfad774997a",
+     "full_mapping_sha256": "6c7b0ab13415d7b31ec92c551ef711304c7c1c0614e80d431d77d9f2828cb878",
+     "gold_official": true,
+     "official_check": true
+    }
+   ],
+   "orders": [
+    {
+     "index": 0,
+     "role": "train",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       1,
+       3
+      ],
+      [
+       0,
+       0,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       3,
+       1
+      ],
+      [
+       0,
+       0,
+       2,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       2,
+       2
+      ],
+      [
+       0,
+       0,
+       3,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       2
+      ]
+     ],
+     "absolute_order_sha256": "8c0f522250fb93a820f8b6e34ef46f4130efcefaf722ee3b25794a28b45146c7"
+    },
+    {
+     "index": 1,
+     "role": "train",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       3,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       3
+      ],
+      [
+       0,
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       0,
+       2,
+       1
+      ],
+      [
+       0,
+       0,
+       3,
+       1
+      ],
+      [
+       0,
+       0,
+       2,
+       2
+      ]
+     ],
+     "absolute_order_sha256": "8f12fb3854255ed58236fa1ffbc336c8e9067962e2832bfa9c08eb56519f5eff"
+    },
+    {
+     "index": 2,
+     "role": "heldout",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       3,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       3,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       3
+      ],
+      [
+       0,
+       0,
+       2,
+       1
+      ],
+      [
+       0,
+       0,
+       2,
+       2
+      ],
+      [
+       0,
+       0,
+       1,
+       2
+      ]
+     ],
+     "absolute_order_sha256": "88e1c8d94576ffa21ecb6330542aafef2ba9761c83310f896334d1626ad1014f"
+    },
+    {
+     "index": 3,
+     "role": "heldout",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       3,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       3
+      ],
+      [
+       0,
+       0,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       3,
+       1
+      ],
+      [
+       0,
+       0,
+       2,
+       1
+      ],
+      [
+       0,
+       0,
+       2,
+       2
+      ]
+     ],
+     "absolute_order_sha256": "bb509f2dae961ec0200b6712c64fe4e8d80c9c219cea850e0696153c1d65d540"
+    }
+   ],
+   "train_variant_pairs": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "rolewise": {
+    "held_out_assignment": [
+     [
+      0,
+      3,
+      1,
+      2
+     ],
+     [
+      1,
+      2,
+      0,
+      3
+     ]
+    ],
+    "supports_full_contrast": true,
+    "n_admissible": 81,
+    "n_train": 8,
+    "trained_panel_is_a_training_assignment": false
+   }
+  },
+  "q3_f1": {
+   "family_id": "q3_f1",
+   "tier": 0,
+   "prototype_id": "igsm-a1ed1d04-426111",
+   "surface_schema": {
+    "N": [
+     [
+      "Woodland Elementary",
+      "Maple Grove Elementary"
+     ],
+     [
+      "Social Work Classroom",
+      "International Relations Classroom"
+     ],
+     [
+      "Messenger Backpack",
+      "Laptop Backpack"
+     ]
+    ],
+    "unique": [],
+    "premise_parameters": [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0,
+      1
+     ],
+     [
+      0,
+      1,
+      1,
+      0
+     ],
+     [
+      0,
+      1,
+      1,
+      1
+     ]
+    ],
+    "question_parameter": [
+     1,
+     1,
+     1,
+     2
+    ]
+   },
+   "surface_schema_sha256": "b678e798b249b3ac5d2f3cfd48ae286604953b5496407456c25c98f891960c0f",
+   "seen_vocabulary": [
+    "International Relations Classroom",
+    "Laptop Backpack",
+    "Maple Grove Elementary",
+    "Messenger Backpack",
+    "Social Work Classroom",
+    "Woodland Elementary"
+   ],
+   "names": [
+    {
+     "index": 0,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "74461839c22bded77aa91c90522784ea2af5942a0b4ed70c97184be1565902f5",
+     "full_mapping_sha256": "bc990191e4b5e9bbbd581cafbb60326a8c1ab4c2809f94c06d38b1b092ace0b8",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 1,
+     "role": "G2_trained_pairs",
+     "layer_permutations": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "74461839c22bded77aa91c90522784ea2af5942a0b4ed70c97184be1565902f5",
+     "full_mapping_sha256": "bc990191e4b5e9bbbd581cafbb60326a8c1ab4c2809f94c06d38b1b092ace0b8",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 2,
+     "role": "G2_heldout_pairs",
+     "layer_permutations": [
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "effective_mapping_sha256": "ff8a04ae38c4e995509c2c206b41ceacc20880677b5dd3b789e59b385d3eaf29",
+     "full_mapping_sha256": "713ab69e0d7d2a18e692c4e1cdbb9bf8e6def781ae38ff94faa99148d866b375",
+     "gold_official": true,
+     "official_check": true
+    }
+   ],
+   "orders": [
+    {
+     "index": 0,
+     "role": "train",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       0,
+       1,
+       0,
+       1
+      ]
+     ],
+     "absolute_order_sha256": "bd585d3798eb8507d29e2e193c98f4879818d2528e194b9529d4fa31039ad6b8"
+    },
+    {
+     "index": 1,
+     "role": "train",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "absolute_order_sha256": "1cc8570c9247ef2f7ce48a77db32accc5b38ceecd58a1629c261924bf2814bc1"
+    },
+    {
+     "index": 2,
+     "role": "heldout",
+     "absolute_parameter_order": [
+      [
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       0,
+       1,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       1
+      ]
+     ],
+     "absolute_order_sha256": "7e5fc98d8c705eeb28b52266672747690bd6ba1dd2a5a14e12126e8a70780fc2"
+    },
+    {
+     "index": 3,
+     "role": "heldout",
+     "absolute_parameter_order": [
+      [
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       1
+      ]
+     ],
+     "absolute_order_sha256": "a4e1276c8a9c66e1de498e1d5666fa2128abcfb97b3a1dbd5dd2bc8cfd9cd682"
+    }
+   ],
+   "train_variant_pairs": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "rolewise": {
+    "held_out_assignment": [
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "supports_full_contrast": false,
+    "n_admissible": 1,
+    "n_train": 1,
+    "trained_panel_is_a_training_assignment": true
+   }
+  },
+  "q3_f2": {
+   "family_id": "q3_f2",
+   "tier": 3,
+   "prototype_id": "igsm-a1ed1d04-426031",
+   "surface_schema": {
+    "N": [
+     [
+      "Okinawa Churaumi Aquarium",
+      "The Living Seas"
+     ],
+     [
+      "Owl Forest",
+      "Eagle Eyrie"
+     ],
+     [
+      "Squirrel",
+      "Kangaroo"
+     ],
+     [
+      "Distal Phalanges",
+      "Scapula"
+     ]
+    ],
+    "unique": [],
+    "premise_parameters": [
+     [
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0,
+      1
+     ],
+     [
+      0,
+      2,
+      1,
+      0
+     ],
+     [
+      0,
+      2,
+      1,
+      1
+     ]
+    ],
+    "question_parameter": [
+     1,
+     0,
+     1,
+     1
+    ]
+   },
+   "surface_schema_sha256": "ff7bdccde8f24112de46afb6edb5c04290b6dec75b985c8f3bd3c99279f9fb51",
+   "seen_vocabulary": [
+    "Distal Phalanges",
+    "Eagle Eyrie",
+    "Kangaroo",
+    "Owl Forest",
+    "Scapula",
+    "Squirrel",
+    "The Living Seas"
+   ],
+   "names": [
+    {
+     "index": 0,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "608beca329c7c436e5e9a91c13a77ec054017ff8516bdf938bd47a22b844d16c",
+     "full_mapping_sha256": "707ce1e0aa935cc26159893c17397e908c422f13cca4c050e98a0bd1cfc2ec85",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 1,
+     "role": "G2_trained_pairs",
+     "layer_permutations": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "608beca329c7c436e5e9a91c13a77ec054017ff8516bdf938bd47a22b844d16c",
+     "full_mapping_sha256": "707ce1e0aa935cc26159893c17397e908c422f13cca4c050e98a0bd1cfc2ec85",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 2,
+     "role": "G2_heldout_pairs",
+     "layer_permutations": [
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "effective_mapping_sha256": "b181b0d45e097407193f8aa8974eba70cfdcbe9b1ddeaee571ec1771c6f08636",
+     "full_mapping_sha256": "cd9046d1d5b9fb5703b8c8d15613be68e90fd8312427b40b230b1f59634b47c2",
+     "gold_official": true,
+     "official_check": true
+    }
+   ],
+   "orders": [
+    {
+     "index": 0,
+     "role": "train",
+     "absolute_parameter_order": [
+      [
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       0,
+       2,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       0,
+       0
+      ]
+     ],
+     "absolute_order_sha256": "ece65c41caa77ca3bb59dee8a9468cb90a9818256bc87e1176a29730a74a13a5"
+    },
+    {
+     "index": 1,
+     "role": "train",
+     "absolute_parameter_order": [
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      [
+       0,
+       2,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       1
+      ]
+     ],
+     "absolute_order_sha256": "588ef2fec7b435d07900c9324fa991254e6aab34a6c8bef633e2654d395410fb"
+    },
+    {
+     "index": 2,
+     "role": "heldout",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       0,
+       2,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       0,
+       0
+      ]
+     ],
+     "absolute_order_sha256": "2198bb1f42415c0b6c27a8b77773ba5238ea1f4f1ff551c028fb884ea63c4644"
+    },
+    {
+     "index": 3,
+     "role": "heldout",
+     "absolute_parameter_order": [
+      [
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       0,
+       2,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       1
+      ]
+     ],
+     "absolute_order_sha256": "1b2daa4630c3e63917e46d978ef3ceb4bb0e6d16e5f4db167107056760f61673"
+    }
+   ],
+   "train_variant_pairs": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "rolewise": {
+    "held_out_assignment": [
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "supports_full_contrast": false,
+    "n_admissible": 1,
+    "n_train": 1,
+    "trained_panel_is_a_training_assignment": true
+   }
+  },
+  "q3_f3": {
+   "family_id": "q3_f3",
+   "tier": 1,
+   "prototype_id": "igsm-a1ed1d04-428071",
+   "surface_schema": {
+    "N": [
+     [
+      "Ueno Park in Tokyo",
+      "Ibirapuera Park in S\u00e3o Paulo",
+      "Kings Park in Perth"
+     ],
+     [
+      "Pegasus",
+      "Unicorn",
+      "Leprechaun"
+     ],
+     [
+      "Sinuses",
+      "Oropharynx",
+      "Pleural Cavity"
+     ]
+    ],
+    "unique": [],
+    "premise_parameters": [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      2
+     ],
+     [
+      0,
+      0,
+      2,
+      2
+     ],
+     [
+      0,
+      1,
+      0,
+      1
+     ],
+     [
+      0,
+      1,
+      0,
+      2
+     ],
+     [
+      0,
+      1,
+      1,
+      2
+     ],
+     [
+      0,
+      1,
+      2,
+      0
+     ]
+    ],
+    "question_parameter": [
+     0,
+     1,
+     2,
+     0
+    ]
+   },
+   "surface_schema_sha256": "32574f2316bc6b202a39a057bf6e182fabf8b519edb1b63c4a174d268d1c57c2",
+   "seen_vocabulary": [
+    "Ibirapuera Park in S\u00e3o Paulo",
+    "Kings Park in Perth",
+    "Leprechaun",
+    "Oropharynx",
+    "Pegasus",
+    "Pleural Cavity",
+    "Sinuses",
+    "Ueno Park in Tokyo",
+    "Unicorn"
+   ],
+   "names": [
+    {
+     "index": 0,
+     "role": "train",
+     "layer_permutations": [
+      [
+       1,
+       2,
+       0
+      ],
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       2,
+       0,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "8d7a37ac15cc5003cb6008ab984072b08032a9074bf19295d2c150a10d7475c6",
+     "full_mapping_sha256": "fb72296706b5474298f437a76de134186aa87bf088fc65ade63f4ce7567f43c3",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 1,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       2,
+       0,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "6b6f911c8f9cb3cccf694372e0f63b7d48098f9b2b02191c0bf4773f354b27dd",
+     "full_mapping_sha256": "59f3d7abef8b6dfe2eb5f2a2d636fbc9f7d4826e14c6e42cb211f3cba4a99f12",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 2,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       2,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     "effective_mapping_sha256": "0385b45aa148e8374447f7ff3ff2f8b35fc66112a1a12a27762d968039cfa483",
+     "full_mapping_sha256": "2d36e2106c44d958fc1d34a7d7cfc866ff401c2c0343383cd3bdabb642f34439",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 3,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       2,
+       1,
+       0
+      ],
+      [
+       2,
+       0,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "6431e1ba884d20a8a07671d06e6fe5c0e283f9a4e044da15d7e2f8aca9d69525",
+     "full_mapping_sha256": "c6eebb79868072ad46ad051db2d48c250bbed3c31e626af9d858cd69eb131eaa",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 4,
+     "role": "train",
+     "layer_permutations": [
+      [
+       1,
+       2,
+       0
+      ],
+      [
+       2,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     "effective_mapping_sha256": "9aead97a377a0fb4b68763d3be6e3b7e5982b46dc60d6d260f65c8aab631ab34",
+     "full_mapping_sha256": "12e928faf416c837444e64ecd984cb99c0b4ac3bc41bf0225cd61b0dd24d7132",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 5,
+     "role": "train",
+     "layer_permutations": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     "effective_mapping_sha256": "827fab1e8ada6f12c24e20436ca5e5218f4a0cda9c8140c3e39c2d3a2d054562",
+     "full_mapping_sha256": "6a916762ff5a6639420869a602aacf27eb8ee4ebee41ede927dfae928e961fc8",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 6,
+     "role": "train",
+     "layer_permutations": [
+      [
+       1,
+       2,
+       0
+      ],
+      [
+       2,
+       1,
+       0
+      ],
+      [
+       2,
+       0,
+       1
+      ]
+     ],
+     "effective_mapping_sha256": "c3689cacc467d3b8e0835bdcccf6b4f321f9fa99032baadc59bc210eab1ef799",
+     "full_mapping_sha256": "eef1a05307849ecc29bc281e12511bb546bc44fc44a4c916c0267ce3025d4d24",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 7,
+     "role": "G2_trained_pairs",
+     "layer_permutations": [
+      [
+       1,
+       2,
+       0
+      ],
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     "effective_mapping_sha256": "0565b952bf2cb06f6266452d93dbfdbfc8d2fc607f5eefb7c75d97248f3d3d21",
+     "full_mapping_sha256": "55ae85bf51a8e75bea09a66a3e06db009d4ca889022b9a2169160502b8f0f005",
+     "gold_official": true,
+     "official_check": true
+    },
+    {
+     "index": 8,
+     "role": "G2_heldout_pairs",
+     "layer_permutations": [
+      [
+       2,
+       0,
+       1
+      ],
+      [
+       0,
+       2,
+       1
+      ],
+      [
+       1,
+       2,
+       0
+      ]
+     ],
+     "effective_mapping_sha256": "57712522973c166b4e22a637ac444a5f500758e5947c94e2cf00c4bacd45a8e2",
+     "full_mapping_sha256": "76c2d6e749093486c1c3a2b872278652dab5fafe253fd076256e7540f8c0f471",
+     "gold_official": true,
+     "official_check": true
+    }
+   ],
+   "orders": [
+    {
+     "index": 0,
+     "role": "train",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       2,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       2
+      ],
+      [
+       0,
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       1,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "absolute_order_sha256": "9984221fad1ee7ff7794ecf24c668ec63e3e5e87b64d15e11ed1f63603394bdd"
+    },
+    {
+     "index": 1,
+     "role": "train",
+     "absolute_parameter_order": [
+      [
+       0,
+       0,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       2,
+       2
+      ],
+      [
+       0,
+       1,
+       2,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       1,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "absolute_order_sha256": "45a77d84f05f7394ee8ea6d404263e73619f3497bf466cd26e7b88642353fca8"
+    },
+    {
+     "index": 2,
+     "role": "heldout",
+     "absolute_parameter_order": [
+      [
+       0,
+       1,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       2,
+       2
+      ],
+      [
+       0,
+       1,
+       2,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       2
+      ]
+     ],
+     "absolute_order_sha256": "839459337bf438e8286e8ed69dbf75032deb2393169aef8ee24ce8718bc91ef6"
+    },
+    {
+     "index": 3,
+     "role": "heldout",
+     "absolute_parameter_order": [
+      [
+       0,
+       1,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       1,
+       2,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       2,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       2
+      ],
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "absolute_order_sha256": "fccab7dde310a33194b242343b543147575da49a2887c025024c17df6cba28fd"
+    }
+   ],
+   "train_variant_pairs": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "rolewise": {
+    "held_out_assignment": [
+     [
+      2,
+      0,
+      1
+     ],
+     [
+      0,
+      2,
+      1
+     ],
+     [
+      1,
+      2,
+      0
+     ]
+    ],
+    "supports_full_contrast": true,
+    "n_admissible": 8,
+    "n_train": 7,
+    "trained_panel_is_a_training_assignment": false
+   }
+  }
+ },
+ "train_order_indices": [
+  0,
+  1
+ ],
+ "heldout_order_indices": [
+  2,
+  3
+ ],
+ "derived_from": {
+  "plan": "rr_surface_v1 family_surface_plan.json",
+  "protocol": "RR-surface-v1"
+ },
+ "rolewise_rule": "Per family one permutation per layer is fixed by a hash of (family, layer, 'rolewise-v1'); H is the set of its role-name pairs. Training assignments share no pair with H. G2_heldout_pairs is that assignment; G2_trained_pairs is an assignment that is not trained but whose every pair is, where the family admits one.",
+ "plan_sha256": "1eae8e460ae3bc989b70e6302717b91711677bace0d9d8ad421ce842b46da4ee"
+}

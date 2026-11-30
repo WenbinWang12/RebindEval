@@ -1,0 +1,113 @@
+{
+ "problems": [],
+ "summary": {
+  "rows": 115,
+  "families": 16,
+  "by_split": {
+   "train": 83,
+   "G2_trained_pairs": 16,
+   "G2_heldout_pairs": 16
+  },
+  "golds_with_verdict": 115,
+  "per_family": {
+   "q0_f0": {
+    "train": 2,
+    "G2_trained_pairs": 1,
+    "G2_heldout_pairs": 1
+   },
+   "q0_f1": {
+    "train": 7,
+    "G2_trained_pairs": 1,
+    "G2_heldout_pairs": 1
+   },
+   "q0_f2": {
+    "train": 8,
+    "G2_trained_pairs": 1,
+    "G2_heldout_pairs": 1
+   },
+   "q0_f3": {
+    "train": 8,
+    "G2_trained_pairs": 1,
+    "G2_heldout_pairs": 1
+   },
+   "q1_f0": {
+    "train": 1,
+    "G2_trained_pairs": 1,
+    "G2_heldout_pairs": 1
+   },
+   "q1_f1": {
+    "train": 7,
+    "G2_trained_pairs": 1,
+    "G2_heldout_pairs": 1
+   },
+   "q1_f2": {
+    "train": 8,
+    "G2_trained_pairs": 1,
+    "G2_heldout_pairs": 1
+   },
+   "q1_f3": {
+    "train": 1,
+    "G2_trained_pairs": 1,
+    "G2_heldout_pairs": 1
+   },
+   "q2_f0": {
+    "train": 8,
+    "G2_trained_pairs": 1,
+    "G2_heldout_pairs": 1
+   },
+   "q2_f1": {
+    "train": 7,
+    "G2_trained_pairs": 1,
+    "G2_heldout_pairs": 1
+   },
+   "q2_f2": {
+    "train": 8,
+    "G2_trained_pairs": 1,
+    "G2_heldout_pairs": 1
+   },
+   "q2_f3": {
+    "train": 1,
+    "G2_trained_pairs": 1,
+    "G2_heldout_pairs": 1
+   },
+   "q3_f0": {
+    "train": 8,
+    "G2_trained_pairs": 1,
+    "G2_heldout_pairs": 1
+   },
+   "q3_f1": {
+    "train": 1,
+    "G2_trained_pairs": 1,
+    "G2_heldout_pairs": 1
+   },
+   "q3_f2": {
+    "train": 1,
+    "G2_trained_pairs": 1,
+    "G2_heldout_pairs": 1
+   },
+   "q3_f3": {
+    "train": 7,
+    "G2_trained_pairs": 1,
+    "G2_heldout_pairs": 1
+   }
+  },
+  "train_assignments": {
+   "q0_f0": 2,
+   "q0_f1": 7,
+   "q0_f2": 8,
+   "q0_f3": 8,
+   "q1_f0": 1,
+   "q1_f1": 7,
+   "q1_f2": 8,
+   "q1_f3": 1,
+   "q2_f0": 8,
+   "q2_f1": 7,
+   "q2_f2": 8,
+   "q2_f3": 1,
+   "q3_f0": 8,
+   "q3_f1": 1,
+   "q3_f2": 1,
+   "q3_f3": 7
+  }
+ }
+}

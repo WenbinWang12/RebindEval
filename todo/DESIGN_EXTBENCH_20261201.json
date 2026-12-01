@@ -1,0 +1,114 @@
+{
+  "id": "DESIGN_EXTBENCH_20261201",
+  "title": "External standard benchmarks on the pretrained and fine-tuned models, 2x2 optimizer combinations",
+  "status": "designed, not yet run",
+  "written_local_date": "2026-12-01",
+
+  "request": "The user asked on 2026-12-01 whether an experiment exists that measures memory and reasoning ability on common external benchmarks, for the pretrained checkpoints and for our fine-tuned models, over the 2x2 of pretraining optimizer and fine-tuning optimizer. It does not: no design file, no run, no mention in the paper, and a repository-wide search for MMLU / HellaSwag / ARC / lm_eval returns nothing. Every supplementary task in the paper so far (BioFacts, TwoHop, GSM-Symbolic, BioQA) is one we built ourselves. The user asked for benchmarks that discriminate at our scales rather than hard ones, said to run all of them and discard afterwards whichever turn out to sit at chance, and pointed at the benchmark panel of Wen et al. as a reference.",
+
+  "why": [
+    "The paper's central claim - that Muon's memory advantage does not extend to rebinding - currently rests entirely on synthetic tasks of our own construction. An external panel is an independent check that costs no training.",
+    "The memory-versus-reasoning split the user asked for is the paper's own argumentative axis, measured here on data we did not design.",
+    "The same measurement gives the forgetting cost of fine-tuning: how much general ability 682 steps on narrow synthetic data destroys, and whether Muon destroys more. That connects to liu2026consistency and biderman2024lora, both already cited.",
+    "The pretrained cells are published numbers (Wen et al., Tables 9 and 30 ff.), so our evaluation of them is a calibration of our harness against theirs before any new claim is made."
+  ],
+
+  "scope": {
+    "user_decisions_2026_12_01": [
+      "all four scales",
+      "both tasks",
+      "keep the whole benchmark panel for now; discard the ones that come out at chance after seeing the numbers",
+      "produce data only; do not change the paper until the user has seen the readings"
+    ]
+  },
+
+  "models": {
+    "note": "All weights are on the Hugging Face Hub. The OSU exports hold only config and tokenizer: every model.safetensors was deleted after upload (LOCAL_MODEL_DELETED.json), and `find exports -name '*.safetensors'` returns 0. The Hub is therefore the source, which is why the runner needs network access.",
+    "pretrained_sources": {
+      "repos": ["OptimizerStudy/adamw_<size>_4", "OptimizerStudy/muon_<size>_4"],
+      "sizes": ["130m", "300m", "520m", "1.2b"],
+      "count": 8,
+      "note": "The _4 suffix is 4x Chinchilla, which matches the token counts of the paper's model table (130M/10B, 300M/24B, 520M/42B, 1.2B/96B)."
+    },
+    "vartrace_finetuned": {
+      "repos": ["WUrbane/vartrace-multipass-<size>"],
+      "subdirs": ["pretrain-adamw_finetune-adamw_passes-1", "pretrain-adamw_finetune-muon_passes-1", "pretrain-muon_finetune-adamw_passes-1", "pretrain-muon_finetune-muon_passes-1"],
+      "sizes": ["130m", "300m", "520m", "1.2b"],
+      "count": 16,
+      "note": "passes-1 is one epoch, the main-experiment setting. These subdirectory names are literally the 2x2 the user asked for."
+    },
+    "igsm_finetuned": {
+      "repos": ["WUrbane/igsm-finetune-<size>"],
+      "subdirs": ["rrsurf-v5<size>-A-adamw-lr*-k0-o23", "rrsurf-v5<size>-A-muon-lr*-k0-o23", "rrsurf-v5<size>-M-adamw-lr*-k0-o23", "rrsurf-v5<size>-M-muon-lr*-k0-o23"],
+      "sizes": ["300m", "520m", "1.2b"],
+      "count": 12,
+      "gap": "There is no igsm-finetune-130m repository, and igsm-optimizer-arms-130m holds the E4S spectral and component arms only (muon_qk, muon_vo, muon_ffn, muon_vo_ffn, spectral_*), with no plain adamw or muon arm. The iGSM 130M main-experiment models were never uploaded and the server's copies were pruned by the retention policy. The iGSM 130M row is therefore empty unless those four cells are re-run, which is not part of this design."
+    },
+    "total_evaluations": 36
+  },
+
+  "benchmarks": {
+    "panel_of_wen_et_al": {
+      "tasks": ["arc_easy", "arc_challenge", "boolq", "copa", "hellaswag", "lambada_openai", "openbookqa", "piqa", "wsc273", "winogrande"],
+      "why": "These are the ten benchmarks Wen et al. report for exactly our checkpoints, so our pretrained cells can be checked against their published tables before anything new is claimed. They also name commonsenseqa in the text, which their tables omit; it is included here.",
+      "extra": ["commonsense_qa"]
+    },
+    "memory_axis_additions": {
+      "tasks": ["sciq", "triviaqa"],
+      "why": "The Wen panel is mostly commonsense reasoning and has no closed-book factual recall, which is the memory half of what the user asked for. LAMBADA covers contextual recall; SciQ covers science knowledge; TriviaQA is the canonical closed-book factual probe. TriviaQA may floor at these scales and would then be discarded by the user's rule."
+    },
+    "general_ability": {
+      "tasks": ["wikitext"],
+      "why": "Word-level perplexity and bits-per-byte on held-out text is the cheapest and most direct measure of how much fine-tuning on narrow synthetic data cost general language modelling. Wen et al. use C4 English loss as their primary metric; lm-eval has no C4 task, so wikitext is the native stand-in and the C4 comparison is left as a known gap."
+    },
+    "shots": "zero-shot throughout, which is what the Wen tables report (their HellaSwag column is labelled 0SHOT).",
+    "expected_discrimination": {
+      "measured_reference_130m_4x_from_wen_tables_9_and_30": {
+        "adamw": {"lambada": 0.410, "openbookqa": 0.298, "winogrande": 0.515, "piqa": 0.665, "boolq": 0.553, "wsc273": 0.564, "hellaswag": 0.365, "arc_challenge": 0.262, "arc_easy": 0.523, "copa": 0.720, "c4_loss": 3.322},
+        "muon": {"lambada": 0.431, "openbookqa": 0.318, "winogrande": 0.530, "piqa": 0.670, "boolq": 0.583, "wsc273": 0.579, "hellaswag": 0.381, "arc_challenge": 0.269, "arc_easy": 0.543, "copa": 0.730, "c4_loss": 3.296}
+      },
+      "reading": "At 130M the clearly discriminative tasks are LAMBADA (chance ~0), PIQA and ARC-Easy and HellaSwag. ARC-Challenge sits at chance (0.262 against 0.25), Winogrande and WSC273 are near chance, BoolQ is below its majority-class baseline of about 0.62, and COPA has only 100 items so it is very noisy. At 1.2B with 8x Chinchilla their ARC-Challenge reaches 0.434, so the task is not useless at every scale - which is why the whole panel runs and the discarding happens afterwards, as the user directed.",
+      "excluded_before_running": {
+        "mmlu": "Wen et al. deliberately omit it, and 1.4B-class models score 25-27 against a 25 chance baseline. It would measure format-following, not knowledge.",
+        "gsm8k": "At 1.2B this is at the floor (0-3), and our own iGSM and GSM-Symbolic tables already cover grade-school math."
+      }
+    }
+  },
+
+  "predictions": [
+    "The pretrained cells reproduce the Wen tables within harness noise. If they do not, the harness or the revision is wrong and nothing else in this campaign may be reported.",
+    "Fine-tuning on 682 steps of narrow synthetic data lowers every external score relative to its own pretrained source, because the fine-tuning distribution is nothing like natural text. The interesting quantity is the size of that drop, not its sign.",
+    "If Muon's deficit on rebinding were a general capability deficit, Muon-fine-tuned models would lose more on the external panel than AdamW-fine-tuned ones from the same source. The paper's account instead predicts no reliable difference on general benchmarks, since the deficit is specific to re-reading operands through new bindings. This is the one prediction that can falsify part of the paper's framing, which is why it is worth running.",
+    "On the memory axis, the Muon-pretrained source should keep its small pretraining advantage where the task is recall-like (LAMBADA, SciQ), per the memory account of wang2025muon."
+  ],
+
+  "primary_quantities": [
+    "per model and task: accuracy (acc and acc_norm where the task defines it), with the harness's standard error",
+    "per model: wikitext word perplexity and bits-per-byte",
+    "the drop from each fine-tuned model to its own pretrained source, per task",
+    "the difference between the Muon-fine-tuned and AdamW-fine-tuned model from the same source, per task - the external analogue of the paper's rebinding interaction"
+  ],
+
+  "execution": {
+    "host_class": "a100",
+    "gpus": "4-7 by the project's standing allocation; 0-3 belong to another project and are never used",
+    "harness": "lm-eval-harness 0.4.9, installed into the existing project venv",
+    "network": "The A100 cannot reach huggingface.co (measured: http 000) but reaches hf-mirror.com (200). Every model and dataset download must run with HF_ENDPOINT=https://hf-mirror.com.",
+    "model_download_root": "/dev/shm (466 GB free; the data disk is 88% full)",
+    "cost": "inference only, no training. 36 models, 13 task groups, zero-shot.",
+    "ordering": "1.2B first at both tasks, because it is the scale where the paper's claims are strongest and where the benchmarks discriminate best; then 520M, 300M, 130M."
+  },
+
+  "outputs": {
+    "per_model": "lm-eval JSON written under reports/RR_EXTBENCH_20261201/<model_key>/results.json, with the resolved repo revision recorded beside it",
+    "tables": "EXTBENCH_RESULTS.json and .md, one row per model and one column per task, plus the two difference columns",
+    "paper": "none for now. The user asked for data only and will decide placement after seeing it."
+  },
+
+  "not_decided_here": [
+    "Whether any of this enters the paper, and where.",
+    "Whether the iGSM 130M main-experiment models are re-run to fill that row.",
+    "Whether a C4 validation split is added to match Wen et al.'s primary metric exactly.",
+    "Few-shot variants: everything here is zero-shot."
+  ]
+}

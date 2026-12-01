@@ -1,0 +1,44 @@
+{
+  "source": "Wen, Hall, Ma, Liang, Fantastic Pretraining Optimizers and Where to Find Them, arXiv 2509.02046v3, appendix tables 9-11 (Muon) and 30-32 (AdamW)",
+  "why": "Our eight pretrained sources ARE these checkpoints: the _4 suffix of OptimizerStudy/{adamw,muon}_<size>_4 is 4x Chinchilla, and the token counts match the paper's model table (130M/10B, 300M/24B, 520M/42B, 1.2B/96B). Evaluating them with our harness is therefore a known-answer test: if our pretrained cells do not land near these numbers, the harness or the revision is wrong and no fine-tuned number from the same run may be reported.",
+  "caveats": [
+    "These are the 4x Chinchilla rows (third of four: 1x, 2x, 4x, 8x) of each table.",
+    "There is NO 1.2B reference at 4x Chinchilla. The paper's only 1.2B benchmark table (Table 5) is 8x Chinchilla (193B tokens) and lists AdamW 67.16 LAMBADA, 41.40 OpenBook, 64.96 Wino, 76.12 PIQA, 68.59 BoolQ, 82.78 WSC273, 67.56 Hella, 43.43 ARC-C, 74.49 ARC-E, 85.00 COPA; and Muon 67.53 / 39.80 / 67.09 / 77.09 / 68.81 / 80.95 / 67.67 / 43.34 / 73.53 / 84.00. Our 1.2B models are 96B tokens, so those are an upper reference, not a match.",
+    "The harness and its version are not stated in the extracted text, so exact agreement is not expected; agreement to a few points per task is what makes the check pass.",
+    "Their primary metric is C4 English loss, which lm-eval has no task for. The final C4 loss column is kept here for completeness but is not something we reproduce."
+  ],
+  "metric": "zero-shot accuracy, as in the source tables (their HellaSwag column is labelled 0SHOT)",
+  "reference_4x_chinchilla": {
+    "130m": {
+      "tokens": "10B",
+      "adamw": {"lambada_openai": 0.410, "openbookqa": 0.298, "winogrande": 0.515, "piqa": 0.665, "boolq": 0.553, "wsc273": 0.564, "hellaswag": 0.365, "arc_challenge": 0.262, "arc_easy": 0.523, "copa": 0.720, "c4_loss": 3.322},
+      "muon":  {"lambada_openai": 0.431, "openbookqa": 0.318, "winogrande": 0.530, "piqa": 0.670, "boolq": 0.583, "wsc273": 0.579, "hellaswag": 0.381, "arc_challenge": 0.269, "arc_easy": 0.543, "copa": 0.730, "c4_loss": 3.296}
+    },
+    "300m": {
+      "tokens": "24B",
+      "adamw": {"lambada_openai": 0.500, "openbookqa": 0.328, "winogrande": 0.542, "piqa": 0.697, "boolq": 0.508, "wsc273": 0.667, "hellaswag": 0.471, "arc_challenge": 0.304, "arc_easy": 0.612, "copa": 0.690, "c4_loss": 3.094},
+      "muon":  {"lambada_openai": 0.529, "openbookqa": 0.330, "winogrande": 0.548, "piqa": 0.695, "boolq": 0.599, "wsc273": 0.659, "hellaswag": 0.481, "arc_challenge": 0.290, "arc_easy": 0.620, "copa": 0.700, "c4_loss": 3.079}
+    },
+    "520m": {
+      "tokens": "42B",
+      "adamw": {"lambada_openai": 0.570, "openbookqa": 0.342, "winogrande": 0.583, "piqa": 0.732, "boolq": 0.596, "wsc273": 0.703, "hellaswag": 0.543, "arc_challenge": 0.323, "arc_easy": 0.669, "copa": 0.710, "c4_loss": 2.958},
+      "muon":  {"lambada_openai": 0.597, "openbookqa": 0.342, "winogrande": 0.594, "piqa": 0.730, "boolq": 0.633, "wsc273": 0.762, "hellaswag": 0.554, "arc_challenge": 0.351, "arc_easy": 0.671, "copa": 0.730, "c4_loss": 2.945}
+    }
+  },
+  "chance_baselines": {
+    "lambada_openai": "~0 (open-vocabulary last-word prediction)",
+    "openbookqa": 0.25,
+    "winogrande": 0.5,
+    "piqa": 0.5,
+    "boolq": "0.5 nominal, but the majority class is about 0.62",
+    "wsc273": 0.5,
+    "hellaswag": 0.25,
+    "arc_challenge": 0.25,
+    "arc_easy": 0.25,
+    "copa": 0.5,
+    "commonsense_qa": 0.2,
+    "sciq": 0.25,
+    "triviaqa": "~0 (open-ended closed-book recall)"
+  },
+  "discrimination_reading": "At 130M only LAMBADA, PIQA, ARC-Easy, HellaSwag and OpenBookQA are clearly above chance; ARC-Challenge is at chance (0.262 vs 0.25), Winogrande and WSC273 are near it, BoolQ is below its majority-class baseline, and COPA has 100 items so it is very noisy. By 520M, ARC-Challenge (0.32-0.35) and WSC273 (0.70-0.76) have separated. This is why the whole panel runs at every scale and the discarding happens after the numbers exist, which is what the user directed on 2026-12-01."
+}

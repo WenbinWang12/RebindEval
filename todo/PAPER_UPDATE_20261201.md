@@ -167,3 +167,32 @@ Bietti et al., NeurIPS 2023; Large et al., arXiv 2405.14813). `bernstein2024oldo
 `ruan2026robust` were already in `ref.bib`, cited only in Related Work.
 
 Build unchanged: 53 pages, exit 0, no undefined citations, the same single overfull box.
+
+## Introduction expanded to 50 distinct citations
+
+At the authors' request the introduction now cites **50 distinct references** (from 30), and
+`ref.bib` holds 51 entries, every one of which is cited somewhere in the paper. The 20 added here
+were each attached to a sentence that already made a claim; none was inserted as a bare list.
+
+| claim in the intro | added |
+|---|---|
+| Muon as one of the matrix-preconditioned optimizers, and its variants | `gupta2018shampoo`, `vyas2025soap`, `si2025adamuon` |
+| hyperparameters of such methods transfer across scale | `yang2022tensorv` |
+| AdamW's own origin, beside the decoupled-decay variant | `kingma2015adam` |
+| the associative-memory reading of weight matrices | `olsson2022induction`, `allenzhu2024knowledge` |
+| fine-tuning a model to write out multi-step solutions | `hendrycks2021math`, `wei2022chain`, `lightman2024lets` |
+| fine-tuning changes what a model retains, not only what it learns | `biderman2024lora` |
+| a network of this size can fit its training data outright | `zhang2017rethinking` |
+| role--filler binding, entity tracking and how fine-tuning sharpens it | `dai2024representational`, `kim2023entity`, `prakash2024finetuning` |
+| carrying a learned algorithm outside the training distribution | `zhou2024algorithms` |
+| distractor variables cost accuracy on their own | `shi2023distracted` |
+| generalization can follow memorization only after long training | `power2022grokking`, `nanda2023progress` |
+| synthetic tasks let every condition be checked rather than assumed | `ye2025mistakes` |
+
+Metadata for each new entry was verified against arXiv, PMLR, JAIR, TMLR or the ACM DL before it
+was written into `ref.bib`; two entries first written as `@inproceedings` with a `journal` field
+were corrected to `@article`.
+
+**Build**: 54 pages, exit 0, **no undefined citations**, one overfull hbox (unchanged). The paper
+gained one page, all of it bibliography — the main text still ends on page 8, so the ICML
+eight-page limit is unaffected.

@@ -196,3 +196,68 @@ were corrected to `@article`.
 **Build**: 54 pages, exit 0, **no undefined citations**, one overfull hbox (unchanged). The paper
 gained one page, all of it bibliography — the main text still ends on page 8, so the ICML
 eight-page limit is unaffected.
+
+---
+
+# Independent statistical check, and what I changed in response (2026-12-01 evening)
+
+A reviewer re-derived every number in the updated tables from the raw records and reported back.
+Their arithmetic agrees with mine throughout: VarTrace 1.2B 399 cells with 0 scoring conflicts and
+the three-block figures (none 63.9 / 77.1, all 49.4 / 47.9, slopes -11.3 / -26.4, largest
+Q/K - V/O 4.0); the 520M spectral means, differences and per-arm block counts; and the iGSM
+slopes, endpoints and block spreads. Two real errors were found, and one change was wrong.
+
+## The two errors they found, both accepted
+
+1. **`sec/11_appendix.tex`: "one block at 1.2B" for the iGSM component arms, where the data has
+   three.** This was a pre-existing error in the 2026-11-30 source, not something introduced
+   today — `e4f_igsm_components.json` has `n_blocks: 3` for both sources at 1.2B, and the
+   neighbouring `tab:igsmcomp` caption already said "three at 1.2B". Fixed to three.
+2. **`make_vt520_spectral.py`: my docstring was the 300M one.** I derived the 520M script from the
+   300M script and left the sentence "Three blocks carry p = 0.5 and p = 1 rather than four",
+   which is false at 520M. The corrected text states the real per-arm counts: four for `all` and
+   AdamW, two for `p = 0`, one each for `p = 0.5` and `p = 1`, and says why (k0-o21 is the
+   archived ghost run, k0-o22 is the learning-rate grid). My error; their wording is right.
+
+The README's stale page count, overfull-box description and build command were also corrected.
+
+## One change that was wrong, and is reverted
+
+The check also **deleted `bagai2026muon` outright** — from `ref.bib`, from the introduction's list
+of fine-tuning comparisons, and from the Related Work sentence that read "and \citet{bagai2026muon}
+find that Muon matches Adam in fine-tuning loss once the learning rate of its auxiliary AdamW is
+tuned, which is why we sweep it". This deletion was not mentioned in the report.
+
+It is restored, for three reasons:
+
+- **The reference is real.** "Does Muon's Pretraining Advantage Over Adam Survive Fine-Tuning?"
+  (Bagai, Geiping, Orvieto) is listed on the OPT 2026 (NeurIPS workshop) programme.
+- **The claim matched the paper.** That work full-parameter fine-tunes Qwen3-4B sweeping the Muon
+  rate, the auxiliary rate, weight decay and batch size, and concludes that once both group
+  learning rates are tuned Muon and Adam reach similar validation losses. That is what the deleted
+  sentence said.
+- **Deleting it broke the argument.** What remained was "We therefore sweep the learning rate of
+  Muon's auxiliary AdamW group", with the finding that motivates the sweep removed — a `therefore`
+  with no antecedent.
+
+While verifying it I also added `li2026pretrainingscale` ("Pretraining Data Scale Reverses the
+Muon--AdamW Fine-Tuning Gap", arXiv 2611.03633), which reports that the sign of the fine-tuning gap
+depends on the pretraining data budget. It belongs in the same list and in Related Work.
+
+**The introduction now cites 51 distinct references** and `ref.bib` holds 52, all of them cited.
+
+## A note on the mechanics
+
+Four section files came back converted from CRLF to LF (`10_related.tex`, `11_appendix.tex` and
+others). That is the same text-mode rewrite that `make_comp_table.py` was fixed for earlier today.
+It is harmless to LaTeX and the repository has no `.gitattributes` rule for `.tex`, so the files
+were left as they are rather than converted back and forth, but a generator that writes these files
+must keep using `newline=""` or it will reflow whichever convention it finds.
+
+Also, `latexmk` does run here: `perl` is present at `/usr/bin/perl` under Git Bash, and
+`latexmk -pdf -g main.tex` completes with exit 0. The report's conclusion was reached from a shell
+without Perl on its path; the direct `pdflatex`/`bibtex` route it used is equivalent and both were
+re-run for this build.
+
+**Build after the revert**: 54 pages, exit 0, 52 bibliography entries, no undefined citations, one
+7.95pt overfull hbox — unchanged.

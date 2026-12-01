@@ -147,3 +147,23 @@ before, unmoved.
 **The paper source is not in this repository** (`todo/PROGRESS_20261130.md` says so), so the
 revised `sec/01_intro.tex` and `ref.bib` live with the paper tree in `_paper_update_20261201/`,
 not here. This file records what changed.
+
+## Five more citations in the introduction (same day, after a count)
+
+The intro cited 24 distinct references; it now cites **30**, and `ref.bib` holds 34. The five
+additions each attach to a claim that was previously unsupported, rather than padding a list:
+
+| where | added | what it supports |
+|---|---|---|
+| Muon's definition | `bernstein2024oldoptimizer`, `large2024modular` | the orthogonalized update *is* steepest descent under the spectral norm — the theory the method rests on, previously cited only in Related Work |
+| the memory account | `bietti2023birth` | `wang2025muon` reads weight matrices as associative memories; this is where that view comes from |
+| binding | `smolensky1990tensor` | role--filler binding in connectionist systems, the origin of the term the paper borrows |
+| systematic generalization | `hupkes2020compositionality` | the taxonomy that defines systematicity as one component of compositional generalization |
+| the module account | `ruan2026robust` | a second feature-level comparison of the two optimizers, beside `wang2025muon`'s localization |
+
+Metadata for the four new entries was verified against arXiv, JAIR and the ACM DL
+(Smolensky 1990, *Artificial Intelligence* 46(1–2):159–216; Hupkes et al. 2020, *JAIR* 67:757–795;
+Bietti et al., NeurIPS 2023; Large et al., arXiv 2405.14813). `bernstein2024oldoptimizer` and
+`ruan2026robust` were already in `ref.bib`, cited only in Related Work.
+
+Build unchanged: 53 pages, exit 0, no undefined citations, the same single overfull box.

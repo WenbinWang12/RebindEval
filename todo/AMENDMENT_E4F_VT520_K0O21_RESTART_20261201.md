@@ -93,3 +93,28 @@ four to five.
   established before any further restart.
 - The second item of this env file, block k2-o21, is not yet registered; it registers and runs
   behind k0-o21 in the ordinary course.
+
+---
+
+## Note added 2026-12-01 06:07 EST: the wait may be long
+
+54 minutes after the restart the driver is healthy and has claimed nothing, which is correct
+behaviour — but the four cards are held by **`VLLM::EngineCore` processes of another user, each
+about 88 GB and each already running 7.5 hours**. That is an inference server, not a training job
+with a finite step budget, so there is no basis for predicting when it ends. The earlier estimate
+of "~8 h once cards free" stands, but "once cards free" may be a long time.
+
+Two things were considered and rejected:
+
+- **Taking the cards.** Not done, and `run_e1.py` would not do it either; it claims only cards
+  whose memory is free. The standing rule is to never use GPUs held by other users.
+- **Moving the block to the OSU h200**, whose GPUs 4–7 are idle. This would mean rewriting a
+  registered `CAMPAIGN.json` — the frozen record names `hosts: {h100}` only, and `run_e1.py`
+  indexes `campaign["hosts"][host_class]`, so an h200 driver cannot start against it. The project
+  rule is that registered campaigns are never rewritten and that a block stays in one host class.
+  On 2026-11-27 the user declined to touch a frozen record to save 16 cells; the same reasoning
+  applies to these 6. **This is the user's call, not an operator decision, and it has not been
+  made.**
+
+The chain stays queued. If the h100 cards do not free, the VarTrace 520M spectral `p=0.5` and
+`p=1` entries remain on one block, which the paper already states.

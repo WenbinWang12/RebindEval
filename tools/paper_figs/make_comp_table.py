@@ -33,6 +33,13 @@ E4F = json.load(open(f"{P}/figs/data/e4f_igsm_components.json"))
 # VarTrace component arms above 130M (prep_e4f_vt_components.py): same estimator as the 130M column,
 # valid derivation pooled over tiers at the final step, means over the fully complete blocks.
 E4FVT = json.load(open(f"{P}/figs/data/e4f_vt_components.json"))
+# VarTrace 300M and 520M spectral arms at matched training loss (make_vt300_spectral.py,
+# make_vt520_spectral.py), same rule as 130M
+import os as _os
+_p300 = f"{P}/figs/vt300_spectral_numbers.json"
+VT300 = json.load(open(_p300)) if _os.path.exists(_p300) else {}
+_p520 = f"{P}/figs/vt520_spectral_numbers.json"
+VT520 = json.load(open(_p520)) if _os.path.exists(_p520) else {}
 VTKEY = {"None (AdamW)": "none", "Q": "q", "K": "k", "V": "v", "O": "o", "Q/K": "qk", "V/O": "vo",
          "Attention (Q/K/V/O)": "attn", "MLP gate": "gate", "MLP up": "up", "MLP down": "down",
          "MLP, every 3rd layer": "ffn_every3", "All, even layers": "even_layers", "Attention + MLP down": "attn_down",
@@ -156,17 +163,28 @@ def spec_body():
                 cells = [f1(mabs[f"{src}/matched_M_nll_0.001/{key}"]["estimate"]) if sc == "130m" else "--"
                          for src, sc in COLS]
             else:
-                cells = [f1(FU[f"spectral/{src}/{VTSPEC[key]}"]["matched"])
-                         if f"spectral/{src}/{VTSPEC[key]}" in FU and sc == "130m" else "--" for src, sc in COLS]
+                # 130M from vt_followups_numbers.json, 300M from vt300_spectral_numbers.json
+                # (make_vt300_spectral.py); both apply the same matched-loss rule at Train gold
+                # NLL 1e-2, so the two columns are read the same way
+                def vtcell(src, sc):
+                    k = f"spectral/{src}/{VTSPEC[key]}"
+                    if sc == "130m" and k in FU:
+                        return f1(FU[k]["matched"])
+                    if sc == "300m" and k in VT300:
+                        return f1(VT300[k]["matched"])
+                    if sc == "520m" and k in VT520:
+                        return f1(VT520[k]["matched"])
+                    return "--"
+                cells = [vtcell(src, sc) for src, sc in COLS]
             rows.append(" & ".join([lab] + cells) + r" \\")
     return "\n".join(rows) + "\n"
 
 
-A = f"{P}/sec/10_appendix.tex"
-s = open(A).read()
+A = f"{P}/sec/11_appendix.tex" if _os.path.exists(f"{P}/sec/11_appendix.tex") else f"{P}/sec/10_appendix.tex"
+s = open(A, newline="").read()
 for name, body in (("igsmcomp", comp_body("igsm")), ("vtcomp", comp_body("vt")), ("vtspec", spec_body())):
     a = s.index(f"% generated:begin {name}\n") + len(f"% generated:begin {name}\n")
     b = s.index(f"% generated:end {name}\n")
     s = s[:a] + body + s[b:]
-open(A, "w").write(s)
+open(A, "w", newline="").write(s)
 print("ok")

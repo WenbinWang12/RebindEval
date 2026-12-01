@@ -1,0 +1,103 @@
+# Paper update — 2026-12-01
+
+What changed in the paper since the 2026-11-30 build (`_collab_20261130c/RebindEval`, 53 pages),
+and where every number came from. Measured, not inferred.
+
+## Two experiments finished after the last build
+
+| result | host | finished | what it fills |
+|---|---|---|---|
+| VarTrace 520M spectral arms, block k2-o22 (6 cells) | OSU h200 | 2026-11-30 19:22 EST | the 520M column of `tab:vtspec` |
+| VarTrace 1.2B components, block k2-o22 (36 cells) | h100x | published 2026-11-30 | the third block of the 1.2B column of `tab:vtcomp` |
+
+The iGSM 300M spectral **learning-rate grid** also finished on the A100 at 2026-12-01 11:34 CST
+(16/16 cells, spectra 16/16). It enters no table: it selects rates for the main spectral cells,
+which are not registered yet, and `tab:vtspec` holds main-experiment cells only.
+
+## `tab:vtcomp`: the 1.2B column now rests on three blocks
+
+The h100x package `E4F_VARTRACE_1P2B_20261130_h100x.zip` (sha256 `1f0074c8…`, 7.4 MB, from the
+public dataset `WUrbane/rebindeval-h100x-results-20261128`) carries block k2-o22 complete, 36/36
+cells with their per-item outputs.
+
+VarTrace's "valid derivation" is not in `COMPLETE.json`, so the final step was **re-scored** with
+the frozen `vt_rescore.score` on the OSU host, against the probe files whose sha256 the packaged
+`CAMPAIGN.json` records (`probe_M.jsonl` `e97d1572…`, checked before a single item was scored):
+
+```
+cells 36   scoring_conflicts 0
+```
+
+Script: `rescore_pkg_vt.py` (this folder), a package-reading variant of
+`_e4f_readings/vt_final_rescore.py`. Its output was merged into
+`figs/data/e4f_vt_final_20261201.json` (363 + 36 = 399 cells, no key collisions) and
+`prep_e4f_vt_components.py` was re-run. Block k0-o22 of this scale is still excluded automatically:
+33 of its 36 cells are not complete.
+
+Effect on the 1.2B column (AdamW source / Muon source):
+
+```
+none    61.9 / 78.5  ->  63.9 / 77.1
+all     50.3 / 48.6  ->  49.4 / 47.9
+slope  -12.3 / -26.2 -> -11.3 / -26.4
+```
+
+The sign and ordering are unchanged; `all` still lies well below `none` from both sources.
+
+## `tab:vtspec`: the 520M column is no longer dashes
+
+Curves exported with `export_vt520_spectral_curves.py` (this folder; the 300M exporter with the
+size changed), read at matched training loss by `make_vt520_spectral.py` — the same rule as 130M
+and 300M, Rebind interpolated in log Train-gold-NLL where it first falls through 1e-2.
+
+| arm | AdamW source | Muon source | blocks |
+|---|---:|---:|---|
+| Muon on all hidden matrices | 13.1 | 17.2 | 4 |
+| `p=0` | 12.4 | 18.1 | 2 |
+| `p=0.5` | 14.2 | 21.0 | **1** |
+| `p=1` | **17.5** | **33.7** | **1** |
+| AdamW | 18.6 | 26.5 | 4 |
+
+`p=1` beats Muon-on-all by +4.4 and +16.5 points, and from the Muon source exceeds AdamW
+(33.7 against 26.5). This is the 130M and 300M mechanism again at a third scale.
+
+**The 520M `p=0.5` and `p=1` entries rest on one block each**, because block k0-o21's four cells
+are the ghost runs described below and k0-o22's are the learning-rate grid. The caption and the
+prose both say so; they are read for magnitude, not for a between-block spread.
+
+## Prose and captions corrected to match
+
+- `sec/06_accounts.tex`: 1.2B Muon-source fall 78.5 → 48.6 becomes **77.1 → 47.9**; slope range
+  `-10.3` to **`-26.4`**; largest Q/K − V/O difference 5.9 → **4.0** points (recomputed over all
+  four scales; 130M is 3.5, the largest is now 1.2B AdamW source at 4.0).
+- `sec/01_intro.tex`: "by up to 26.2 points per unit share" → **26.4**.
+- `sec/11_appendix.tex`: "two at 1.2B" → **three**; the slope list and the fall list for 1.2B;
+  the whole fall 29.9 → **29.2** points; largest equal-share spread 13.3 → **11.4** points;
+  both table captions; and the spectral paragraph gained the 520M sentence, so its marker
+  narrowed from `[TBD: 520M and 1.2B]` to `[TBD: 1.2B]`.
+
+## A generator fix, needed to run any of this
+
+`figs/make_comp_table.py` wrote to `sec/10_appendix.tex`, which no longer exists — the appendix was
+renamed `11_appendix.tex` on 2026-11-29 and the generators were never pointed at it. It now prefers
+`11_appendix.tex` and falls back. It also reads and writes with `newline=""`, because the paper
+sources are CRLF and Python's text mode was rewriting all 3368 lines of the file on every run.
+
+**The same bug is still in** `make_controls_tables.py`, `make_dw_table.py`, `make_fig_theory.py` and
+`make_formats_tables.py` — they all name `sec/10_appendix.tex`. They were not run here and are not
+fixed here.
+
+## Build
+
+`latexmk -pdf -g main.tex`, 53 pages, exit 0, no errors, no undefined references, one overfull
+hbox (7.95pt, lines 66–71) — the same single box as the 2026-11-30 build, in the same place.
+
+## Not folded in, and why
+
+- **VarTrace 520M spectral block k0-o21** (4 cells: A/`p=0`, M/`p=0`, M/`p=0.5`, M/`p=1`) is the
+  ghost run found on 2026-11-30: the h100 driver started 2026-11-29 08:43 and died leaving
+  `STATUS.json` at `running`, empty worker logs and no evaluations. Those four cells would give
+  `p=0.5` and `p=1` a second block at 520M. Unfixed; the chain is not restarted.
+- **iGSM spectral arms above 130M**: the grid is measured but no `E4F_SPECTRAL_LR_DECISION.json`
+  exists for iGSM, so no main cell can be registered and no column can be filled.
+- **VarTrace 1.2B spectral**: not run anywhere.

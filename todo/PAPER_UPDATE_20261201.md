@@ -101,3 +101,49 @@ hbox (7.95pt, lines 66–71) — the same single box as the 2026-11-30 build, in
 - **iGSM spectral arms above 130M**: the grid is measured but no `E4F_SPECTRAL_LR_DECISION.json`
   exists for iGSM, so no main cell can be registered and no column can be filled.
 - **VarTrace 1.2B spectral**: not run anywhere.
+
+---
+
+# Intro and Figure 1 caption revised (2026-12-01, later the same day)
+
+The authors supplied a rewritten introduction and Figure 1 caption with four `[CITE: ...]`
+placeholders. The prose is theirs; what follows is what was resolved and what was checked.
+
+## The four placeholders, resolved
+
+| placeholder | resolved to | why |
+|---|---|---|
+| large models pretrained with Muon | `kimiteam2025k2` (Kimi K2, arXiv 2507.20534, 2025) beside the existing `liu2025muonscalable` | K2 is a 1T-parameter MoE pretrained on 15.5T tokens with MuonClip, a Muon variant; Moonlight is the 3B/16B predecessor. Together they support "a common choice for pretraining". |
+| fine-tuning LMs for math or multi-step reasoning | `cobbe2021gsm8k` (arXiv 2110.14168) and `nye2021scratchpads` (arXiv 2112.00114) | Both fine-tune a model to write out the intermediate steps of a multi-step solution, which is what this paper's protocol does. Cobbe is also the origin of GSM8K, the ancestor of iGSM. |
+| memorization versus generalization in reasoning benchmarks | `wu2025contamination` (AAAI 2026, arXiv 2507.10532) | Shows directly that benchmark gains attributed to reasoning came from contamination, i.e. that accuracy alone cannot tell the two apart — exactly the claim the sentence makes. |
+| difference-in-differences design | `card1994minimum` (AER 84(4):772–793) | The canonical two-group, two-period DiD study. |
+
+All five entries were added to `ref.bib` with their metadata verified against arXiv or the
+publisher, and bibtex was re-run; the build has no undefined citations.
+
+## Claims checked against the measured data before accepting the new text
+
+- "stay within 3 points of each other on Seen" — the largest |AdamW − Muon| on Seen over all four
+  scales, both sources and all three scorings is **2.64 points** (130M, AdamW source, valid
+  derivation). True as written. The previous intro made the narrower claim "at most 0.7 points on
+  Train and Seen" **at 1.2B**, which is also true (0.68).
+- "At 1.2B Muon solves 49.5% and 47.0% … while AdamW solves 62.3% and 79.6%" — matches
+  `vt_scale_numbers.json` and pairs correctly by source (AdamW source 62.3 / 49.5, Muon source
+  79.6 / 47.0).
+- "by up to 26.4 points per unit share" and the Q/K − V/O figure were already corrected earlier
+  today against the three-block 1.2B column.
+
+## Also restored by the authors' draft
+
+`saxe2014exact` for the simplicity bias, and `lake2018generalization` with `kim2020cogs` for
+systematic generalization. All three were already in `ref.bib` and cited in Related Work; they
+are now cited in the introduction as well.
+
+## Build
+
+53 pages, exit 0, no errors, no undefined references, one overfull hbox — the same single box as
+before, unmoved.
+
+**The paper source is not in this repository** (`todo/PROGRESS_20261130.md` says so), so the
+revised `sec/01_intro.tex` and `ref.bib` live with the paper tree in `_paper_update_20261201/`,
+not here. This file records what changed.

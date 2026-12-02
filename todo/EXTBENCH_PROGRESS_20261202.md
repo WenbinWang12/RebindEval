@@ -3,13 +3,27 @@
 Campaign `DESIGN_EXTBENCH_20261201.json`, run on the A100 GPUs 4-7. Inference only; no registered
 campaign is touched. Results under `reports/RR_EXTBENCH_20261201/` on that host.
 
-## Panel 1 (the Wen et al. benchmarks, plus sciq and commonsense_qa): 34 of 36 models
+## Panel 1 (the Wen et al. benchmarks, plus sciq and commonsense_qa): COMPLETE, 36 of 36
 
 ```
 8 pretrained sources        8/8     OptimizerStudy/{adamw,muon}_{130m,300m,520m,1.2b}_4
 16 VarTrace 2x2            16/16    vartrace-multipass-*, pretrain-X_finetune-Y_passes-1
-12 iGSM 2x2                10/12    igsm-finetune-*, the two 1.2B Muon-source cells retrying
+12 iGSM 2x2                12/12    igsm-finetune-*, the last two completed 2026-12-02 17:40
 ```
+
+Two cells took a second attempt. Both 1.2B pretrained sources failed on 2026-12-01 with
+`ValueError: Converting from Tiktoken failed`, which transformers raises when `tokenizer.json` is
+absent. It is not absent from the repo: the file list of `adamw_1.2b_4` matches `adamw_520m_4`,
+which evaluated fine, and the two `tokenizer.json` files are the same 17,209,920 bytes. The cache
+was left incomplete by the same 429 window that cost the two iGSM 1.2B cells their `config.json`.
+Re-fetched with a serial `snapshot_download` and evaluated from a local path
+(`todo/runtime/retry_pre_1p2b.sh`); both completed on 2026-12-02 at 18:10 and 18:20.
+
+The reading of the completed panel is in `EXTBENCH_PANEL1_READING_20261202.md`. In short: the
+VarTrace arm shows **no general-ability difference between the optimizers** (mean -0.16 points over
+88 differences, 41 of 88 negative), which is what the paper's account predicts; the iGSM arm's
+apparent difference is confounded with fine-tuning learning rate and cannot be read as an
+optimizer effect.
 
 **The harness was calibrated before anything new was claimed.** Our eight pretrained sources are
 the checkpoints of Wen et al. (the `_4` suffix is 4x Chinchilla and the token counts match), so
@@ -66,9 +80,30 @@ mistake** when panel 1 was written. They are the two that most directly carry th
 |---|---|---|
 | parametric memory | `triviaqa`, `nq_open`, `webqs` | closed-book recall of facts held in the weights; no reasoning step |
 | language modelling | `wikitext` | continuous, so it cannot floor at a multiple-choice chance level |
-| procedure, no knowledge | `arithmetic_2ds`, `arithmetic_3da`, `logiqa` | no world knowledge; and VarTrace is itself modular arithmetic, so transfer of the learned procedure is directly readable |
+| procedure, no knowledge | `arithmetic_2ds`, `arithmetic_3da` | no world knowledge; and VarTrace is itself modular arithmetic, so transfer of the learned procedure is directly readable |
 
 Binding (`wsc273`, `winogrande`) is already in panel 1 and is not repeated.
+
+### Two task-availability findings, both verified before the run started
+
+- **`logiqa` is dropped.** Its loader fetches `raw.githubusercontent.com`, which this host cannot
+  reach, and every logiqa repo on the Hub (`EleutherAI/logiqa`, `lucasmccabe/logiqa`,
+  `baber/logiqa2`) is a script dataset with the same hardcoded source. The panel therefore has no
+  verbal-reasoning column; `arithmetic_2ds/3da` carry the procedure axis alone.
+- **`arithmetic_2ds/3da` run from local copies.** `EleutherAI/arithmetic` is also a script dataset,
+  and its loader hardcodes `https://huggingface.co/datasets/.../data`, bypassing `HF_ENDPOINT`
+  entirely. The JSONL files themselves download fine through `hf_hub_download` on the mirror, so
+  `todo/runtime/fix_arithmetic_tasks.py` fetches them and writes task YAMLs that read them from
+  disk, with `doc_to_text`/`doc_to_target`/`metric_list` copied from the packaged
+  `arithmetic_1dc.yaml` -- same documents, same scoring, no script execution.
+  The tasks carry a `_local` suffix because **`--include_path` does not override a built-in task of
+  the same name**: a first attempt with the plain names silently loaded the packaged YAML and hung
+  on `EleutherAI___arithmetic/.../builder.lock`.
+
+A 130M smoke test scores 0.000 on both arithmetic tasks, which is the model, not the wiring: the
+YAML is scoring-identical to the packaged one. Whether these columns discriminate at 1.2B is a
+question the run itself answers; if they floor everywhere they join `commonsense_qa` as a dropped
+column.
 
 Panel 2 runs behind the iGSM batch rather than beside it (`todo/runtime/panel2_chain.sh` waits for
 the retry to release its GPUs, then starts `run_panel2_v2.sh` on all four). Downloads are

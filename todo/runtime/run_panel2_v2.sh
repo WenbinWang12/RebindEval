@@ -26,9 +26,19 @@ MDL=/dev/shm/extbench_models
 LOCK=/tmp/extbench_dl.lock
 mkdir -p "$OUT" "$MDL"; : > "$LOCK"
 
+# Task set verified reachable on this host on 2026-12-02.
 QA=triviaqa,nq_open,webqs
 QA_LIMIT=2000
-REST=wikitext,arithmetic_2ds,arithmetic_3da,logiqa
+# arithmetic_2ds/3da are LOCAL copies. EleutherAI/arithmetic is a script dataset whose loader
+# hardcodes https://huggingface.co/..., bypassing HF_ENDPOINT, so it cannot be built behind the
+# mirror. fix_arithmetic_tasks.py downloads the same JSONL through hf_hub_download and writes task
+# YAMLs that read it from disk, with scoring copied from the packaged arithmetic_1dc.yaml. The
+# _local suffix is required: --include_path does NOT override a built-in task of the same name, and
+# the first attempt silently loaded the packaged YAML and blocked on its builder lock.
+# logiqa is DROPPED: its loader fetches raw.githubusercontent.com, unreachable here, and every
+# logiqa repo on the Hub is a script dataset with the same problem.
+REST=wikitext,arithmetic_2ds_local,arithmetic_3da_local
+INCLUDE=/dev/shm/lmeval_tasks
 
 run_model() {   # key  repo  subdir(may be empty)  gpu
   local key=$1 repo=$2 sub=$3 gpu=$4
@@ -59,7 +69,7 @@ PY
      --tasks "$QA" --limit $QA_LIMIT --batch_size 16 --device "cuda:$gpu" \
      --output_path "$d/qa" --seed 20261201 --trust_remote_code > "$d/run_qa.log" 2>&1
   "$V/bin/python" -m lm_eval --model hf --model_args "pretrained=$mp,dtype=bfloat16" \
-     --tasks "$REST" --batch_size 16 --device "cuda:$gpu" \
+     --tasks "$REST" --include_path "$INCLUDE" --batch_size 16 --device "cuda:$gpu" \
      --output_path "$d/rest" --seed 20261201 --trust_remote_code > "$d/run_rest.log" 2>&1
   local nq nr
   nq=$(ls "$d"/qa/*/results*.json 2>/dev/null | wc -l)

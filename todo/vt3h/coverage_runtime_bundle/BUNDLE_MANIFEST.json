@@ -1,0 +1,207 @@
+{
+ "bundle": "vt3-coverage-runtime-20261203",
+ "contents": {
+  "coverage_runtime/": "scripts/rr_vartrace_v3_coverage_20261026 in full -- trainer, evaluator, generator, audit, analyzer, gate, workers, reuse/, TRAINER_CODE_SHA256.json. This is the study's frozen runtime, unmodified.",
+  "fourscale/": "prepare_b2_vt2_campaign.py (the registrar that reads learning rates per scale AND source from the design, so A and M rates cannot be crossed), DESIGN_VT3_4SCALE.json, and a100_vt3.env as a worked example of the env a chain expects.",
+  "manifests/": "EXPECTED_SOURCES_130m.json -- the 130M base-model manifest the registrar verifies.",
+  "rescore/": "scripts/rr_vartrace_rescore_20261025 -- vt_rescore.py is vt3_analyze.py's --rescore input."
+ },
+ "files": {
+  "coverage_runtime/DESIGN.md": {
+   "bytes": 4609,
+   "sha256": "a9a6828c316c3832ec38800c0799bf07e761e1be3e7aad4938ac1a047e80ca03"
+  },
+  "coverage_runtime/TRAINER_CODE_SHA256.json": {
+   "bytes": 824,
+   "sha256": "d76bd0152df1262eb13acf102a7d062e69e84c40d8739f8adc9b2628f25179c7"
+  },
+  "coverage_runtime/gate_vt.py": {
+   "bytes": 2577,
+   "sha256": "a76a3fc8ddc2964edff6c5ce8815a56545888c0076951d31f4ebde49c5813d05"
+  },
+  "coverage_runtime/gate_vt2.py": {
+   "bytes": 2692,
+   "sha256": "87bd532d88da9ddfa4ce6545d4f6beee7442ac0809c9207827b60e427e3220cc"
+  },
+  "coverage_runtime/prepare_vt2_campaign.py": {
+   "bytes": 8322,
+   "sha256": "e2ffb891cc3bc343575454a7d099c1ca027581d0677c5278b068bd72288d9545"
+  },
+  "coverage_runtime/prepare_vt3_campaign.py": {
+   "bytes": 7819,
+   "sha256": "bd6753b32ffcdb4b93a5d5ada9411c33008c4030e0c5d9325c6adc7f1d398288"
+  },
+  "coverage_runtime/reuse/fantastic_loader.py": {
+   "bytes": 22702,
+   "sha256": "12b1f2b23331c8565f6cf737a9a4c10335a0cbce712e96bfc778a5a5f0e11246"
+  },
+  "coverage_runtime/reuse/optim.py": {
+   "bytes": 3635,
+   "sha256": "16f1647d395440648c403b5dd4ee99c9f18a0b839bbc10bb9f6dd53b31be615b"
+  },
+  "coverage_runtime/reuse/optim_e4c.py": {
+   "bytes": 5924,
+   "sha256": "a144ebaeeac6256eb05c87c11846509c15a128279ba00f672c606eae9f120fdd"
+  },
+  "coverage_runtime/reuse/protocol.py": {
+   "bytes": 376,
+   "sha256": "ecaf273b27c74c42cfb654c836bdad0828a856249d22c478a22a972e5203d64d"
+  },
+  "coverage_runtime/run_e1.py": {
+   "bytes": 7143,
+   "sha256": "992b385dab747d963089111434941e033f37a1d977d5d8d11eb7219931046588"
+  },
+  "coverage_runtime/run_vt2.py": {
+   "bytes": 7179,
+   "sha256": "32506a57aaf8f5f251811889715a9449a6bb8ea2185a55e0539cfcc6191caaa9"
+  },
+  "coverage_runtime/run_vt2_chain.sh": {
+   "bytes": 2632,
+   "sha256": "3a3480d464df692c7b082f7ba668f46ec10db4b1807440d62465770f0264bed0"
+  },
+  "coverage_runtime/run_vt3_chain.sh": {
+   "bytes": 3020,
+   "sha256": "04fbf169faf3b0f0d1ebc2e5eb1d91403fba17d8b4ed731fc336586771d88e76"
+  },
+  "coverage_runtime/select_lr_scale.py": {
+   "bytes": 3722,
+   "sha256": "061991ed4c9485a03c425302ac078fcac52158b84f7a6d09d69ce42333f16e04"
+  },
+  "coverage_runtime/select_lr_vt.py": {
+   "bytes": 4738,
+   "sha256": "532deb99f8a7856b73083129bf58d707168a903f13defa50fce9d3f726638203"
+  },
+  "coverage_runtime/smoke_summary_vt.py": {
+   "bytes": 2791,
+   "sha256": "b6c54d9c75f060fe5531093c14e8ae608a97a3fa11c40d5002a7567891b046ac"
+  },
+  "coverage_runtime/surface_contract.py": {
+   "bytes": 9904,
+   "sha256": "32d2f8a88d79faedb4c40cede45a5f0b80d3be45541ff7591978b62ae791e765"
+  },
+  "coverage_runtime/train_surface.py": {
+   "bytes": 68356,
+   "sha256": "42fbc14b2a1f5308f38f551c2c4fc3d2008f7e02bdf665aef7c39e0c8989b8ed"
+  },
+  "coverage_runtime/vt2_analyze.py": {
+   "bytes": 19186,
+   "sha256": "ad8bdf6b384663a9e1b71f6f588420f025caaab853f34474f2601209ac6f1b68"
+  },
+  "coverage_runtime/vt2_audit.py": {
+   "bytes": 11078,
+   "sha256": "b3ca065cfac9af246d4068b00b13809f4b32325783bad966323724b6d24ea965"
+  },
+  "coverage_runtime/vt2_eval.py": {
+   "bytes": 18186,
+   "sha256": "a0dff24f0ce495f4b56867cdfd99ef8b2432191f67ad0bf397bf31d4ed0aa588"
+  },
+  "coverage_runtime/vt2_explore.py": {
+   "bytes": 10764,
+   "sha256": "65a112e4c182f10f363321d8d392cdec4a389f507e881001c181e71237985c59"
+  },
+  "coverage_runtime/vt2_generate.py": {
+   "bytes": 21118,
+   "sha256": "69c0b1c16f4133081022d21793eb328c8297e16fb18b1798b535fe97880e62cd"
+  },
+  "coverage_runtime/vt3_analyze.py": {
+   "bytes": 15115,
+   "sha256": "caa92e51dc36fb9b749611c8008368fc84ce473c25d2a9908edaf10d56d28389"
+  },
+  "coverage_runtime/vt3_audit.py": {
+   "bytes": 16439,
+   "sha256": "810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641"
+  },
+  "coverage_runtime/vt3_generate.py": {
+   "bytes": 23320,
+   "sha256": "a07d9296da8e4043e71c6d16be5a2a1fdd4891997c8c90129d7b14d3898f1a9f"
+  },
+  "coverage_runtime/vt_eval.py": {
+   "bytes": 18032,
+   "sha256": "e2139f2ce42325dcedcc71a26fdc5801aa8f15cdd702273055430b8689b4f21b"
+  },
+  "coverage_runtime/vt_generate.py": {
+   "bytes": 14596,
+   "sha256": "b470b5b335fbaed5110f86f75585d9ff2ecbf7059e5c1206f53d9dff1617de45"
+  },
+  "coverage_runtime/vt_task.py": {
+   "bytes": 7994,
+   "sha256": "3c8c7367093f1a2d841fbeedef7622331629d6b2ac4b49d32aecf23103567de8"
+  },
+  "coverage_runtime/worker_e1.py": {
+   "bytes": 9873,
+   "sha256": "d82dc2d20a5b4dd7187d72c7e318dff24d0fcf1ad371a572dc6b13a5e6720e63"
+  },
+  "coverage_runtime/worker_vt2.py": {
+   "bytes": 9837,
+   "sha256": "a4e6e6d5497dfb3905caf3f6622f9ff94382c61d1adfcc2647140c83076ec428"
+  },
+  "fourscale/DESIGN_VT3_4SCALE.json": {
+   "bytes": 4077,
+   "sha256": "4e02ff3f9aa6a81c22a5403edcfb85c7f73e45780dc95cdf18666e29d12b1787"
+  },
+  "fourscale/a100_vt3.env": {
+   "bytes": 683,
+   "sha256": "a1a2d200db4ba6477a6c455443ec43aad5c66ddc8d9d13100d0c4e0c7440e5af"
+  },
+  "fourscale/prepare_b2_vt2_campaign.py": {
+   "bytes": 13536,
+   "sha256": "feb331ba688b35b5a2a6159d959582f79507f58cf66c416596ffbdaabc614ba5"
+  },
+  "manifests/EXPECTED_SOURCES_130m.json": {
+   "bytes": 1896,
+   "sha256": "82358cf8287f9e60d858862701f3fe2403fb8d56e8202604780477acd305a6d2"
+  },
+  "rescore/CHANGELOG.txt": {
+   "bytes": 253,
+   "sha256": "6c49b5c281b93e3538a77b88cf8b137aa20d48d6222ec72e7eb6e5d6bc6ae61c"
+  },
+  "rescore/vt_rescore.py": {
+   "bytes": 21050,
+   "sha256": "7019dec413f847b267fad2824c5b766b84f847567f8dbfc65a80b7acd01bc43d"
+  },
+  "rescore/vt_rescore_run_newsrv_20261120.sh": {
+   "bytes": 1866,
+   "sha256": "99587881f6e8ca72ca5fb77b662bbfeaa1d926f97bca09d17342f315fadc3340"
+  }
+ },
+ "how_to_use": [
+  "1. Derive the worlds registrar: python -I make_vt3w_registrar.py fourscale/prepare_b2_vt2_campaign.py prepare_vt3w_campaign.py   (make_vt3w_registrar.py is in the repo at todo/vt3h/)",
+  "2. Register per source with --worlds 3,4,5 --size 130m --design fourscale/DESIGN_VT3_4SCALE.json --source-manifest manifests/EXPECTED_SOURCES_130m.json",
+  "3. Smoke first; its report directory MUST be named smoke* or gate_vt2.py cannot find it.",
+  "4. Gate with coverage_runtime/gate_vt2.py, then drive with coverage_runtime/run_vt2.py.",
+  "5. For the 6-world reading, merge with the worlds 0-2 campaign using merge_vt3_campaigns.py (repo, todo/vt3h/), then run coverage_runtime/vt3_analyze.py UNMODIFIED."
+ ],
+ "integrity": {
+  "files": 39,
+  "note": "Every file whose source tree is on this host was re-hashed from that tree and matched.",
+  "verified_against_live_source_tree": 35
+ },
+ "learning_rates_130m": {
+  "A": {
+   "adamw": 0.0001,
+   "muon": 0.001
+  },
+  "M": {
+   "adamw": 3e-05,
+   "muon": 0.0003
+  },
+  "warning": "These differ by source by design. Never copy one into the other."
+ },
+ "purpose": "The complete frozen runtime needed to register and run the 48 coverage cells at 130M, worlds 3-5, both sources. Requested by the H100X session, which has the audited data but not the runtime.",
+ "source_host": "a100 (alibaba-10), project root /home/wenbin/Muon_reasoning",
+ "world_rotation_seed": {
+  "note": "world != rotation for w4 and w5; the derived registrar reads both from each world's manifest.",
+  "w3": [
+   3,
+   20261022
+  ],
+  "w4": [
+   0,
+   20261021
+  ],
+  "w5": [
+   1,
+   20261021
+  ]
+ }
+}

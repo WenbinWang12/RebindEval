@@ -1,0 +1,1 @@
+2026-10-26: line 146 now skips names outside the item when listing operands (KeyError on v2 random-regime generations); outputs for all inputs that ran before are unchanged. Previous SHA 0b1e6209185fcd6aa39e1a27bf7bfa0375f51c69cfc93dddff5df6cd7d088711.

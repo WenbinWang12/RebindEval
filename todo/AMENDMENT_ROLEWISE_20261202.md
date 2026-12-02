@@ -99,6 +99,33 @@ Against it: $D(\text{Muon}) - D(\text{AdamW})$ does cross checkpoints and reintr
 If the 130M intervals cover zero, that is the result, and it will be reported as such rather than
 pursued at larger scale.
 
+## The runtime is derived, not modified
+
+The frozen E1s contract binds the protocol string `RR-surface-v4-E1` to the audited RR-surface-v3 SC
+training rows. The role-wise rows are compiled afresh — that is the whole point of the arm — so they
+cannot honestly carry that string, and the frozen runtime refuses them. Rather than mislabel the
+data, the runtime is **derived**:
+
+```
+scripts/rr_rolewise_20261202/   <- from scripts/rr_surface_v4_e1s_20261021
+  surface_contract.py       PROTOCOL "RR-surface-v4-E1" -> "RR-rolewise-v1"
+  surface_eval_e1.py        the same identity, hard-coded a second time, in step
+  test_surface_trainer_v4.py  the regex asserting that message, in step
+  train_surface.py, run_e1.py, worker_e1.py, surface_symbols.py, reuse/*  byte-identical
+```
+
+Nothing but the protocol identity string differs. The trainer, the launcher, the worker and every
+scoring path in the evaluator are the code that ran the main experiment.
+
+This is the same move by which `rr_surface_v4_e1s_20261021` was itself derived from
+`rr_surface_v4_e1_20261021` by changing its level set, and it is recorded the same way, in
+`RUNTIME_PROVENANCE.json` with source and derived sha256 for every file the trainer self-verifies.
+Every check the contract performs still runs unchanged: level set 10240/512/128/32, global batch 64,
+train and dev sha binding, schedule registration and sha, horizon equal to steps x 64, the 1/2/4-step
+smoke allowance, per-family exposure quotas, nested tail subsets, and each parent's variant rotation.
+The evaluator is not touched, so the role-wise panels are scored by exactly the code that scored the
+main experiment.
+
 ## Execution
 
 Unchanged from the design: 130M on OSU h100/h200, the other scales on A100, idle GPUs only, the

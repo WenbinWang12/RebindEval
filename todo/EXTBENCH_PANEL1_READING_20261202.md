@@ -17,7 +17,8 @@ benchmarks**, while the same 16 models differ by 13 to 33 points on VarTrace Reb
 
 ```
 overall mean over 88 differences   -0.16 points
-negative (Muon worse)              41 of 88        sign test z = -0.64
+negative (Muon worse)              41 of 84 non-tied differences (4 exact ties)
+                                   sign test z = -0.22 after excluding ties
 exceeding their own 95% interval   16 of 88 (18%)
 per-task means, all 11 live tasks  -2.61 to +1.37 points
 ```

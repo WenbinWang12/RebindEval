@@ -35,16 +35,18 @@ benchmarks is not resolvable at all.** Nine of the ten differences lie inside th
 interval, in our run and in theirs; only LAMBADA (+0.034, interval ±0.019) is resolved, and it
 agrees in sign with Wen et al. (+0.021).
 
-### The headline reading, VarTrace (16 cells, 96 differences)
+### The headline reading, VarTrace (16 cells, 88 live-task differences)
 
 Muon-fine-tuned minus AdamW-fine-tuned **from the same source**, which is the external analogue of
 the paper's rebinding interaction:
 
 ```
-15 of 96 differences exceed their own 95% interval (16%)
-per-task means over the 8 cells, all within +/-2.6 points:
+16 of 88 differences exceed their own 95% interval (18%); four differences are exact ties
+and are excluded from the sign test (41 negative of 84 non-tied, z = -0.22).
+Per-task means over the 8 cells, all 11 live tasks, are within +/-2.6 points:
   lambada +1.11  sciq -0.70  piqa -0.58  arc_easy -2.61  hellaswag -0.26
   openbookqa -0.50  wsc273 -1.10  winogrande -0.00  boolq +0.78  arc_challenge +0.68
+  copa +1.37
 ```
 
 No systematic deficit. This is what the paper's account predicts: the rebinding deficit is specific

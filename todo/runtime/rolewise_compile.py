@@ -333,7 +333,17 @@ def main():
     builder.h.save_jsonl(args.out / "train.jsonl", train_rows)
     files["train"] = {"path": "train.jsonl", "sha256": builder.h.file_sha(args.out / "train.jsonl"),
                       "rows": len(train_rows)}
-    for name, part in probes.items():
+    # The frozen evaluator (scripts/rr_surface_v4_e1s_20261021/surface_eval_e1.py) iterates over
+    # exactly ("M", "G1", "G2") and aggregates each panel by `probe_unit`. So the two role-wise G2
+    # panels ship as ONE probe_G2.jsonl distinguished by probe_unit -- the same shape E1s uses for
+    # its several report maps -- and the evaluator needs no change. The split files are written too,
+    # for analysis, but the campaign references probe_G2.
+    emit = {"M": probes["M"], "G1": probes["G1"],
+            "G2": probes["G2_trained_pairs"] + probes["G2_heldout_pairs"]}
+    for r in emit["G2"]:
+        r["probe"] = "G2"
+    for name, part in list(emit.items()) + [(k, probes[k]) for k in
+                                            ("G2_trained_pairs", "G2_heldout_pairs")]:
         fn = "probe_%s.jsonl" % name
         builder.h.save_jsonl(args.out / fn, part)
         files["probe_%s" % name] = {"path": fn, "sha256": builder.h.file_sha(args.out / fn),
@@ -355,10 +365,25 @@ def main():
     builder.h.save_json(args.out / "family_surface_plan.json", plan)
     files["plan"] = {"path": "family_surface_plan.json",
                      "sha256": builder.h.file_sha(args.out / "family_surface_plan.json")}
+    # surface_eval_e1.py rebuilds its BuilderV2 from `<data_root>/eval_plan.json` -- the same object
+    # under the name the E1 compiler gives it. Written under both names rather than renamed, so the
+    # audit scripts and the campaign keep reading `family_surface_plan.json`.
+    builder.h.save_json(args.out / "eval_plan.json", plan)
+    files["eval_plan"] = {"path": "eval_plan.json",
+                          "sha256": builder.h.file_sha(args.out / "eval_plan.json")}
+    assert files["eval_plan"]["sha256"] == files["plan"]["sha256"], "the two plan copies must agree"
 
+    dev_path = ROOT / "data/rr_surface_v3_SC_o20261022/dev_seen.jsonl"
     manifest = {
         "protocol": PROTOCOL, "status": "pass", "arm": ARM,
         "levels": list(LEVELS), "seeds": list(SEEDS),
+        # the fields surface_contract.validate_manifest re-derives the schedule from
+        "train": {"path": str(args.out / "train.jsonl"),
+                  "sha256": files["train"]["sha256"], "rows": len(train_rows),
+                  "source": "compiled for RR-rolewise-v1; NOT the SC rows"},
+        "dev": {"path": str(dev_path), "sha256": builder.h.file_sha(dev_path)},
+        "parent_rank_purpose": "rolewise-parent-subset",
+        "variant_offset_purpose": "variant-offset",
         "design": "DESIGN_ROLEWISE_4SCALE.json",
         "amendment": "AMENDMENT_ROLEWISE_20261202.md",
         "rolewise_name_plan_sha256": sc.digest(rw),
@@ -366,6 +391,9 @@ def main():
         "families_compiled": len(families),
         "train_rows": len(train_rows),
         "probe_rows": {k: len(v) for k, v in probes.items()},
+        "probe_units": {"G2_trained_pairs": "<family>/G2_trained_pairs",
+                        "G2_heldout_pairs": "<family>/G2_heldout_pairs"},
+        "evaluator_panels": ["M", "G1", "G2"],
         "moved_fraction": {f: plan["families"][f]["moved_fraction"] for f in families},
         "full_contrast_families": [f for f in families
                                    if plan["families"][f]["supports_full_contrast"]],

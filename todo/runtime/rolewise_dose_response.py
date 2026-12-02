@@ -53,8 +53,25 @@ def load(report):
             k[1] += v["n"]
     plan = json.loads((Path(camp["data_root"]) / "family_surface_plan.json").read_text())
     for fam, fp in plan["families"].items():
-        if fp.get("feasible"):
+        # Select on `supports_full_contrast`, not on `feasible`.
+        #
+        # `feasible` is written by rolewise_build_plan.py into rolewise_name_plan.json and is NOT
+        # among the fields rolewise_compile.py copies into family_surface_plan.json, which is the
+        # file opened here. Asking for it returned None for every family, so `doses` came back
+        # empty and this script printed its header and no rows -- a silent empty report rather than
+        # an error. Fixed 2026-12-03, before the campaign was read.
+        #
+        # `supports_full_contrast` is the right condition anyway: the dose is read off
+        # D = G2_trained_pairs - G2_heldout_pairs, which is only defined where the family supports
+        # the full contrast. It is also the set the registration describes -- the rescued families
+        # at doses 0.75, 0.50, 0.75 are q0_f1, q0_f2 and q2_f2; q3_f2 is relaxed but has no full
+        # contrast and so carries no D to put against its dose.
+        if fp.get("supports_full_contrast"):
             doses[fam] = fp["moved_fraction"]
+    if not doses:
+        raise SystemExit(
+            "no family in %s/family_surface_plan.json has supports_full_contrast -- refusing to "
+            "report an empty dose-response" % camp["data_root"])
     return dict(acc), doses, sorted(blocks)
 
 

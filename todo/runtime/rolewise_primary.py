@@ -22,6 +22,33 @@ The family subsets are taken from the registered plan's own `supports_full_contr
 `in_original_rule_subset` flags, never from a list written here, so this script cannot quietly
 disagree with the registration about which families it reads.
 
+THE REGISTERED ESTIMATOR IS CONSERVATIVE, AND THAT SHAPES HOW A COVERED INTERVAL READS.
+The registered bootstrap resamples families and blocks independently and averages over the cross
+product, so cell (f, b) carries weight w_f * w_b. For a quantity whose family and block effects
+cancel, that double-counts the remaining cell noise. The interaction is exactly such a quantity:
+D is differenced within one checkpoint, so family and block levels cancel out of
+D(Muon) - D(AdamW) and only cell noise is left.
+
+Measured in simulation over 500 synthetic campaigns at this campaign's shape (10 families x 6
+blocks, true gap zero, per-panel scatter 8 points):
+
+    true sampling SE                1.44 pts     (true 95% half-width 2.82)
+    mean bootstrap 95% half-width   4.53 pts     1.61x too wide
+    coverage of the true value      99.2%        (nominal 95%)
+    false-positive rate              0.8%        (nominal 5%)
+
+So the interval will not manufacture an effect -- the error is in the safe direction -- but it is
+a blunt instrument for ruling one out. Simulated power at that shape is roughly 18% at a 3-point
+gap, 56% at 5 and 98% at 8.
+
+The estimator is NOT changed here: it is the registered one, it matches rolewise_dose_response.py,
+and swapping it after seeing data is the thing the registration exists to prevent. Instead the
+reading carries its own sensitivity (see `detectable`), derived from the bootstrap width actually
+obtained, so whatever conservatism the real variance structure produces is already inside the
+number reported. The conservatism is weaker for each optimizer's own D, where family and block
+effects are real and resampling them is appropriate; it bites hardest on the interaction, which is
+the primary reading.
+
 Usage: python -I rolewise_primary.py <campaign report dir> [--out result.json]
 """
 import argparse

@@ -131,3 +131,48 @@ main experiment.
 Unchanged from the design: 130M on OSU h100/h200, the other scales on A100, idle GPUs only, the
 iGSM one-pass learning rates of each scale and source, not re-selected. 130M is 24 cells over 6
 blocks; the A100 is currently occupied by the external-benchmark panel 2.
+
+---
+
+## Addendum, 2026-12-03: the sensitivity of the registered bootstrap
+
+Added before the campaign was read. It changes no registered choice; it records what the
+registered estimator can and cannot detect, so that the agreed wording for "the interval covers
+zero" is applied with the right strength.
+
+The registered bootstrap resamples families and blocks independently and averages over the cross
+product, so cell (family, block) carries weight `w_f * w_b`. Where a quantity's family and block
+effects cancel, that double-counts the cell noise that remains. **The primary reading is exactly
+such a quantity**: `D` is differenced inside one checkpoint, so family and block levels cancel out
+of `D(Muon) - D(AdamW)`.
+
+Measured over 500 synthetic campaigns at this campaign's shape — 10 families, 6 blocks, a true gap
+of zero, 8-point per-panel scatter:
+
+| | |
+|---|---|
+| true sampling SE | 1.44 pts (true 95% half-width 2.82) |
+| mean bootstrap 95% half-width | 4.53 pts — **1.61× too wide** |
+| coverage of the true value | 99.2% (nominal 95%) |
+| false-positive rate | **0.8%** (nominal 5%) |
+
+Simulated power at that shape: ~18% at a 3-point gap, 56% at 5, 98% at 8.
+
+**What follows from it.**
+
+1. The estimator is **not** changed. It is the one registered in advance, it is the one
+   `rolewise_dose_response.py` already uses, and replacing it after seeing data is precisely what
+   registration exists to prevent. The error is in the safe direction: this interval will not
+   manufacture an effect.
+2. A covered interval therefore means *no effect of the detectable size was found*. It is not
+   evidence that a smaller effect is absent, and the agreed "null" wording for Section 3.2 should
+   not be strengthened beyond that.
+3. So `rolewise_primary.py` prints the sensitivity next to the interval — the SE and the gap
+   detectable at 80% power, both derived from the bootstrap width actually obtained, which absorbs
+   whatever conservatism the real variance structure turns out to have.
+4. The conservatism is weaker for each optimizer's own `D`, where family and block effects are
+   genuine and resampling them is appropriate. It bites hardest on the interaction.
+
+If the primary interval covers zero and the detectable gap proves large relative to any effect
+worth claiming, the honest report is that **this design could not resolve the question at 130M**,
+and the fix is more blocks rather than a different estimator.

@@ -1,0 +1,93 @@
+{
+  "id": "VT3H_DEPTH69",
+  "title": "Harder VarTrace coverage variant (query depth 6-9) at 300M, 520M and 1.2B, both sources",
+  "status": "registered 2026-12-03, before any model was trained on this data. The pilot gate below is part of the registration: the full grid is compiled only if the pilot reading falls in the band.",
+  "request": "Reviewer-facing problem raised by the collaborator on 2026-12-02: the v3 coverage variant is near ceiling from 300M up, so '8 conditions, only 1 holds' is read as a null result when it is a measurement limit. Two remedies were agreed: more blocks at 130M (separately registered), and a harder variant that puts Rebind accuracy in 30-70% at 300M and above.",
+
+  "why_the_variant_is_easy": {
+    "finding": "From 300M up both optimizers solve 76-97% of the variant's Rebind problems at the final step, leaving no room for a difference.",
+    "diagnosis": "Not family size. vt3_generate.py already reuses the main benchmark's own family templates (v1 make_template), so its families are the 16 VarTrace families at depth 2-5. The variant's own minor rows each carry a fresh name map, so training shows far more distinct assignments than the main benchmark's 8."
+  },
+
+  "knob_chosen": {
+    "parameter": "--family-offset 16 in vt3h_generate.py",
+    "mechanism": "make_template derives difficulty from the family index alone: depth = 2 + family // 4, shape = family % 4. Shifting the index set from range(16) to range(16, 32) gives query depth 6-9 over the same four shapes.",
+    "why_this_one": "It raises the reasoning length of the task without touching anything the 2x2 measures. Role predictability -- the independent variable -- is unchanged (anchor 0.787-0.790, perm 0.131-0.136, against 0.803-0.809 / 0.216-0.221 in the registered variant). Every Rebind name is still seen in training, so Rebind still measures rebinding.",
+    "invariants_preserved": [
+      "256 distinct minor maps per family (vt3_audit.py hard requirement)",
+      "minor maps identical between predictability siblings",
+      "G2 unseen_names = 0.0 -- no Rebind item contains a name training never saw",
+      "16 families, tier = family % 4 still cycling 0..3",
+      "16,384 train rows; probes M 256 / CF 256 / G1 256 / G2 768 / SW 768 / S 512; 682 steps",
+      "all 12 regime-worlds pass vt3_audit.py unmodified"
+    ],
+    "cost": "Prompts grow from a median of 182 characters to 242 (max 239 -> 306). Same step budget, same microbatch."
+  },
+
+  "knob_rejected": {
+    "parameter": "--minor-pool P (a small fixed pool of minor name maps)",
+    "status": "built, measured, and rejected on 2026-12-03 before any training. Recorded here because it was the knob named first in the plan.",
+    "reason_1": "vt3_audit.py rejects every world it produces with regime_rule_minor_repeats = 16: the design requires 256 distinct minor maps per family and a pool of P yields P.",
+    "reason_2": "It confounds the outcome. Shrinking the pool shrinks the set of names training ever sees (mean names_exposed 18.6 / 26.0 / 36.1 at P = 2 / 4 / 8), so Rebind's share of never-seen names rises from 0.00 to 0.64 / 0.47 / 0.24. Rebind would stop being a rebinding test and become partly an unseen-token test -- precisely what the coverage arm exists to hold fixed."
+  },
+
+  "pilot": {
+    "purpose": "Decide whether depth 6-9 puts the final-step Rebind reading in the band, before compiling or running the full grid.",
+    "shape": "300M, world 0, regime anchor_unc, both sources (A, M), both optimizers = 4 cells.",
+    "band": "Rebind (G2) official accuracy in 30-70% at the final step (682).",
+    "blinding_rule": "The decision may be read ONLY from the AdamW-source/AdamW-optimizer accuracy, or from the average over both optimizers. The Muon - AdamW difference must not be computed or looked at while the knob is being decided; choosing a knob by the size of that gap would select the variant on the effect it exists to measure. Enforced structurally by harder_variant/pilot_calibrate.py, which has no code path that computes a per-optimizer difference and no flag to enable one.",
+    "decision_rule_fixed_in_advance": {
+      "in_band": "compile and run the full grid at this setting, unchanged",
+      "above_band": "retry at --family-offset 32 (depth 10-13); re-register before running",
+      "below_band": "fall back to --family-offset 8 (depth 4-7); re-register before running",
+      "no_reopening": "once a setting is registered, the knob is not re-opened after any optimizer gap has been seen"
+    }
+  },
+
+  "full_grid_after_the_pilot": {
+    "cells": "3 scales (300m, 520m, 1.2b) x 2 sources (A, M) x 2 optimizers x 4 regimes x 3 worlds = 144 runs",
+    "worlds": "w0, w1, w2; world w uses schedule rotation w, order seed 20261022",
+    "launch_order": "the cov block (worlds 0-2) before the unc block, as in the registered variant"
+  },
+
+  "protocol_identical_to_the_registered_variant": {
+    "data": "compiled by vt3h_generate.py, derived from vt3_generate.py; the only behavioural difference is the family index set. At --family-offset 0 the generator reproduces data/rr_vartrace_v3_cov/w0 byte for byte (40 of 40 data files; the 4 manifests differ only in compiler_sha256, the output path and the new family_offset field).",
+    "training": "682 steps x 64, frozen trainer, auxiliary AdamW learning rate 3e-5, weight decay 0, gradient clipping 1.0, tf32",
+    "evaluation": "steps 20, 30, 45, 70, 100, 150, 220, 320, 460, 682; probes M, G1, G2, SW, CF at every step, S at the final step; valid-derivation scoring",
+    "analysis": "vt3_analyze.py, UNMODIFIED, including the pre-registered equivalence margin EQUIV = 0.29 and the same hierarchical bootstrap. The harder variant is read by exactly the estimator that read the registered one."
+  },
+
+  "learning_rates": {
+    "rule": "the VarTrace main-experiment learning rates of that scale and source, not re-selected -- identical to DESIGN_VT3_4SCALE.json. The harder variant changes the data, never the optimizer settings.",
+    "values": {
+      "300m": {"A": {"adamw": 1e-4, "muon": 1e-3}, "M": {"adamw": 1e-5, "muon": 3e-4}},
+      "520m": {"A": {"adamw": 3e-5, "muon": 1e-3}, "M": {"adamw": 3e-6, "muon": 1e-4}},
+      "1.2b": {"A": {"adamw": 3e-5, "muon": 3e-4}, "M": {"adamw": 3e-6, "muon": 1e-4}}
+    }
+  },
+
+  "primary_quantities": {
+    "note": "identical to DESIGN_VT3_4SCALE.json; repeated here so this file stands alone",
+    "outcome": "G2 valid-derivation accuracy at the final step",
+    "scale_of_analysis": "per world, G2 items pooled over the 16 families; Delta_r,w = logit(Muon) - logit(AdamW) with +0.5; Delta_r = mean over worlds",
+    "contrasts": {
+      "I_P": "1/2 [(Delta_anchor_cov - Delta_perm_cov) + (Delta_anchor_unc - Delta_perm_unc)]",
+      "I_C": "1/2 [(Delta_anchor_unc - Delta_anchor_cov) + (Delta_perm_unc - Delta_perm_cov)]",
+      "PxC": "the interaction of the two"
+    },
+    "intervals": "2000 draws (seed 20261026) resampling families within each world, the same draw for all regimes and both optimizers; the hierarchical bootstrap (worlds, then families) reported as ci95_hier",
+    "reading": "predictability effect if I_P < 0, the interval excludes 0 and I_P < 0 in each world; no predictability effect if the interval of I_P lies inside (-0.29, +0.29); otherwise inconclusive."
+  },
+
+  "relationship_to_the_matched_step_reading": {
+    "what_it_is": "Every registered v3 cell is already evaluated at ten steps, and Rebind passes through 30-70% on the way up at all four scales. A reading at a step fixed in advance therefore answers the ceiling objection with no new training. harder_variant/step_band_scan.py produces it under the same blinding rule.",
+    "why_both": "The matched-step reading is cheap and uses the registered data, but it compares partly-trained models, so Train accuracy is 67-81% rather than at ceiling. The harder variant compares fully-trained models on a harder task. They answer the same objection with different weaknesses, and disagreement between them is itself informative.",
+    "which_is_primary": "To be fixed when the pilot result is known, and before either is read for an optimizer difference."
+  },
+
+  "execution": {
+    "host_classes": "300m, 520m, 1.2b: a100. A pair of AdamW and Muon cells always runs on one host class.",
+    "gpu_rule": "idle GPUs only. OSU H200: GPUs 4-7 only.",
+    "weights": "final-step weights kept until world 0 is exported"
+  }
+}

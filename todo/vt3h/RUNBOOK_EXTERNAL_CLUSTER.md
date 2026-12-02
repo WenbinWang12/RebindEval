@@ -56,18 +56,69 @@ cluster, pass whatever is genuinely free to `--gpus`.
 
 ## 2. Tranche A — 48 coverage cells at 130M
 
-The trap here is that **two different registrars carry two different sources' learning rates**:
+### Three things that will bite you, in the order you will hit them
 
-| source | registrar | 130M learning rates |
-|---|---|---|
-| Muon (M) | `prepare_vt3_campaign.py` | AdamW 3e-5, Muon 3e-4 |
-| AdamW (A) | `rr_4scale_stage_tools_20261121` + `a100_vt3.env` | AdamW 1e-4, Muon 1e-3 |
+**1. The registrars hardcode worlds 0–2.** `prepare_vt3_campaign.py` enumerates worlds 0–2 and
+hardcodes `ROOT` to the OSU path; the 4-scale registrar hardcodes `for world in range(3)`. Use
+`coverage/make_vt3w_registrar.py`, which derives a registrar with a `--worlds` argument from the
+4-scale one:
 
-Do not copy one into the other; that silently changes the 130M row. `prepare_vt3_campaign.py` also
-hardcodes `ROOT` to the OSU path and enumerates worlds 0–2 only, so worlds 3–5 need a derived copy
-with recorded provenance — the same one-documented-change pattern as
-`scripts/rr_vartrace_v3_harder_20261203` (see its `RUNTIME_PROVENANCE.json` for the shape: source and
-derived sha256 per file, and a `why`).
+```
+python -I make_vt3w_registrar.py <tools>/prepare_b2_vt2_campaign.py prepare_vt3w_campaign.py
+python -I prepare_vt3w_campaign.py --task vt3 --size 130m --phase MAIN --worlds 3,4,5     --design <reports>/RR_4SCALE_20261121/DESIGN_VT3_4SCALE.json --sources A   # then again with M
+```
+
+The study string and cell-id prefix are deliberately unchanged: these are more blocks of the
+registered study, not a new one, and they must land in the same analysis. Verified strict — re-
+registering the published 300M A-source campaign through it gives **all 24 cells identical in every
+field**.
+
+**2. World ≠ rotation for w4 and w5.** The published registrar assumes `rotation == world` and one
+global order seed. That holds for worlds 0–2 and is false for the top-up:
+
+| world | rotation | order seed |
+|---|---:|---:|
+| w3 | 3 | 20261022 |
+| w4 | **0** | **20261021** |
+| w5 | **1** | **20261021** |
+
+w4 and w5 deliberately mirror the main experiment's (rotation × seed) block structure. The derived
+registrar reads both from each world's manifest instead of inferring them, so it fails loudly on a
+missing schedule key rather than registering the wrong schedule. Registering w4 with the published
+registrar dies on `KeyError: 'schedule_k4_s20261022'` — which is the good outcome; the bad one would
+have been a silently wrong block.
+
+**3. The two sources carry different learning rates.** This is the one that produces a plausible
+wrong number rather than a crash:
+
+| source | 130M learning rates |
+|---|---|
+| Muon (M) | AdamW 3e-5, Muon 3e-4 |
+| AdamW (A) | AdamW 1e-4, Muon 1e-3 |
+
+Do not copy one into the other. The derived registrar reads them from
+`DESIGN_VT3_4SCALE.json` per scale and source, which is what keeps them apart.
+
+### Combining worlds 0–2 with worlds 3–5 for the reading
+
+`vt3_analyze.py` takes a **single** `--campaign` and finds every evaluation under that campaign's one
+`eval_root`. Its `worlds` list is derived from whatever cells it finds, so pointing it at only the new
+campaign reports a three-world result **with no error** — the six-block reading you wanted silently
+becomes a three-block one.
+
+`coverage/merge_vt3_campaigns.py` builds the combined view: one `CAMPAIGN.json` plus an `eval_root` of
+symlinks into each source campaign. It copies nothing and modifies no registered file, and the result
+is marked `analysis_view_not_a_registered_campaign` so it cannot be mistaken for something runnable.
+
+```
+python -I merge_vt3_campaigns.py --out <view> <w0-2>/CAMPAIGN.json <w3-5>/CAMPAIGN.json
+python -I vt3_analyze.py --campaign <view>/CAMPAIGN.json     --rescore <rescore-dir>/vt_rescore.py --out <view>/RESULT
+```
+
+It refuses to merge across sources, across scales, across learning rates, or where cell ids collide,
+and by default refuses if any cell has no evaluations yet (`--allow-incomplete` overrides). Each of
+those refusals is tested. Note `--out` of the analyzer is a **directory**; it writes `VT3_RESULTS.md`
+and `VT3_RESULTS.json` into it.
 
 Read the result with the **unmodified** `vt3_analyze.py`. It carries the pre-registered equivalence
 margin as a constant:

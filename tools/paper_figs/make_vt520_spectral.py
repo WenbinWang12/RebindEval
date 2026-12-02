@@ -5,11 +5,13 @@ rule is the one `make_vt_followups.py` applies at 130M, copied rather than re-de
 Rebind (G2, valid derivation) is interpolated in log Train-gold-NLL between the two evaluation
 steps where the NLL first falls through 1e-2, and the estimate is the mean over blocks.
 
-Three blocks carry p = 0.5 and p = 1 rather than four: block k0-o22 of those two arms is the
-learning-rate grid, which lives in spectral_lr and is not a main-experiment cell. `none`, `all` and
-p = 0 have all four. The block count is reported per arm so the table can state it.
+The retained main-experiment blocks are arm-specific: `none`, `all` and p = 0 have all four, while
+p = 0.5 and p = 1 have three. Block k0-o22 of those two arms is the learning-rate grid, which lives
+in spectral_lr and is not a main-experiment cell. (The k0-o21 cells, stalled on 2026-12-01 and
+restarted, completed on 2026-12-02 and are included.) The block count is reported per arm so the
+table can state it.
 
-Usage: python make_vt300_spectral.py figs/data figs
+Usage: python make_vt520_spectral.py figs/data figs
 Output: figs/vt520_spectral_numbers.json, in the shape make_comp_table.py reads for 130M.
 """
 import json

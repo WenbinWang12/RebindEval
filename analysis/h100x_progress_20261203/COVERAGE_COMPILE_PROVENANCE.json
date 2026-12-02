@@ -1,0 +1,48 @@
+{
+  "upstream": "72bf4bf",
+  "files": [
+    {
+      "source": "/gemini/user/private/RebindEval/_pkg_next_20261203/coverage/vt3_generate.py",
+      "destination": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/scripts/coverage_compile/vt3_generate.py",
+      "sha256": "a07d9296da8e4043e71c6d16be5a2a1fdd4891997c8c90129d7b14d3898f1a9f",
+      "modified": false
+    },
+    {
+      "source": "/gemini/user/private/RebindEval/_pkg_next_20261203/coverage/vt3_audit.py",
+      "destination": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/scripts/coverage_compile/vt3_audit.py",
+      "sha256": "810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641",
+      "modified": false
+    },
+    {
+      "source": "/gemini/user/private/RebindEval/_pkg_next_20261203/coverage/vt3_analyze.py",
+      "destination": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/scripts/coverage_compile/vt3_analyze.py",
+      "sha256": "caa92e51dc36fb9b749611c8008368fc84ce473c25d2a9908edaf10d56d28389",
+      "modified": false
+    },
+    {
+      "source": "/gemini/user/private/RebindEval/_pkg_next_20261203/coverage/DESIGN.md",
+      "destination": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/scripts/coverage_compile/DESIGN.md",
+      "sha256": "a9a6828c316c3832ec38800c0799bf07e761e1be3e7aad4938ac1a047e80ca03",
+      "modified": false
+    },
+    {
+      "source": "/gemini/user/private/RebindEval-frozen/project/scripts/rr_vartrace_v1_20261024/vt_task.py",
+      "destination": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/scripts/coverage_compile/vt_task.py",
+      "sha256": "3c8c7367093f1a2d841fbeedef7622331629d6b2ac4b49d32aecf23103567de8",
+      "modified": false
+    },
+    {
+      "source": "/gemini/user/private/RebindEval-frozen/project/scripts/rr_vartrace_v1_20261024/vt_generate.py",
+      "destination": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/scripts/coverage_compile/vt_generate.py",
+      "sha256": "b470b5b335fbaed5110f86f75585d9ff2ecbf7059e5c1206f53d9dff1617de45",
+      "modified": false
+    },
+    {
+      "source": "/gemini/user/private/RebindEval-frozen/project/scripts/rr_vartrace_v1_20261024/surface_contract.py",
+      "destination": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/scripts/coverage_compile/surface_contract.py",
+      "sha256": "32d2f8a88d79faedb4c40cede45a5f0b80d3be45541ff7591978b62ae791e765",
+      "modified": false
+    }
+  ],
+  "scope": "CPU compiler/audit only; full coverage runtime is not present on H100X"
+}

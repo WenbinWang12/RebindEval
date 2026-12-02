@@ -1,0 +1,57 @@
+{
+  "checked_utc": "2026-12-02T18:03:48.445178+00:00",
+  "upstream": "72bf4bf",
+  "campaigns": [
+    {
+      "campaign": "components/k2-o22",
+      "registered": 36,
+      "states": {
+        "complete": 36
+      },
+      "not_started": 0
+    },
+    {
+      "campaign": "spectral/k0-o22",
+      "registered": 2,
+      "states": {
+        "complete": 2
+      },
+      "not_started": 0
+    },
+    {
+      "campaign": "spectral/k2-o22",
+      "registered": 6,
+      "states": {
+        "running": 4
+      },
+      "not_started": 2
+    },
+    {
+      "campaign": "spectral_lr/k0-o22",
+      "registered": 16,
+      "states": {
+        "complete": 16
+      },
+      "not_started": 0
+    },
+    {
+      "campaign": "spectral_lr_x1/k0-o22",
+      "registered": 4,
+      "states": {
+        "complete": 4
+      },
+      "not_started": 0
+    }
+  ],
+  "rest_total": 18,
+  "rest_registered": 6,
+  "rest_unregistered": 12,
+  "checkpoint_archive": {
+    "status": "WAITING",
+    "archived_cells_this_scan": 58,
+    "upload_workers": 4,
+    "unique_checkpoint_bytes_this_scan": 951917797492,
+    "checked_utc": "2026-12-02T18:02:59.012750+00:00"
+  },
+  "note": "270 prior accepted cells + 4 completed extensions; extension results not yet repackaged. Host UTC differs from UI date; retain measured timestamps."
+}

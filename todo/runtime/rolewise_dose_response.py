@@ -28,6 +28,25 @@ SEED = 20261121
 DRAWS = 2000
 
 
+def find_plan(report, camp):
+    """family_surface_plan.json, whether read in place or from a packaged copy.
+
+    camp["data_root"] is absolute on the host that ran the campaign. Results are routinely zipped
+    and analysed elsewhere, where that path does not exist, so look next to the report as well.
+    Checked in order; the first that exists wins.
+    """
+    cands = [Path(camp["data_root"]) / "family_surface_plan.json",
+             report / "family_surface_plan.json",
+             report / "data" / "family_surface_plan.json",
+             report.parent / "family_surface_plan.json"]
+    for c in cands:
+        if c.is_file():
+            return c
+    raise SystemExit("family_surface_plan.json not found. Looked in:\n  %s\nIf this is a packaged "
+                     "result, copy the plan next to the report directory."
+                     % "\n  ".join(str(c) for c in cands))
+
+
 def load(report):
     """(source, family, block, optimizer, probe_unit) -> [correct, n] at the final step.
 
@@ -56,7 +75,7 @@ def load(report):
             k = acc[(cell["source"], fam, block, cell["optimizer"], panel)]
             k[0] += int(round(v["official"] * v["n"]))
             k[1] += v["n"]
-    plan = json.loads((Path(camp["data_root"]) / "family_surface_plan.json").read_text())
+    plan = json.loads(find_plan(report, camp).read_text(encoding="utf-8"))
     for fam, fp in plan["families"].items():
         # Select on `supports_full_contrast`, not on `feasible`.
         #
@@ -75,8 +94,8 @@ def load(report):
             doses[fam] = fp["moved_fraction"]
     if not doses:
         raise SystemExit(
-            "no family in %s/family_surface_plan.json has supports_full_contrast -- refusing to "
-            "report an empty dose-response" % camp["data_root"])
+            "no family in the plan has supports_full_contrast -- refusing to report an empty "
+            "dose-response")
     return dict(acc), doses, {k: sorted(v) for k, v in blocks.items()}
 
 

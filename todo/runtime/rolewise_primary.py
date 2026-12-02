@@ -68,6 +68,25 @@ PANELS = ("G2_trained_pairs", "G2_heldout_pairs")
 OPTIMIZERS = ("muon", "adamw")
 
 
+def find_plan(report, camp):
+    """family_surface_plan.json, whether read in place or from a packaged copy.
+
+    camp["data_root"] is absolute on the host that ran the campaign. Results are routinely zipped
+    and analysed elsewhere, where that path does not exist, so look next to the report as well.
+    Checked in order; the first that exists wins.
+    """
+    cands = [Path(camp["data_root"]) / "family_surface_plan.json",
+             report / "family_surface_plan.json",
+             report / "data" / "family_surface_plan.json",
+             report.parent / "family_surface_plan.json"]
+    for c in cands:
+        if c.is_file():
+            return c
+    raise SystemExit("family_surface_plan.json not found. Looked in:\n  %s\nIf this is a packaged "
+                     "result, copy the plan next to the report directory."
+                     % "\n  ".join(str(c) for c in cands))
+
+
 def load(report):
     """-> counts[(source, family, block, optimizer, panel)] = [correct, n], plan, blocks per source.
 
@@ -102,8 +121,7 @@ def load(report):
             acc = counts[(source, fam, block, c["optimizer"], panel)]
             acc[0] += int(round(v["official"] * v["n"]))
             acc[1] += v["n"]
-    plan = json.loads((Path(camp["data_root"]) / "family_surface_plan.json")
-                      .read_text(encoding="utf-8"))
+    plan = json.loads(find_plan(report, camp).read_text(encoding="utf-8"))
     return (dict(counts), plan, {k: sorted(v) for k, v in blocks.items()},
             sorted(incomplete), camp, sorted(seen_cells))
 

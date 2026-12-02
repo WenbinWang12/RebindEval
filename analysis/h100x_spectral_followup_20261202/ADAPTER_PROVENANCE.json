@@ -1,0 +1,17 @@
+{
+  "source": "/gemini/user/private/RebindEval-frozen/project/scripts/rr_e4f_stage_tools_20261121/e4f_spectral_followup.sh",
+  "source_sha256": "50bfeda44e767b31b6f09d349c396c056b58a1fdb31e868da8f3049c2950b2bc",
+  "derived_files": {
+    "todo/runtime/e4f_spectral_followup_h100x.sh": "1a87b482ff02c16ad381dc0b874572f9996928acc3ac78eefff2577aa2727c1f",
+    "todo/runtime/e4f_select_spectral_lr.py": "09a82bcd2f3b9afac77b52e732055c929be603ce6d045beb4a69020b0c43f517",
+    "todo/runtime/e4f_chain_h100x.sh": "e38a7245cdbcd279a99e4ec7c092566a3f26201ea4ec13e96a30eed45e47d088"
+  },
+  "changes": [
+    "H100X runtime paths",
+    "preserve checkpoints",
+    "refuse existing failure/DONE markers",
+    "snapshot round decisions",
+    "retention identity supervisor"
+  ],
+  "selector_tests": "8 passed"
+}

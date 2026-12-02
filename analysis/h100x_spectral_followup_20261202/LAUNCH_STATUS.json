@@ -1,0 +1,69 @@
+{
+  "utc": "2026-12-02T08:44:56.542856+00:00",
+  "campaign_sha256": "5a1bc76f05bb083d0637b31938731c689323be9baa5000a73a6e5e66b75d4aba",
+  "registered": 4,
+  "states": {
+    "running": 3
+  },
+  "not_started": 1,
+  "workers": [
+    {
+      "cell": "e4f-vt-1p2b-A-spectral_p05-lr1e-05-k0-o22",
+      "status": "running",
+      "active_stage": "train",
+      "pid": 119906,
+      "gpu": 0
+    },
+    {
+      "cell": "e4f-vt-1p2b-A-spectral_p1-lr1e-05-k0-o22",
+      "status": "running",
+      "active_stage": "train",
+      "pid": 119956,
+      "gpu": 1
+    },
+    {
+      "cell": "e4f-vt-1p2b-M-spectral_p05-lr3e-06-k0-o22",
+      "status": "running",
+      "active_stage": "train",
+      "pid": 120109,
+      "gpu": 2
+    }
+  ],
+  "gate": {
+    "status": "pass",
+    "campaign_sha256": "5a1bc76f05bb083d0637b31938731c689323be9baa5000a73a6e5e66b75d4aba",
+    "phase": "E4F",
+    "time": 1796200962.731284,
+    "smoke_passed_host_classes": [
+      "h100x"
+    ],
+    "evidence": [
+      {
+        "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v1_E1_osu/DATA_AUDIT.json",
+        "sha256": "140c4d790270e455f85e5d0b9eabd4182c3acf7991237b3f71d3c293ff5d071e"
+      },
+      {
+        "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/reports/RR_VARTRACE_V1_20261024/EXPECTED_SOURCES_1.2b.json",
+        "sha256": "6e1515a78c663bbc18705298e649e0e4d809d0e36a7b81061de253c304c23828"
+      },
+      {
+        "path": "/gemini/user/private/RebindEval-frozen/vartrace1p2b-h100x-20261130/reports/RR_E4F_20261121/vartrace/1.2b/smoke_h100x/SMOKE_SUMMARY.json",
+        "sha256": "8b6a82061a9a0f310cd57e81d55d454112b7798db8f596d63878ac547cc62e54"
+      }
+    ]
+  },
+  "supervisor": {
+    "utc": "2026-12-02T08:42:31.013491+00:00",
+    "pid": 119867,
+    "command": [
+      "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+      "-I",
+      "-B",
+      "/gemini/user/private/RebindEval/todo/runtime/run_vartrace_spectral_followup_20261202.py"
+    ]
+  },
+  "status": {
+    "utc": "2026-12-02T08:42:31.087383+00:00",
+    "status": "RUNNING"
+  }
+}

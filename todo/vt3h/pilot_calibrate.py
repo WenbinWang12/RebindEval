@@ -66,31 +66,51 @@ def main():
     print("%-42s %12s  %s" % ("pilot setting", "rebind%", "verdict"))
     print("-" * 72)
     any_ok = False
+    verdicts = []
     for arg in args.reports:
         report = Path(arg)
         try:
             rates = rebind_rates(report)
         except Exception as e:                                      # noqa: BLE001
             print("%-42s %12s  unreadable: %s" % (report.name, "-", e))
+            verdicts.append("unreadable")
             continue
         if not rates:
             print("%-42s %12s  no completed evaluations" % (report.name, "-"))
+            verdicts.append("unreadable")
             continue
         if args.read == "adamw":
             value = rates.get("adamw")
             if value is None:
                 print("%-42s %12s  no AdamW cell" % (report.name, "-"))
+                verdicts.append("unreadable")
                 continue
         else:
             if len(rates) != 2:
                 print("%-42s %12s  need both optimizers for the mean to be blind"
                       % (report.name, "-"))
+                verdicts.append("unreadable")
                 continue
             value = sum(rates.values()) / len(rates)
         ok = LO <= value <= HI
         any_ok |= ok
+        verdicts.append("accept" if ok else ("too_easy" if value > HI else "too_hard"))
         print("%-42s %12.1f  %s"
               % (report.name, value, "ACCEPT" if ok else ("too easy" if value > HI else "too hard")))
+    # One machine-readable verdict, for callers that gate on it (run_vt3h_full.sh). Printed before
+    # the human advice so that advice -- which necessarily contains the phrases "too easy" and
+    # "too hard" -- can never be mistaken for the verdict by a caller grepping the output.
+    if "accept" in verdicts:
+        gate = "accept"
+    elif not verdicts or all(v == "unreadable" for v in verdicts):
+        gate = "unreadable"
+    elif "too_easy" in verdicts and "too_hard" in verdicts:
+        gate = "split"
+    else:
+        gate = "too_easy" if "too_easy" in verdicts else "too_hard"
+    print()
+    print("GATE: %s" % gate)
+
     print()
     if any_ok:
         print("Register the accepted setting (design file + dated amendment) BEFORE compiling or")

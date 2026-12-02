@@ -1,0 +1,187 @@
+# Runbook: running these cells on a cluster that is not OSU or the A100
+
+Two tranches are ready to run. Both need only a GPU, the frozen project runtime and the model
+checkpoints — no network access to OSU, and no part of the analysis is re-implemented.
+
+| tranche | cells | scale | data | where it stands |
+|---|---|---|---|---|
+| A | 48 | 130M | `rr_vartrace_v3_cov/w{3,4,5}` | compiled and audited on the A100 |
+| B | 144 | 300M / 520M / 1.2B | `rr_vartrace_v3_harder_d69/w{0,1,2}` | compiled and audited; **gated on the pilot** |
+
+Tranche A is the better first use of an outside cluster: small models, data already audited, and it
+is the step the collaborator called 最划算. Tranche B's 300M slice is worth taking only after the
+pilot reading is known — see the gate below.
+
+---
+
+## 0. What you must copy to the cluster
+
+```
+scripts/rr_vartrace_v3_coverage_20261026/     the frozen runtime (tranche A)
+scripts/rr_vartrace_v3_harder_20261203/       the derived runtime (tranche B)
+data/rr_vartrace_v3_cov/w3 w4 w5              tranche A data
+data/rr_vartrace_v3_harder_d69/w0 w1 w2       tranche B data
+models/{adamw,muon}_<scale>_4                 the base checkpoints of each scale you run
+reports/RR_VARTRACE_V1_20261024/EXPECTED_SOURCES_<scale>.json
+```
+
+Do **not** copy a `CAMPAIGN.json` from another host and edit it. Register fresh on the cluster: the
+campaign records host, GPU list, run root and python path, and the gate re-verifies all of them.
+
+Re-run the data audit after copying, before registering anything. It is cheap and it is the only
+thing that catches a truncated transfer:
+
+```
+for w in w3 w4 w5; do for r in anchor_cov perm_cov anchor_unc perm_unc; do
+  $PY scripts/rr_vartrace_v3_coverage_20261026/vt3_audit.py --data data/rr_vartrace_v3_cov/$w/$r
+done; done
+```
+
+Every one must print `"status": "pass"`. If instead you want to regenerate rather than copy the data,
+both generators are deterministic — see §4.
+
+---
+
+## 1. The environment rule that will bite you
+
+**Never `pip install` into the project venv.** It is frozen, and `train_surface.py` verifies its own
+code hashes against `TRAINER_CODE_SHA256.json` before training. If the cluster needs an extra package,
+add it on a `.pth` path alongside the venv with `--no-deps`; do not touch the venv itself.
+`--system-site-packages` does **not** inherit it.
+
+GPU rule: idle GPUs only. On OSU's H200 the project uses **GPUs 4–7 only**; H100 uses 0–3. On your own
+cluster, pass whatever is genuinely free to `--gpus`.
+
+---
+
+## 2. Tranche A — 48 coverage cells at 130M
+
+The trap here is that **two different registrars carry two different sources' learning rates**:
+
+| source | registrar | 130M learning rates |
+|---|---|---|
+| Muon (M) | `prepare_vt3_campaign.py` | AdamW 3e-5, Muon 3e-4 |
+| AdamW (A) | `rr_4scale_stage_tools_20261121` + `a100_vt3.env` | AdamW 1e-4, Muon 1e-3 |
+
+Do not copy one into the other; that silently changes the 130M row. `prepare_vt3_campaign.py` also
+hardcodes `ROOT` to the OSU path and enumerates worlds 0–2 only, so worlds 3–5 need a derived copy
+with recorded provenance — the same one-documented-change pattern as
+`scripts/rr_vartrace_v3_harder_20261203` (see its `RUNTIME_PROVENANCE.json` for the shape: source and
+derived sha256 per file, and a `why`).
+
+Read the result with the **unmodified** `vt3_analyze.py`. It carries the pre-registered equivalence
+margin as a constant:
+
+```python
+EQUIV = 0.29          # no-effect bound for I_P on the log-odds scale
+```
+
+Run that file as-is on 6 worlds rather than porting its estimator. Same estimator, same hierarchical
+bootstrap, same `(-0.29, +0.29)` criterion, same `I_P` / `I_C` / `P×C` decomposition — that is what
+makes a 6-block reading comparable to the published 3-block one.
+
+**If the 130M Muon-source result weakens with 6 blocks, it is reported weakened.** The margin was
+fixed before any of these runs; adding blocks is how we find out.
+
+---
+
+## 3. Tranche B — the harder variant
+
+### The pilot gate comes first
+
+Do not compile or run the 144 cells until the pilot reading is in. Pilot: 300M, world 0,
+`anchor_unc`, both sources, both optimizers — 4 cells.
+
+```
+cd scripts/rr_vartrace_v3_harder_20261203
+# smoke first; its report dir MUST be named smoke* or gate_vt2.py cannot find it
+$PY -I prepare_vt3h_campaign.py --task vt3 --size 300m --phase SMOKE \
+  --design <reports>/RR_VT3H_20261203/DESIGN_VT3H_20261203.json --root $R --code-dir $PWD \
+  --data $R/data/rr_vartrace_v3_harder_d69 \
+  --source-manifest $R/reports/RR_VARTRACE_V1_20261024/EXPECTED_SOURCES_300m.json \
+  --report <reports>/RR_VT3H_20261203/smoke_<hostclass> --run-root $R/runs/rr_vt3h/300m \
+  --host-class <hc> --hostname <host> --gpus <idle> --python $PY --microbatch 16 \
+  --sources A --smoke-tag <hc>
+$PY gate_vt2.py --campaign <...>/smoke_<hc>/CAMPAIGN.json --smoke-root <reports>/RR_VT3H_20261203
+$PY run_vt2.py --campaign <...>/smoke_<hc>/CAMPAIGN.json \
+  --campaign-sha256 $(sha256sum <...>/smoke_<hc>/CAMPAIGN.json | cut -d' ' -f1) --host-class <hc>
+$PY smoke_summary_vt.py --campaign <...>/smoke_<hc>/CAMPAIGN.json
+
+# then the pilot, one campaign per source, --phase PILOT
+```
+
+`run_vt3h_pilot.sh` in that directory does all of the above in order; read it before running it.
+
+### Read the pilot blind
+
+```
+$PY -I pilot_calibrate.py --read mean <reports>/RR_VT3H_20261203/pilot_main_A pilot_main_M
+```
+
+`--read` is required and the tool reports exactly one of `mean` (average over both optimizers) or
+`adamw`. **Do not compute the Muon − AdamW gap while deciding the knob.** Choosing a knob by the size
+of that gap selects the variant on the effect it exists to measure, and a reviewer would be right to
+call the variant tuned. The tool has no flag to re-enable that, and reporting both readings is the
+same mistake by arithmetic: with the mean *m* and AdamW *a*, Muon is 2*m* − *a*.
+
+| pilot reading | action |
+|---|---|
+| 30–70% | run the full grid at `--family-offset 16`, unchanged |
+| above 70% | re-register at `--family-offset 32` (depth 10–13), then run |
+| below 30% | re-register at `--family-offset 8` (depth 4–7), then run |
+
+Once a setting is registered, the knob is not re-opened after any optimizer gap has been seen.
+
+### The full grid
+
+3 scales × 2 sources × 2 optimizers × 4 regimes × 3 worlds = 144. Stage **300M → 520M → 1.2B** so it
+can be stopped early if the reading is clear at 300M. Use `--phase MAIN`, one campaign per source;
+worlds 0–2, world *w* on schedule rotation *w*, order seed 20261022, launch order cov block first.
+
+---
+
+## 4. Regenerating the data instead of copying it
+
+Both generators are deterministic in `(--world, --rotation, --seed)`:
+
+```
+# tranche A worlds
+$PY vt3_generate.py  --world 3 --rotation 3 --seed 20261022 --out <data>/rr_vartrace_v3_cov/w3
+$PY vt3_generate.py  --world 4 --rotation 0 --seed 20261021 --out <data>/rr_vartrace_v3_cov/w4
+$PY vt3_generate.py  --world 5 --rotation 1 --seed 20261021 --out <data>/rr_vartrace_v3_cov/w5
+
+# tranche B worlds
+for w in 0 1 2; do
+  $PY vt3h_generate.py --world $w --rotation $w --seed 20261022 \
+      --out <data>/rr_vartrace_v3_harder_d69/w$w --family-offset 16
+done
+```
+
+`--out` is the **world** directory; the generator creates `<out>/<regime>/` under it. It refuses to
+overwrite an existing directory.
+
+**Generate into the final path.** The manifest records the compile-time `train.path`, and the contract
+compares it by `resolve()`, so a directory renamed after the fact fails registration. Both of this
+project's compile steps have been caught by exactly this.
+
+Sanity check that the harder knob is doing what it claims, and nothing else: at `--family-offset 0`
+the derived generator reproduces the registered world 0 byte for byte — 40 of 40 data files; the 4
+manifests differ only in `compiler_sha256`, the output path and the new `family_offset` field.
+
+---
+
+## 5. Sending results back
+
+A result package must stay **under 30 MB**. Ship the campaign's `CAMPAIGN.json`, every
+`workers/<cell>/STATUS.json`, every `evaluations/<cell>/step*/COMPLETE.json`, the `DATA_AUDIT.json` of
+each data dir used, and the `RUNTIME_PROVENANCE.json` of the runtime. That is enough to re-run the
+analysis here; the per-item `jsonl` files are what blow the limit, so leave them unless asked.
+
+If a registration goes wrong, **do not edit a registered `CAMPAIGN.json`.** Move the directory to
+`_failed_<name>_<timestamp>/` with a `WHY.txt` saying what happened and whether anything was read from
+it, then re-register. There are examples of both in this project's report trees.
+
+One more specific trap, met twice here: if you re-register a campaign whose cell ids match a previous
+run, the worker may find the old run directory, decide training is already complete, and then fail in
+evaluation because that run's checkpoints were pruned after scoring. Clear the stale run dirs, or use
+a fresh `--run-root`.

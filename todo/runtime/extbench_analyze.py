@@ -56,7 +56,7 @@ if pairs:
 
 print()
 print('=' * 78)
-print('3. iGSM 1.2B: MATCHED vs MISMATCHED optimizer (the consistency pattern)')
+print('3. Matched vs mismatched optimizer (the consistency pattern)')
 print('=' * 78)
 for pfx in ('ig', 'vt'):
     for s in ('130m', '300m', '520m', '1.2b'):

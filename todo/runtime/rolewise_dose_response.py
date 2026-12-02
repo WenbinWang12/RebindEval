@@ -29,9 +29,14 @@ DRAWS = 2000
 
 
 def load(report):
-    """(family, block, optimizer, probe_unit) -> [correct, n] at the final step."""
+    """(source, family, block, optimizer, probe_unit) -> [correct, n] at the final step.
+
+    The source belongs in the key: the A-source and M-source cells of one rotation and order seed
+    are different base models at different learning rates, and without the source they collapse
+    into one block and their counts are summed.
+    """
     acc = collections.defaultdict(lambda: [0, 0])
-    doses, blocks = {}, set()
+    doses, blocks = {}, {}
     camp = json.loads((report / "CAMPAIGN.json").read_text())
     cell_of = {c["id"]: c for c in camp["cells"]}
     for d in sorted((report / "evaluations").iterdir()):
@@ -42,13 +47,13 @@ def load(report):
         if cell is None:
             continue
         block = "k%d-o%d" % (cell["rotation"], cell["order_seed"] % 100)
-        blocks.add(block)
+        blocks.setdefault(cell["source"], set()).add(block)
         summ = json.loads(done.read_text())["summaries"]["G2"]
         for unit, v in summ.get("unit", {}).items():
             fam, _, panel = unit.partition("/")
             if panel not in ("G2_trained_pairs", "G2_heldout_pairs"):
                 continue
-            k = acc[(fam, block, cell["optimizer"], panel)]
+            k = acc[(cell["source"], fam, block, cell["optimizer"], panel)]
             k[0] += int(round(v["official"] * v["n"]))
             k[1] += v["n"]
     plan = json.loads((Path(camp["data_root"]) / "family_surface_plan.json").read_text())
@@ -72,11 +77,11 @@ def load(report):
         raise SystemExit(
             "no family in %s/family_surface_plan.json has supports_full_contrast -- refusing to "
             "report an empty dose-response" % camp["data_root"])
-    return dict(acc), doses, sorted(blocks)
+    return dict(acc), doses, {k: sorted(v) for k, v in blocks.items()}
 
 
-def contrast(acc, fams, blocks):
-    """Mean over (family, block) of [D(muon) - D(adamw)] in points."""
+def contrast(acc, source, fams, blocks):
+    """Mean over (family, block) of [D(muon) - D(adamw)] in points, within ONE source."""
     vals = []
     for f in fams:
         for b in blocks:
@@ -84,7 +89,7 @@ def contrast(acc, fams, blocks):
             for opt in ("adamw", "muon"):
                 parts = {}
                 for panel in ("G2_trained_pairs", "G2_heldout_pairs"):
-                    kn = acc.get((f, b, opt, panel))
+                    kn = acc.get((source, f, b, opt, panel))
                     if kn is None or kn[1] == 0:
                         break
                     parts[panel] = 100.0 * kn[0] / kn[1]
@@ -110,6 +115,21 @@ def boot(acc, fams, blocks, stat):
     return [float(np.percentile(out, 2.5)), float(np.percentile(out, 97.5))]
 
 
+def boot_src(acc, source, fams, blocks, stat):
+    """Two-way cluster bootstrap over families and blocks, within one source."""
+    rng = np.random.default_rng(SEED)
+    out = []
+    for _ in range(DRAWS):
+        ff = [fams[i] for i in rng.integers(0, len(fams), len(fams))]
+        bb = [blocks[i] for i in rng.integers(0, len(blocks), len(blocks))]
+        v = stat(source, ff, bb)
+        if v is not None and not np.isnan(v):
+            out.append(v)
+    if not out:
+        return [float("nan")] * 2
+    return [float(np.percentile(out, 2.5)), float(np.percentile(out, 97.5))]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("report", type=Path)
@@ -118,28 +138,21 @@ def main():
     acc, doses, blocks = load(a.report)
     if not acc:
         raise SystemExit("no completed step0682 evaluations yet")
-    fams = sorted({k[0] for k in acc} & set(doses))
+    sources = sorted(blocks)
+    fams = sorted({k[1] for k in acc} & set(doses))
     by_dose = collections.defaultdict(list)
     for f in fams:
         by_dose[doses[f]].append(f)
 
-    res = {"blocks": blocks, "families": len(fams), "by_dose": {}}
+    res = {"blocks": blocks, "sources": sources, "families": len(fams), "by_source": {}}
     print("contrast D(Muon) - D(AdamW) on role-wise iGSM, by share of unseen pairs")
-    print("%-7s %-9s %10s  %-20s" % ("dose", "families", "contrast", "95% interval"))
-    for dose in sorted(by_dose):
-        ff = sorted(by_dose[dose])
-        est = contrast(acc, ff, blocks)
-        if est is None:
-            continue
-        lo, hi = boot(acc, ff, blocks, lambda f, b: contrast(acc, f, b))
-        res["by_dose"]["%.2f" % dose] = {"contrast": est, "ci95": [lo, hi],
-                                         "families": ff, "n_families": len(ff)}
-        print("%-7.2f %-9d %10.2f  [%7.2f, %7.2f]" % (dose, len(ff), est, lo, hi))
+    print("The two sources are different base models at different learning rates, so they are")
+    print("reported separately and never pooled.")
 
-    def slope(ff, bb):
+    def slope(source, ff, bb):
         xs, ys = [], []
         for f in ff:
-            v = contrast(acc, [f], bb)
+            v = contrast(acc, source, [f], bb)
             if v is not None:
                 xs.append(doses[f])
                 ys.append(v)
@@ -147,20 +160,39 @@ def main():
             return None
         return float(np.polyfit(xs, ys, 1)[0])
 
-    s = slope(fams, blocks)
-    if s is not None:
-        lo, hi = boot(acc, fams, blocks, slope)
-        res["slope_per_unit_dose"] = {"estimate": s, "ci95": [lo, hi]}
+    for src in sources:
+        bl = blocks[src]
+        entry = {"blocks": bl, "by_dose": {}}
         print()
-        print("slope against dose: %+.2f points per unit share  [%+.2f, %+.2f]" % (s, lo, hi))
-        print("(negative = the deficit grows as more of the problem's pairs are unseen)")
+        print("=" * 72)
+        print("SOURCE %s  (%d blocks)" % (src, len(bl)))
+        print("%-7s %-9s %10s  %-20s" % ("dose", "families", "contrast", "95% interval"))
+        for dose in sorted(by_dose):
+            ff = sorted(by_dose[dose])
+            est = contrast(acc, src, ff, bl)
+            if est is None:
+                continue
+            lo, hi = boot_src(acc, src, ff, bl, lambda s_, f, b: contrast(acc, s_, f, b))
+            entry["by_dose"]["%.2f" % dose] = {"contrast": est, "ci95": [lo, hi],
+                                               "families": ff, "n_families": len(ff)}
+            print("%-7.2f %-9d %10.2f  [%7.2f, %7.2f]" % (dose, len(ff), est, lo, hi))
+
+        sl = slope(src, fams, bl)
+        if sl is not None:
+            lo, hi = boot_src(acc, src, fams, bl, slope)
+            entry["slope_per_unit_dose"] = {"estimate": sl, "ci95": [lo, hi]}
+            print()
+            print("slope against dose: %+.2f points per unit share  [%+.2f, %+.2f]" % (sl, lo, hi))
+            print("(negative = the deficit grows as more of the problem's pairs are unseen)")
+        res["by_source"][src] = entry
 
     print()
     print("LIMIT: the dose is confounded with family identity (%s), so this is suggestive, not a"
           % ", ".join("%.2f:%d" % (d, len(f)) for d, f in sorted(by_dose.items())))
     print("controlled dose-response. The controlled test is the VarTrace partial-move variant.")
+    print("Appendix only; at most one sentence in the main text noting the direction agrees.")
     if a.out:
-        a.out.write_text(json.dumps(res, indent=1) + "\n")
+        a.out.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
         print("wrote", a.out)
 
 

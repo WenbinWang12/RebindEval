@@ -3,6 +3,10 @@
 Reported in the order fixed in advance (AMENDMENT_ROLEWISE_20261202.md, and the collaborator's
 message of 2026-12-02), not in the order the numbers happen to favour:
 
+  0. PER SOURCE. The campaign is 6 blocks PER SOURCE: the AdamW-source and Muon-source cells
+     start from different base models at different learning rates (A: AdamW 1e-4 / Muon 1e-3;
+     M: AdamW 3e-5 / Muon 3e-4), so they are read separately and never pooled into one block.
+     The request was explicitly for both starting points.
   1. PRIMARY   the interaction  D(Muon) - D(AdamW)  with its 95% interval
   2. alongside it, EACH optimizer's own D
   3. over the 10 full-contrast families (primary) and the 7 original-rule families (secondary,
@@ -65,12 +69,19 @@ OPTIMIZERS = ("muon", "adamw")
 
 
 def load(report):
-    """-> counts[(family, block, optimizer, panel)] = [correct, n], plus the plan and block list."""
+    """-> counts[(source, family, block, optimizer, panel)] = [correct, n], plan, blocks per source.
+
+    The source is part of the key. Without it the A-source and M-source cells of one rotation and
+    order seed collapse into the same block and their counts are summed -- silently merging two
+    different base models, trained at different learning rates, into a single "block", and
+    discarding the per-starting-point reading the design asks for.
+    """
     report = Path(report)
     camp = json.loads((report / "CAMPAIGN.json").read_text(encoding="utf-8"))
     cell_of = {c["id"]: c for c in camp["cells"]}
     counts = collections.defaultdict(lambda: [0, 0])
-    blocks, seen_cells, incomplete = set(), set(), []
+    blocks = collections.defaultdict(set)
+    seen_cells, incomplete = set(), []
     for c in camp["cells"]:
         done = report / "evaluations" / c["id"] / "step0682" / "COMPLETE.json"
         if not done.exists():
@@ -81,27 +92,29 @@ def load(report):
             incomplete.append(c["id"])
             continue
         block = "k%d-o%d" % (c["rotation"], c["order_seed"] % 100)
-        blocks.add(block)
+        source = c["source"]
+        blocks[source].add(block)
         seen_cells.add(c["id"])
         for unit, v in (d["summaries"]["G2"].get("unit") or {}).items():
             fam, _, panel = unit.partition("/")
             if panel not in PANELS:
                 continue
-            acc = counts[(fam, block, c["optimizer"], panel)]
+            acc = counts[(source, fam, block, c["optimizer"], panel)]
             acc[0] += int(round(v["official"] * v["n"]))
             acc[1] += v["n"]
     plan = json.loads((Path(camp["data_root"]) / "family_surface_plan.json")
                       .read_text(encoding="utf-8"))
-    return dict(counts), plan, sorted(blocks), sorted(incomplete), camp, sorted(seen_cells)
+    return (dict(counts), plan, {k: sorted(v) for k, v in blocks.items()},
+            sorted(incomplete), camp, sorted(seen_cells))
 
 
-def d_per_family_block(counts, fams, blocks, source_cells):
-    """D in points, per (family, block, optimizer). None where a panel is missing."""
+def d_per_family_block(counts, source, fams, blocks):
+    """D in points, per (family, block, optimizer) within ONE source. None if a panel is missing."""
     out = {}
     for fam in fams:
         for b in blocks:
             for o in OPTIMIZERS:
-                got = [counts.get((fam, b, o, p)) for p in PANELS]
+                got = [counts.get((source, fam, b, o, p)) for p in PANELS]
                 if not all(g and g[1] for g in got):
                     out[fam, b, o] = None
                     continue
@@ -184,18 +197,23 @@ def main():
     primary = sorted(f for f, v in pf.items() if v.get("supports_full_contrast"))
     secondary = sorted(f for f, v in pf.items() if v.get("in_original_rule_subset")
                        and v.get("supports_full_contrast"))
+    sources = sorted(blocks)
 
     print("Role-wise iGSM 130M -- registered primary reading")
     print("campaign : %s" % args.report)
     print("cells    : %d of %d complete at step 682%s"
           % (len(cells), len(camp["cells"]),
              "" if not incomplete else "   INCOMPLETE: %s" % ", ".join(incomplete)))
-    print("blocks   : %d  (%s)" % (len(blocks), ", ".join(blocks)))
+    for src in sources:
+        print("blocks   : source %s -- %d  (%s)" % (src, len(blocks[src]), ", ".join(blocks[src])))
     print("families : %d full-contrast (primary), %d original-rule (secondary)"
           % (len(primary), len(secondary)))
     print("estimator: D = G2_trained_pairs - G2_heldout_pairs, points; mean over (family, block);")
     print("           two-way cluster bootstrap over families and blocks, %d draws, seed %d"
           % (DRAWS, SEED))
+    print("note     : the two sources are DIFFERENT base models at different learning rates")
+    print("           (A: AdamW 1e-4 / Muon 1e-3; M: AdamW 3e-5 / Muon 3e-4), so they are read")
+    print("           separately and never pooled into a single block.")
     if incomplete:
         print()
         print("WARNING: the campaign is not complete. The numbers below are a partial reading and")
@@ -203,58 +221,66 @@ def main():
 
     out = {"campaign": str(args.report), "blocks": blocks, "draws": DRAWS, "seed": SEED,
            "cells_complete": len(cells), "cells_total": len(camp["cells"]),
-           "incomplete_cells": incomplete, "analyses": {}}
+           "incomplete_cells": incomplete, "sources": sources, "by_source": {}}
 
-    for label, fams in (("PRIMARY: 10 full-contrast families", primary),
-                        ("SECONDARY (registered in advance): original-rule families", secondary)):
-        print()
-        print("=" * 78)
-        print(label)
-        print("families: %s" % ", ".join(fams))
-        if not fams:
-            print("  none -- the plan records no family in this subset")
-            continue
-        dvals = d_per_family_block(counts, fams, blocks, cells)
-        per_opt, inter, npairs = estimate(dvals, fams, blocks)
-        rng = np.random.default_rng(SEED)
-        ci = bootstrap(dvals, fams, blocks, rng)
+    for src in sources:
+        bl = blocks[src]
+        out["by_source"][src] = {"blocks": bl, "analyses": {}}
+        for label, fams in (("PRIMARY: full-contrast families", primary),
+                            ("SECONDARY (registered in advance): original-rule families",
+                             secondary)):
+            print()
+            print("=" * 78)
+            print("SOURCE %s -- %s" % (src, label))
+            print("families: %s" % ", ".join(fams))
+            if not fams:
+                print("  none -- the plan records no family in this subset")
+                continue
+            dvals = d_per_family_block(counts, src, fams, bl)
+            per_opt, inter, npairs = estimate(dvals, fams, bl)
+            if not npairs:
+                print("  no complete family x block pair for this source yet")
+                continue
+            ci = bootstrap(dvals, fams, bl, np.random.default_rng(SEED))
 
-        # 1. the primary quantity first, as registered.
-        print()
-        print("  interaction  D(Muon) - D(AdamW) = %+6.2f pts   95%% CI [%+6.2f, %+6.2f]   %s"
-              % (inter, ci["interaction"][0], ci["interaction"][1],
-                 verdict(inter, ci["interaction"])))
-        # 2. then each optimizer's own D.
-        print()
-        for o in OPTIMIZERS:
-            print("    D(%-5s) = %+6.2f pts   95%% CI [%+6.2f, %+6.2f]   %s"
-                  % (o, per_opt[o], ci[o][0], ci[o][1], verdict(per_opt[o], ci[o])))
-        print()
-        print("    (%d family x block pairs contribute to the interaction)" % npairs)
+            # 1. the primary quantity first, as registered.
+            print()
+            print("  interaction  D(Muon) - D(AdamW) = %+6.2f pts   95%% CI [%+6.2f, %+6.2f]   %s"
+                  % (inter, ci["interaction"][0], ci["interaction"][1],
+                     verdict(inter, ci["interaction"])))
+            # 2. then each optimizer's own D.
+            print()
+            for o in OPTIMIZERS:
+                print("    D(%-5s) = %+6.2f pts   95%% CI [%+6.2f, %+6.2f]   %s"
+                      % (o, per_opt[o], ci[o][0], ci[o][1], verdict(per_opt[o], ci[o])))
+            print()
+            print("    (%d family x block pairs contribute to the interaction)" % npairs)
 
-        # Sensitivity, printed WITH the result rather than left for the reader to wonder about.
-        se, mde = detectable(ci["interaction"])
-        print()
-        print("    sensitivity: SE ~ %.2f pts; this campaign could detect a gap of about"
-              " %.1f pts" % (se, mde))
-        print("                 at 80%% power. A covered interval means no effect of that size was")
-        print("                 found -- it is not evidence that a smaller effect is absent.")
+            # Sensitivity, printed WITH the result rather than left to the reader to wonder about.
+            se, mde = detectable(ci["interaction"])
+            print()
+            print("    sensitivity: SE ~ %.2f pts; this source could detect a gap of about"
+                  " %.1f pts" % (se, mde))
+            print("                 at 80% power. A covered interval means no effect of that size")
+            print("                 was found -- not that a smaller effect is absent.")
 
-        out["analyses"][label.split(":")[0].strip().lower()] = {
-            "families": fams, "n_pairs": npairs,
-            "interaction": {"estimate": inter, "ci95": list(ci["interaction"]),
-                            "verdict": verdict(inter, ci["interaction"])},
-            "per_optimizer": {o: {"estimate": per_opt[o], "ci95": list(ci[o]),
-                                  "verdict": verdict(per_opt[o], ci[o])} for o in OPTIMIZERS},
-            "sensitivity": {"se_points": se, "mde80_points": mde,
-                            "note": ("minimum gap detectable at two-sided 5% and 80% power, from "
-                                     "the bootstrap width; a guide to sensitivity, not a test")}}
+            out["by_source"][src]["analyses"][label.split(":")[0].strip().lower()] = {
+                "families": fams, "n_pairs": npairs,
+                "interaction": {"estimate": inter, "ci95": list(ci["interaction"]),
+                                "verdict": verdict(inter, ci["interaction"])},
+                "per_optimizer": {o: {"estimate": per_opt[o], "ci95": list(ci[o]),
+                                      "verdict": verdict(per_opt[o], ci[o])} for o in OPTIMIZERS},
+                "sensitivity": {"se_points": se, "mde80_points": mde,
+                                "note": ("minimum gap detectable at two-sided 5% and 80% power, "
+                                         "from the bootstrap width; a guide, not a test")}}
 
     print()
     print("=" * 78)
-    print("An interval covering zero is the result, and is reported as such. Section 3.2's wording")
-    print("follows the outcome, per the two forms agreed in advance. Both subsets above are")
-    print("reported; neither was chosen after seeing the numbers.")
+    print("Both sources are reported, and both family subsets within each; none was chosen after")
+    print("seeing the numbers. An interval covering zero is the result and is reported as such.")
+    print("Section 3.2's wording follows the outcome, per the two forms agreed in advance.")
+    print("The sources are NOT pooled: they are different base models at different learning rates,")
+    print("and a single pooled number would not be the quantity the design registers.")
 
     if args.out:
         args.out.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n", encoding="utf-8")

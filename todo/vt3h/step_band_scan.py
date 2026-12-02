@@ -173,8 +173,8 @@ def main():
                  ("%.1f" % v["seen_mean"]) if v["seen_mean"] is not None else "-",
                  ",".join(str(x) for x in v["candidate_steps"])))
     print("")
-    print("Train%% is the sanity check: a step is a fair 'matched difficulty' reading only if the")
-    print("model has actually learned the training distribution there. A low Train%% means the cell")
+    print("Train% is the sanity check: a step is a fair 'matched difficulty' reading only if the")
+    print("model has actually learned the training distribution there. A low Train% means the cell")
     print("is undertrained, not that the task is harder.")
 
     if args.out:

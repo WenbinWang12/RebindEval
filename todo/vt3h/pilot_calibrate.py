@@ -31,24 +31,47 @@ LO, HI = 30.0, 70.0
 BAND = "[%.0f, %.0f]" % (LO, HI)
 
 
+class Incomplete(Exception):
+    """A cell has not reached its declared final step, so there is nothing valid to read yet."""
+
+
 def rebind_rates(report):
-    """-> {optimizer: accuracy} for the G2 panel at the final step. Internal use only."""
-    camp = json.loads((report / "CAMPAIGN.json").read_text())
-    cell_of = {c["id"]: c for c in camp["cells"]}
-    acc = {}
-    for d in sorted((report / "evaluations").iterdir()):
-        hits = sorted(d.glob("step*/COMPLETE.json"))
-        if not hits:
+    """-> {optimizer: accuracy} for the G2 panel at the DECLARED final step. Internal use only.
+
+    Raises Incomplete if any cell has not reached its own final step.
+
+    It must be the declared final step, not the latest one present on disk. An earlier version
+    took `sorted(dir.glob("step*/COMPLETE.json"))[-1]`, i.e. whatever had been written so far.
+    While a cell is still evaluating that is some mid-training step, where Rebind accuracy is
+    lower -- the whole point of the step-band scan is that this variant climbs through 30-70% on
+    its way up. Reading a partial campaign would therefore hand the gate a systematically low
+    number and could flip its verdict from "too easy" to "accept", registering a difficulty
+    setting on an artefact of timing. The gate decision is not revisited once made, so this has
+    to fail loudly instead.
+    """
+    camp = json.loads((report / "CAMPAIGN.json").read_text(encoding="utf-8"))
+    acc, missing = {}, []
+    for cell in camp["cells"]:
+        final = max(cell["eval_steps"])
+        f = report / "evaluations" / cell["id"] / ("step%04d" % final) / "COMPLETE.json"
+        if not f.is_file():
+            missing.append("%s (no step%04d)" % (cell["id"], final))
             continue
-        cell = cell_of.get(d.name)
-        if cell is None:
+        d = json.loads(f.read_text(encoding="utf-8"))
+        if d.get("status") != "pass":
+            missing.append("%s (step%04d status %r)" % (cell["id"], final, d.get("status")))
             continue
-        summ = json.loads(hits[-1].read_text())["summaries"].get("G2", {})
-        fam = summ.get("family") or {}
+        fam = (d["summaries"].get("G2") or {}).get("family") or {}
         k = sum(v["official"] * v["n"] for v in fam.values())
         n = sum(v["n"] for v in fam.values())
-        if n:
-            acc.setdefault(cell["optimizer"], []).append(100.0 * k / n)
+        if not n:
+            missing.append("%s (no G2 families at step%04d)" % (cell["id"], final))
+            continue
+        acc.setdefault(cell["optimizer"], []).append(100.0 * k / n)
+    if missing:
+        raise Incomplete("%d of %d cells not finished: %s"
+                         % (len(missing), len(camp["cells"]), "; ".join(missing[:4])
+                            + (" ..." if len(missing) > 4 else "")))
     return {o: sum(v) / len(v) for o, v in acc.items() if v}
 
 
@@ -71,6 +94,10 @@ def main():
         report = Path(arg)
         try:
             rates = rebind_rates(report)
+        except Incomplete as e:
+            print("%-42s %12s  still running: %s" % (report.name, "-", e))
+            verdicts.append("unreadable")
+            continue
         except Exception as e:                                      # noqa: BLE001
             print("%-42s %12s  unreadable: %s" % (report.name, "-", e))
             verdicts.append("unreadable")

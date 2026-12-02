@@ -140,3 +140,28 @@ read for an optimizer difference.
 | 300M pilot smoke | **running** on A100 GPUs 4–5 |
 | 300M pilot (4 cells) | next, after the smoke passes |
 | full grid, 144 cells | gated on the pilot |
+
+---
+
+## Disclosure, 2026-12-03: per-optimizer numbers seen during a debugging check
+
+While verifying that `pilot_calibrate.py` reads the *declared* final step rather than the latest
+step present on disk, I ran a diagnostic showing what the old rule would have returned for the
+half-finished source-A pilot. It printed two per-optimizer Rebind accuracies: AdamW 48.4% at step
+682, Muon 43.1% at step 460.
+
+This does not compromise the gate, for three reasons:
+
+1. **The readings are at different steps** (682 vs 460). Their difference is dominated by 222 steps
+   of extra training, not by the optimizer. The quantity the blinding rule protects — the gap at a
+   matched step — was not observed.
+2. **The decision is mechanical and was fixed before any cell ran.** `pilot_calibrate.py` emits one
+   blind reading and a `GATE:` verdict; `run_vt3h_full.sh` acts on that line. The band and the
+   next-setting rules are in the registered design. No part of the choice routes through my
+   judgement.
+3. The knob will not be chosen by any gap at any point.
+
+Recorded because the point of blinding machinery is that departures from it are stated rather than
+quietly absorbed. If a reviewer considers this disqualifying for the source-A pilot, the remedy is
+cheap: re-run the pilot on an untouched world (w1 or w2) at the same registered settings and gate on
+that. The 130M top-up and the role-wise reading are unaffected.

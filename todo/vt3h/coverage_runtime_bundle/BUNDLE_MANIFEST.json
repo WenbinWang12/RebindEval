@@ -4,7 +4,8 @@
   "coverage_runtime/": "scripts/rr_vartrace_v3_coverage_20261026 in full -- trainer, evaluator, generator, audit, analyzer, gate, workers, reuse/, TRAINER_CODE_SHA256.json. This is the study's frozen runtime, unmodified.",
   "fourscale/": "prepare_b2_vt2_campaign.py (the registrar that reads learning rates per scale AND source from the design, so A and M rates cannot be crossed), DESIGN_VT3_4SCALE.json, and a100_vt3.env as a worked example of the env a chain expects.",
   "manifests/": "EXPECTED_SOURCES_130m.json -- the 130M base-model manifest the registrar verifies.",
-  "rescore/": "scripts/rr_vartrace_rescore_20261025 -- vt_rescore.py is vt3_analyze.py's --rescore input."
+  "rescore/": "scripts/rr_vartrace_rescore_20261025 -- vt_rescore.py is vt3_analyze.py's --rescore input.",
+  "derived/": "vt3_analyze_at.py -- vt3_analyze.py with a --step argument, for Route A only, plus the compiler that builds it and RUNTIME_PROVENANCE.json. Kept OUT of coverage_runtime/ so the frozen runtime there stays byte-identical to the published one."
  },
  "files": {
   "coverage_runtime/DESIGN.md": {
@@ -135,6 +136,18 @@
    "bytes": 9837,
    "sha256": "a4e6e6d5497dfb3905caf3f6622f9ff94382c61d1adfcc2647140c83076ec428"
   },
+  "derived/RUNTIME_PROVENANCE.json": {
+   "bytes": 2110,
+   "sha256": "8e5d961e5ab6d2ec85d710f314d639837e12200d4d8367140fb79ddcfc0c73a7"
+  },
+  "derived/make_vt3_step_analyzer.py": {
+   "bytes": 5578,
+   "sha256": "0da4eb9824eb0ef309522d838e1c03ee0028e40cf2a84b16ed63a4623f777b04"
+  },
+  "derived/vt3_analyze_at.py": {
+   "bytes": 16891,
+   "sha256": "6b4eb03f68d70e3c133f85663d9c91e49896120c8e0ecd49b54b1255bf58e975"
+  },
   "fourscale/DESIGN_VT3_4SCALE.json": {
    "bytes": 4077,
    "sha256": "4e02ff3f9aa6a81c22a5403edcfb85c7f73e45780dc95cdf18666e29d12b1787"
@@ -169,11 +182,11 @@
   "2. Register per source with --worlds 3,4,5 --size 130m --design fourscale/DESIGN_VT3_4SCALE.json --source-manifest manifests/EXPECTED_SOURCES_130m.json",
   "3. Smoke first; its report directory MUST be named smoke* or gate_vt2.py cannot find it.",
   "4. Gate with coverage_runtime/gate_vt2.py, then drive with coverage_runtime/run_vt2.py.",
-  "5. For the 6-world reading, merge with the worlds 0-2 campaign using merge_vt3_campaigns.py (repo, todo/vt3h/), then run coverage_runtime/vt3_analyze.py UNMODIFIED."
+  "5. For the 6-world reading, merge with the worlds 0-2 campaign using merge_vt3_campaigns.py (repo, todo/vt3h/), then run coverage_runtime/vt3_analyze.py UNMODIFIED -- that reading is at the final step, so it needs no --step. Only a reading at an EARLIER step (Route A) uses derived/vt3_analyze_at.py --step N; see derived/RUNTIME_PROVENANCE.json."
  ],
  "integrity": {
-  "files": 39,
-  "note": "Every file whose source tree is on this host was re-hashed from that tree and matched.",
+  "files": 42,
+  "note": "Every file whose source tree is on this host was re-hashed from that tree and matched. The 3 files under derived/ are generated here, not copied from a source tree; their sha256 are of the files as shipped and derived/vt3_analyze_at.py is reproducible from the compiler.",
   "verified_against_live_source_tree": 35
  },
  "learning_rates_130m": {

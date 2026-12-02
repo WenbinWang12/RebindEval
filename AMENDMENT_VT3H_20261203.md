@@ -121,13 +121,46 @@ The knob is not re-opened once a setting is registered and any optimizer gap has
 
 ---
 
-## The analysis does not change
+## The estimator does not change. For Route A, the step does.
 
-`vt3_analyze.py` is run **unmodified** on both routes, including the pre-registered equivalence
-margin `EQUIV = 0.29` and the same hierarchical bootstrap. That is what makes either reading
-comparable to the published one: same estimator, same no-effect criterion, same `I_P` / `I_C` / `P×C`
-decomposition. Which route is primary is fixed when the pilot result is known, and before either is
-read for an optimizer difference.
+**Correction, 2026-12-03.** An earlier version of this document said `vt3_analyze.py` is run
+*unmodified* on both routes. That is true of Route B and **false of Route A**: the published
+analyzer fixes `final = max(c["eval_steps"])` and has no step argument, so every reading it can
+produce is at step 682. Route A, which reads an earlier step on purpose, cannot be run with it.
+
+The correction is a derived analyzer, `vt3_analyze_at.py`, built by `make_vt3_step_analyzer.py`
+with one behavioural change: `--step` selects the checkpoint the reading is taken at. Everything
+that makes the number comparable to the published one is untouched — the log-odds estimator with
+the +0.5 correction, both bootstraps and their seeds, the `I_P` / `I_C` / `P×C` decomposition, and
+the pre-registered `EQUIV = 0.29`.
+
+So the claim to make in the paper is the narrow one, and it should be made in these words:
+
+> the estimator is unchanged; the step it is applied to is a registered choice
+
+Checked, not asserted:
+
+| check | result |
+|---|---|
+| with no `--step`, output vs the published analyzer on the 300M A campaign | **byte-identical**, `VT3_RESULTS.md` and `.json` |
+| `--step 320` | runs, and every heading names step 320 rather than "the final step" |
+| `--step 999` (never evaluated) | refused, naming the cells — it will not silently drop cells and change which worlds enter the reading |
+
+Route B needs none of this: it runs at the full budget and reads the final step, so it uses
+`vt3_analyze.py` itself, unmodified. The same goes for the 6-world coverage reading in
+`RUNBOOK_EXTERNAL_CLUSTER.md`, which is also a final-step reading.
+
+**The registered design file is left exactly as registered.**
+`DESIGN_VT3H_20261203.json` still says `"analysis": "vt3_analyze.py, UNMODIFIED, ..."`, and it is
+not being edited. Two reasons. Its sha256 — `bb149bcb9b6207c3024143fcc5c5d777492baccb303eaf3cae5202369f8a2115`,
+unchanged — is the thing that makes "registered in advance" checkable, and quietly rewriting a
+registered file to match what was later discovered is the failure mode the registration exists to
+prevent. And the sentence sits under `protocol_identical_to_the_registered_variant`, whose other
+keys are the harder variant's data, training and evaluation; read in its own block it describes
+Route B, where it is true. Route A appears in a separate key,
+`relationship_to_the_matched_step_reading`, which claims no analyzer and names
+`step_band_scan.py` for the step choice. So the design is not wrong, only capable of being
+misread — and this paragraph, not an edit to the file, is the remedy.
 
 ## Status
 

@@ -129,5 +129,7 @@ done
 
 echo
 echo "FULL GRID DONE for: $SCALES"
-echo "Read it with the UNMODIFIED analyzer, which carries the pre-registered EQUIV = 0.29:"
+echo "Read it with the UNMODIFIED analyzer, which carries the pre-registered EQUIV = 0.29."
+echo "This grid runs the full budget and is read at the final step, so --step is not needed;"
+echo "only a reading at an earlier step (Route A) uses vt3_analyze_at.py."
 echo "  $PY $D/vt3_analyze.py --help"

@@ -102,8 +102,8 @@ byte-identical, `RUNTIME_PROVENANCE.json` with source/derived sha256 per file).
 
 ### The analysis must not change — so run the original script
 
-`coverage/vt3_analyze.py` is the **unmodified** original. The pre-registered equivalence margin is a
-constant inside it:
+`coverage/vt3_analyze.py` is the **unmodified** original, and it reads the **final step**. The
+pre-registered equivalence margin is a constant inside it:
 
 ```python
 EQUIV = 0.29          # no-effect bound for I_P on the log-odds scale (half of v2 maps8 - random)
@@ -116,6 +116,9 @@ reading comparable to the published 3-block one: same estimator, same hierarchic
 `coverage/DESIGN.md` is the original design, which states the criterion independently:
 *"no predictability effect: CI of I_P inside (−0.29, +0.29) (half of v2's maps8 − random contrast of
 −0.58)"*.
+
+A reading at an *earlier* step — Route A — cannot use this file; see "Which analyzer each route
+uses" below.
 
 **If the 130M Muon-source result weakens with 6 blocks, it is reported weakened.** The whole point of
 adding blocks is to find out, and the margin was fixed before any of these runs.
@@ -175,6 +178,26 @@ P = 2 / 4 / 8. That would make Rebind partly an unseen-token test — the thing 
 to hold fixed. "A larger major-row fraction" fails the same audit assertion. Both are recorded in the
 design file so the rejection is auditable.
 
+### Which analyzer each route uses
+
+**Correction to the earlier version of this package.** It said `vt3_analyze.py` runs unmodified on
+both routes. True for Route B; false for Route A. The published analyzer fixes
+`final = max(c["eval_steps"])` and has no step argument, so it can only ever read step 682 — Route A
+reads an earlier step by design and cannot use it.
+
+| route | analyzer |
+|---|---|
+| B (harder variant, full budget, final step) | `vt3_analyze.py`, **unmodified** |
+| A (registered data, earlier step) | `vt3_analyze_at.py`, derived by `make_vt3_step_analyzer.py`, adding `--step` |
+
+The derived one changes only which checkpoint is read. The log-odds estimator, the +0.5 correction,
+both bootstraps and their seeds, the `I_P`/`I_C`/`P×C` decomposition and `EQUIV = 0.29` are
+untouched. With no `--step` its output is byte-identical to the published analyzer's, checked on the
+300M A-source campaign; `--step` relabels every heading with the step; and a step that was not
+evaluated for all cells is refused rather than silently dropping them.
+
+Say "the estimator is unchanged; the step is a registered choice" — not "the unmodified analyzer".
+
 ### Calibrating without selecting on the outcome
 
 Target: Rebind in **30–70%**. Pilot: 300M, world 0, `anchor_unc`, both sources, both optimizers.
@@ -202,7 +225,8 @@ rolewise/rolewise_build_plan.py           the name plan under the re-registered 
 rolewise/rolewise_compile.py              the compiler
 rolewise/rolewise_audit_independent.py    row-level audit, independent of the plan
 rolewise/rolewise_prepare_campaign.py     campaign registrar
-coverage/vt3_analyze.py              UNMODIFIED original — carries EQUIV = 0.29
+coverage/vt3_analyze.py              UNMODIFIED original — carries EQUIV = 0.29; final step only
+coverage/vt3_analyze_at.py           same estimator with --step, for Route A only (see below)
 coverage/vt3_generate.py             world generator (--world keys every draw)
 coverage/vt3_audit.py                per-regime audit
 coverage/prepare_vt3_campaign.py     M-source registrar (worlds 0-2, OSU ROOT hardcoded)

@@ -1,0 +1,31 @@
+{
+ "derived_runtime": "vt3-step-analyzer-20261203",
+ "why": "Route A of AMENDMENT_VT3H_20261203.md reads the registered v3 cells at a step fixed in advance, where Rebind sits inside the 30-70% band. The published analyzer cannot do that: it fixes final = max(c['eval_steps']) and has no step argument, so every reading it produces is at step 682. This directory is the correction to an earlier claim that vt3_analyze.py runs unmodified on BOTH routes -- true of Route B, false of Route A.",
+ "scope": {
+  "route_B_harder_variant_full_budget": "coverage_runtime/vt3_analyze.py, UNMODIFIED. Reads the final step; needs nothing here.",
+  "route_A_registered_data_earlier_step": "derived/vt3_analyze_at.py --step N."
+ },
+ "what_changes": "Only which checkpoint is read.",
+ "what_does_not_change": "the log-odds estimator with the +0.5 correction, both bootstraps and their seeds, the I_P / I_C / PxC decomposition, and the pre-registered EQUIV = 0.29.",
+ "say_this": "the estimator is unchanged; the step it is applied to is a registered choice",
+ "do_not_say": "the unmodified analyzer (false for a --step run)",
+ "source": {
+  "path": "coverage_runtime/vt3_analyze.py",
+  "sha256": "caa92e51dc36fb9b749611c8008368fc84ce473c25d2a9908edaf10d56d28389"
+ },
+ "compiler": {
+  "path": "derived/make_vt3_step_analyzer.py",
+  "sha256": "0da4eb9824eb0ef309522d838e1c03ee0028e40cf2a84b16ed63a4623f777b04"
+ },
+ "derived": {
+  "path": "derived/vt3_analyze_at.py",
+  "sha256": "6b4eb03f68d70e3c133f85663d9c91e49896120c8e0ecd49b54b1255bf58e975"
+ },
+ "checks": [
+  "with no --step, VT3_RESULTS.md and VT3_RESULTS.json are byte-identical to the published analyzer's, on the 300M A-source campaign",
+  "--step 320 runs and every heading names step 320 rather than 'the final step'",
+  "--step 999 (never evaluated) is refused, naming the cells, rather than silently dropping them",
+  "the AUC metric is truncated at the reading step, so no number summarises training past the step the headline is read at"
+ ],
+ "reproduce": "python -I derived/make_vt3_step_analyzer.py coverage_runtime/vt3_analyze.py derived/vt3_analyze_at.py"
+}

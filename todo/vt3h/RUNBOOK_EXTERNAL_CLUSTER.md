@@ -131,6 +131,14 @@ Run that file as-is on 6 worlds rather than porting its estimator. Same estimato
 bootstrap, same `(-0.29, +0.29)` criterion, same `I_P` / `I_C` / `P×C` decomposition — that is what
 makes a 6-block reading comparable to the published 3-block one.
 
+**Scope of "unmodified".** It is the final-step reading that the unmodified script produces, and the
+6-world reading above is a final-step reading, so this is the file to run. A reading at an *earlier*
+step — Route A of `AMENDMENT_VT3H_20261203.md` — cannot use it: `vt3_analyze.py` fixes
+`final = max(c["eval_steps"])` and has no step argument. That reading uses `vt3_analyze_at.py`
+(`coverage_runtime_bundle/derived/`), which changes the checkpoint and nothing else, and with no
+`--step` is byte-identical to this one. Write "the estimator is unchanged; the step is a registered
+choice", not "the unmodified analyzer".
+
 **If the 130M Muon-source result weakens with 6 blocks, it is reported weakened.** The margin was
 fixed before any of these runs; adding blocks is how we find out.
 

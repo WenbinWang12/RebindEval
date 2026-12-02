@@ -1,4 +1,4 @@
-"""Panel-1 analysis over the 34 collected models."""
+"""Panel-1 analysis over the 36 collected models."""
 import json, sys, itertools, math
 
 d = json.load(open(sys.argv[1], encoding='utf-8'))
@@ -12,7 +12,7 @@ def se(k, t):
     return s
 
 print('=' * 78)
-print('1. WHICH TASKS CARRY INFORMATION  (mean over 34 models vs chance)')
+print('1. WHICH TASKS CARRY INFORMATION  (mean over 36 models vs chance)')
 print('=' * 78)
 live = []
 for t in TASKS:
@@ -96,6 +96,26 @@ for pfx in ('vt', 'ig'):
                     if abs(a-b) > ci: res += 1
 print('  %d of %d differences exceed their own 95%% interval (%.0f%%)'
       % (res, tot, 100*res/tot if tot else 0))
+
+# A sign test excludes exact zero differences. Keeping ties in the denominator
+# would understate the null variance and is not the standard sign-test rule.
+vt_diffs = []
+for s in ('130m', '300m', '520m', '1.2b'):
+    for p in ('adamw', 'muon'):
+        km, ka = 'vt-%s-p%s-fmuon' % (s, p), 'vt-%s-p%s-fadamw' % (s, p)
+        if km not in M or ka not in M:
+            continue
+        for t in live:
+            a, b = val(km, t), val(ka, t)
+            if a is not None and b is not None:
+                vt_diffs.append(a - b)
+neg = sum(d < 0 for d in vt_diffs)
+pos = sum(d > 0 for d in vt_diffs)
+ties = sum(d == 0 for d in vt_diffs)
+n_sign = neg + pos
+z_sign = (neg - n_sign / 2) / math.sqrt(n_sign / 4) if n_sign else float('nan')
+print('  VarTrace sign test: %d negative, %d positive, %d ties; n=%d, z=%+.2f'
+      % (neg, pos, ties, n_sign, z_sign))
 for scope, flt in (('VarTrace only', 'vt'), ('iGSM only', 'ig')):
     t2 = r2 = 0
     for s in ('130m', '300m', '520m', '1.2b'):

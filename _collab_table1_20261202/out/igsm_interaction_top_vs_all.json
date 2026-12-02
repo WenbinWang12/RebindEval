@@ -1,0 +1,250 @@
+{
+ "igsm/130m/A/top": {
+  "interaction_logodds": -0.5265246223941552,
+  "ci95": [
+   -2.292847366021159,
+   0.24096001293832967
+  ],
+  "excludes_zero": false,
+  "blocks": 6,
+  "families": 8,
+  "tiers": [
+   0
+  ],
+  "draws_used": 9922
+ },
+ "igsm/130m/A/all": {
+  "interaction_logodds": -0.3887243532741653,
+  "ci95": [
+   -1.1104192491387017,
+   0.25587039221035696
+  ],
+  "excludes_zero": false,
+  "blocks": 6,
+  "families": 16,
+  "tiers": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "draws_used": 10000
+ },
+ "igsm/130m/M/top": {
+  "interaction_logodds": -0.5599872091189546,
+  "ci95": [
+   -1.4266329991259292,
+   0.04546153605661846
+  ],
+  "excludes_zero": false,
+  "blocks": 12,
+  "families": 16,
+  "tiers": [
+   0
+  ],
+  "draws_used": 9588
+ },
+ "igsm/130m/M/all": {
+  "interaction_logodds": -0.08140506917048759,
+  "ci95": [
+   -0.5145825262208484,
+   0.3917012041829096
+  ],
+  "excludes_zero": false,
+  "blocks": 12,
+  "families": 16,
+  "tiers": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "draws_used": 10000
+ },
+ "igsm/300m/A/top": {
+  "interaction_logodds": -0.21415928089891417,
+  "ci95": [
+   -1.9991317793013803,
+   0.8342674687103031
+  ],
+  "excludes_zero": false,
+  "blocks": 4,
+  "families": 8,
+  "tiers": [
+   0
+  ],
+  "draws_used": 9913
+ },
+ "igsm/300m/A/all": {
+  "interaction_logodds": -0.14008384142683608,
+  "ci95": [
+   -1.0574250347419614,
+   0.7371648085702756
+  ],
+  "excludes_zero": false,
+  "blocks": 4,
+  "families": 16,
+  "tiers": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "draws_used": 10000
+ },
+ "igsm/300m/M/top": {
+  "interaction_logodds": -0.6021464185787242,
+  "ci95": [
+   -1.693786289788605,
+   0.31080898276503927
+  ],
+  "excludes_zero": false,
+  "blocks": 4,
+  "families": 8,
+  "tiers": [
+   0
+  ],
+  "draws_used": 9913
+ },
+ "igsm/300m/M/all": {
+  "interaction_logodds": -0.009066567217147548,
+  "ci95": [
+   -1.1141574868740425,
+   0.9721360558648087
+  ],
+  "excludes_zero": false,
+  "blocks": 4,
+  "families": 16,
+  "tiers": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "draws_used": 10000
+ },
+ "igsm/520m/A/top": {
+  "interaction_logodds": 0.1043196578071261,
+  "ci95": [
+   -1.2342942143346665,
+   1.522213812192949
+  ],
+  "excludes_zero": false,
+  "blocks": 4,
+  "families": 8,
+  "tiers": [
+   0
+  ],
+  "draws_used": 9913
+ },
+ "igsm/520m/A/all": {
+  "interaction_logodds": -0.09922484001644749,
+  "ci95": [
+   -0.8725810930651511,
+   0.5220968813522757
+  ],
+  "excludes_zero": false,
+  "blocks": 4,
+  "families": 16,
+  "tiers": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "draws_used": 10000
+ },
+ "igsm/520m/M/top": {
+  "interaction_logodds": -1.4257190158062079,
+  "ci95": [
+   -3.469368774163449,
+   0.3444736510955454
+  ],
+  "excludes_zero": false,
+  "blocks": 4,
+  "families": 8,
+  "tiers": [
+   0
+  ],
+  "draws_used": 9913
+ },
+ "igsm/520m/M/all": {
+  "interaction_logodds": -0.46515458858281084,
+  "ci95": [
+   -1.7253756042406776,
+   0.5294531402671144
+  ],
+  "excludes_zero": false,
+  "blocks": 4,
+  "families": 16,
+  "tiers": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "draws_used": 10000
+ },
+ "igsm/1.2b/A/top": {
+  "interaction_logodds": -1.461699146241395,
+  "ci95": [
+   -3.0318973901041577,
+   0.18594754892846402
+  ],
+  "excludes_zero": false,
+  "blocks": 4,
+  "families": 8,
+  "tiers": [
+   0
+  ],
+  "draws_used": 9913
+ },
+ "igsm/1.2b/A/all": {
+  "interaction_logodds": -1.1285574054013465,
+  "ci95": [
+   -2.687967941158245,
+   -0.15384171548487463
+  ],
+  "excludes_zero": true,
+  "blocks": 4,
+  "families": 16,
+  "tiers": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "draws_used": 10000
+ },
+ "igsm/1.2b/M/top": {
+  "interaction_logodds": -0.1178116069162678,
+  "ci95": [
+   -2.696807117976253,
+   3.0120982833918495
+  ],
+  "excludes_zero": false,
+  "blocks": 4,
+  "families": 8,
+  "tiers": [
+   0
+  ],
+  "draws_used": 9913
+ },
+ "igsm/1.2b/M/all": {
+  "interaction_logodds": -0.4664187190558326,
+  "ci95": [
+   -1.893790180951058,
+   0.7595178580274033
+  ],
+  "excludes_zero": false,
+  "blocks": 4,
+  "families": 16,
+  "tiers": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "draws_used": 10000
+ }
+}

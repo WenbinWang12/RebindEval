@@ -6,7 +6,7 @@
 # each task loads on one thing:
 #   parametric memory : triviaqa, nq_open, webqs   closed-book recall, no reasoning step
 #   language modelling: wikitext                   continuous, cannot floor at an MC chance level
-#   pure procedure    : arithmetic_2ds/3da, logiqa no world knowledge; VarTrace is itself arithmetic
+#   pure procedure    : arithmetic_2ds/3da; logiqa is unavailable on this host. VarTrace is itself arithmetic
 # wsc273 and winogrande (binding) are already in panel 1 and are not repeated.
 #
 # Two differences from the first draft of this script:
@@ -14,7 +14,7 @@
 #    documents; generating all of them for 36 models would take days. They are capped at 2,000
 #    documents, which at an accuracy of ~3% gives a standard error of 0.4 points -- far finer than
 #    any difference this panel could resolve. The cap is applied to the QA pass only, so wikitext,
-#    the arithmetic tasks and logiqa are still scored in full.
+#    the arithmetic tasks are still scored in full.
 #  - Downloads are serialized behind one flock while four GPUs evaluate. Four parallel downloads
 #    rate-limited hf-mirror with HTTP 429 during panel 1, which cost five cells a retry.
 set -u

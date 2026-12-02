@@ -1,0 +1,242 @@
+{
+ "vt/130m/A/M": {
+  "gap_points": 0.87890625,
+  "ci95": [
+   -1.07421875,
+   3.22265625
+  ],
+  "excludes_zero": false,
+  "blocks": 4,
+  "families": 16
+ },
+ "vt/130m/A/G1": {
+  "gap_points": 2.63671875,
+  "ci95": [
+   -0.09765625,
+   6.0546875
+  ],
+  "excludes_zero": false,
+  "blocks": 4,
+  "families": 16
+ },
+ "vt/130m/A/G2": {
+  "gap_points": -3.1250000000000004,
+  "ci95": [
+   -8.723958333333332,
+   2.018229166666666
+  ],
+  "excludes_zero": false,
+  "blocks": 4,
+  "families": 16
+ },
+ "vt/130m/M/M": {
+  "gap_points": 0.0,
+  "ci95": [
+   -4.296875,
+   3.02734375
+  ],
+  "excludes_zero": false,
+  "blocks": 4,
+  "families": 16
+ },
+ "vt/130m/M/G1": {
+  "gap_points": -0.87890625,
+  "ci95": [
+   -5.2734375,
+   3.3203125
+  ],
+  "excludes_zero": false,
+  "blocks": 4,
+  "families": 16
+ },
+ "vt/130m/M/G2": {
+  "gap_points": -15.136718749999998,
+  "ci95": [
+   -22.233072916666668,
+   -8.658854166666666
+  ],
+  "excludes_zero": true,
+  "blocks": 4,
+  "families": 16
+ },
+ "vt/300m/A/M": {
+  "gap_points": -0.1953125,
+  "ci95": [
+   -2.5390625,
+   1.66015625
+  ],
+  "excludes_zero": false,
+  "blocks": 4,
+  "families": 16
+ },
+ "vt/300m/A/G1": {
+  "gap_points": 1.3671875,
+  "ci95": [
+   -0.9765625,
+   4.296875
+  ],
+  "excludes_zero": false,
+  "blocks": 4,
+  "families": 16
+ },
+ "vt/300m/A/G2": {
+  "gap_points": -8.723958333333332,
+  "ci95": [
+   -13.476562499999998,
+   -4.622395833333332
+  ],
+  "excludes_zero": true,
+  "blocks": 4,
+  "families": 16
+ },
+ "vt/300m/M/M": {
+  "gap_points": -0.29296875,
+  "ci95": [
+   -1.7578125,
+   0.9765625
+  ],
+  "excludes_zero": false,
+  "blocks": 4,
+  "families": 16
+ },
+ "vt/300m/M/G1": {
+  "gap_points": 2.05078125,
+  "ci95": [
+   -1.7578125,
+   6.4477539062499645
+  ],
+  "excludes_zero": false,
+  "blocks": 4,
+  "families": 16
+ },
+ "vt/300m/M/G2": {
+  "gap_points": -14.095052083333334,
+  "ci95": [
+   -20.865885416666668,
+   -7.779947916666668
+  ],
+  "excludes_zero": true,
+  "blocks": 4,
+  "families": 16
+ },
+ "vt/520m/A/M": {
+  "gap_points": 0.09765625,
+  "ci95": [
+   -2.5390625,
+   2.63671875
+  ],
+  "excludes_zero": false,
+  "blocks": 4,
+  "families": 16
+ },
+ "vt/520m/A/G1": {
+  "gap_points": 1.5625,
+  "ci95": [
+   -0.78125,
+   4.1015625
+  ],
+  "excludes_zero": false,
+  "blocks": 4,
+  "families": 16
+ },
+ "vt/520m/A/G2": {
+  "gap_points": -13.541666666666664,
+  "ci95": [
+   -20.768229166666664,
+   -6.802571614583347
+  ],
+  "excludes_zero": true,
+  "blocks": 4,
+  "families": 16
+ },
+ "vt/520m/M/M": {
+  "gap_points": -1.07421875,
+  "ci95": [
+   -3.125,
+   0.390625
+  ],
+  "excludes_zero": false,
+  "blocks": 4,
+  "families": 16
+ },
+ "vt/520m/M/G1": {
+  "gap_points": 1.171875,
+  "ci95": [
+   -1.3671875,
+   4.39453125
+  ],
+  "excludes_zero": false,
+  "blocks": 4,
+  "families": 16
+ },
+ "vt/520m/M/G2": {
+  "gap_points": -15.039062500000002,
+  "ci95": [
+   -21.354166666666668,
+   -9.048665364583341
+  ],
+  "excludes_zero": true,
+  "blocks": 4,
+  "families": 16
+ },
+ "vt/1.2b/A/M": {
+  "gap_points": -0.48828125,
+  "ci95": [
+   -3.02734375,
+   1.171875
+  ],
+  "excludes_zero": false,
+  "blocks": 4,
+  "families": 16
+ },
+ "vt/1.2b/A/G1": {
+  "gap_points": -0.68359375,
+  "ci95": [
+   -3.61328125,
+   1.3671875
+  ],
+  "excludes_zero": false,
+  "blocks": 4,
+  "families": 16
+ },
+ "vt/1.2b/A/G2": {
+  "gap_points": -12.85807291666667,
+  "ci95": [
+   -19.759928385416668,
+   -6.217447916666664
+  ],
+  "excludes_zero": true,
+  "blocks": 4,
+  "families": 16
+ },
+ "vt/1.2b/M/M": {
+  "gap_points": 0.09765625,
+  "ci95": [
+   -1.26953125,
+   1.66015625
+  ],
+  "excludes_zero": false,
+  "blocks": 4,
+  "families": 16
+ },
+ "vt/1.2b/M/G1": {
+  "gap_points": -0.5859375,
+  "ci95": [
+   -3.90625,
+   2.1484375
+  ],
+  "excludes_zero": false,
+  "blocks": 4,
+  "families": 16
+ },
+ "vt/1.2b/M/G2": {
+  "gap_points": -32.58463541666667,
+  "ci95": [
+   -40.8203125,
+   -24.316406250000007
+  ],
+  "excludes_zero": true,
+  "blocks": 4,
+  "families": 16
+ }
+}

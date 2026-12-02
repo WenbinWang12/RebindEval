@@ -1,4 +1,4 @@
-# External benchmarks: status, and why the panel was redesigned (2026-12-02)
+﻿# External benchmarks: status, and why the panel was redesigned (2026-12-02)
 
 Campaign `DESIGN_EXTBENCH_20261201.json`, run on the A100 GPUs 4-7. Inference only; no registered
 campaign is touched. Results under `reports/RR_EXTBENCH_20261201/` on that host.
@@ -21,7 +21,7 @@ Re-fetched with a serial `snapshot_download` and evaluated from a local path
 
 The reading of the completed panel is in `EXTBENCH_PANEL1_READING_20261202.md`. In short: the
 VarTrace arm shows **no general-ability difference between the optimizers** (mean -0.16 points over
-88 differences, 41 of 88 negative), which is what the paper's account predicts; the iGSM arm's
+88 differences, 41 of 84 non-tied differences negative (four exact ties), which is what the paper's account predicts; the iGSM arm's
 apparent difference is confounded with fine-tuning learning rate and cannot be read as an
 optimizer effect.
 
@@ -53,12 +53,15 @@ No systematic deficit. This is what the paper's account predicts: the rebinding 
 to re-reading operands through new bindings, not a loss of general ability. Against it, the same
 models differ by 13 to 33 points on VarTrace Rebind at 1.2B.
 
-Fine-tuning versus each model's own pretrained source, averaged over the four cells per scale:
+Fine-tuning versus each model's own pretrained source, averaged over the four cells per scale
+(points; all 11 live tasks):
 
 ```
-130m  lambada +6.3  sciq +4.3  arc_easy -1.8  boolq -11.1
-300m  lambada +5.6  sciq +2.1  arc_easy -6.9  boolq  +0.9
-520m  lambada +4.6  sciq +1.3  arc_easy -5.2  boolq  +1.5
+scale  lambada sciq  piqa  arc_easy hellaswag openbook wsc273 winogrande boolq arc_challenge copa  mean
+130m     +6.3  +4.3  -2.1    -1.8      -1.0     -1.5    -0.5     +0.1    -11.1    +0.5  -1.0  -0.7
+300m     +5.6  +2.1  -1.7    -6.9      -2.7     -2.1    +0.1     +0.1     +0.9    -0.1  +2.2  -0.2
+520m     +4.6  +1.3  -1.3    -5.2      -1.8     -0.5    -1.6     +0.0     +1.5    -1.8  -1.3  -0.5
+1.2b     +5.8  -0.7  -1.0    -4.1      -2.2     -0.1    -2.0     -0.3     +4.2    -1.9  +1.7  -0.1
 ```
 
 LAMBADA and SciQ rise at every scale; ARC-Easy is the one consistent cost. The 130M BoolQ collapse
@@ -115,8 +118,8 @@ hf-mirror with HTTP 429 earlier in the run, which is what cost five cells a retr
 The three QA tasks are `generate_until`, not loglikelihood, and TriviaQA alone has 17,944
 validation documents, so they are capped at **2,000 documents per model**. At the accuracy these
 models reach (a few percent) that is a standard error of about 0.4 points, far finer than any
-difference this panel could resolve. The cap applies to the QA pass only; wikitext, the two
-arithmetic tasks and logiqa are scored in full.
+difference this panel could resolve. The cap applies to the QA pass only; wikitext and the two arithmetic tasks are scored in full.
+`logiqa` is unavailable on this host and is not part of Panel 2.
 
 ## Environment notes that cost real time
 
@@ -132,3 +135,5 @@ arithmetic tasks and logiqa are scored in full.
   local path.
 
 Nothing from this campaign is in the paper. The user asked for data first.
+
+

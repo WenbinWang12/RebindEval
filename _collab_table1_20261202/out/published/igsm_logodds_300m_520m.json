@@ -1,0 +1,42 @@
+{
+ "igsm/300m/A": {
+  "interaction_logodds": -0.10107277030021167,
+  "ci95": [
+   -2.6703905692241223,
+   1.0867316374190992
+  ],
+  "excludes_zero": false,
+  "blocks": 3,
+  "families": 8
+ },
+ "igsm/300m/M": {
+  "interaction_logodds": -0.5080895116326843,
+  "ci95": [
+   -1.978404538518368,
+   0.5899307905932063
+  ],
+  "excludes_zero": false,
+  "blocks": 3,
+  "families": 8
+ },
+ "igsm/520m/A": {
+  "interaction_logodds": 0.30900711136552855,
+  "ci95": [
+   -1.4004171769742495,
+   2.002699603472159
+  ],
+  "excludes_zero": false,
+  "blocks": 3,
+  "families": 8
+ },
+ "igsm/520m/M": {
+  "interaction_logodds": -2.0531978012869496,
+  "ci95": [
+   -3.978798284029388,
+   0.0
+  ],
+  "excludes_zero": false,
+  "blocks": 3,
+  "families": 8
+ }
+}

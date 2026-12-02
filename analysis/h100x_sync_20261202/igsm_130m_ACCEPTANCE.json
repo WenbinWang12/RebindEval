@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "acceptance_complete": true,
+  "counts": {
+    "registered": 144,
+    "workers_complete": 144,
+    "evaluations": 1440,
+    "spectra": 144,
+    "checkpoints_archived": 144
+  },
+  "offhost": {
+    "repo": "WUrbane/rebindeval-h100x-results-20261128",
+    "repo_type": "dataset",
+    "private": false,
+    "visibility": "public",
+    "revision": "f87b435eb5d55568e7faf9fafa07d12432f2742d",
+    "file": "E4F_IGSM_130M_20261129_h100x.zip",
+    "bytes": 10508115,
+    "sha256": "3497335b92fb456bb7c8ccb588c72ab3126691c25737539bed16f59051d28074",
+    "readback_verified": true
+  },
+  "spectra_offhost": {
+    "repo": "WUrbane/rebindeval-h100x-results-20261128",
+    "repo_type": "dataset",
+    "private": false,
+    "visibility": "public",
+    "revision": "3797d4cc377512aaf873001658068901362bbe14",
+    "file": "E4F_IGSM_130M_20261129_spectra_h100x.zip",
+    "bytes": 69420210,
+    "sha256": "e55f6896955db0663ac0b85f5199d44b8c9a4bbac948531b30f779989f38fb5d",
+    "readback_verified": true
+  }
+}

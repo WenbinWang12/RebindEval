@@ -1,0 +1,16 @@
+{
+ "site": "h100x",
+ "cells": 36,
+ "evaluation_steps": 360,
+ "item_rows": 571392,
+ "units_not_reproduced": 0,
+ "scoring_conflicts": 0,
+ "campaigns": {
+  "vartrace/1.2b/components/k2-o22": {
+   "cells": 36,
+   "packaged": 36,
+   "earlier_package": 0,
+   "not_complete": []
+  }
+ }
+}

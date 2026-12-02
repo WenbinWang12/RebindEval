@@ -100,7 +100,7 @@ hbox (7.95pt, lines 66–71) — the same single box as the 2026-11-30 build, in
   `p=0.5` and `p=1` a second block at 520M. Unfixed; the chain is not restarted.
 - **iGSM spectral arms above 130M**: the grid is measured but no `E4F_SPECTRAL_LR_DECISION.json`
   exists for iGSM, so no main cell can be registered and no column can be filled.
-- **VarTrace 1.2B spectral**: not run anywhere.
+- **VarTrace 1.2B spectral**: update 2026-12-02 — H100X completed all 16 LR-grid cells and 2 p0 cells. Results and final-step rescoring are published in `analysis/h100x_sync_20261202/`; final LR selection and follow-up blocks remain pending. The earlier “not run anywhere” statement was stale.
 
 ---
 

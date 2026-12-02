@@ -1,0 +1,18 @@
+{
+  "utc": "2026-12-02T08:32:37.863937+00:00",
+  "repo": "WUrbane/rebindeval-h100x-results-20261128",
+  "revision": "d247fd42594ae039d2970cc007d6087235883b52",
+  "cells": 270,
+  "remote_files": 7188,
+  "expected_files": 7188,
+  "errors": [],
+  "status": "PASS",
+  "method": "pinned_remote_git_blob_and_LFS_sha256_size_metadata",
+  "supplemental_spectral_packages": {
+    "files": 2,
+    "revision": "298e43cc36ee6f1ff6a8a0852cf2e054e21e336d",
+    "status": "PASS",
+    "readback_verified": true
+  },
+  "total_files_verified_across_pinned_revisions": 7190
+}

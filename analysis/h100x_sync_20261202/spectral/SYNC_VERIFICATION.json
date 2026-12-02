@@ -1,0 +1,58 @@
+{
+  "utc": "2026-12-02T08:32:55.612797+00:00",
+  "status": "PASS",
+  "cells": 18,
+  "evaluations": 180,
+  "spectra": 18,
+  "checkpoints_verified": 18,
+  "checks": {
+    "site": "h100x",
+    "cells": 18,
+    "evaluation_steps": 180,
+    "item_rows": 285696,
+    "units_not_reproduced": 0,
+    "scoring_conflicts": 0,
+    "campaigns": {
+      "vartrace/1.2b/spectral/k0-o22": {
+        "cells": 2,
+        "packaged": 2,
+        "earlier_package": 0,
+        "not_complete": []
+      },
+      "vartrace/1.2b/spectral_lr/k0-o22": {
+        "cells": 16,
+        "packaged": 16,
+        "earlier_package": 0,
+        "not_complete": []
+      }
+    }
+  },
+  "final_rescore_cells": 18,
+  "final_rescore_conflicts": 0,
+  "receipts": {
+    "OFFHOST_RECEIPT.json": {
+      "repo": "WUrbane/rebindeval-h100x-results-20261128",
+      "repo_type": "dataset",
+      "private": false,
+      "visibility": "public",
+      "revision": "b2ea2fee5fd9d0c3ea0bbaff59080122e20077f7",
+      "file": "E4F_VARTRACE_1P2B_SPECTRAL_20261202_h100x.zip",
+      "bytes": 3734013,
+      "sha256": "9d668838fe9b01124349faf9f0ddcef2787c5aa3d0ea670813f506470bfbb7c4",
+      "readback_verified": true
+    },
+    "SPECTRA_OFFHOST_RECEIPT.json": {
+      "repo": "WUrbane/rebindeval-h100x-results-20261128",
+      "repo_type": "dataset",
+      "private": false,
+      "visibility": "public",
+      "revision": "298e43cc36ee6f1ff6a8a0852cf2e054e21e336d",
+      "file": "E4F_VARTRACE_1P2B_SPECTRAL_20261202_spectra_h100x.zip",
+      "bytes": 23735836,
+      "sha256": "8550c4464d204f68ae80e799484b114f442998fdcf52c1e25dfe3432795b01ce",
+      "readback_verified": true
+    }
+  },
+  "scope": "Completed spectral grid and p0 only; LR decision and follow-up campaigns remain pending.",
+  "remote_metadata_revision": "298e43cc36ee6f1ff6a8a0852cf2e054e21e336d"
+}

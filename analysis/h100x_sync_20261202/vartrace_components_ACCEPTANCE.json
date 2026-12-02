@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "acceptance_complete": true,
+  "registered": 36,
+  "complete": 36,
+  "evaluations": 360,
+  "spectra": 36,
+  "offhost": {
+    "repo": "WUrbane/rebindeval-h100x-results-20261128",
+    "repo_type": "dataset",
+    "private": false,
+    "visibility": "public",
+    "revision": "ec9ee0a4da17a79d52d1517b9e84fa278f8193ca",
+    "file": "E4F_VARTRACE_1P2B_20261130_h100x.zip",
+    "bytes": 7453325,
+    "sha256": "1f0074c82c029adae7aa85027c45002c9e66b512ba960620313bd7a133c4874f",
+    "readback_verified": true
+  },
+  "spectra_offhost": {
+    "repo": "WUrbane/rebindeval-h100x-results-20261128",
+    "repo_type": "dataset",
+    "private": false,
+    "visibility": "public",
+    "revision": "5b94005c5d1ec47c0d9f7a976abcd0e4ab39d870",
+    "file": "E4F_VARTRACE_1P2B_20261130_spectra_h100x.zip",
+    "bytes": 47368306,
+    "sha256": "ccdd51727952fd30a7bb55beae840030b9ce843d595c3484d7c13871776b5172",
+    "readback_verified": true
+  }
+}

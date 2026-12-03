@@ -1,5 +1,7 @@
 # H100X progress and new-task readiness — 2026-12-03 task date
 
+Update 2026-12-03 05:54 UTC: the missing coverage runtime bundle has arrived and all 42 files pass hash/size verification. The A100 harder pilot has accepted and its 300M full grid is running. See [current H100X status](H100X_PROGRESS_20261203_0551.md); the dependency statements below are historical.
+
 Pulled main through 72bf4bf, including the external-cluster runbook and parsed pilot
 gate. Machine UTC currently reports 2026-12-02 18:xx; measured timestamps in the
 JSON evidence are retained rather than changed to match the conversation date.

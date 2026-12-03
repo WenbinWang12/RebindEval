@@ -1,0 +1,82 @@
+{
+  "checked_utc": "2026-12-03T05:52:53.017014+00:00",
+  "upstream": "002ccff",
+  "campaigns": [
+    {
+      "campaign": "vartrace/1.2b/components/k2-o22",
+      "registered": 36,
+      "states": {
+        "complete": 36
+      },
+      "not_started": 0
+    },
+    {
+      "campaign": "vartrace/1.2b/spectral/k0-o22",
+      "registered": 2,
+      "states": {
+        "complete": 2
+      },
+      "not_started": 0
+    },
+    {
+      "campaign": "vartrace/1.2b/spectral/k2-o22",
+      "registered": 6,
+      "states": {
+        "complete": 4,
+        "running": 2
+      },
+      "not_started": 0
+    },
+    {
+      "campaign": "vartrace/1.2b/spectral_lr/k0-o22",
+      "registered": 16,
+      "states": {
+        "complete": 16
+      },
+      "not_started": 0
+    },
+    {
+      "campaign": "vartrace/1.2b/spectral_lr_x1/k0-o22",
+      "registered": 4,
+      "states": {
+        "complete": 4
+      },
+      "not_started": 0
+    }
+  ],
+  "active_workers": [
+    {
+      "cell": "e4f-vt-1p2b-A-spectral_p05-k2-o22",
+      "pid_alive": true,
+      "stage": "train",
+      "last_train_step": 674
+    },
+    {
+      "cell": "e4f-vt-1p2b-A-spectral_p1-k2-o22",
+      "pid_alive": true,
+      "stage": "train",
+      "last_train_step": 675
+    }
+  ],
+  "daemon_identity_checks": {
+    "keep": true,
+    "work": true,
+    "supervisor": true,
+    "archiver": true
+  },
+  "vartrace_complete": 62,
+  "vartrace_total_planned": 76,
+  "remaining": 14,
+  "running": 2,
+  "unstarted": 12,
+  "failure_markers": [],
+  "checkpoint_receipts_verified_locally": 62,
+  "archive_watch": {
+    "status": "WAITING",
+    "archived_cells_this_scan": 62,
+    "upload_workers": 4,
+    "unique_checkpoint_bytes_this_scan": 1009491444564,
+    "checked_utc": "2026-12-03T05:52:17.137594+00:00"
+  },
+  "verification_scope": "Local checkpoint receipt binding; not a fresh remote metadata audit. Latest spectral cells still need final result packaging."
+}

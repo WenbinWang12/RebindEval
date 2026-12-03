@@ -108,6 +108,71 @@ replace('''    for field in ('task', 'stage', 'block'):
 replace("""'schema': 'h100x-checkpoint-archive-receipt-v1'""",
         """'schema': 'vt3h-checkpoint-archive-receipt-v1'""")
 
+# 6. the --work guard. The H100X archiver requires --work under /gemini/user/private, which is
+# that host's persistent volume and does not exist on the A100 at all. The intent of the guard is
+# "receipts must outlive the run", so it is kept and repointed rather than removed.
+replace('''    permanent = Path('/gemini/user/private').resolve()''',
+        '''    permanent = Path('/home/wenbin/Muon_reasoning/archive').resolve()
+    permanent.mkdir(parents=True, exist_ok=True)''')
+replace('''        ap.error('--work must be under /gemini/user/private')''',
+        '''        ap.error('--work must be under /home/wenbin/Muon_reasoning/archive')''')
+
+# 7. the E4F coverage aggregate. collect_task_receipt hardcodes RR_E4F_20261121, the 1.2b
+# components stage, blocks k0-o22/k2-o22, 36 cells per block and host class h100x. None of that
+# exists for VT3H, so calling it would either raise or write a meaningless PENDING file after
+# every cell. The aggregate is an E4F acceptance artefact, not part of archiving, so the CALL
+# goes while the function is left in place unused -- removing it would mean editing code that the
+# original tests still cover.
+replace('''                    for task in ('igsm', 'vartrace'):
+                        aggregate = collect_task_receipt(a.root, task, a.work)
+                        aggregate.pop('receipt_path', None)
+                        aggregate.pop('receipt_sha256', None)
+                        save(a.work / task / 'CHECKPOINTS_RECEIPT.json', aggregate)
+''',
+        '''                    # No E4F-style coverage aggregate: collect_task_receipt is specific
+                    # to the E4F 1.2b components blocks and has no VT3H meaning. The
+                    # per-cell receipts under
+                    # <work>/cells/<campaign sha256>/<cell>/COMPLETE.json are the
+                    # evidence here, and prune_archived_checkpoints.py re-verifies
+                    # them before deleting anything.
+''')
+
+# 8. --max-new-cells, for staged rollout. The H100X archiver either does one full pass or watches
+# forever, which is right when the archive is already trusted. This one is not: the target holds
+# 1.63 TB and the private quota was recorded as exhausted on 2026-11-28, so the first upload has
+# to be ONE cell, checked, before the rest follows. The limit counts only cells that are actually
+# uploaded, so re-running is idempotent and the flag reads as "upload at most N more".
+replace('''    ap.add_argument('--watch', action='store_true')''',
+        '''    ap.add_argument('--watch', action='store_true')
+    ap.add_argument('--max-new-cells', type=int, default=0,
+                    help='upload at most this many not-yet-archived cells, then stop (0 = no '
+                         'limit). Already-archived cells are re-verified and do not count.')''')
+
+replace('''            for cp, campaign, cell in completed_candidates(a.root):
+                key = a.work / 'cells' / sha(cp) / cell['id']
+                try:''',
+        '''            for cp, campaign, cell in completed_candidates(a.root):
+                key = a.work / 'cells' / sha(cp) / cell['id']
+                fresh = not (key / 'COMPLETE.json').exists()
+                if a.max_new_cells and fresh and uploaded_new >= a.max_new_cells:
+                    print('--max-new-cells %d reached; stopping before %s'
+                          % (a.max_new_cells, cell['id']), flush=True)
+                    break
+                try:''')
+
+replace('''                    transient.pop(cell['id'], None)
+                    completed.append(receipt)''',
+        '''                    transient.pop(cell['id'], None)
+                    completed.append(receipt)
+                    if fresh:
+                        uploaded_new += 1''')
+
+replace('''        while True:
+            failures, completed = [], []''',
+        '''        uploaded_new = 0
+        while True:
+            failures, completed = [], []''')
+
 header = '''"""DERIVED (2026-12-03) -- the H100X checkpoint archiver, pointed at the A100 VT3H grid.
 
 Derived from archive_h100x_checkpoints.py by make_vt3h_archiver.py. Five campaign-specific facts

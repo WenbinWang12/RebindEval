@@ -757,6 +757,9 @@ def main():
     ap.add_argument('--work', type=Path, required=True)
     ap.add_argument('--repo', required=True)
     ap.add_argument('--watch', action='store_true')
+    ap.add_argument('--max-new-cells', type=int, default=0,
+                    help='upload at most this many not-yet-archived cells, then stop (0 = no '
+                         'limit). Already-archived cells are re-verified and do not count.')
     ap.add_argument('--upload-workers', type=int, choices=range(1, 5), default=2)
     ap.add_argument('--poll-seconds', type=float, default=60)
     ap.add_argument('--visibility', choices=('private', 'public'), default='private',
@@ -770,9 +773,10 @@ def main():
     a = ap.parse_args()
     global VISIBILITY
     VISIBILITY = a.visibility
-    permanent = Path('/gemini/user/private').resolve()
+    permanent = Path('/home/wenbin/Muon_reasoning/archive').resolve()
+    permanent.mkdir(parents=True, exist_ok=True)
     if not a.work.resolve().is_relative_to(permanent):
-        ap.error('--work must be under /gemini/user/private')
+        ap.error('--work must be under /home/wenbin/Muon_reasoning/archive')
     token = os.environ.get('HF_TOKEN')
     if not token:
         ap.error('HF_TOKEN must be supplied only in process environment')
@@ -783,11 +787,17 @@ def main():
     transient = {}
     with (a.work / 'archiver.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        uploaded_new = 0
         while True:
             failures, completed = [], []
             cooled_down = False
             for cp, campaign, cell in completed_candidates(a.root):
                 key = a.work / 'cells' / sha(cp) / cell['id']
+                fresh = not (key / 'COMPLETE.json').exists()
+                if a.max_new_cells and fresh and uploaded_new >= a.max_new_cells:
+                    print('--max-new-cells %d reached; stopping before %s'
+                          % (a.max_new_cells, cell['id']), flush=True)
+                    break
                 try:
                     if not (key / 'COMPLETE.json').exists():
                         save(a.work / 'STATUS.json', {'status': 'UPLOADING', 'active_cell': cell['id'],
@@ -801,11 +811,14 @@ def main():
                                            upload_workers=a.upload_workers, commit_batch=a.commit_parts)
                     transient.pop(cell['id'], None)
                     completed.append(receipt)
-                    for task in ('igsm', 'vartrace'):
-                        aggregate = collect_task_receipt(a.root, task, a.work)
-                        aggregate.pop('receipt_path', None)
-                        aggregate.pop('receipt_sha256', None)
-                        save(a.work / task / 'CHECKPOINTS_RECEIPT.json', aggregate)
+                    if fresh:
+                        uploaded_new += 1
+                    # No E4F-style coverage aggregate: collect_task_receipt is specific
+                    # to the E4F 1.2b components blocks and has no VT3H meaning. The
+                    # per-cell receipts under
+                    # <work>/cells/<campaign sha256>/<cell>/COMPLETE.json are the
+                    # evidence here, and prune_archived_checkpoints.py re-verifies
+                    # them before deleting anything.
                 except Exception as exc:
                     # Do not emit URL/token-bearing exception strings.
                     status = getattr(getattr(exc, 'response', None), 'status_code', None)

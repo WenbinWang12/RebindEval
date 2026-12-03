@@ -62,3 +62,4 @@ node_modules/
 # Keep the GitHub Pages source visible
 !docs/
 !docs/**
+_tmp/

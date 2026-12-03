@@ -31,7 +31,7 @@ provenance reads and it is tiny.
 
 DRY RUN BY DEFAULT. Nothing is deleted without --apply.
 
-    python -I prune_archived_checkpoints.py --root <project root> --repo <dataset repo> [--apply]
+    python -I prune_archived_checkpoints.py --root <project root> --work <archiver work dir>         --repo <dataset repo> [--apply]
 """
 import argparse
 import hashlib
@@ -75,11 +75,18 @@ def parts_all_verified(manifest):
     return True, ""
 
 
-def prunable(root, repo, rehash):
-    """Yield (cell_id, [paths to unlink], freed_bytes, manifest) for cells safe to prune."""
+def prunable(root, work, repo, rehash):
+    """Yield (cell_id, [paths to unlink], freed_bytes, manifest) for cells safe to prune.
+
+    The receipt directory layout is the archiver's, not one invented here:
+    archive_cell() computes `cell_dir = work / 'cells' / sha(CAMPAIGN.json) / cell_id`, so the same
+    expression is used to find it. An earlier draft of this file guessed
+    `root/archive/checkpoints/...`; it would have reported every cell as "not archived yet" and
+    pruned nothing forever -- fail-safe, but silently useless.
+    """
     for campaign_path, campaign, cell in ARCHIVE.completed_candidates(root):
         cid = cell["id"]
-        cell_dir = Path(root) / "archive" / "checkpoints" / ARCHIVE.sha(campaign_path) / cid
+        cell_dir = Path(work) / "cells" / ARCHIVE.sha(campaign_path) / cid
         receipt_path = cell_dir / "COMPLETE.json"
         if not receipt_path.is_file():
             yield cid, None, 0, "not archived yet (no COMPLETE.json)"
@@ -126,6 +133,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", type=Path, required=True, help="project root holding reports/ and runs/")
+    ap.add_argument("--work", type=Path, required=True,
+                    help="the archiver's --work directory, which holds cells/<campaign sha256>/"
+                         "<cell>/COMPLETE.json. Must be the same one the upload used.")
     ap.add_argument("--repo", required=True, help="the dataset repo the receipts must name")
     ap.add_argument("--apply", action="store_true", help="actually delete; omit for a dry run")
     ap.add_argument("--no-rehash", action="store_true",
@@ -134,13 +144,14 @@ def main():
     a = ap.parse_args()
 
     print("root      : %s" % a.root)
+    print("work      : %s" % a.work)
     print("repo      : %s" % a.repo)
     print("mode      : %s" % ("APPLY -- checkpoints will be deleted" if a.apply else "dry run"))
     print("integrity : %s" % ("size only (--no-rehash)" if a.no_rehash else "size + full SHA256"))
     print()
 
     freed_total, pruned, skipped = 0, 0, []
-    for cid, paths, freed, info in prunable(a.root, a.repo, not a.no_rehash):
+    for cid, paths, freed, info in prunable(a.root, a.work, a.repo, not a.no_rehash):
         if paths is None:
             skipped.append((cid, info))
             continue

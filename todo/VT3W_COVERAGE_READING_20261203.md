@@ -101,11 +101,25 @@ STATUS was altered; the second launch with the absolute path is running correctl
 
 ## 3. What is still open
 
-* Source M's remaining 8 cells are all `w4`/`w5` `*_unc` and run at roughly 8 min each.
-* Once source M is 24/24, merge it with `RR_VARTRACE_V3_COV_20261026/main` (worlds 0–2, source M,
-  24 cells, complete) and read it the same way. **The merge must not cross sources** — that is the
-  specific mistake this pair of campaigns makes easy, and the tool refuses it.
-* **The shared-GPU risk is not fixed.** `run_vt2.py` probes that a GPU is free before claiming it,
-  but nothing protects a cell from a neighbour that arrives mid-run, which is exactly what happened.
-  If it recurs, the eval is cheap to retry; the standing instruction to use GPUs 0–3 on this host
-  stays as is.
+* Source M's remaining cells are all `w4`/`w5` `*_unc` and run at roughly 8 min each.
+* **The source-M merge and reading are armed and gated**, in `_vt3w_merge_M.sh` on the OSU H100.
+  Compatibility is already verified against `RR_VARTRACE_V3_COV_20261026/main` (worlds 0-2, source
+  M, 24 cells, all trained): `study`, `task`, `size` and `evaluator` all match, both halves are
+  source M alone, and the rates are identical on both sides -- `adamw 3e-5`, `muon 3e-4`.
+
+  The gate is the point. It fires **only at a clean 24/24** and refuses if the driver has failed.
+  Reading 15 of 24 would mean unbalanced worlds and incomplete Muon/AdamW pairs, and it would need
+  `merge_vt3_campaigns.py --allow-incomplete` to build the view at all -- which is exactly the flag
+  not to reach for when the reading is pre-registered. A partial number is worse than no number,
+  because it can be mistaken for the result.
+
+  **The merge must not cross sources.** That is the specific mistake this pair of campaigns makes
+  easy, because the two 130M sources carry different rates by design, and the tool refuses it.
+* **The shared-GPU risk is accepted, not fixed.** `run_vt2.py` probes that a GPU is free before
+  claiming it, but nothing can protect a cell from a neighbour that arrives mid-run, which is what
+  happened here. The operator's decision on 2026-12-03 is to leave it: a mid-run arrival is not
+  solvable from our side of a shared host. It is a cheap failure to absorb -- the driver fails
+  closed, training is reused rather than repeated, and only the evaluation re-runs, about 80
+  seconds. The standing instruction to use GPUs 0-3 on this host stays as is. What matters is that
+  the failure is *loud*: the driver stops, nothing is left silently half-evaluated, and a retry is
+  a numbered attempt that preserves the first one's error rather than overwriting it.

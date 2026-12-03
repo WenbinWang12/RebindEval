@@ -1,0 +1,193 @@
+"""Delete a local checkpoint ONLY after its archive receipt re-verifies.
+
+This is the step the archiver deliberately does not do. archive_vt3h_checkpoints.py asserts
+`local_checkpoints_retained` in every receipt it writes, and that assertion is true when written;
+this file is what makes it false, so it is separate, it runs later, and it re-checks everything
+rather than trusting that the earlier run was fine.
+
+WHY DELETION IS WANTED AT ALL. The 144-cell harder-variant grid needs about 1.63 TB of checkpoints
+and /mnt/data has 1.1 TB free, so the 1.2B stage cannot run while every earlier checkpoint is kept.
+The evaluations the analysis actually reads are already in reports/; a checkpoint is needed only to
+re-evaluate with a new probe or to resume.
+
+WHAT IS CHECKED BEFORE ANY BYTE IS REMOVED, in order, all must pass:
+
+  1. The cell is discovered as complete by the archiver's own discovery, from the registered
+     CAMPAIGN.json -- not from a directory listing.
+  2. verify_cell_receipt() passes. That is the archiver's own acceptance: receipt schema, campaign
+     sha256, cell id, step, visibility, manifest readback verified, parts remotely verified,
+     endpoint, manifest path, manifest sha256 and byte count, and the trainer provenance. Any
+     mismatch raises and this cell is skipped.
+  3. The receipt names the repository we were told to prune against (--repo), so a receipt written
+     against some other archive cannot authorise a delete here.
+  4. Every object in the manifest has parts, and every part carries remote_verified evidence.
+  5. The bytes on disk are still the archived bytes. Size is always checked; the full SHA256 is
+     rehashed unless --no-rehash is passed. Rehashing 5.6 GB takes about half a minute and the
+     alternative is deleting something that is not what was uploaded.
+
+Only then are the checkpoint-*.pt aliases unlinked. Everything else in the run directory --
+metrics, recipe, run_manifest, weights_index, actual_consumption -- is kept, because that is what
+provenance reads and it is tiny.
+
+DRY RUN BY DEFAULT. Nothing is deleted without --apply.
+
+    python -I prune_archived_checkpoints.py --root <project root> --repo <dataset repo> [--apply]
+"""
+import argparse
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import sys
+
+SPEC = importlib.util.spec_from_file_location(
+    "archive_vt3h", Path(__file__).with_name("archive_vt3h_checkpoints.py"))
+if SPEC is None or SPEC.loader is None:
+    raise SystemExit("archive_vt3h_checkpoints.py must sit next to this file "
+                     "(derive it with make_vt3h_archiver.py)")
+ARCHIVE = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(ARCHIVE)
+
+GiB = 1 << 30
+
+
+def sha256_of(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(16 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def parts_all_verified(manifest):
+    """Every object must have parts, and every part must carry remote verification evidence."""
+    objects = manifest.get("objects") or []
+    if not objects:
+        return False, "manifest lists no objects"
+    for obj in objects:
+        parts = obj.get("parts") or []
+        if not parts:
+            return False, "object %s has no parts" % str(obj.get("sha256"))[:12]
+        for p in parts:
+            if not p.get("remote_verified"):
+                return False, ("object %s has a part without remote_verified evidence"
+                               % str(obj.get("sha256"))[:12])
+    return True, ""
+
+
+def prunable(root, repo, rehash):
+    """Yield (cell_id, [paths to unlink], freed_bytes, manifest) for cells safe to prune."""
+    for campaign_path, campaign, cell in ARCHIVE.completed_candidates(root):
+        cid = cell["id"]
+        cell_dir = Path(root) / "archive" / "checkpoints" / ARCHIVE.sha(campaign_path) / cid
+        receipt_path = cell_dir / "COMPLETE.json"
+        if not receipt_path.is_file():
+            yield cid, None, 0, "not archived yet (no COMPLETE.json)"
+            continue
+        try:
+            ARCHIVE.verify_cell_receipt(campaign_path, campaign, cell, cell_dir)
+        except Exception as exc:                       # the archiver's own acceptance refused
+            yield cid, None, 0, "receipt failed verification: %s" % exc
+            continue
+        receipt = ARCHIVE.read(receipt_path)
+        if receipt.get("repo") != repo:
+            yield cid, None, 0, ("receipt is for repo %r, not %r" % (receipt.get("repo"), repo))
+            continue
+        manifest = ARCHIVE.read(cell_dir / "MANIFEST.json")
+        ok, why = parts_all_verified(manifest)
+        if not ok:
+            yield cid, None, 0, why
+            continue
+
+        run = Path(cell["run_dir"])
+        paths, freed, bad = [], 0, None
+        for obj in manifest["objects"]:
+            aliases = obj["aliases"]
+            primary = run / aliases[0]
+            if not primary.is_file():
+                bad = "already gone: %s" % aliases[0]
+                break
+            if primary.stat().st_size != obj["bytes"]:
+                bad = "size on disk differs from the archived object (%s)" % aliases[0]
+                break
+            if rehash and sha256_of(primary) != obj["sha256"]:
+                bad = "SHA256 on disk differs from the archived object (%s)" % aliases[0]
+                break
+            present = [run / a for a in aliases if (run / a).is_file()]
+            paths.extend(present)
+            freed += obj["bytes"]                      # aliases are hardlinks: one payload freed
+        if bad:
+            yield cid, None, 0, bad
+            continue
+        yield cid, paths, freed, manifest
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--root", type=Path, required=True, help="project root holding reports/ and runs/")
+    ap.add_argument("--repo", required=True, help="the dataset repo the receipts must name")
+    ap.add_argument("--apply", action="store_true", help="actually delete; omit for a dry run")
+    ap.add_argument("--no-rehash", action="store_true",
+                    help="skip the full SHA256 re-read (size is still checked). Faster, weaker.")
+    ap.add_argument("--limit", type=int, default=0, help="prune at most N cells this run")
+    a = ap.parse_args()
+
+    print("root      : %s" % a.root)
+    print("repo      : %s" % a.repo)
+    print("mode      : %s" % ("APPLY -- checkpoints will be deleted" if a.apply else "dry run"))
+    print("integrity : %s" % ("size only (--no-rehash)" if a.no_rehash else "size + full SHA256"))
+    print()
+
+    freed_total, pruned, skipped = 0, 0, []
+    for cid, paths, freed, info in prunable(a.root, a.repo, not a.no_rehash):
+        if paths is None:
+            skipped.append((cid, info))
+            continue
+        if a.limit and pruned >= a.limit:
+            skipped.append((cid, "not attempted: --limit %d reached" % a.limit))
+            continue
+        names = ", ".join(p.name for p in paths)
+        print("%-46s %6.2f GiB  %s" % (cid, freed / GiB, names))
+        if a.apply:
+            for p in paths:
+                p.unlink()
+            run = Path(info["provenance"]["run_manifest.json"]["path"]).parent \
+                if info.get("provenance", {}).get("run_manifest.json", {}).get("path") \
+                else paths[0].parent
+            (run / "CHECKPOINTS_PRUNED.json").write_text(json.dumps({
+                "schema": "vt3h-checkpoint-pruned-v1",
+                "cell": cid,
+                "deleted": sorted(p.name for p in paths),
+                "bytes_freed": freed,
+                "archived_objects": [{"sha256": o["sha256"], "bytes": o["bytes"],
+                                      "aliases": o["aliases"]} for o in info["objects"]],
+                "archive_repo": a.repo,
+                "archive_endpoint": ARCHIVE.ENDPOINT,
+                "campaign_sha256": info["campaign_sha256"],
+                "integrity_checked": "size" if a.no_rehash else "size+sha256",
+                "note": ("Deleted only after the archive receipt re-verified: parts remotely "
+                         "verified at a pinned revision and the manifest independently read back. "
+                         "Restore from the archive repo before re-evaluating this cell."),
+            }, indent=1) + "\n", encoding="utf-8")
+        freed_total += freed
+        pruned += 1
+
+    print()
+    print("%d cell(s) %s, %.1f GiB %s"
+          % (pruned, "pruned" if a.apply else "prunable",
+             freed_total / GiB, "freed" if a.apply else "would be freed"))
+    if skipped:
+        print()
+        print("not pruned (%d):" % len(skipped))
+        for cid, why in skipped[:20]:
+            print("  %-46s %s" % (cid, why))
+        if len(skipped) > 20:
+            print("  ... and %d more" % (len(skipped) - 20))
+    if not a.apply and pruned:
+        print()
+        print("Dry run. Re-run with --apply to delete.")
+
+
+if __name__ == "__main__":
+    main()

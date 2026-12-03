@@ -1,0 +1,9 @@
+{
+  "utc": "2026-12-03T05:52:51.735218+00:00",
+  "upstream": "002ccff",
+  "manifest_sha256": "557cec62702187a0bdbf485e468db17bcf76eb5f82edfb576d248c44842b296b",
+  "files_verified": 42,
+  "errors": [],
+  "status": "PASS",
+  "scope": "Bundle receipt verified; host derivation, source binding, smoke and execution gate not yet performed."
+}

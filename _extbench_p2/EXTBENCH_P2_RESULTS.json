@@ -1,0 +1,1030 @@
+{
+ "panel": 2,
+ "models": {
+  "ig-1.2b-padamw-fadamw": {
+   "nq_open": {
+    "exact_match": 0.0585,
+    "exact_match_stderr": 0.005249061947211409
+   },
+   "triviaqa": {
+    "exact_match": 0.1545,
+    "exact_match_stderr": 0.00808378307318963
+   },
+   "webqs": {
+    "exact_match": 0.0525,
+    "exact_match_stderr": 0.004988418302285734
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.02,
+    "acc_stderr": 0.003131278085898091
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.001,
+    "acc_stderr": 0.000706929893933952
+   },
+   "wikitext": {
+    "word_perplexity": 14.92088219320982,
+    "byte_perplexity": 1.657698098306101,
+    "bits_per_byte": 0.7291812856419781
+   }
+  },
+  "ig-1.2b-padamw-fmuon": {
+   "nq_open": {
+    "exact_match": 0.007,
+    "exact_match_stderr": 0.0018647355360237158
+   },
+   "triviaqa": {
+    "exact_match": 0.008,
+    "exact_match_stderr": 0.0019924821184884567
+   },
+   "webqs": {
+    "exact_match": 0.001,
+    "exact_match_stderr": 0.000706929893933952
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.0605,
+    "acc_stderr": 0.005332362707658117
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.0015,
+    "acc_stderr": 0.0008655920660521364
+   },
+   "wikitext": {
+    "word_perplexity": 53.069135135408175,
+    "byte_perplexity": 2.1016194442243057,
+    "bits_per_byte": 1.0715014534887362
+   }
+  },
+  "ig-1.2b-pmuon-fadamw": {
+   "nq_open": {
+    "exact_match": 0.0425,
+    "exact_match_stderr": 0.004511879156932661
+   },
+   "triviaqa": {
+    "exact_match": 0.1235,
+    "exact_match_stderr": 0.007358732939524141
+   },
+   "webqs": {
+    "exact_match": 0.048,
+    "exact_match_stderr": 0.004781153596660269
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.1565,
+    "acc_stderr": 0.008126308722090452
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.0075,
+    "acc_stderr": 0.0019296986470519735
+   },
+   "wikitext": {
+    "word_perplexity": 33.15362047983669,
+    "byte_perplexity": 1.924628402490883,
+    "bits_per_byte": 0.9445799244391245
+   }
+  },
+  "ig-1.2b-pmuon-fmuon": {
+   "nq_open": {
+    "exact_match": 0.0655,
+    "exact_match_stderr": 0.005533550857500659
+   },
+   "triviaqa": {
+    "exact_match": 0.165,
+    "exact_match_stderr": 0.008301925137008297
+   },
+   "webqs": {
+    "exact_match": 0.0885,
+    "exact_match_stderr": 0.006352483925679229
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.1565,
+    "acc_stderr": 0.008126308722090452
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.0175,
+    "acc_stderr": 0.0029327760889290367
+   },
+   "wikitext": {
+    "word_perplexity": 16.38380806301216,
+    "byte_perplexity": 1.686947813795431,
+    "bits_per_byte": 0.7544153441393718
+   }
+  },
+  "ig-300m-padamw-fadamw": {
+   "nq_open": {
+    "exact_match": 0.0235,
+    "exact_match_stderr": 0.0033881580257425574
+   },
+   "triviaqa": {
+    "exact_match": 0.0385,
+    "exact_match_stderr": 0.004303270159661547
+   },
+   "webqs": {
+    "exact_match": 0.0235,
+    "exact_match_stderr": 0.0033881580257425574
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.0015,
+    "acc_stderr": 0.0008655920660521364
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.0,
+    "acc_stderr": 0.0
+   },
+   "wikitext": {
+    "word_perplexity": 29.108731579192735,
+    "byte_perplexity": 1.8783636356011755,
+    "bits_per_byte": 0.9094763838088594
+   }
+  },
+  "ig-300m-padamw-fmuon": {
+   "nq_open": {
+    "exact_match": 0.0115,
+    "exact_match_stderr": 0.002384684121467577
+   },
+   "triviaqa": {
+    "exact_match": 0.007,
+    "exact_match_stderr": 0.0018647355360237158
+   },
+   "webqs": {
+    "exact_match": 0.0065,
+    "exact_match_stderr": 0.0017973564602277873
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.012,
+    "acc_stderr": 0.0024353573624298695
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.001,
+    "acc_stderr": 0.000706929893933952
+   },
+   "wikitext": {
+    "word_perplexity": 30.763870887250143,
+    "byte_perplexity": 1.8978902800189874,
+    "bits_per_byte": 0.9243965903316399
+   }
+  },
+  "ig-300m-pmuon-fadamw": {
+   "nq_open": {
+    "exact_match": 0.0295,
+    "exact_match_stderr": 0.003784446593361968
+   },
+   "triviaqa": {
+    "exact_match": 0.045,
+    "exact_match_stderr": 0.004636620442149894
+   },
+   "webqs": {
+    "exact_match": 0.0345,
+    "exact_match_stderr": 0.004082059113156208
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.011,
+    "acc_stderr": 0.002332856855993371
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.001,
+    "acc_stderr": 0.000706929893933952
+   },
+   "wikitext": {
+    "word_perplexity": 28.770754334138008,
+    "byte_perplexity": 1.8742657818526747,
+    "bits_per_byte": 0.9063255501008117
+   }
+  },
+  "ig-300m-pmuon-fmuon": {
+   "nq_open": {
+    "exact_match": 0.0355,
+    "exact_match_stderr": 0.00413865186016048
+   },
+   "triviaqa": {
+    "exact_match": 0.0625,
+    "exact_match_stderr": 0.0054140124459944395
+   },
+   "webqs": {
+    "exact_match": 0.037,
+    "exact_match_stderr": 0.00422189675455275
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.008,
+    "acc_stderr": 0.0019924821184884567
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.001,
+    "acc_stderr": 0.000706929893933952
+   },
+   "wikitext": {
+    "word_perplexity": 23.375283445466415,
+    "byte_perplexity": 1.8028698655801114,
+    "bits_per_byte": 0.8502952641812802
+   }
+  },
+  "ig-520m-padamw-fadamw": {
+   "nq_open": {
+    "exact_match": 0.0355,
+    "exact_match_stderr": 0.00413865186016048
+   },
+   "triviaqa": {
+    "exact_match": 0.066,
+    "exact_match_stderr": 0.005553144938623039
+   },
+   "webqs": {
+    "exact_match": 0.032,
+    "exact_match_stderr": 0.003936463879414743
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.021,
+    "acc_stderr": 0.0032069677767574438
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.002,
+    "acc_stderr": 0.0009992493430694925
+   },
+   "wikitext": {
+    "word_perplexity": 17.677884900319512,
+    "byte_perplexity": 1.7111012242763737,
+    "bits_per_byte": 0.7749251084199095
+   }
+  },
+  "ig-520m-padamw-fmuon": {
+   "nq_open": {
+    "exact_match": 0.0295,
+    "exact_match_stderr": 0.003784446593361968
+   },
+   "triviaqa": {
+    "exact_match": 0.01,
+    "exact_match_stderr": 0.00222541596968276
+   },
+   "webqs": {
+    "exact_match": 0.0035,
+    "exact_match_stderr": 0.0013208888574315566
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.019,
+    "acc_stderr": 0.003053549095894893
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.002,
+    "acc_stderr": 0.0009992493430694925
+   },
+   "wikitext": {
+    "word_perplexity": 27.565818442856862,
+    "byte_perplexity": 1.859330342934379,
+    "bits_per_byte": 0.8947831133310437
+   }
+  },
+  "ig-520m-pmuon-fadamw": {
+   "nq_open": {
+    "exact_match": 0.015,
+    "exact_match_stderr": 0.002718675338799927
+   },
+   "triviaqa": {
+    "exact_match": 0.0205,
+    "exact_match_stderr": 0.0031693686198869895
+   },
+   "webqs": {
+    "exact_match": 0.0145,
+    "exact_match_stderr": 0.0026736583971428184
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.04,
+    "acc_stderr": 0.004382876316119495
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.001,
+    "acc_stderr": 0.000706929893933952
+   },
+   "wikitext": {
+    "word_perplexity": 31.145194199015656,
+    "byte_perplexity": 1.9022675088990875,
+    "bits_per_byte": 0.9277201413744022
+   }
+  },
+  "ig-520m-pmuon-fmuon": {
+   "nq_open": {
+    "exact_match": 0.01,
+    "exact_match_stderr": 0.00222541596968276
+   },
+   "triviaqa": {
+    "exact_match": 0.007,
+    "exact_match_stderr": 0.0018647355360237158
+   },
+   "webqs": {
+    "exact_match": 0.003,
+    "exact_match_stderr": 0.0012232122154646882
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.0085,
+    "acc_stderr": 0.0020532859010609673
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.001,
+    "acc_stderr": 0.000706929893933952
+   },
+   "wikitext": {
+    "word_perplexity": 40.28781477927588,
+    "byte_perplexity": 1.9960688072474513,
+    "bits_per_byte": 0.99716145322212
+   }
+  },
+  "pre-adamw-1.2b": {
+   "nq_open": {
+    "exact_match": 0.068,
+    "exact_match_stderr": 0.005630617366325205
+   },
+   "triviaqa": {
+    "exact_match": 0.2005,
+    "exact_match_stderr": 0.008954885258058447
+   },
+   "webqs": {
+    "exact_match": 0.06,
+    "exact_match_stderr": 0.00531169530879989
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.068,
+    "acc_stderr": 0.005630617366325205
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.0025,
+    "acc_stderr": 0.0011169148353275139
+   },
+   "wikitext": {
+    "word_perplexity": 13.855440601939712,
+    "byte_perplexity": 1.6348906511540497,
+    "bits_per_byte": 0.7091941450117908
+   }
+  },
+  "pre-adamw-130m": {
+   "nq_open": {
+    "exact_match": 0.0155,
+    "exact_match_stderr": 0.002762913651550291
+   },
+   "triviaqa": {
+    "exact_match": 0.0265,
+    "exact_match_stderr": 0.0035923985947875986
+   },
+   "webqs": {
+    "exact_match": 0.013,
+    "exact_match_stderr": 0.0025335171905233518
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.0125,
+    "acc_stderr": 0.0024849471787626834
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.001,
+    "acc_stderr": 0.000706929893933952
+   },
+   "wikitext": {
+    "word_perplexity": 27.82061927433529,
+    "byte_perplexity": 1.8625322883155235,
+    "bits_per_byte": 0.8972654359312635
+   }
+  },
+  "pre-adamw-300m": {
+   "nq_open": {
+    "exact_match": 0.0295,
+    "exact_match_stderr": 0.003784446593361968
+   },
+   "triviaqa": {
+    "exact_match": 0.041,
+    "exact_match_stderr": 0.00443501236383098
+   },
+   "webqs": {
+    "exact_match": 0.026,
+    "exact_match_stderr": 0.003559260339885738
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.0125,
+    "acc_stderr": 0.0024849471787626834
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.001,
+    "acc_stderr": 0.000706929893933952
+   },
+   "wikitext": {
+    "word_perplexity": 20.764359472783557,
+    "byte_perplexity": 1.7633769177911685,
+    "bits_per_byte": 0.8183408803917352
+   }
+  },
+  "pre-adamw-520m": {
+   "nq_open": {
+    "exact_match": 0.0405,
+    "exact_match_stderr": 0.00440903558586214
+   },
+   "triviaqa": {
+    "exact_match": 0.0805,
+    "exact_match_stderr": 0.006085095660266755
+   },
+   "webqs": {
+    "exact_match": 0.0345,
+    "exact_match_stderr": 0.004082059113156208
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.015,
+    "acc_stderr": 0.002718675338799927
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.002,
+    "acc_stderr": 0.0009992493430694925
+   },
+   "wikitext": {
+    "word_perplexity": 17.31801987723877,
+    "byte_perplexity": 1.7045327919456996,
+    "bits_per_byte": 0.7693763544337842
+   }
+  },
+  "pre-muon-1.2b": {
+   "nq_open": {
+    "exact_match": 0.0835,
+    "exact_match_stderr": 0.006187327089160077
+   },
+   "triviaqa": {
+    "exact_match": 0.213,
+    "exact_match_stderr": 0.009157370185503978
+   },
+   "webqs": {
+    "exact_match": 0.0945,
+    "exact_match_stderr": 0.0065426506967030985
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.1805,
+    "acc_stderr": 0.00860214353732361
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.0185,
+    "acc_stderr": 0.0030138707185866777
+   },
+   "wikitext": {
+    "word_perplexity": 13.715777783938503,
+    "byte_perplexity": 1.6317961607381155,
+    "bits_per_byte": 0.7064608512682476
+   }
+  },
+  "pre-muon-130m": {
+   "nq_open": {
+    "exact_match": 0.014,
+    "exact_match_stderr": 0.0026278228110668306
+   },
+   "triviaqa": {
+    "exact_match": 0.0405,
+    "exact_match_stderr": 0.00440903558586214
+   },
+   "webqs": {
+    "exact_match": 0.0195,
+    "exact_match_stderr": 0.0030926780189124655
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.0125,
+    "acc_stderr": 0.0024849471787626834
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.001,
+    "acc_stderr": 0.000706929893933952
+   },
+   "wikitext": {
+    "word_perplexity": 26.87935406626493,
+    "byte_perplexity": 1.8505825646582759,
+    "bits_per_byte": 0.8879795036283019
+   }
+  },
+  "pre-muon-300m": {
+   "nq_open": {
+    "exact_match": 0.037,
+    "exact_match_stderr": 0.00422189675455275
+   },
+   "triviaqa": {
+    "exact_match": 0.0625,
+    "exact_match_stderr": 0.0054140124459944395
+   },
+   "webqs": {
+    "exact_match": 0.0325,
+    "exact_match_stderr": 0.003966073608738871
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.0125,
+    "acc_stderr": 0.0024849471787626834
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.001,
+    "acc_stderr": 0.000706929893933952
+   },
+   "wikitext": {
+    "word_perplexity": 20.353383147050522,
+    "byte_perplexity": 1.7567970246907245,
+    "bits_per_byte": 0.8129475161112755
+   }
+  },
+  "pre-muon-520m": {
+   "nq_open": {
+    "exact_match": 0.047,
+    "exact_match_stderr": 0.004733571944280116
+   },
+   "triviaqa": {
+    "exact_match": 0.125,
+    "exact_match_stderr": 0.0073969491973863355
+   },
+   "webqs": {
+    "exact_match": 0.05,
+    "exact_match_stderr": 0.004874615978769019
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.0165,
+    "acc_stderr": 0.0028491988289663975
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.002,
+    "acc_stderr": 0.0009992493430694925
+   },
+   "wikitext": {
+    "word_perplexity": 17.01197628615131,
+    "byte_perplexity": 1.698858838352573,
+    "bits_per_byte": 0.7645659810274587
+   }
+  },
+  "vt-1.2b-padamw-fadamw": {
+   "nq_open": {
+    "exact_match": 0.073,
+    "exact_match_stderr": 0.005818283785886226
+   },
+   "triviaqa": {
+    "exact_match": 0.2005,
+    "exact_match_stderr": 0.008954885258058447
+   },
+   "webqs": {
+    "exact_match": 0.101,
+    "exact_match_stderr": 0.006739600218525783
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.1025,
+    "acc_stderr": 0.00678379576214314
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.0025,
+    "acc_stderr": 0.0011169148353275139
+   },
+   "wikitext": {
+    "word_perplexity": 14.737405866971038,
+    "byte_perplexity": 1.6538669778003905,
+    "bits_per_byte": 0.7258432017490457
+   }
+  },
+  "vt-1.2b-padamw-fmuon": {
+   "nq_open": {
+    "exact_match": 0.0695,
+    "exact_match_stderr": 0.005687798389997894
+   },
+   "triviaqa": {
+    "exact_match": 0.2125,
+    "exact_match_stderr": 0.009149520854445491
+   },
+   "webqs": {
+    "exact_match": 0.0995,
+    "exact_match_stderr": 0.006694944820016931
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.091,
+    "acc_stderr": 0.0064327435900280935
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.002,
+    "acc_stderr": 0.0009992493430694925
+   },
+   "wikitext": {
+    "word_perplexity": 14.94399224433375,
+    "byte_perplexity": 1.6581779331677935,
+    "bits_per_byte": 0.7295988256064826
+   }
+  },
+  "vt-1.2b-pmuon-fadamw": {
+   "nq_open": {
+    "exact_match": 0.0845,
+    "exact_match_stderr": 0.006220870084827856
+   },
+   "triviaqa": {
+    "exact_match": 0.195,
+    "exact_match_stderr": 0.008861532789630179
+   },
+   "webqs": {
+    "exact_match": 0.1225,
+    "exact_match_stderr": 0.007333059517073378
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.1695,
+    "acc_stderr": 0.00839166759604557
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.017,
+    "acc_stderr": 0.0028913110935905803
+   },
+   "wikitext": {
+    "word_perplexity": 16.494567040547956,
+    "byte_perplexity": 1.6890746239115773,
+    "bits_per_byte": 0.7562330683221945
+   }
+  },
+  "vt-1.2b-pmuon-fmuon": {
+   "nq_open": {
+    "exact_match": 0.0725,
+    "exact_match_stderr": 0.005799887442629692
+   },
+   "triviaqa": {
+    "exact_match": 0.19,
+    "exact_match_stderr": 0.008774308761784233
+   },
+   "webqs": {
+    "exact_match": 0.124,
+    "exact_match_stderr": 0.007371510671822458
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.0495,
+    "acc_stderr": 0.004851457855290596
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.008,
+    "acc_stderr": 0.0019924821184884567
+   },
+   "wikitext": {
+    "word_perplexity": 14.88583691320823,
+    "byte_perplexity": 1.6569692977010297,
+    "bits_per_byte": 0.7285468708364726
+   }
+  },
+  "vt-130m-padamw-fadamw": {
+   "nq_open": {
+    "exact_match": 0.012,
+    "exact_match_stderr": 0.0024353573624298695
+   },
+   "triviaqa": {
+    "exact_match": 0.0345,
+    "exact_match_stderr": 0.004082059113156208
+   },
+   "webqs": {
+    "exact_match": 0.0045,
+    "exact_match_stderr": 0.0014969954902232922
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.0125,
+    "acc_stderr": 0.0024849471787626834
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.001,
+    "acc_stderr": 0.000706929893933952
+   },
+   "wikitext": {
+    "word_perplexity": 28.86574634685396,
+    "byte_perplexity": 1.8754214632560993,
+    "bits_per_byte": 0.9072148487400709
+   }
+  },
+  "vt-130m-padamw-fmuon": {
+   "nq_open": {
+    "exact_match": 0.006,
+    "exact_match_stderr": 0.0017272787111155328
+   },
+   "triviaqa": {
+    "exact_match": 0.001,
+    "exact_match_stderr": 0.000706929893933952
+   },
+   "webqs": {
+    "exact_match": 0.0005,
+    "exact_match_stderr": 0.0005
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.0125,
+    "acc_stderr": 0.0024849471787626834
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.001,
+    "acc_stderr": 0.000706929893933952
+   },
+   "wikitext": {
+    "word_perplexity": 35.10444061996065,
+    "byte_perplexity": 1.9453172125068863,
+    "bits_per_byte": 0.9600054269832065
+   }
+  },
+  "vt-130m-pmuon-fadamw": {
+   "nq_open": {
+    "exact_match": 0.008,
+    "exact_match_stderr": 0.0019924821184884567
+   },
+   "triviaqa": {
+    "exact_match": 0.0325,
+    "exact_match_stderr": 0.003966073608738871
+   },
+   "webqs": {
+    "exact_match": 0.0105,
+    "exact_match_stderr": 0.0022797968630710137
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.0125,
+    "acc_stderr": 0.0024849471787626834
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.001,
+    "acc_stderr": 0.000706929893933952
+   },
+   "wikitext": {
+    "word_perplexity": 39.6050500656451,
+    "byte_perplexity": 1.9896988213928053,
+    "bits_per_byte": 0.9925500680719705
+   }
+  },
+  "vt-130m-pmuon-fmuon": {
+   "nq_open": {
+    "exact_match": 0.007,
+    "exact_match_stderr": 0.0018647355360237158
+   },
+   "triviaqa": {
+    "exact_match": 0.019,
+    "exact_match_stderr": 0.003053549095894893
+   },
+   "webqs": {
+    "exact_match": 0.0055,
+    "exact_match_stderr": 0.0016541593398342195
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.0125,
+    "acc_stderr": 0.0024849471787626834
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.001,
+    "acc_stderr": 0.000706929893933952
+   },
+   "wikitext": {
+    "word_perplexity": 34.672200192015076,
+    "byte_perplexity": 1.94081535737863,
+    "bits_per_byte": 0.9566628714440678
+   }
+  },
+  "vt-300m-padamw-fadamw": {
+   "nq_open": {
+    "exact_match": 0.026,
+    "exact_match_stderr": 0.003559260339885738
+   },
+   "triviaqa": {
+    "exact_match": 0.0465,
+    "exact_match_stderr": 0.004709561018023998
+   },
+   "webqs": {
+    "exact_match": 0.0265,
+    "exact_match_stderr": 0.0035923985947875986
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.013,
+    "acc_stderr": 0.0025335171905233518
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.001,
+    "acc_stderr": 0.000706929893933952
+   },
+   "wikitext": {
+    "word_perplexity": 21.576434321059743,
+    "byte_perplexity": 1.776073226589349,
+    "bits_per_byte": 0.8286910644917738
+   }
+  },
+  "vt-300m-padamw-fmuon": {
+   "nq_open": {
+    "exact_match": 0.017,
+    "exact_match_stderr": 0.0028913110935905803
+   },
+   "triviaqa": {
+    "exact_match": 0.0245,
+    "exact_match_stderr": 0.0034577236625362687
+   },
+   "webqs": {
+    "exact_match": 0.019,
+    "exact_match_stderr": 0.003053549095894893
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.0125,
+    "acc_stderr": 0.0024849471787626834
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.001,
+    "acc_stderr": 0.000706929893933952
+   },
+   "wikitext": {
+    "word_perplexity": 24.25969607411851,
+    "byte_perplexity": 1.815434081122728,
+    "bits_per_byte": 0.8603145464620595
+   }
+  },
+  "vt-300m-pmuon-fadamw": {
+   "nq_open": {
+    "exact_match": 0.023,
+    "exact_match_stderr": 0.0033527780362380298
+   },
+   "triviaqa": {
+    "exact_match": 0.0475,
+    "exact_match_stderr": 0.004757435401116645
+   },
+   "webqs": {
+    "exact_match": 0.0285,
+    "exact_match_stderr": 0.003721666347242872
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.0125,
+    "acc_stderr": 0.0024849471787626834
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.001,
+    "acc_stderr": 0.000706929893933952
+   },
+   "wikitext": {
+    "word_perplexity": 26.12248734945521,
+    "byte_perplexity": 1.8407245301831816,
+    "bits_per_byte": 0.8802737393034581
+   }
+  },
+  "vt-300m-pmuon-fmuon": {
+   "nq_open": {
+    "exact_match": 0.0035,
+    "exact_match_stderr": 0.0013208888574315566
+   },
+   "triviaqa": {
+    "exact_match": 0.017,
+    "exact_match_stderr": 0.0028913110935905803
+   },
+   "webqs": {
+    "exact_match": 0.015,
+    "exact_match_stderr": 0.002718675338799927
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.013,
+    "acc_stderr": 0.0025335171905233518
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.001,
+    "acc_stderr": 0.000706929893933952
+   },
+   "wikitext": {
+    "word_perplexity": 30.031843589332574,
+    "byte_perplexity": 1.8893621848600735,
+    "bits_per_byte": 0.9178992883940232
+   }
+  },
+  "vt-520m-padamw-fadamw": {
+   "nq_open": {
+    "exact_match": 0.037,
+    "exact_match_stderr": 0.00422189675455275
+   },
+   "triviaqa": {
+    "exact_match": 0.0745,
+    "exact_match_stderr": 0.005872999324070306
+   },
+   "webqs": {
+    "exact_match": 0.0345,
+    "exact_match_stderr": 0.004082059113156208
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.016,
+    "acc_stderr": 0.002806410156941514
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.0025,
+    "acc_stderr": 0.0011169148353275139
+   },
+   "wikitext": {
+    "word_perplexity": 17.519063277199475,
+    "byte_perplexity": 1.7082158639350287,
+    "bits_per_byte": 0.7724902970606305
+   }
+  },
+  "vt-520m-padamw-fmuon": {
+   "nq_open": {
+    "exact_match": 0.0135,
+    "exact_match_stderr": 0.002581124968507245
+   },
+   "triviaqa": {
+    "exact_match": 0.0305,
+    "exact_match_stderr": 0.003846072169833502
+   },
+   "webqs": {
+    "exact_match": 0.0185,
+    "exact_match_stderr": 0.0030138707185866777
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.0125,
+    "acc_stderr": 0.0024849471787626834
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.001,
+    "acc_stderr": 0.000706929893933952
+   },
+   "wikitext": {
+    "word_perplexity": 21.460076334122892,
+    "byte_perplexity": 1.7742781428203653,
+    "bits_per_byte": 0.8272321899169992
+   }
+  },
+  "vt-520m-pmuon-fadamw": {
+   "nq_open": {
+    "exact_match": 0.0445,
+    "exact_match_stderr": 0.004611996341621225
+   },
+   "triviaqa": {
+    "exact_match": 0.113,
+    "exact_match_stderr": 0.007081000655637773
+   },
+   "webqs": {
+    "exact_match": 0.0445,
+    "exact_match_stderr": 0.004611996341621225
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.037,
+    "acc_stderr": 0.00422189675455275
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.0025,
+    "acc_stderr": 0.0011169148353275139
+   },
+   "wikitext": {
+    "word_perplexity": 19.32232797751813,
+    "byte_perplexity": 1.7398008782346972,
+    "bits_per_byte": 0.7989221977855117
+   }
+  },
+  "vt-520m-pmuon-fmuon": {
+   "nq_open": {
+    "exact_match": 0.045,
+    "exact_match_stderr": 0.004636620442149894
+   },
+   "triviaqa": {
+    "exact_match": 0.07,
+    "exact_match_stderr": 0.005706687580512076
+   },
+   "webqs": {
+    "exact_match": 0.0385,
+    "exact_match_stderr": 0.004303270159661547
+   },
+   "arithmetic_2ds_local": {
+    "acc": 0.0335,
+    "acc_stderr": 0.0040245463703060215
+   },
+   "arithmetic_3da_local": {
+    "acc": 0.002,
+    "acc_stderr": 0.0009992493430694925
+   },
+   "wikitext": {
+    "word_perplexity": 18.537546313210694,
+    "byte_perplexity": 1.7263629592030976,
+    "bits_per_byte": 0.7877358158449127
+   }
+  }
+ },
+ "columns": [
+  {
+   "task": "triviaqa",
+   "metric": "exact_match",
+   "higher_is_better": true
+  },
+  {
+   "task": "nq_open",
+   "metric": "exact_match",
+   "higher_is_better": true
+  },
+  {
+   "task": "webqs",
+   "metric": "exact_match",
+   "higher_is_better": true
+  },
+  {
+   "task": "wikitext",
+   "metric": "word_perplexity",
+   "higher_is_better": false
+  },
+  {
+   "task": "wikitext",
+   "metric": "bits_per_byte",
+   "higher_is_better": false
+  },
+  {
+   "task": "arithmetic_2ds_local",
+   "metric": "acc",
+   "higher_is_better": true
+  },
+  {
+   "task": "arithmetic_3da_local",
+   "metric": "acc",
+   "higher_is_better": true
+  }
+ ],
+ "qa_limit": 2000,
+ "redundancy": {
+  "panel2": {
+   "mean_abs_r": 0.6972080417289679,
+   "mean_abs_r_within_size": 0.547769988180797,
+   "n_task_pairs": 20,
+   "n_models": 36
+  },
+  "panel1_same_models_same_method": {
+   "mean_abs_r": 0.6993302893797284,
+   "mean_abs_r_within_size": 0.4245577356010459,
+   "n_task_pairs": 66,
+   "n_models": 36
+  },
+  "note": "same function, same models, so the two differ only in which TASKS were run -- which is what the redesign changed"
+ }
+}

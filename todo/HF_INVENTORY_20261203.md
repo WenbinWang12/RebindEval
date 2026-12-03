@@ -98,61 +98,50 @@ with it, and the second is the serious one:
   16.7 GiB. 15 parts, **15 of 15 remotely verified** at pinned revision `d4f29101`, manifest read
   back independently, `private`, `local_checkpoints_retained: true`. Private repo creation works,
   so the 11-28 quota exhaustion does not block a new one. Whether 1.63 TiB *fits* is still unknown.
-* **Throughput is now measured, and it is the uplink.** The first cell's receipt implies 233 s for
-  5.58 GiB (25.7 MB/s); that is contaminated and must not be quoted. A ~26-minute 2-worker run was
-  killed by a dropped SSH connection between 08:33 and 08:59 UTC, HF parts are content-addressed,
-  and the relaunch skipped whatever was already remote. A second, **never-attempted** cell was then
-  timed, and measured three independent ways:
+* **Throughput: 5.16 MB/s, measured end to end on a clean cell.**
+  `rrvt3h-300m-w0-anchor_cov-A-muon-lr1e-3`, never previously attempted, so nothing of it was
+  already remote to be skipped: 4,781,032,542 bytes in 12 parts, all remotely verified, **927 s
+  wall clock from launch to receipt**. That is the number to use.
 
-  | measurement | result |
+  Two earlier figures were wrong and are withdrawn:
+
+  | figure | why it was wrong |
   |---|---|
-  | `/proc/net/dev` eth0 TX, 30 s sample, 4 workers | **0.89 MB/s aggregate** |
-  | the uploader's own per-part counters | 0.23-0.96 MB/s per part, same total |
-  | 64 MB POST to an unrelated endpoint, concurrently | 0.56 MB/s, i.e. it took a share of the same pipe |
+  | 25.7 MB/s (first cell's receipt) | a killed 2-worker run had already pushed some of its content-addressed parts, so the relaunch skipped them rather than uploading them |
+  | 0.89 MB/s (`/proc/net/dev`, 30 s) | the sample landed inside an `hf-mirror` outage -- 503 on four of five probes at that moment. A 30 s window during a degraded period is not a rate |
 
-  **4 workers is no faster than 2.** That rules out concurrency as the cause: the ceiling is the
-  host's egress, roughly 1.5-3 MB/s shared, not the number of connections and not the choice of
-  mirror. A 64 MB POST to `speed.cloudflare.com` ran at 0.56 MB/s while the archiver held
-  0.89 MB/s -- the two sum to about the whole pipe.
+  The second error is the instructive one: it was a direct kernel-counter measurement, which felt
+  authoritative, and it was taken over 30 seconds of a link whose throughput varies by a factor of
+  six. The per-cell end-to-end time is the right instrument because it averages over exactly the
+  work being scheduled.
 
-  What that costs, at the measured 0.89 MB/s:
+  At 5.16 MB/s: one 300M cell **~15 min**, the 48-cell 300M stage **~12 h**, the whole 1.63 TB grid
+  **~3.7 days**.
 
-  | payload | time |
-  |---|---|
-  | one 300M cell (5.98 GB) | **~1.9 h** |
-  | 300M stage, 48 cells (268 GiB) | **~3.8 days** |
-  | the whole 1.63 TB grid | **~21 days** |
+* **The mirror is intermittently degraded**, which is why the rate is variable rather than merely
+  slow: `hf-mirror.com/api/whoami-v2` returned 503 on four of five probes during one window and was
+  fine before and after. `huggingface.co` is unreachable from this host entirely (http 000 after a
+  20 s connect timeout), so there is no fallback route -- the archiver's retry and cooldown
+  handling is what absorbs this, and it did: both cells completed through it.
 
-* **The mirror is also degraded right now**, which is separate from the ceiling and worse in the
-  short term: `https://hf-mirror.com/api/whoami-v2` answered **503 on four of five probes** and
-  timed out on the fifth. `https://huggingface.co` is still completely unreachable (http 000 after
-  a 20 s connect timeout), so there is no second route to fall back to.
+### The schedule works after all
 
-### The thing this breaks is the schedule, not the quota
+At 5.16 MB/s the 1.2B disk problem is solved by the path already chosen. The 1.2B stage needs about
+630 GB freed and is roughly two days out; uploading enough to free that takes **about a day and a
+half**, and it runs concurrently with the 300M training rather than after it. No option needs to be
+traded away: full checkpoints, archive first, delete only after a receipt re-verifies, which is the
+instruction as recorded.
 
-Archive-then-delete was adopted to free disk before the 1.2B stage, which needs about 630 GB and is
-roughly two days out. At 0.89 MB/s, uploading enough to free 630 GB takes **about 8 days**. So the
-archive cannot deliver the disk in time, by a factor of four. This is not a quota problem and not a
-mirror problem; it is arithmetic about the uplink.
+**The archive is now running in watch mode** (`--watch --poll-seconds 120`, 4 workers), so cells
+are uploaded as the grid finishes them instead of in one batch at the end. Two cells are archived
+and verified; 46 remain in the 300M stage. Nothing has been deleted, and the pruner has not been
+run.
 
-Three options, none silently taken:
-
-1. **Weights-only export** (`vtp_export_models.py` -> `hfx_upload_hf.py --delete-local`, the proven
-   path below): ~1.9 GiB per cell instead of 5.58 GiB, so ~270 GiB for the grid and **~3.5 days** at
-   this rate. Still slower than the 1.2B stage needs, and it gives up resumability -- the optimizer
-   state is what a full checkpoint has and an export does not.
-2. **Archive a subset** -- e.g. only the cells the paper reports -- and delete the rest against the
-   evaluations already written, accepting that those cells become non-resumable.
-3. **Free the disk without the archive**, i.e. delete 300M/520M checkpoints once their evaluations
-   are written and accept the same loss of resumability, with the archive continuing behind it for
-   whatever it manages to reach.
-
-Option 3 is the only one that meets the 1.2B deadline. It is also the one the operator's recorded
-instruction -- "upload to HF first, then delete" -- was specifically meant to prevent, so it is not
-mine to take. **The 2.56 TB precedent is worth naming here:** H100X has uploaded 2.5 TiB from a
-different host, which is why 1.63 TB looked routine. That host is not this host.
-
-Nothing has been deleted. The archive keeps running in the meantime, so no time is lost either way.
+The honest caveat is that 5.16 MB/s is one clean cell, and the mirror demonstrably has bad windows.
+If the sustained rate across the stage comes in materially lower, the fallbacks are unchanged and
+are recorded below: weights-only export (~1.9 GiB per cell instead of 5.58), or archiving the
+reported subset only. Per-cell timing is being appended to `archive_run.timing` so the sustained
+rate is measurable rather than assumed.
 
 ---
 

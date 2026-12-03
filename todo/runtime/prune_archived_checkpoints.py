@@ -33,6 +33,22 @@ Only then are the checkpoint-*.pt aliases unlinked. Everything else in the run d
 metrics, recipe, run_manifest, weights_index, actual_consumption -- is kept, because that is what
 provenance reads and it is tiny.
 
+THE STAGED PARTS ARE DELETED TOO, and that is a second, weaker check deliberately. The archiver
+splits every checkpoint into ~400 MiB parts under <work>/objects/<sha256>/ in order to upload them
+and to be able to resume a half-finished upload. It never removes them: measured 2026-12-03, 33.4
+GiB of staged parts for 7 objects, about 4.8 GiB per cell, growing without bound. On this host
+<work> is on / (2.0 TB, 401 GB free) while the checkpoints are on /mnt/data, so pruning was freeing
+the data disk and filling the root filesystem instead -- 144 cells would stage ~690 GiB and exhaust
+it. Root exhaustion is worse than data-disk exhaustion.
+
+Staging cleanup does NOT use verify_cell_receipt, because that function compares the manifest
+against the checkpoint files still in the run directory, which is exactly the comparison that must
+fail once this script has done its job. For staged parts the question is only "are these bytes
+provably in HF", so the check is: the receipt says status pass, it names --repo, and every part in
+the manifest carries remote_verified evidence. The in-flight object named by STATUS.json is always
+skipped. This also lets the backlog from cells pruned before this existed be cleaned up, which a
+campaign-driven pass could not do -- discovery now skips pruned cells by design.
+
 DRY RUN BY DEFAULT. Nothing is deleted without --apply.
 
     python -I prune_archived_checkpoints.py --root <project root> --work <archiver work dir>         --repo <dataset repo> [--apply]
@@ -191,6 +207,66 @@ def prunable(root, work, repo, rehash):
         yield cid, paths, freed, manifest
 
 
+def verified_object_digests(work, repo):
+    """Digests whose parts are provably in HF, from the receipts alone.
+
+    Deliberately independent of the campaign and of verify_cell_receipt: see the module docstring.
+    A cell whose checkpoint this script already deleted still has a valid receipt and manifest, and
+    its staged parts are still removable -- in fact that is the backlog this has to clear.
+    """
+    digests = {}
+    for receipt_path in sorted(Path(work).glob("cells/*/*/COMPLETE.json")):
+        try:
+            receipt = ARCHIVE.read(receipt_path)
+            manifest = ARCHIVE.read(receipt_path.with_name("MANIFEST.json"))
+        except Exception:
+            continue
+        if receipt.get("status") != "pass" or receipt.get("repo") != repo:
+            continue
+        ok, _ = parts_all_verified(manifest)
+        if not ok:
+            continue
+        for obj in manifest["objects"]:
+            digests[obj["sha256"]] = receipt.get("cell")
+    return digests
+
+
+def in_flight_digest(work):
+    """The object the archiver is uploading right now, which must never be touched."""
+    try:
+        return ARCHIVE.read(Path(work) / "STATUS.json").get("object_sha256")
+    except Exception:
+        return None
+
+
+def prune_staging(work, repo, apply_it):
+    """Remove staged parts for objects already verified remotely. Returns bytes freed."""
+    staging_root = Path(work) / "objects"
+    if not staging_root.is_dir():
+        return 0, 0
+    verified = verified_object_digests(work, repo)
+    active = in_flight_digest(work)
+    freed = count = 0
+    for d in sorted(staging_root.iterdir()):
+        if not d.is_dir():
+            continue
+        if d.name == active:
+            print("  staging %s... in flight, kept" % d.name[:12])
+            continue
+        if d.name not in verified:
+            print("  staging %s... not verified remotely, kept" % d.name[:12])
+            continue
+        size = sum(f.stat().st_size for f in d.rglob("*") if f.is_file())
+        print("  staging %s...  %6.2f GiB  %s" % (d.name[:12], size / GiB, verified[d.name]))
+        if apply_it:
+            for f in sorted(d.rglob("*"), reverse=True):
+                f.unlink() if f.is_file() else f.rmdir()
+            d.rmdir()
+        freed += size
+        count += 1
+    return freed, count
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -203,6 +279,9 @@ def main():
     ap.add_argument("--no-rehash", action="store_true",
                     help="skip the full SHA256 re-read (size is still checked). Faster, weaker.")
     ap.add_argument("--limit", type=int, default=0, help="prune at most N cells this run")
+    ap.add_argument("--no-staging", action="store_true",
+                    help="keep the archiver's staged parts under <work>/objects/. They are "
+                         "redundant once a part is remotely verified, and unbounded if kept.")
     a = ap.parse_args()
 
     print("root      : %s" % a.root)
@@ -259,7 +338,16 @@ def main():
             print("  %-46s %s" % (cid, why))
         if len(skipped) > 20:
             print("  ... and %d more" % (len(skipped) - 20))
-    if not a.apply and pruned:
+    if not a.no_staging:
+        print()
+        print("staged parts (redundant once remotely verified):")
+        sfreed, scount = prune_staging(a.work, a.repo, a.apply)
+        print("%d staged object(s) %s, %.1f GiB %s"
+              % (scount, "removed" if a.apply else "removable",
+                 sfreed / GiB, "freed" if a.apply else "would be freed"))
+        freed_total += sfreed
+
+    if not a.apply and (pruned or freed_total):
         print()
         print("Dry run. Re-run with --apply to delete.")
 

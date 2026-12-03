@@ -1,0 +1,18 @@
+{
+  "utc": "2026-12-03T05:58:10.649185+00:00",
+  "status": "RUNNING",
+  "suspended_outer_shell": {
+    "utc": "2026-12-02T08:42:31.084841+00:00",
+    "pid": 119868,
+    "start_ticks": "1883864890",
+    "command": [
+      "bash",
+      "/gemini/user/private/RebindEval/todo/runtime/e4f_spectral_followup_h100x.sh",
+      "/gemini/user/private/RebindEval/todo/runtime/h100x_vartrace_1p2b_spectral_select_20261202.env"
+    ]
+  },
+  "chains": [
+    151596,
+    151597
+  ]
+}

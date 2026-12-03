@@ -162,6 +162,31 @@ Route B, where it is true. Route A appears in a separate key,
 `step_band_scan.py` for the step choice. So the design is not wrong, only capable of being
 misread — and this paragraph, not an edit to the file, is the remedy.
 
+## Gate result, 2026-12-03 04:2x — OPEN at the registered setting
+
+The 300M pilot finished all four cells at the declared final step (682). `pilot_calibrate.py
+--read mean` reports the one blinded statistic the rule allows — Rebind accuracy averaged over both
+optimizers — and nothing else:
+
+| pilot | Rebind %, mean over both optimizers | band [30, 70] |
+|---|---:|---|
+| source A | 50.5 | in band |
+| source M | 53.3 | in band |
+
+`GATE: accept`. Both sources land within three points of the band's midpoint, so the decision is not
+near an edge and does not turn on which reading was taken. Under the rule registered before any
+model was trained, the action is **run the full grid at `--family-offset 16`, unchanged**. The knob
+is now closed: it will not be re-opened whatever the optimizer gap turns out to be.
+
+Nothing about the setting changed, so `DESIGN_VT3H_20261203.json` is not re-registered and its
+sha256 is still `bb149bcb9b6207c3024143fcc5c5d777492baccb303eaf3cae5202369f8a2115`. The two
+alternative offsets the design names — 32 if the reading had come out above the band, 8 if below —
+are not used and were never compiled.
+
+The reading was produced by the mechanical path: `run_vt3h_full.sh` parses only the `GATE:` line and
+refuses to run on any other verdict. No Muon − AdamW gap was computed by the tool that opened the
+gate, and none was seen.
+
 ## Status
 
 | | state |
@@ -169,10 +194,11 @@ misread — and this paragraph, not an edit to the file, is the remedy.
 | Route A scan | **done**, all 8 conditions in band, no GPU time |
 | harder data, w0–w2 | **compiled and audited** on OSU and A100 independently; 12/12 regime-worlds pass |
 | derived runtime + registrar | **installed** on the A100, provenance recorded |
-| `DESIGN_VT3H_20261203.json` | **registered**, sha256 `bb149bcb9b6207c3024143fcc5c5d777492baccb303eaf3cae5202369f8a2115` |
-| 300M pilot smoke | **running** on A100 GPUs 4–5 |
-| 300M pilot (4 cells) | next, after the smoke passes |
-| full grid, 144 cells | gated on the pilot |
+| `DESIGN_VT3H_20261203.json` | **registered**, sha256 `bb149bc…`, unchanged by the gate |
+| 300M pilot smoke | **passed** |
+| 300M pilot, 4 cells | **done**, 10/10 evaluations each |
+| **pilot gate** | **OPEN** — 50.5 / 53.3, `GATE: accept` |
+| full grid, 144 cells | **running**, staged 300M → 520M → 1.2B on the A100 |
 
 ---
 

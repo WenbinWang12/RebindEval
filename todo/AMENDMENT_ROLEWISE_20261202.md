@@ -176,3 +176,27 @@ Simulated power at that shape: ~18% at a 3-point gap, 56% at 5, 98% at 8.
 If the primary interval covers zero and the detectable gap proves large relative to any effect
 worth claiming, the honest report is that **this design could not resolve the question at 130M**,
 and the fix is more blocks rather than a different estimator.
+
+---
+
+## Result, 2026-12-03: read as registered, and a floor that makes the null uninformative
+
+The campaign completed 24/24 and was read with `rolewise_primary.py` and
+`rolewise_dose_response.py` exactly as registered. All four intervals cover zero (source A
+-1.46 and -6.55; source M +1.15 and -7.59 points). Each optimizer's own D is large and excludes
+zero.
+
+That null should not be read as "no optimizer difference in rebinding", because
+`G2_heldout_pairs` is at **exactly 0.0% for both optimizers in 8 of 10 families (source A) and 7
+of 10 (source M)**. Where heldout is zero for both, the interaction reduces algebraically to
+`trained_M - trained_A`, the general-ability gap the difference-in-differences exists to remove;
+across the floored families the mean interaction and the mean trained-pair gap are identical to
+machine precision.
+
+So the registered estimand is **not identified** in most of this campaign. The null means "not
+measurable here", not "no effect". This registration did not fix a floor criterion in advance,
+which is the oversight; the full reading, including the per-family breakdown and the extra
+floor confound in the dose-response, is in `ROLEWISE_READING_20261203.md`.
+
+No family subset is being swapped in after the fact. Any restricted analysis needs its floor
+criterion registered first, independently of the optimizer comparison.

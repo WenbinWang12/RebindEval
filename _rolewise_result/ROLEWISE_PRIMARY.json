@@ -1,0 +1,234 @@
+{
+ "blocks": {
+  "A": [
+   "k0-o21",
+   "k0-o22",
+   "k0-o23",
+   "k2-o21",
+   "k2-o22",
+   "k2-o23"
+  ],
+  "M": [
+   "k0-o21",
+   "k0-o22",
+   "k0-o23",
+   "k2-o21",
+   "k2-o22",
+   "k2-o23"
+  ]
+ },
+ "by_source": {
+  "A": {
+   "analyses": {
+    "primary": {
+     "families": [
+      "q0_f1",
+      "q0_f2",
+      "q0_f3",
+      "q1_f1",
+      "q1_f2",
+      "q2_f0",
+      "q2_f1",
+      "q2_f2",
+      "q3_f0",
+      "q3_f3"
+     ],
+     "interaction": {
+      "ci95": [
+       -12.502604166666666,
+       10.419270833333318
+      ],
+      "estimate": -1.4583333333333333,
+      "verdict": "interval covers zero"
+     },
+     "n_pairs": 60,
+     "per_optimizer": {
+      "adamw": {
+       "ci95": [
+        54.89322916666667,
+        90.625
+       ],
+       "estimate": 75.52083333333333,
+       "verdict": "interval excludes zero, positive"
+      },
+      "muon": {
+       "ci95": [
+        53.328125,
+        88.22916666666667
+       ],
+       "estimate": 74.0625,
+       "verdict": "interval excludes zero, positive"
+      }
+     },
+     "sensitivity": {
+      "mde80_points": 16.382336913299163,
+      "note": "minimum gap detectable at two-sided 5% and 80% power, from the bootstrap width; a guide, not a test",
+      "se_points": 5.84752449534787
+     }
+    },
+    "secondary (registered in advance)": {
+     "families": [
+      "q0_f3",
+      "q1_f1",
+      "q1_f2",
+      "q2_f0",
+      "q2_f1",
+      "q3_f0",
+      "q3_f3"
+     ],
+     "interaction": {
+      "ci95": [
+       -19.047619047619047,
+       2.380952380952381
+      ],
+      "estimate": -6.5476190476190474,
+      "verdict": "interval covers zero"
+     },
+     "n_pairs": 42,
+     "per_optimizer": {
+      "adamw": {
+       "ci95": [
+        50.14136904761905,
+        93.60119047619048
+       ],
+       "estimate": 76.19047619047619,
+       "verdict": "interval excludes zero, positive"
+      },
+      "muon": {
+       "ci95": [
+        41.66294642857142,
+        89.73214285714286
+       ],
+       "estimate": 69.64285714285714,
+       "verdict": "interval excludes zero, positive"
+      }
+     },
+     "sensitivity": {
+      "mde80_points": 15.315068104749445,
+      "note": "minimum gap detectable at two-sided 5% and 80% power, from the bootstrap width; a guide, not a test",
+      "se_points": 5.46657270964452
+     }
+    }
+   },
+   "blocks": [
+    "k0-o21",
+    "k0-o22",
+    "k0-o23",
+    "k2-o21",
+    "k2-o22",
+    "k2-o23"
+   ]
+  },
+  "M": {
+   "analyses": {
+    "primary": {
+     "families": [
+      "q0_f1",
+      "q0_f2",
+      "q0_f3",
+      "q1_f1",
+      "q1_f2",
+      "q2_f0",
+      "q2_f1",
+      "q2_f2",
+      "q3_f0",
+      "q3_f3"
+     ],
+     "interaction": {
+      "ci95": [
+       -13.752604166666666,
+       17.817708333333304
+      ],
+      "estimate": 1.1458333333333333,
+      "verdict": "interval covers zero"
+     },
+     "n_pairs": 60,
+     "per_optimizer": {
+      "adamw": {
+       "ci95": [
+        55.3046875,
+        88.22916666666667
+       ],
+       "estimate": 73.22916666666667,
+       "verdict": "interval excludes zero, positive"
+      },
+      "muon": {
+       "ci95": [
+        54.895833333333336,
+        88.22916666666667
+       ],
+       "estimate": 74.375,
+       "verdict": "interval excludes zero, positive"
+      }
+     },
+     "sensitivity": {
+      "mde80_points": 22.563402681200376,
+      "note": "minimum gap detectable at two-sided 5% and 80% power, from the bootstrap width; a guide, not a test",
+      "se_points": 8.05379907488096
+     }
+    },
+    "secondary (registered in advance)": {
+     "families": [
+      "q0_f3",
+      "q1_f1",
+      "q1_f2",
+      "q2_f0",
+      "q2_f1",
+      "q3_f0",
+      "q3_f3"
+     ],
+     "interaction": {
+      "ci95": [
+       -23.515625,
+       5.654761904761905
+      ],
+      "estimate": -7.589285714285714,
+      "verdict": "interval covers zero"
+     },
+     "n_pairs": 42,
+     "per_optimizer": {
+      "adamw": {
+       "ci95": [
+        60.11532738095238,
+        93.6049107142857
+       ],
+       "estimate": 81.10119047619048,
+       "verdict": "interval excludes zero, positive"
+      },
+      "muon": {
+       "ci95": [
+        47.611607142857146,
+        91.81547619047619
+       ],
+       "estimate": 73.51190476190476,
+       "verdict": "interval excludes zero, positive"
+      }
+     },
+     "sensitivity": {
+      "mde80_points": 20.848168230788268,
+      "note": "minimum gap detectable at two-sided 5% and 80% power, from the bootstrap width; a guide, not a test",
+      "se_points": 7.441561912556023
+     }
+    }
+   },
+   "blocks": [
+    "k0-o21",
+    "k0-o22",
+    "k0-o23",
+    "k2-o21",
+    "k2-o22",
+    "k2-o23"
+   ]
+  }
+ },
+ "campaign": "reports/RR_ROLEWISE_130M_20261202",
+ "cells_complete": 24,
+ "cells_total": 24,
+ "draws": 2000,
+ "incomplete_cells": [],
+ "seed": 20261121,
+ "sources": [
+  "A",
+  "M"
+ ]
+}

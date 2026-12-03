@@ -19,6 +19,9 @@ WHAT CHANGES
      block); VT3H has none of those, so it carries (study, size, world, regime, source, optimizer)
      read from the cell itself. The *check* is kept: the manifest must still agree with the
      campaign, it just agrees about different fields.
+  9. Cells whose checkpoint has already been pruned are dropped at discovery, so the archiver and
+     prune_archived_checkpoints.py can run together. Without this the second scan after any prune
+     dies on a non-transient ValueError and takes the whole --watch loop with it.
   5. ENDPOINT stays https://hf-mirror.com. The A100 cannot reach huggingface.co at all (verified:
      connect timeout), while the mirror's write API answers 401 unauthenticated, so the mirror is
      not a preference here but the only route.
@@ -172,6 +175,27 @@ replace('''        while True:
         '''        uploaded_new = 0
         while True:
             failures, completed = [], []''')
+
+# 9. skip cells whose checkpoint has already been pruned. This is required for the archiver and
+# the pruner to coexist, and without it they destroy each other's work on the second scan.
+#
+# verify_cell_receipt() compares the manifest against the checkpoint files still present in the run
+# directory -- that comparison is exactly what makes the receipt trustworthy enough to delete
+# against. Once prune_archived_checkpoints.py removes those files it necessarily fails, raising
+# ValueError('Full checkpoint files differ from the completed manifest'). That is not a transient
+# failure, so main() takes the `return 1` path and the whole --watch loop exits. Measured: two
+# cells were pruned at 10:14 UTC while a scan was already past them; the next scan would have
+# killed the archiver before reaching any unarchived cell.
+#
+# A pruned cell is finished business: its parts are remotely verified at a pinned revision and its
+# receipt plus CHECKPOINTS_PRUNED.json are the audit trail, both of which remain readable. So it is
+# dropped at discovery, which also makes the pruner stop re-reporting it.
+replace("""        for cell in campaign.get('cells', []):
+            manifest = Path(cell['run_dir']) / 'run_manifest.json'""",
+        """        for cell in campaign.get('cells', []):
+            if (Path(cell['run_dir']) / 'CHECKPOINTS_PRUNED.json').exists():
+                continue
+            manifest = Path(cell['run_dir']) / 'run_manifest.json'""")
 
 header = '''"""DERIVED (2026-12-03) -- the H100X checkpoint archiver, pointed at the A100 VT3H grid.
 

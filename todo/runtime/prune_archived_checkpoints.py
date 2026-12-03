@@ -12,6 +12,10 @@ re-evaluate with a new probe or to resume.
 
 WHAT IS CHECKED BEFORE ANY BYTE IS REMOVED, in order, all must pass:
 
+  0. The cell's EVALUATIONS ARE WRITTEN. Every step in cell['eval_steps'] has a passing
+     evaluations/<cell>/stepNNNN/COMPLETE.json, and the cell has a passing selection receipt at
+     S/<cell>/COMPLETE.json. This is not the archiver's criterion and must not be confused with it
+     -- see evaluations_written() for why the difference deleted four checkpoints in rehearsal.
   1. The cell is discovered as complete by the archiver's own discovery, from the registered
      CAMPAIGN.json -- not from a directory listing.
   2. verify_cell_receipt() passes. That is the archiver's own acceptance: receipt schema, campaign
@@ -75,6 +79,60 @@ def parts_all_verified(manifest):
     return True, ""
 
 
+def evaluations_written(campaign_path, campaign, cell):
+    """Return (ok, why). Every declared evaluation step must have a passing receipt.
+
+    WHY THIS IS NOT THE ARCHIVER'S CHECK. archive_vt3h_checkpoints.completed_candidates() accepts a
+    cell the moment run_manifest.json reports status 'pass' at the declared step. That is the right
+    test for "the checkpoint is final, upload it" and the wrong test for "the checkpoint is
+    expendable". Measured on main_300m_A on 2026-12-03: 14 cells had passed training and 11 had
+    finished evaluating, so pruning on the archiver's criterion alone would have deleted three
+    checkpoints whose evaluations were still being written -- one of them mid-flight at 9 of 10
+    steps. Those evaluations are the only thing the analysis reads; the checkpoint is how they get
+    re-made. Deleting in that order would have cost a retrain, or a restore-and-re-evaluate, for no
+    gain.
+
+    The operator's instruction is evaluations first, then archive, then delete. This enforces the
+    first clause instead of assuming it.
+
+    Two independent signals are required even though they agreed on all 24 cells when this was
+    written, because they can fail apart: the per-step receipts are written by the evaluator and the
+    selection receipt by the driver, so requiring both catches a driver that reports a cell finished
+    before its evaluator did, and an evaluator whose last step was never collected.
+    """
+    steps = cell.get("eval_steps") or []
+    if not steps:
+        return False, "cell declares no eval_steps, so 'evaluations written' is not checkable"
+
+    eval_root = campaign.get("eval_root")
+    if not eval_root:
+        return False, "campaign declares no eval_root"
+    eval_root = Path(eval_root)
+
+    for s in steps:
+        p = eval_root / cell["id"] / ("step%04d" % s) / "COMPLETE.json"
+        if not p.is_file():
+            return False, "evaluation not written: step%04d of %d steps" % (s, len(steps))
+        try:
+            status = ARCHIVE.read(p).get("status")
+        except Exception as exc:
+            return False, "evaluation receipt unreadable at step%04d: %s" % (s, exc)
+        if status != "pass":
+            return False, "evaluation status %r at step%04d" % (status, s)
+
+    sel = Path(campaign_path).parent / "S" / cell["id"] / "COMPLETE.json"
+    if not sel.is_file():
+        return False, "no selection receipt at S/%s/COMPLETE.json" % cell["id"]
+    try:
+        status = ARCHIVE.read(sel).get("status")
+    except Exception as exc:
+        return False, "selection receipt unreadable: %s" % exc
+    if status != "pass":
+        return False, "selection receipt status %r" % status
+
+    return True, ""
+
+
 def prunable(root, work, repo, rehash):
     """Yield (cell_id, [paths to unlink], freed_bytes, manifest) for cells safe to prune.
 
@@ -86,6 +144,10 @@ def prunable(root, work, repo, rehash):
     """
     for campaign_path, campaign, cell in ARCHIVE.completed_candidates(root):
         cid = cell["id"]
+        ok, why = evaluations_written(campaign_path, campaign, cell)
+        if not ok:
+            yield cid, None, 0, "evaluations not finished -- %s" % why
+            continue
         cell_dir = Path(work) / "cells" / ARCHIVE.sha(campaign_path) / cid
         receipt_path = cell_dir / "COMPLETE.json"
         if not receipt_path.is_file():
@@ -148,6 +210,7 @@ def main():
     print("repo      : %s" % a.repo)
     print("mode      : %s" % ("APPLY -- checkpoints will be deleted" if a.apply else "dry run"))
     print("integrity : %s" % ("size only (--no-rehash)" if a.no_rehash else "size + full SHA256"))
+    print("gate      : evaluations written (all declared steps + selection receipt), then receipt")
     print()
 
     freed_total, pruned, skipped = 0, 0, []
@@ -177,6 +240,7 @@ def main():
                 "archive_endpoint": ARCHIVE.ENDPOINT,
                 "campaign_sha256": info["campaign_sha256"],
                 "integrity_checked": "size" if a.no_rehash else "size+sha256",
+                "evaluations_written_verified": True,
                 "note": ("Deleted only after the archive receipt re-verified: parts remotely "
                          "verified at a pinned revision and the manifest independently read back. "
                          "Restore from the archive repo before re-evaluating this cell."),

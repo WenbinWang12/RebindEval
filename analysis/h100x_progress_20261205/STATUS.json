@@ -1,0 +1,74 @@
+{
+  "checked_utc": "2026-12-04T20:13:00.448651+00:00",
+  "upstream": "14eaeaa",
+  "current_hostname": "29bb043932fe96560f47b578d24084ed-taskrole1-0",
+  "visible_gpus": 8,
+  "campaigns": [
+    {
+      "campaign": "reports/RR_E4F_20261121/vartrace/1.2b/components/k2-o22",
+      "registered": 36,
+      "states": {
+        "complete": 36
+      }
+    },
+    {
+      "campaign": "reports/RR_E4F_20261121/vartrace/1.2b/spectral/k0-o21",
+      "registered": 6,
+      "states": {
+        "complete": 6
+      }
+    },
+    {
+      "campaign": "reports/RR_E4F_20261121/vartrace/1.2b/spectral/k0-o22",
+      "registered": 2,
+      "states": {
+        "complete": 2
+      }
+    },
+    {
+      "campaign": "reports/RR_E4F_20261121/vartrace/1.2b/spectral/k2-o21",
+      "registered": 6,
+      "states": {
+        "complete": 6
+      }
+    },
+    {
+      "campaign": "reports/RR_E4F_20261121/vartrace/1.2b/spectral/k2-o22",
+      "registered": 6,
+      "states": {
+        "complete": 6
+      }
+    },
+    {
+      "campaign": "reports/RR_E4F_20261121/vartrace/1.2b/spectral_lr/k0-o22",
+      "registered": 16,
+      "states": {
+        "complete": 16
+      }
+    },
+    {
+      "campaign": "reports/RR_E4F_20261121/vartrace/1.2b/spectral_lr_x1/k0-o22",
+      "registered": 4,
+      "states": {
+        "complete": 4
+      }
+    }
+  ],
+  "complete": 76,
+  "evaluations": 760,
+  "spectra_verified": 76,
+  "checkpoint_receipts_verified_locally": 76,
+  "remaining_gpu_cells": 0,
+  "followup": {
+    "utc": "2026-12-04T04:17:37.170412+00:00",
+    "status": "SELECTION_AND_REST_COMPLETE_PENDING_PACKAGING"
+  },
+  "archive_last_snapshot": {
+    "status": "WAITING",
+    "archived_cells_this_scan": 76,
+    "upload_workers": 4,
+    "unique_checkpoint_bytes_this_scan": 1210999209316,
+    "checked_utc": "2026-12-04T06:16:42.759958+00:00"
+  },
+  "verification_limits": "Local campaign/trainer/receipt bindings and spectra SHA256 checked. No fresh HF remote metadata audit. Last accepted spectral result package covers 18 cells; final 40-cell spectral package pending. Prior container daemons are not running on this new host."
+}

@@ -70,11 +70,14 @@ Cells are counts of formal runs. "Design" is the file that specifies them.
 | 6 | iGSM spectral, 1.2B | 36–48 | same | no grid yet |
 | 7 | E1X4 AdamW/Muon at 2× and 4×, 300M/520M/1.2B | 48 | `DESIGN_E1X4_4SCALE.json` | registered on OSU, no free card |
 | 8 | E1X4 spectral at 4× | 24 | same | needs 4–6 per scale |
-| 9 | Role-wise iGSM above 130M | 12 + rate grid | `DESIGN_ROLEWISE_4SCALE.json` | no registration at scale; and the 130M reading hit a floor, so whether larger scales can identify the estimand is open |
+| 9 | Role-wise iGSM above 130M | 48 | `DESIGN_ROLEWISE_4SCALE.json` | 16 cells at each of 300M, 520M and 1.2B, rates fixed by the design (no grid). The role-wise data is not compiled or audited at these scales; and the 130M reading hit a floor, so whether larger scales can identify the estimand is open |
 
 Per scale, item 4–6 is 16 grid cells, up to 12 extension cells, and 20 main cells.
 
-About 370 to 400 cells. Items 1–8 are roughly 600 GPU-hours on H100-class cards.
+348 to 384 cells in all: 300 to 336 in items 1–8, which are assigned, and 48 in item 9, which is
+not. The range is the spectral extension rounds. Items 1–8 are roughly 600 GPU-hours on H100-class
+cards. (Corrected 12-05: an earlier version of this file gave item 9 as "12 + rate grid" and the
+total as 370 to 400; the design file says 16 cells a scale with fixed rates.)
 
 **Designed nowhere, so not owed under the standing rule:** VarTrace partial-move dose–response (no
 generator), iGSM multi-pass at 8× above 130M (no design file).

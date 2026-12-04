@@ -9,6 +9,15 @@ before it could answer this request); `origin/main` through `72942ee`; the A100 
 complete allocation in which every owed cell has one owner. H100X is seen only through its commits
 and its public dataset; it had not committed since 04:30 CST.
 
+**Revision 3, 12-05 06:45 CST.** Two operator rulings and one outage; the allocation of §4 is
+unchanged. (a) Role-wise runs at 300M, 520M and 1.2B, and (b) the other chain on the OSU H100 is not
+asked to give way, because that project ends soon; the queue stays where it is. The role-wise scale
+tools are written and rehearsed (`AMENDMENT_ROLEWISE_4SCALE_20261205.md`) but are **not on the OSU
+volume yet**: both OSU hosts stopped answering this side at about 06:20 CST, and the operator said
+not to connect for now. The E1X4 queues already started there run detached and do not need this
+connection; their state below is still the 05:25 CST reading. H100X committed `5c9e3e9` at 05:35
+CST. The lines changed by this revision are marked "r3".
+
 Supersedes the host assignments in `ALLOCATION_20261129.md` and `OUTSTANDING_20261129.md`.
 
 ---
@@ -49,12 +58,12 @@ extension round.
 
 | where | what | state |
 |---|---|---|
-| A100, GPUs 4–7 | VT3H 300M source M, 24 cells | 2 complete, 4 running, 18 waiting at 05:21 CST |
+| A100, GPUs 4–7 | VT3H 300M source M, 24 cells | r3: 4 complete, 4 running, 16 waiting at 06:35 CST |
 | A100 | VT3H 520M wait chain (48 cells) | armed; starts when 300M source M completes. The 1.2B chain was stopped at 05:21 CST: that stage is H100X's |
 | A100 | checkpoint archiver | **dead since 12-04 23:40 CST**, HTTP 403 on a private-repository commit. 16 cells archived and pruned; the prune loop is alive and has nothing new it may delete |
 | OSU H200, GPUs 4–7 | E1X4 300M at 2×, 8 cells | 1 complete, 3 running on GPUs 4, 6, 7; GPU 5 is another user's. The 300M-4× smoke and main are queued behind it |
 | OSU H100, GPUs 0–3 | E1X4 520M at 2× and 4×, 16 cells | registered on `h100` and queued at 16:16 EST. **Not started: all four cards were taken by another chain of the same account within the minute**, so the smoke driver is waiting for an idle card |
-| H100X, 8 GPUs | 48 coverage cells, 130M, worlds 3–5 | launched 04:26 CST. **A duplicate of the OSU tranche above** — see `H100X_ASSIGNMENT_20261205.md` §0 |
+| H100X, 8 GPUs | H1 iGSM spectral 300M · H2 VT3H 1.2B | r3, from `H100X_REVISION2_PROGRESS_20261205.md` (05:35 CST): the duplicate coverage tranche was cancelled at 4 of 48 cells on the operator's direct instruction; the H1 smoke and the H2 source-A smoke are running, and the H2 main registers by itself once its smoke passes |
 
 ---
 
@@ -72,7 +81,7 @@ Cells are counts of formal runs. "Design" is the file that specifies them.
 | 6 | iGSM spectral, 1.2B | 36–48 | same | no grid yet |
 | 7 | E1X4 AdamW/Muon at 2× and 4×, 300M/520M/1.2B | 48 | `DESIGN_E1X4_4SCALE.json` | 300M running on OSU (1 of 48 cells complete); 520M queued; 1.2B handed to H100X |
 | 8 | E1X4 spectral at 4× | 24 | same | needs 4–6 per scale |
-| 9 | Role-wise iGSM above 130M | 48 | `DESIGN_ROLEWISE_4SCALE.json` | 16 cells at each of 300M, 520M and 1.2B, rates fixed by the design (no grid). The role-wise data is not compiled or audited at these scales; and the 130M reading hit a floor, so whether larger scales can identify the estimand is open |
+| 9 | Role-wise iGSM above 130M | 48 | `DESIGN_ROLEWISE_4SCALE.json` | 16 cells at each of 300M, 520M and 1.2B, rates fixed by the design (no grid). The 130M reading hit a floor, so whether larger scales can identify the estimand is open. r3: the operator ruled on 12-05 that all 48 run. The data is the 130M campaign's audited compilation (its rows do not depend on the model), not a new one as this line said before |
 
 Per scale, item 4–6 is 16 grid cells, up to 12 extension cells, and 20 main cells.
 
@@ -136,7 +145,7 @@ What was done to make it true, all on 12-05:
 | work | owner | waits on |
 |---|---|---|
 | E1X4 520M (16) | OSU H100 | an idle card: all four are held by another chain of the same account since 16:17 EST |
-| Role-wise 300M, 520M, 1.2B (48) | OSU | **the registration does not exist.** The 130M role-wise stack is the fp32 one-pass stack; the larger scales need the scale-study stack with the role-wise contract and an evaluator for the two extra probes, then a smoke per size. Role-wise 1.2B also needs its checkpoints deleted after scoring, or it does not fit the volume |
+| Role-wise 300M, 520M, 1.2B (48) | OSU | r3: **a connection to OSU.** The registrar, gate, smoke check, checkpoint pruner, stack builder and queue are in `todo/runtime/rolewise_4scale_20261205/` and passed an off-host rehearsal with a stub driver (41 checks; no GPU, no real data). Still owed on OSU, in this order: put the amendment on the volume, build the stack, dry-run the registration in scratch against the real data, start `RUN_ROLEWISE_QUEUE.sh h200 "300m"` and `h100 "520m 1.2b"`. Each waits for its host's E1X4 queue to end, runs a smoke per size, and deletes a cell's checkpoints once it is scored |
 | E1X4 spectral 4× at 300M and 520M (16) | OSU | the iGSM decisions from H1 and H5, and a registrar for the spectral arms, which `prepare_e1x4_4scale.py` does not have |
 | H3, H6 | H100X | H1's grid having run through the runner once; H3's decision |
 
@@ -155,10 +164,14 @@ GPUs 0 and 1 were idle at 05:21 CST but belong to the other project's block and 
 1. **The OSU H100 is not free.** The same account's other chain took all four cards one minute
    after the 520M queue was armed there. The queue waits and starts by itself when a card is idle;
    whether that other chain should give way is the operator's decision.
+   **Ruled 12-05 (r3): it does not give way. That project ends soon and the queue stays.**
 2. **Role-wise above 130M** has an owner but no registration, and its 130M reading hit a floor
    (held-out accuracy exactly 0% in most families), so it may not be measurable at any scale. It is
    the one item here whose value is in doubt; building its stack is a few hours of work.
+   **Ruled 12-05 (r3): run it at all three scales.** `AMENDMENT_ROLEWISE_4SCALE_20261205.md` records
+   this before any run, and registers a floor rule for the reading that the operator may strike.
 3. **H100X is re-running the 48 coverage cells** that OSU finished on 12-03. The assignment tells
    it to finish them and file them as a cross-host replication, with OSU's execution authoritative.
+   **Closed (r3): H100X cancelled them at 4 of 48 on the operator's direct instruction.**
 4. **No Hugging Face token** is available on any host this side can reach, so the A100 archiver
    stays down and inputs travel through the repository.

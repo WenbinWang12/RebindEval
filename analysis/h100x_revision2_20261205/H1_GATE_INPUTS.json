@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "files": [
+    {
+      "file": "/gemini/user/private/RebindEval-frozen/a100-project/reports/RR_SURFACE_V4_E1S_20261021/DATA_AUDIT.json",
+      "sha256": "cf3e09b244f85c6d3669465d7e9ed63b6ef47524d1eb2a26240156406217a991"
+    },
+    {
+      "file": "/gemini/user/private/RebindEval-frozen/a100-project/reports/RR_SURFACE_V4_E1S_20261021/STOP_EQUIV_adamw_c680.json",
+      "sha256": "e9ca214afdb3fa333030647a4c325284e28c83afd3639d7b536a14092d33dfc5"
+    },
+    {
+      "file": "/gemini/user/private/RebindEval-frozen/a100-project/reports/RR_SURFACE_V4_E1S_20261021/STOP_EQUIV_muon_k2_w030.json",
+      "sha256": "2d0717b8bc24c1cc5da01351be9ba8b14fab2d500e171a1be5394ceb9df331a4"
+    },
+    {
+      "file": "/gemini/user/private/RebindEval-frozen/a100-project/reports/RR_SURFACE_V4_E1S_20261021/STOP_EQUIV_muon_w045.json",
+      "sha256": "fb61a2c6e9662d183ed5c75e66afa97ca1628147f1bf97be0ccbc32fca681cb7"
+    },
+    {
+      "file": "/gemini/user/private/RebindEval-frozen/a100-project/reports/RR_SURFACE_V4_E1S_20261021/STOP_EQUIV_muon_w100.json",
+      "sha256": "38426cd148632a502b4990a70c1cb485b08b59794d111a60aca2b071fde4d46a"
+    }
+  ]
+}

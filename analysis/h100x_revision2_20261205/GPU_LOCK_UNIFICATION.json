@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "changes": [
+    {
+      "alias": "/gemini/user/private/RebindEval-runtime-locks/rr_surface_gpu0.lock",
+      "target": "/tmp/rr_surface_gpu0.lock",
+      "previous_unheld_lock": "/gemini/user/private/RebindEval-runtime-locks/rr_surface_gpu0.pre_revision2_20261205.lock"
+    },
+    {
+      "alias": "/gemini/user/private/RebindEval-runtime-locks/rr_surface_gpu1.lock",
+      "target": "/tmp/rr_surface_gpu1.lock",
+      "previous_unheld_lock": "/gemini/user/private/RebindEval-runtime-locks/rr_surface_gpu1.pre_revision2_20261205.lock"
+    },
+    {
+      "alias": "/gemini/user/private/RebindEval-runtime-locks/rr_surface_gpu2.lock",
+      "target": "/tmp/rr_surface_gpu2.lock",
+      "previous_unheld_lock": "/gemini/user/private/RebindEval-runtime-locks/rr_surface_gpu2.pre_revision2_20261205.lock"
+    },
+    {
+      "alias": "/gemini/user/private/RebindEval-runtime-locks/rr_surface_gpu3.lock",
+      "target": "/tmp/rr_surface_gpu3.lock",
+      "previous_unheld_lock": "/gemini/user/private/RebindEval-runtime-locks/rr_surface_gpu3.pre_revision2_20261205.lock"
+    },
+    {
+      "alias": "/gemini/user/private/RebindEval-runtime-locks/rr_surface_gpu4.lock",
+      "target": "/tmp/rr_surface_gpu4.lock",
+      "previous_unheld_lock": "/gemini/user/private/RebindEval-runtime-locks/rr_surface_gpu4.pre_revision2_20261205.lock"
+    },
+    {
+      "alias": "/gemini/user/private/RebindEval-runtime-locks/rr_surface_gpu5.lock",
+      "target": "/tmp/rr_surface_gpu5.lock",
+      "previous_unheld_lock": "/gemini/user/private/RebindEval-runtime-locks/rr_surface_gpu5.pre_revision2_20261205.lock"
+    },
+    {
+      "alias": "/gemini/user/private/RebindEval-runtime-locks/rr_surface_gpu6.lock",
+      "target": "/tmp/rr_surface_gpu6.lock",
+      "previous_unheld_lock": "/gemini/user/private/RebindEval-runtime-locks/rr_surface_gpu6.pre_revision2_20261205.lock"
+    },
+    {
+      "alias": "/gemini/user/private/RebindEval-runtime-locks/rr_surface_gpu7.lock",
+      "target": "/tmp/rr_surface_gpu7.lock",
+      "previous_unheld_lock": "/gemini/user/private/RebindEval-runtime-locks/rr_surface_gpu7.pre_revision2_20261205.lock"
+    }
+  ],
+  "note": "No active retention/E4F driver existed; all prior persistent locks acquired exclusively before aliasing. Active VT3H /tmp lock inodes unchanged."
+}

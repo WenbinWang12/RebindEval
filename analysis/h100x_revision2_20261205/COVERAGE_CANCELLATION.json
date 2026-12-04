@@ -1,0 +1,909 @@
+{
+  "utc": "2026-12-04T21:29:01.322798+00:00",
+  "status": "CANCELLED_DUPLICATE_BY_USER",
+  "reason": "User explicitly instructed cancel duplicates; OSU completed the same 48 cells. Supersedes prior let-finish assignment.",
+  "terminated_processes": [
+    {
+      "pid": 2391,
+      "command": [
+        "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/scripts/rr_vartrace_v3_coverage_20261026/run_vt2.py",
+        "--campaign",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/RR_VT3W_H100X_20261205/main_130m_A/CAMPAIGN.json",
+        "--campaign-sha256",
+        "7ecab5c11abc3b3e208fd748819a3b03acac4a45e745354749bc25211a76e8fa",
+        "--host-class",
+        "h100x"
+      ]
+    },
+    {
+      "pid": 3037,
+      "command": [
+        "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/scripts/rr_vartrace_v3_coverage_20261026/worker_vt2.py",
+        "--campaign",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/RR_VT3W_H100X_20261205/main_130m_A/CAMPAIGN.json",
+        "--cell",
+        "rrvt3-130m-w3-anchor_cov-A-muon-lr1e-3",
+        "--gpu",
+        "5",
+        "--host-class",
+        "h100x"
+      ]
+    },
+    {
+      "pid": 5571,
+      "command": [
+        "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/scripts/rr_vartrace_v3_coverage_20261026/vt2_eval.py",
+        "--campaign",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/RR_VT3W_H100X_20261205/main_130m_A/CAMPAIGN.json",
+        "--cell",
+        "rrvt3-130m-w3-anchor_cov-A-muon-lr1e-3",
+        "--delete-weights",
+        "--steps",
+        "20,30,45,70,100,150,220,320,460,682"
+      ]
+    },
+    {
+      "pid": 5655,
+      "command": [
+        "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/lib/python3.12/site-packages/wandb/bin/wandb-core",
+        "--port-filename",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/tmp/rr_surface_v4/tmpt4jt20nd/port-5571.txt",
+        "--pid",
+        "5571"
+      ]
+    },
+    {
+      "pid": 2392,
+      "command": [
+        "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/scripts/rr_vartrace_v3_coverage_20261026/run_vt2.py",
+        "--campaign",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/RR_VT3W_H100X_20261205/main_130m_M/CAMPAIGN.json",
+        "--campaign-sha256",
+        "1e9e1d6c7a393e2f3297b65d523b5e2c7a48e38faa798c7b4df0c4fa161b4e4a",
+        "--host-class",
+        "h100x"
+      ]
+    },
+    {
+      "pid": 2419,
+      "command": [
+        "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/scripts/rr_vartrace_v3_coverage_20261026/worker_vt2.py",
+        "--campaign",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/RR_VT3W_H100X_20261205/main_130m_M/CAMPAIGN.json",
+        "--cell",
+        "rrvt3-130m-w3-anchor_cov-M-muon-lr3e-4",
+        "--gpu",
+        "1",
+        "--host-class",
+        "h100x"
+      ]
+    },
+    {
+      "pid": 2819,
+      "command": [
+        "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/scripts/rr_vartrace_v3_coverage_20261026/worker_vt2.py",
+        "--campaign",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/RR_VT3W_H100X_20261205/main_130m_M/CAMPAIGN.json",
+        "--cell",
+        "rrvt3-130m-w3-perm_cov-M-muon-lr3e-4",
+        "--gpu",
+        "4",
+        "--host-class",
+        "h100x"
+      ]
+    },
+    {
+      "pid": 3191,
+      "command": [
+        "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/scripts/rr_vartrace_v3_coverage_20261026/worker_vt2.py",
+        "--campaign",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/RR_VT3W_H100X_20261205/main_130m_M/CAMPAIGN.json",
+        "--cell",
+        "rrvt3-130m-w4-anchor_cov-M-muon-lr3e-4",
+        "--gpu",
+        "7",
+        "--host-class",
+        "h100x"
+      ]
+    },
+    {
+      "pid": 7316,
+      "command": [
+        "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/scripts/rr_vartrace_v3_coverage_20261026/worker_vt2.py",
+        "--campaign",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/RR_VT3W_H100X_20261205/main_130m_M/CAMPAIGN.json",
+        "--cell",
+        "rrvt3-130m-w4-perm_cov-M-adamw-lr3e-5",
+        "--gpu",
+        "3",
+        "--host-class",
+        "h100x"
+      ]
+    },
+    {
+      "pid": 7682,
+      "command": [
+        "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/scripts/rr_vartrace_v3_coverage_20261026/worker_vt2.py",
+        "--campaign",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/RR_VT3W_H100X_20261205/main_130m_M/CAMPAIGN.json",
+        "--cell",
+        "rrvt3-130m-w4-perm_cov-M-muon-lr3e-4",
+        "--gpu",
+        "2",
+        "--host-class",
+        "h100x"
+      ]
+    },
+    {
+      "pid": 7685,
+      "command": [
+        "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/scripts/rr_vartrace_v3_coverage_20261026/train_surface.py",
+        "--surface-manifest",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/data/rr_vartrace_v3_cov/w4/perm_cov/manifest.json",
+        "--expected-source-manifest",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/EXPECTED_SOURCES_130m.json",
+        "--checkpoint",
+        "/gemini/user/private/RebindEval-frozen/project/models/muon_130m_4",
+        "--train",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/data/rr_vartrace_v3_cov/w4/perm_cov/train.jsonl",
+        "--dev",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/data/rr_vartrace_v3_cov/w4/perm_cov/dev_monitor.jsonl",
+        "--schedule",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/data/rr_vartrace_v3_cov/w4/perm_cov/schedules/schedule_k0_s20261021.jsonl",
+        "--distribution",
+        "balanced",
+        "--source",
+        "M",
+        "--optimizer",
+        "muon",
+        "--main-lr",
+        "0.0003",
+        "--aux-lr",
+        "3e-05",
+        "--steps",
+        "682",
+        "--schedule-total-steps",
+        "682",
+        "--warmup-steps",
+        "48",
+        "--global-batch-size",
+        "64",
+        "--microbatch-size",
+        "16",
+        "--seed",
+        "20261022",
+        "--scope",
+        "development",
+        "--wandb",
+        "--skip-generation",
+        "--out-dir",
+        "/gemini/user/private/RebindEval-runs/coverage130m_h100x_20261205/rrvt3-130m-w4-perm_cov-M-muon-lr3e-4",
+        "--gradient-clip",
+        "1.0",
+        "--weight-decay",
+        "0",
+        "--save-steps",
+        "682",
+        "--weight-steps",
+        "20,30,45,70,100,150,220,320,460,682",
+        "--matmul-precision",
+        "tf32"
+      ]
+    },
+    {
+      "pid": 7818,
+      "command": [
+        "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/lib/python3.12/site-packages/wandb/bin/wandb-core",
+        "--port-filename",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/tmp/rr_surface_v4/tmpctpcwx_5/port-7685.txt",
+        "--pid",
+        "7685"
+      ]
+    },
+    {
+      "pid": 7841,
+      "command": [
+        "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/lib/python3.12/site-packages/wandb/bin/gpu_stats",
+        "--portfile",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/tmp/rr_surface_v4/.system-monitor-portfile4042745926",
+        "--ppid",
+        "7818"
+      ]
+    },
+    {
+      "pid": 7319,
+      "command": [
+        "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/scripts/rr_vartrace_v3_coverage_20261026/train_surface.py",
+        "--surface-manifest",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/data/rr_vartrace_v3_cov/w4/perm_cov/manifest.json",
+        "--expected-source-manifest",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/EXPECTED_SOURCES_130m.json",
+        "--checkpoint",
+        "/gemini/user/private/RebindEval-frozen/project/models/muon_130m_4",
+        "--train",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/data/rr_vartrace_v3_cov/w4/perm_cov/train.jsonl",
+        "--dev",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/data/rr_vartrace_v3_cov/w4/perm_cov/dev_monitor.jsonl",
+        "--schedule",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/data/rr_vartrace_v3_cov/w4/perm_cov/schedules/schedule_k0_s20261021.jsonl",
+        "--distribution",
+        "balanced",
+        "--source",
+        "M",
+        "--optimizer",
+        "adamw",
+        "--main-lr",
+        "3e-05",
+        "--aux-lr",
+        "3e-05",
+        "--steps",
+        "682",
+        "--schedule-total-steps",
+        "682",
+        "--warmup-steps",
+        "48",
+        "--global-batch-size",
+        "64",
+        "--microbatch-size",
+        "16",
+        "--seed",
+        "20261022",
+        "--scope",
+        "development",
+        "--wandb",
+        "--skip-generation",
+        "--out-dir",
+        "/gemini/user/private/RebindEval-runs/coverage130m_h100x_20261205/rrvt3-130m-w4-perm_cov-M-adamw-lr3e-5",
+        "--gradient-clip",
+        "1.0",
+        "--weight-decay",
+        "0",
+        "--save-steps",
+        "682",
+        "--weight-steps",
+        "20,30,45,70,100,150,220,320,460,682",
+        "--matmul-precision",
+        "tf32"
+      ]
+    },
+    {
+      "pid": 7336,
+      "command": [
+        "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/lib/python3.12/site-packages/wandb/bin/wandb-core",
+        "--port-filename",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/tmp/rr_surface_v4/tmps4xkrn8w/port-7319.txt",
+        "--pid",
+        "7319"
+      ]
+    },
+    {
+      "pid": 7358,
+      "command": [
+        "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/lib/python3.12/site-packages/wandb/bin/gpu_stats",
+        "--portfile",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/tmp/rr_surface_v4/.system-monitor-portfile1687813473",
+        "--ppid",
+        "7336"
+      ]
+    },
+    {
+      "pid": 5675,
+      "command": [
+        "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/scripts/rr_vartrace_v3_coverage_20261026/vt2_eval.py",
+        "--campaign",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/RR_VT3W_H100X_20261205/main_130m_M/CAMPAIGN.json",
+        "--cell",
+        "rrvt3-130m-w4-anchor_cov-M-muon-lr3e-4",
+        "--delete-weights",
+        "--steps",
+        "20,30,45,70,100,150,220,320,460,682"
+      ]
+    },
+    {
+      "pid": 5757,
+      "command": [
+        "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/lib/python3.12/site-packages/wandb/bin/wandb-core",
+        "--port-filename",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/tmp/rr_surface_v4/tmp0ocr7cgg/port-5675.txt",
+        "--pid",
+        "5675"
+      ]
+    },
+    {
+      "pid": 5403,
+      "command": [
+        "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/scripts/rr_vartrace_v3_coverage_20261026/vt2_eval.py",
+        "--campaign",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/RR_VT3W_H100X_20261205/main_130m_M/CAMPAIGN.json",
+        "--cell",
+        "rrvt3-130m-w3-perm_cov-M-muon-lr3e-4",
+        "--delete-weights",
+        "--steps",
+        "20,30,45,70,100,150,220,320,460,682"
+      ]
+    },
+    {
+      "pid": 5539,
+      "command": [
+        "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/lib/python3.12/site-packages/wandb/bin/wandb-core",
+        "--port-filename",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/tmp/rr_surface_v4/tmpuzuabg_y/port-5403.txt",
+        "--pid",
+        "5403"
+      ]
+    },
+    {
+      "pid": 5142,
+      "command": [
+        "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/scripts/rr_vartrace_v3_coverage_20261026/vt2_eval.py",
+        "--campaign",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/RR_VT3W_H100X_20261205/main_130m_M/CAMPAIGN.json",
+        "--cell",
+        "rrvt3-130m-w3-anchor_cov-M-muon-lr3e-4",
+        "--delete-weights",
+        "--steps",
+        "20,30,45,70,100,150,220,320,460,682"
+      ]
+    },
+    {
+      "pid": 5234,
+      "command": [
+        "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/lib/python3.12/site-packages/wandb/bin/wandb-core",
+        "--port-filename",
+        "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/tmp/rr_surface_v4/tmp0hdh7pb5/port-5142.txt",
+        "--pid",
+        "5142"
+      ]
+    },
+    {
+      "pid": 2299,
+      "command": [
+        "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+        "-B",
+        "/gemini/user/private/RebindEval/todo/runtime/run_coverage_h100x_20261205.py"
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "cell": "rrvt3-130m-w3-anchor_cov-A-adamw-lr1e-4",
+      "observed_status": {
+        "status": "complete",
+        "cell": "rrvt3-130m-w3-anchor_cov-A-adamw-lr1e-4",
+        "attempt": 1,
+        "pid": 2397,
+        "host": "29bb043932fe96560f47b578d24084ed-taskrole1-0",
+        "host_class": "h100x",
+        "gpu": 0,
+        "gpu_uuid": "GPU-a83987fd-7d73-1f1b-8ab4-ba871f3f66ae",
+        "microbatch": 16,
+        "campaign_sha256": "7ecab5c11abc3b3e208fd748819a3b03acac4a45e745354749bc25211a76e8fa",
+        "started": 1796416008.2154107,
+        "stages": [
+          {
+            "stage": "train",
+            "returncode": 0,
+            "seconds": 953.5982921123505,
+            "log": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/RR_VT3W_H100X_20261205/main_130m_A/workers/rrvt3-130m-w3-anchor_cov-A-adamw-lr1e-4/train.attempt1.log",
+            "log_sha256": "7117e41798d227f5f242827a5d6e315968bf873cdcdf190c500c5430f0c43a46"
+          },
+          {
+            "stage": "evaluate",
+            "returncode": 0,
+            "seconds": 2644.8489372730255,
+            "log": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/RR_VT3W_H100X_20261205/main_130m_A/workers/rrvt3-130m-w3-anchor_cov-A-adamw-lr1e-4/evaluate.attempt1.log",
+            "log_sha256": "97d5c46f1402e4768bbbf968f7cefbf75ad13c48c226bfb86dcb1c3570c1587c"
+          }
+        ],
+        "previous_attempts": [],
+        "active_stage": null,
+        "child_pid": 3773,
+        "finished": 1796419606.6726058
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w3-anchor_cov-A-muon-lr1e-3",
+      "observed_status": {
+        "status": "running",
+        "cell": "rrvt3-130m-w3-anchor_cov-A-muon-lr1e-3",
+        "attempt": 1,
+        "pid": 3037,
+        "host": "29bb043932fe96560f47b578d24084ed-taskrole1-0",
+        "host_class": "h100x",
+        "gpu": 5,
+        "gpu_uuid": "GPU-1ec05bef-29c3-c956-19e7-43cfadba131d",
+        "microbatch": 16,
+        "campaign_sha256": "7ecab5c11abc3b3e208fd748819a3b03acac4a45e745354749bc25211a76e8fa",
+        "started": 1796416178.6827343,
+        "stages": [
+          {
+            "stage": "train",
+            "returncode": 0,
+            "seconds": 1226.1522526741028,
+            "log": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/RR_VT3W_H100X_20261205/main_130m_A/workers/rrvt3-130m-w3-anchor_cov-A-muon-lr1e-3/train.attempt1.log",
+            "log_sha256": "83391a6776a04b32839c1baa53e5cef808c18fdf0f622a08d1734172da0f4f48"
+          }
+        ],
+        "previous_attempts": [],
+        "active_stage": "evaluate",
+        "child_pid": 5571
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w3-perm_cov-A-adamw-lr1e-4",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w3-perm_cov-A-muon-lr1e-3",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w4-anchor_cov-A-adamw-lr1e-4",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w4-anchor_cov-A-muon-lr1e-3",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w4-perm_cov-A-adamw-lr1e-4",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w4-perm_cov-A-muon-lr1e-3",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w5-anchor_cov-A-adamw-lr1e-4",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w5-anchor_cov-A-muon-lr1e-3",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w5-perm_cov-A-adamw-lr1e-4",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w5-perm_cov-A-muon-lr1e-3",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w3-anchor_unc-A-adamw-lr1e-4",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w3-anchor_unc-A-muon-lr1e-3",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w3-perm_unc-A-adamw-lr1e-4",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w3-perm_unc-A-muon-lr1e-3",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w4-anchor_unc-A-adamw-lr1e-4",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w4-anchor_unc-A-muon-lr1e-3",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w4-perm_unc-A-adamw-lr1e-4",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w4-perm_unc-A-muon-lr1e-3",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w5-anchor_unc-A-adamw-lr1e-4",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w5-anchor_unc-A-muon-lr1e-3",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w5-perm_unc-A-adamw-lr1e-4",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w5-perm_unc-A-muon-lr1e-3",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w3-anchor_cov-M-adamw-lr3e-5",
+      "observed_status": {
+        "status": "complete",
+        "cell": "rrvt3-130m-w3-anchor_cov-M-adamw-lr3e-5",
+        "attempt": 1,
+        "pid": 2663,
+        "host": "29bb043932fe96560f47b578d24084ed-taskrole1-0",
+        "host_class": "h100x",
+        "gpu": 2,
+        "gpu_uuid": "GPU-bbe9813b-c506-cf4d-8c2d-f23761872db2",
+        "microbatch": 16,
+        "campaign_sha256": "1e9e1d6c7a393e2f3297b65d523b5e2c7a48e38faa798c7b4df0c4fa161b4e4a",
+        "started": 1796416078.4218786,
+        "stages": [
+          {
+            "stage": "train",
+            "returncode": 0,
+            "seconds": 959.7599468231201,
+            "log": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/RR_VT3W_H100X_20261205/main_130m_M/workers/rrvt3-130m-w3-anchor_cov-M-adamw-lr3e-5/train.attempt1.log",
+            "log_sha256": "d6c5360d811d6f91470dc1ed5d3bf7869f47082702c183ebf461c4db392fb2a0"
+          },
+          {
+            "stage": "evaluate",
+            "returncode": 0,
+            "seconds": 2642.7532410621643,
+            "log": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/RR_VT3W_H100X_20261205/main_130m_M/workers/rrvt3-130m-w3-anchor_cov-M-adamw-lr3e-5/evaluate.attempt1.log",
+            "log_sha256": "7a120d13781bf4d23f613f2544b36065fb34166d754ce7a3bd1957511ac568f5"
+          }
+        ],
+        "previous_attempts": [],
+        "active_stage": null,
+        "child_pid": 4150,
+        "finished": 1796419680.9444706
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w3-anchor_cov-M-muon-lr3e-4",
+      "observed_status": {
+        "status": "running",
+        "cell": "rrvt3-130m-w3-anchor_cov-M-muon-lr3e-4",
+        "attempt": 1,
+        "pid": 2419,
+        "host": "29bb043932fe96560f47b578d24084ed-taskrole1-0",
+        "host_class": "h100x",
+        "gpu": 1,
+        "gpu_uuid": "GPU-e82b9e76-b163-fdb4-c763-a44c5b7c2642",
+        "microbatch": 16,
+        "campaign_sha256": "1e9e1d6c7a393e2f3297b65d523b5e2c7a48e38faa798c7b4df0c4fa161b4e4a",
+        "started": 1796416028.231456,
+        "stages": [
+          {
+            "stage": "train",
+            "returncode": 0,
+            "seconds": 1223.5036239624023,
+            "log": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/RR_VT3W_H100X_20261205/main_130m_M/workers/rrvt3-130m-w3-anchor_cov-M-muon-lr3e-4/train.attempt1.log",
+            "log_sha256": "5fc9474a3cee58fcf77eb86f7719adfc6b3da7ebebd8d84e13fd52c491333f20"
+          }
+        ],
+        "previous_attempts": [],
+        "active_stage": "evaluate",
+        "child_pid": 5142
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w3-perm_cov-M-adamw-lr3e-5",
+      "observed_status": {
+        "status": "complete",
+        "cell": "rrvt3-130m-w3-perm_cov-M-adamw-lr3e-5",
+        "attempt": 1,
+        "pid": 2801,
+        "host": "29bb043932fe96560f47b578d24084ed-taskrole1-0",
+        "host_class": "h100x",
+        "gpu": 3,
+        "gpu_uuid": "GPU-93aafdf3-f036-0731-5061-f48ec33308eb",
+        "microbatch": 16,
+        "campaign_sha256": "1e9e1d6c7a393e2f3297b65d523b5e2c7a48e38faa798c7b4df0c4fa161b4e4a",
+        "started": 1796416128.5955744,
+        "stages": [
+          {
+            "stage": "train",
+            "returncode": 0,
+            "seconds": 954.7332758903503,
+            "log": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/RR_VT3W_H100X_20261205/main_130m_M/workers/rrvt3-130m-w3-perm_cov-M-adamw-lr3e-5/train.attempt1.log",
+            "log_sha256": "4127993cf23273ecfb6bfcfb9704c0f8687f2dc7601d5e9b7d6961e863834c02"
+          },
+          {
+            "stage": "evaluate",
+            "returncode": 0,
+            "seconds": 2465.641023159027,
+            "log": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/RR_VT3W_H100X_20261205/main_130m_M/workers/rrvt3-130m-w3-perm_cov-M-adamw-lr3e-5/evaluate.attempt1.log",
+            "log_sha256": "e85b03ad87160c276bf34a79343bbc17d455103cde317dc01fd16c8b903d6546"
+          }
+        ],
+        "previous_attempts": [],
+        "active_stage": null,
+        "child_pid": 4359,
+        "finished": 1796419548.9798172
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w3-perm_cov-M-muon-lr3e-4",
+      "observed_status": {
+        "status": "running",
+        "cell": "rrvt3-130m-w3-perm_cov-M-muon-lr3e-4",
+        "attempt": 1,
+        "pid": 2819,
+        "host": "29bb043932fe96560f47b578d24084ed-taskrole1-0",
+        "host_class": "h100x",
+        "gpu": 4,
+        "gpu_uuid": "GPU-ae7bf4dd-449b-e030-9d0b-d43493fd56e0",
+        "microbatch": 16,
+        "campaign_sha256": "1e9e1d6c7a393e2f3297b65d523b5e2c7a48e38faa798c7b4df0c4fa161b4e4a",
+        "started": 1796416148.6412678,
+        "stages": [
+          {
+            "stage": "train",
+            "returncode": 0,
+            "seconds": 1223.1705017089844,
+            "log": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/RR_VT3W_H100X_20261205/main_130m_M/workers/rrvt3-130m-w3-perm_cov-M-muon-lr3e-4/train.attempt1.log",
+            "log_sha256": "cdd1c217de692ca4698233b1c99678b657f82bcc7a9416d8274a5805f7ab22a9"
+          }
+        ],
+        "previous_attempts": [],
+        "active_stage": "evaluate",
+        "child_pid": 5403
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w4-anchor_cov-M-adamw-lr3e-5",
+      "observed_status": {
+        "status": "complete",
+        "cell": "rrvt3-130m-w4-anchor_cov-M-adamw-lr3e-5",
+        "attempt": 1,
+        "pid": 3060,
+        "host": "29bb043932fe96560f47b578d24084ed-taskrole1-0",
+        "host_class": "h100x",
+        "gpu": 6,
+        "gpu_uuid": "GPU-7e4e2d51-ab8d-e1f1-8475-191787036b64",
+        "microbatch": 16,
+        "campaign_sha256": "1e9e1d6c7a393e2f3297b65d523b5e2c7a48e38faa798c7b4df0c4fa161b4e4a",
+        "started": 1796416198.6820488,
+        "stages": [
+          {
+            "stage": "train",
+            "returncode": 0,
+            "seconds": 945.8276884555817,
+            "log": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/RR_VT3W_H100X_20261205/main_130m_M/workers/rrvt3-130m-w4-anchor_cov-M-adamw-lr3e-5/train.attempt1.log",
+            "log_sha256": "b7d81b338d4aed1a0f189836718695fa2718009434384be12f52f16d9d20775a"
+          },
+          {
+            "stage": "evaluate",
+            "returncode": 0,
+            "seconds": 2402.869428873062,
+            "log": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/RR_VT3W_H100X_20261205/main_130m_M/workers/rrvt3-130m-w4-anchor_cov-M-adamw-lr3e-5/evaluate.attempt1.log",
+            "log_sha256": "4d5477332d258a8647abb2a1857e7d75be5d177d7627189b5d85ef63be6a3c7a"
+          }
+        ],
+        "previous_attempts": [],
+        "active_stage": null,
+        "child_pid": 4640,
+        "finished": 1796419547.3883367
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w4-anchor_cov-M-muon-lr3e-4",
+      "observed_status": {
+        "status": "running",
+        "cell": "rrvt3-130m-w4-anchor_cov-M-muon-lr3e-4",
+        "attempt": 1,
+        "pid": 3191,
+        "host": "29bb043932fe96560f47b578d24084ed-taskrole1-0",
+        "host_class": "h100x",
+        "gpu": 7,
+        "gpu_uuid": "GPU-a192dcf3-fc15-38c6-b2ed-0fb084801d31",
+        "microbatch": 16,
+        "campaign_sha256": "1e9e1d6c7a393e2f3297b65d523b5e2c7a48e38faa798c7b4df0c4fa161b4e4a",
+        "started": 1796416218.6973524,
+        "stages": [
+          {
+            "stage": "train",
+            "returncode": 0,
+            "seconds": 1213.3326427936554,
+            "log": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/RR_VT3W_H100X_20261205/main_130m_M/workers/rrvt3-130m-w4-anchor_cov-M-muon-lr3e-4/train.attempt1.log",
+            "log_sha256": "17b92b3ec31b0c4b35634d482cb00ac044ba137043c8f381b667d2ff4396e42e"
+          }
+        ],
+        "previous_attempts": [],
+        "active_stage": "evaluate",
+        "child_pid": 5675
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w4-perm_cov-M-adamw-lr3e-5",
+      "observed_status": {
+        "status": "running",
+        "cell": "rrvt3-130m-w4-perm_cov-M-adamw-lr3e-5",
+        "attempt": 1,
+        "pid": 7316,
+        "host": "29bb043932fe96560f47b578d24084ed-taskrole1-0",
+        "host_class": "h100x",
+        "gpu": 3,
+        "gpu_uuid": "GPU-93aafdf3-f036-0731-5061-f48ec33308eb",
+        "microbatch": 16,
+        "campaign_sha256": "1e9e1d6c7a393e2f3297b65d523b5e2c7a48e38faa798c7b4df0c4fa161b4e4a",
+        "started": 1796419552.4392965,
+        "stages": [],
+        "previous_attempts": [],
+        "active_stage": "train",
+        "child_pid": 7319
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w4-perm_cov-M-muon-lr3e-4",
+      "observed_status": {
+        "status": "running",
+        "cell": "rrvt3-130m-w4-perm_cov-M-muon-lr3e-4",
+        "attempt": 1,
+        "pid": 7682,
+        "host": "29bb043932fe96560f47b578d24084ed-taskrole1-0",
+        "host_class": "h100x",
+        "gpu": 2,
+        "gpu_uuid": "GPU-bbe9813b-c506-cf4d-8c2d-f23761872db2",
+        "microbatch": 16,
+        "campaign_sha256": "1e9e1d6c7a393e2f3297b65d523b5e2c7a48e38faa798c7b4df0c4fa161b4e4a",
+        "started": 1796419692.8148582,
+        "stages": [],
+        "previous_attempts": [],
+        "active_stage": "train",
+        "child_pid": 7685
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w5-anchor_cov-M-adamw-lr3e-5",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w5-anchor_cov-M-muon-lr3e-4",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w5-perm_cov-M-adamw-lr3e-5",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w5-perm_cov-M-muon-lr3e-4",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w3-anchor_unc-M-adamw-lr3e-5",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w3-anchor_unc-M-muon-lr3e-4",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w3-perm_unc-M-adamw-lr3e-5",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w3-perm_unc-M-muon-lr3e-4",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w4-anchor_unc-M-adamw-lr3e-5",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w4-anchor_unc-M-muon-lr3e-4",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w4-perm_unc-M-adamw-lr3e-5",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w4-perm_unc-M-muon-lr3e-4",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w5-anchor_unc-M-adamw-lr3e-5",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w5-anchor_unc-M-muon-lr3e-4",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w5-perm_unc-M-adamw-lr3e-5",
+      "observed_status": {
+        "status": "not_started"
+      }
+    },
+    {
+      "cell": "rrvt3-130m-w5-perm_unc-M-muon-lr3e-4",
+      "observed_status": {
+        "status": "not_started"
+      }
+    }
+  ],
+  "files_deleted": false,
+  "archiver": "left running to finish syncing already produced full checkpoints"
+}

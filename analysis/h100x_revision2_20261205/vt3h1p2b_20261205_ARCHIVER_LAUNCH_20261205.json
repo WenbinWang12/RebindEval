@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-04T21:33:11.983194+00:00",
+  "pid": 8631,
+  "start_ticks": "1698687378",
+  "command": [
+    "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+    "-B",
+    "/gemini/user/private/RebindEval/todo/runtime/archive_vt3h_h100x_20261205.py",
+    "--root",
+    "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205",
+    "--work",
+    "/gemini/user/private/RebindEval-results/vt3h1p2b_20261205/checkpoints",
+    "--repo",
+    "WUrbane/rebindeval-h100x-results-20261128",
+    "--visibility",
+    "public",
+    "--upload-workers",
+    "2",
+    "--watch"
+  ],
+  "script_sha256": "9681afec7abdd137fd0f2c26f6fdb6d785eea2062ec581d79181f6aabf86eae7"
+}

@@ -1,0 +1,16 @@
+{
+  "utc": "2026-12-04T21:34:24.953843+00:00",
+  "status": "ALL_PRODUCED_FULL_CHECKPOINTS_ARCHIVED",
+  "cells": [
+    "rrvt3-130m-w3-anchor_cov-A-adamw-lr1e-4",
+    "rrvt3-130m-w3-anchor_cov-A-muon-lr1e-3",
+    "rrvt3-130m-w3-anchor_cov-M-adamw-lr3e-5",
+    "rrvt3-130m-w3-anchor_cov-M-muon-lr3e-4",
+    "rrvt3-130m-w3-perm_cov-M-adamw-lr3e-5",
+    "rrvt3-130m-w3-perm_cov-M-muon-lr3e-4",
+    "rrvt3-130m-w4-anchor_cov-M-adamw-lr3e-5",
+    "rrvt3-130m-w4-anchor_cov-M-muon-lr3e-4"
+  ],
+  "archiver_stopped": 2298,
+  "note": "8 finished training and have verified public checkpoint receipts; only 4 finished all evaluation. Partial run artifacts retained locally. No further duplicate work."
+}

@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-04T21:33:11.970528+00:00",
+  "pid": 8630,
+  "start_ticks": "1698687376",
+  "command": [
+    "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+    "-B",
+    "/gemini/user/private/RebindEval/todo/runtime/archive_h100x_checkpoints.py",
+    "--root",
+    "/gemini/user/private/RebindEval-frozen/a100-project",
+    "--work",
+    "/gemini/user/private/RebindEval-results/igsm300m_spectral_20261205/checkpoints",
+    "--repo",
+    "WUrbane/rebindeval-h100x-results-20261128",
+    "--visibility",
+    "public",
+    "--upload-workers",
+    "2",
+    "--watch"
+  ],
+  "script_sha256": "2b74582b3e84291720c9c7183a8812cc4514cfaf84989394b29d46d35566361f"
+}

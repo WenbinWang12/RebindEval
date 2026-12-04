@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-04T21:33:11.987620+00:00",
+  "runtime": "Original 93-file VT3H bundle unchanged",
+  "orchestration": "Derived from verified coverage orchestration: original smoke then register both MAIN, original gates/drivers, require 48 S in addition to 480 evals, full ckpt archive/readback; no early optimizer-gap analysis.",
+  "files": [
+    {
+      "path": "/gemini/user/private/RebindEval/todo/runtime/archive_vt3h_h100x_20261205.py",
+      "sha256": "9681afec7abdd137fd0f2c26f6fdb6d785eea2062ec581d79181f6aabf86eae7"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval/todo/runtime/run_vt3h_h100x_20261205.py",
+      "sha256": "78b3dd1993da60a1630482830f36f565e51d97e21b454c07db21f5469c0ae94e"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval/todo/runtime/run_vt3h_smoke_h100x_20261205.py",
+      "sha256": "d966620be0263453e0ab71b7e9be58ad11d67e74f10a7d134307ea872fea2769"
+    }
+  ]
+}

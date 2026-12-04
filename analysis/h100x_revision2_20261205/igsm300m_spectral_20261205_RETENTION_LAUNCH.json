@@ -1,0 +1,37 @@
+{
+  "utc": "2026-12-04T21:31:45.255862+00:00",
+  "processes": {
+    "keep": {
+      "pid": 8225,
+      "start_ticks": "1698678706",
+      "command": [
+        "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+        "-B",
+        "/gemini/user/private/RebindEval/todo/runtime/e4f_keep_spectra_h100x.py",
+        "--root",
+        "/gemini/user/private/RebindEval-frozen/a100-project",
+        "--mode",
+        "keep",
+        "--threads",
+        "4"
+      ],
+      "log": "/gemini/user/private/RebindEval-results/igsm300m_spectral_20261205/keep.log"
+    },
+    "work": {
+      "pid": 8226,
+      "start_ticks": "1698678707",
+      "command": [
+        "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+        "-B",
+        "/gemini/user/private/RebindEval/todo/runtime/e4f_keep_spectra_h100x.py",
+        "--root",
+        "/gemini/user/private/RebindEval-frozen/a100-project",
+        "--mode",
+        "work",
+        "--threads",
+        "4"
+      ],
+      "log": "/gemini/user/private/RebindEval-results/igsm300m_spectral_20261205/work.log"
+    }
+  }
+}

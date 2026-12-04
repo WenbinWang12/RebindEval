@@ -1,0 +1,2035 @@
+{
+  "status": "pass",
+  "cell": "rrvt3h-300m-w0-anchor_unc-A-adamw-lr1e-4",
+  "step": 460,
+  "campaign_sha256": "33cae9c3984ca9696dd90ca8adb95e1f267dcf78751b6c90c6c29f12e24cff3e",
+  "weights_sha256": "13b9323acb7afc2d6f71bde02823cd33b33cb3341c9bb3d3459650b7dc8a0cfa",
+  "summaries": {
+    "M": {
+      "n": 256,
+      "family": {
+        "vt16": {
+          "n": 16,
+          "level": 0,
+          "exposures": 10240,
+          "depth": 6,
+          "official": 1.0,
+          "answer": 1.0,
+          "gold_nll": 5.4455835197586566e-05,
+          "memorized_answer": 0.0
+        },
+        "vt17": {
+          "n": 16,
+          "level": 1,
+          "exposures": 512,
+          "depth": 6,
+          "official": 1.0,
+          "answer": 1.0,
+          "gold_nll": 0.00012778503332810942,
+          "memorized_answer": 0.0
+        },
+        "vt18": {
+          "n": 16,
+          "level": 2,
+          "exposures": 128,
+          "depth": 6,
+          "official": 0.9375,
+          "answer": 0.9375,
+          "gold_nll": 0.0025633188927258743,
+          "memorized_answer": 0.0
+        },
+        "vt19": {
+          "n": 16,
+          "level": 3,
+          "exposures": 32,
+          "depth": 6,
+          "official": 0.8125,
+          "answer": 0.8125,
+          "gold_nll": 0.016692199133103713,
+          "memorized_answer": 0.0
+        },
+        "vt20": {
+          "n": 16,
+          "level": 0,
+          "exposures": 10240,
+          "depth": 7,
+          "official": 1.0,
+          "answer": 1.0,
+          "gold_nll": 0.00014111274680317365,
+          "memorized_answer": 0.0
+        },
+        "vt21": {
+          "n": 16,
+          "level": 1,
+          "exposures": 512,
+          "depth": 7,
+          "official": 0.9375,
+          "answer": 0.9375,
+          "gold_nll": 0.0012495312980718154,
+          "memorized_answer": 0.0
+        },
+        "vt22": {
+          "n": 16,
+          "level": 2,
+          "exposures": 128,
+          "depth": 7,
+          "official": 0.75,
+          "answer": 1.0,
+          "gold_nll": 0.020062674690052518,
+          "memorized_answer": 0.0
+        },
+        "vt23": {
+          "n": 16,
+          "level": 3,
+          "exposures": 32,
+          "depth": 7,
+          "official": 0.75,
+          "answer": 0.875,
+          "gold_nll": 0.009877570750177256,
+          "memorized_answer": 0.0
+        },
+        "vt24": {
+          "n": 16,
+          "level": 0,
+          "exposures": 10240,
+          "depth": 8,
+          "official": 1.0,
+          "answer": 1.0,
+          "gold_nll": 4.994844846351043e-05,
+          "memorized_answer": 0.0
+        },
+        "vt25": {
+          "n": 16,
+          "level": 1,
+          "exposures": 512,
+          "depth": 8,
+          "official": 0.9375,
+          "answer": 0.9375,
+          "gold_nll": 0.001592163032910321,
+          "memorized_answer": 0.0
+        },
+        "vt26": {
+          "n": 16,
+          "level": 2,
+          "exposures": 128,
+          "depth": 8,
+          "official": 0.75,
+          "answer": 0.75,
+          "gold_nll": 0.011020904217730276,
+          "memorized_answer": 0.0
+        },
+        "vt27": {
+          "n": 16,
+          "level": 3,
+          "exposures": 32,
+          "depth": 8,
+          "official": 0.625,
+          "answer": 0.9375,
+          "gold_nll": 0.009852629293163773,
+          "memorized_answer": 0.0
+        },
+        "vt28": {
+          "n": 16,
+          "level": 0,
+          "exposures": 10240,
+          "depth": 9,
+          "official": 1.0,
+          "answer": 1.0,
+          "gold_nll": 0.00012192496620855309,
+          "memorized_answer": 0.0
+        },
+        "vt29": {
+          "n": 16,
+          "level": 1,
+          "exposures": 512,
+          "depth": 9,
+          "official": 0.8125,
+          "answer": 0.9375,
+          "gold_nll": 0.0044300637528067455,
+          "memorized_answer": 0.0
+        },
+        "vt30": {
+          "n": 16,
+          "level": 2,
+          "exposures": 128,
+          "depth": 9,
+          "official": 0.75,
+          "answer": 0.875,
+          "gold_nll": 0.021702186319089378,
+          "memorized_answer": 0.0
+        },
+        "vt31": {
+          "n": 16,
+          "level": 3,
+          "exposures": 32,
+          "depth": 9,
+          "official": 0.6875,
+          "answer": 0.8125,
+          "gold_nll": 0.012423555372151895,
+          "memorized_answer": 0.0
+        }
+      },
+      "unit": {
+        "vt16/m": {
+          "n": 16,
+          "official": 1.0
+        },
+        "vt17/m": {
+          "n": 16,
+          "official": 1.0
+        },
+        "vt18/m": {
+          "n": 16,
+          "official": 0.9375
+        },
+        "vt19/m": {
+          "n": 16,
+          "official": 0.8125
+        },
+        "vt20/m": {
+          "n": 16,
+          "official": 1.0
+        },
+        "vt21/m": {
+          "n": 16,
+          "official": 0.9375
+        },
+        "vt22/m": {
+          "n": 16,
+          "official": 0.75
+        },
+        "vt23/m": {
+          "n": 16,
+          "official": 0.75
+        },
+        "vt24/m": {
+          "n": 16,
+          "official": 1.0
+        },
+        "vt25/m": {
+          "n": 16,
+          "official": 0.9375
+        },
+        "vt26/m": {
+          "n": 16,
+          "official": 0.75
+        },
+        "vt27/m": {
+          "n": 16,
+          "official": 0.625
+        },
+        "vt28/m": {
+          "n": 16,
+          "official": 1.0
+        },
+        "vt29/m": {
+          "n": 16,
+          "official": 0.8125
+        },
+        "vt30/m": {
+          "n": 16,
+          "official": 0.75
+        },
+        "vt31/m": {
+          "n": 16,
+          "official": 0.6875
+        }
+      },
+      "level": {
+        "0": {
+          "families": 4,
+          "official": 1.0,
+          "answer": 1.0,
+          "gold_nll": 9.186049916820593e-05,
+          "memorized_answer": 0.0
+        },
+        "1": {
+          "families": 4,
+          "official": 0.921875,
+          "answer": 0.953125,
+          "gold_nll": 0.0018498857792792478,
+          "memorized_answer": 0.0
+        },
+        "2": {
+          "families": 4,
+          "official": 0.796875,
+          "answer": 0.890625,
+          "gold_nll": 0.013837271029899512,
+          "memorized_answer": 0.0
+        },
+        "3": {
+          "families": 4,
+          "official": 0.71875,
+          "answer": 0.859375,
+          "gold_nll": 0.01221148863714916,
+          "memorized_answer": 0.0
+        }
+      },
+      "first_error": {
+        "ok": 220,
+        "missing_step": 25,
+        "binding": 1,
+        "format": 7,
+        "arithmetic": 3
+      }
+    },
+    "G1": {
+      "n": 256,
+      "family": {
+        "vt16": {
+          "n": 16,
+          "level": 0,
+          "exposures": 10240,
+          "depth": 6,
+          "official": 1.0,
+          "answer": 1.0,
+          "gold_nll": 2.0252028832601354e-05,
+          "memorized_answer": 0.0
+        },
+        "vt17": {
+          "n": 16,
+          "level": 1,
+          "exposures": 512,
+          "depth": 6,
+          "official": 1.0,
+          "answer": 1.0,
+          "gold_nll": 0.0002656426606790774,
+          "memorized_answer": 0.0
+        },
+        "vt18": {
+          "n": 16,
+          "level": 2,
+          "exposures": 128,
+          "depth": 6,
+          "official": 1.0,
+          "answer": 1.0,
+          "gold_nll": 0.00023270787528417713,
+          "memorized_answer": 0.0
+        },
+        "vt19": {
+          "n": 16,
+          "level": 3,
+          "exposures": 32,
+          "depth": 6,
+          "official": 0.875,
+          "answer": 0.875,
+          "gold_nll": 0.01577960484974028,
+          "memorized_answer": 0.0
+        },
+        "vt20": {
+          "n": 16,
+          "level": 0,
+          "exposures": 10240,
+          "depth": 7,
+          "official": 1.0,
+          "answer": 1.0,
+          "gold_nll": 2.559857995265702e-05,
+          "memorized_answer": 0.0
+        },
+        "vt21": {
+          "n": 16,
+          "level": 1,
+          "exposures": 512,
+          "depth": 7,
+          "official": 1.0,
+          "answer": 1.0,
+          "gold_nll": 0.0002957639803753409,
+          "memorized_answer": 0.0
+        },
+        "vt22": {
+          "n": 16,
+          "level": 2,
+          "exposures": 128,
+          "depth": 7,
+          "official": 1.0,
+          "answer": 1.0,
+          "gold_nll": 0.00045664721892535454,
+          "memorized_answer": 0.0
+        },
+        "vt23": {
+          "n": 16,
+          "level": 3,
+          "exposures": 32,
+          "depth": 7,
+          "official": 0.875,
+          "answer": 0.9375,
+          "gold_nll": 0.0030355677772604395,
+          "memorized_answer": 0.0
+        },
+        "vt24": {
+          "n": 16,
+          "level": 0,
+          "exposures": 10240,
+          "depth": 8,
+          "official": 1.0,
+          "answer": 1.0,
+          "gold_nll": 0.00020663448395907835,
+          "memorized_answer": 0.0
+        },
+        "vt25": {
+          "n": 16,
+          "level": 1,
+          "exposures": 512,
+          "depth": 8,
+          "official": 1.0,
+          "answer": 1.0,
+          "gold_nll": 0.0005520079921552679,
+          "memorized_answer": 0.0
+        },
+        "vt26": {
+          "n": 16,
+          "level": 2,
+          "exposures": 128,
+          "depth": 8,
+          "official": 0.875,
+          "answer": 0.875,
+          "gold_nll": 0.006515270306408638,
+          "memorized_answer": 0.0
+        },
+        "vt27": {
+          "n": 16,
+          "level": 3,
+          "exposures": 32,
+          "depth": 8,
+          "official": 0.5,
+          "answer": 0.875,
+          "gold_nll": 0.0063767733226995915,
+          "memorized_answer": 0.0
+        },
+        "vt28": {
+          "n": 16,
+          "level": 0,
+          "exposures": 10240,
+          "depth": 9,
+          "official": 1.0,
+          "answer": 1.0,
+          "gold_nll": 2.343945931215785e-05,
+          "memorized_answer": 0.0
+        },
+        "vt29": {
+          "n": 16,
+          "level": 1,
+          "exposures": 512,
+          "depth": 9,
+          "official": 1.0,
+          "answer": 1.0,
+          "gold_nll": 0.00017861221112980274,
+          "memorized_answer": 0.0
+        },
+        "vt30": {
+          "n": 16,
+          "level": 2,
+          "exposures": 128,
+          "depth": 9,
+          "official": 1.0,
+          "answer": 1.0,
+          "gold_nll": 0.0006296573810686823,
+          "memorized_answer": 0.0
+        },
+        "vt31": {
+          "n": 16,
+          "level": 3,
+          "exposures": 32,
+          "depth": 9,
+          "official": 0.6875,
+          "answer": 0.8125,
+          "gold_nll": 0.004241755534167169,
+          "memorized_answer": 0.0
+        }
+      },
+      "unit": {
+        "vt16/g1": {
+          "n": 16,
+          "official": 1.0
+        },
+        "vt17/g1": {
+          "n": 16,
+          "official": 1.0
+        },
+        "vt18/g1": {
+          "n": 16,
+          "official": 1.0
+        },
+        "vt19/g1": {
+          "n": 16,
+          "official": 0.875
+        },
+        "vt20/g1": {
+          "n": 16,
+          "official": 1.0
+        },
+        "vt21/g1": {
+          "n": 16,
+          "official": 1.0
+        },
+        "vt22/g1": {
+          "n": 16,
+          "official": 1.0
+        },
+        "vt23/g1": {
+          "n": 16,
+          "official": 0.875
+        },
+        "vt24/g1": {
+          "n": 16,
+          "official": 1.0
+        },
+        "vt25/g1": {
+          "n": 16,
+          "official": 1.0
+        },
+        "vt26/g1": {
+          "n": 16,
+          "official": 0.875
+        },
+        "vt27/g1": {
+          "n": 16,
+          "official": 0.5
+        },
+        "vt28/g1": {
+          "n": 16,
+          "official": 1.0
+        },
+        "vt29/g1": {
+          "n": 16,
+          "official": 1.0
+        },
+        "vt30/g1": {
+          "n": 16,
+          "official": 1.0
+        },
+        "vt31/g1": {
+          "n": 16,
+          "official": 0.6875
+        }
+      },
+      "level": {
+        "0": {
+          "families": 4,
+          "official": 1.0,
+          "answer": 1.0,
+          "gold_nll": 6.898113801412364e-05,
+          "memorized_answer": 0.0
+        },
+        "1": {
+          "families": 4,
+          "official": 1.0,
+          "answer": 1.0,
+          "gold_nll": 0.0003230067110848722,
+          "memorized_answer": 0.0
+        },
+        "2": {
+          "families": 4,
+          "official": 0.96875,
+          "answer": 0.96875,
+          "gold_nll": 0.001958570695421713,
+          "memorized_answer": 0.0
+        },
+        "3": {
+          "families": 4,
+          "official": 0.734375,
+          "answer": 0.875,
+          "gold_nll": 0.00735842537096687,
+          "memorized_answer": 0.0
+        }
+      },
+      "first_error": {
+        "ok": 237,
+        "missing_step": 13,
+        "arithmetic": 2,
+        "binding": 2,
+        "format": 2
+      }
+    },
+    "G2": {
+      "n": 768,
+      "family": {
+        "vt16": {
+          "n": 48,
+          "level": 0,
+          "exposures": 10240,
+          "depth": 6,
+          "official": 1.0,
+          "answer": 1.0,
+          "gold_nll": 0.0004532011729452279,
+          "memorized_answer": 0.0
+        },
+        "vt17": {
+          "n": 48,
+          "level": 1,
+          "exposures": 512,
+          "depth": 6,
+          "official": 0.8333333333333334,
+          "answer": 0.8541666666666666,
+          "gold_nll": 0.007450276212694007,
+          "memorized_answer": 0.0
+        },
+        "vt18": {
+          "n": 48,
+          "level": 2,
+          "exposures": 128,
+          "depth": 6,
+          "official": 0.5833333333333334,
+          "answer": 0.5833333333333334,
+          "gold_nll": 0.024129721607247728,
+          "memorized_answer": 0.0
+        },
+        "vt19": {
+          "n": 48,
+          "level": 3,
+          "exposures": 32,
+          "depth": 6,
+          "official": 0.20833333333333334,
+          "answer": 0.5208333333333334,
+          "gold_nll": 0.035047201493095294,
+          "memorized_answer": 0.0
+        },
+        "vt20": {
+          "n": 48,
+          "level": 0,
+          "exposures": 10240,
+          "depth": 7,
+          "official": 0.9583333333333334,
+          "answer": 1.0,
+          "gold_nll": 0.0010501155017360968,
+          "memorized_answer": 0.0
+        },
+        "vt21": {
+          "n": 48,
+          "level": 1,
+          "exposures": 512,
+          "depth": 7,
+          "official": 0.14583333333333334,
+          "answer": 0.75,
+          "gold_nll": 0.02304605446503653,
+          "memorized_answer": 0.0
+        },
+        "vt22": {
+          "n": 48,
+          "level": 2,
+          "exposures": 128,
+          "depth": 7,
+          "official": 0.16666666666666666,
+          "answer": 0.8333333333333334,
+          "gold_nll": 0.0603361361657638,
+          "memorized_answer": 0.0
+        },
+        "vt23": {
+          "n": 48,
+          "level": 3,
+          "exposures": 32,
+          "depth": 7,
+          "official": 0.020833333333333332,
+          "answer": 0.3541666666666667,
+          "gold_nll": 0.05920946493279189,
+          "memorized_answer": 0.0
+        },
+        "vt24": {
+          "n": 48,
+          "level": 0,
+          "exposures": 10240,
+          "depth": 8,
+          "official": 0.9166666666666666,
+          "answer": 0.9166666666666666,
+          "gold_nll": 0.002336824747696179,
+          "memorized_answer": 0.0
+        },
+        "vt25": {
+          "n": 48,
+          "level": 1,
+          "exposures": 512,
+          "depth": 8,
+          "official": 0.16666666666666666,
+          "answer": 0.5625,
+          "gold_nll": 0.024098950282980997,
+          "memorized_answer": 0.0
+        },
+        "vt26": {
+          "n": 48,
+          "level": 2,
+          "exposures": 128,
+          "depth": 8,
+          "official": 0.5625,
+          "answer": 0.6041666666666666,
+          "gold_nll": 0.01847976903294087,
+          "memorized_answer": 0.0
+        },
+        "vt27": {
+          "n": 48,
+          "level": 3,
+          "exposures": 32,
+          "depth": 8,
+          "official": 0.0,
+          "answer": 0.4791666666666667,
+          "gold_nll": 0.05704716226318851,
+          "memorized_answer": 0.0
+        },
+        "vt28": {
+          "n": 48,
+          "level": 0,
+          "exposures": 10240,
+          "depth": 9,
+          "official": 0.7708333333333334,
+          "answer": 0.8541666666666666,
+          "gold_nll": 0.010949280424635313,
+          "memorized_answer": 0.0
+        },
+        "vt29": {
+          "n": 48,
+          "level": 1,
+          "exposures": 512,
+          "depth": 9,
+          "official": 0.10416666666666667,
+          "answer": 0.625,
+          "gold_nll": 0.039864783126783244,
+          "memorized_answer": 0.0
+        },
+        "vt30": {
+          "n": 48,
+          "level": 2,
+          "exposures": 128,
+          "depth": 9,
+          "official": 0.375,
+          "answer": 0.4583333333333333,
+          "gold_nll": 0.03017617704760293,
+          "memorized_answer": 0.0
+        },
+        "vt31": {
+          "n": 48,
+          "level": 3,
+          "exposures": 32,
+          "depth": 9,
+          "official": 0.10416666666666667,
+          "answer": 0.3958333333333333,
+          "gold_nll": 0.06793713048682548,
+          "memorized_answer": 0.0
+        }
+      },
+      "unit": {
+        "vt16/n0": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt16/n1": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt16/n2": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt16/n3": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt16/n4": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt16/n5": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt17/n0": {
+          "n": 8,
+          "official": 0.75
+        },
+        "vt17/n1": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt17/n2": {
+          "n": 8,
+          "official": 0.875
+        },
+        "vt17/n3": {
+          "n": 8,
+          "official": 0.875
+        },
+        "vt17/n4": {
+          "n": 8,
+          "official": 0.5
+        },
+        "vt17/n5": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt18/n0": {
+          "n": 8,
+          "official": 0.5
+        },
+        "vt18/n1": {
+          "n": 8,
+          "official": 0.625
+        },
+        "vt18/n2": {
+          "n": 8,
+          "official": 0.75
+        },
+        "vt18/n3": {
+          "n": 8,
+          "official": 0.875
+        },
+        "vt18/n4": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt18/n5": {
+          "n": 8,
+          "official": 0.75
+        },
+        "vt19/n0": {
+          "n": 8,
+          "official": 0.125
+        },
+        "vt19/n1": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt19/n2": {
+          "n": 8,
+          "official": 0.5
+        },
+        "vt19/n3": {
+          "n": 8,
+          "official": 0.125
+        },
+        "vt19/n4": {
+          "n": 8,
+          "official": 0.25
+        },
+        "vt19/n5": {
+          "n": 8,
+          "official": 0.25
+        },
+        "vt20/n0": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt20/n1": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt20/n2": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt20/n3": {
+          "n": 8,
+          "official": 0.75
+        },
+        "vt20/n4": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt20/n5": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt21/n0": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt21/n1": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt21/n2": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt21/n3": {
+          "n": 8,
+          "official": 0.375
+        },
+        "vt21/n4": {
+          "n": 8,
+          "official": 0.375
+        },
+        "vt21/n5": {
+          "n": 8,
+          "official": 0.125
+        },
+        "vt22/n0": {
+          "n": 8,
+          "official": 0.25
+        },
+        "vt22/n1": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt22/n2": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt22/n3": {
+          "n": 8,
+          "official": 0.75
+        },
+        "vt22/n4": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt22/n5": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt23/n0": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt23/n1": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt23/n2": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt23/n3": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt23/n4": {
+          "n": 8,
+          "official": 0.125
+        },
+        "vt23/n5": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt24/n0": {
+          "n": 8,
+          "official": 0.875
+        },
+        "vt24/n1": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt24/n2": {
+          "n": 8,
+          "official": 0.875
+        },
+        "vt24/n3": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt24/n4": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt24/n5": {
+          "n": 8,
+          "official": 0.75
+        },
+        "vt25/n0": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt25/n1": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt25/n2": {
+          "n": 8,
+          "official": 0.625
+        },
+        "vt25/n3": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt25/n4": {
+          "n": 8,
+          "official": 0.25
+        },
+        "vt25/n5": {
+          "n": 8,
+          "official": 0.125
+        },
+        "vt26/n0": {
+          "n": 8,
+          "official": 0.625
+        },
+        "vt26/n1": {
+          "n": 8,
+          "official": 0.75
+        },
+        "vt26/n2": {
+          "n": 8,
+          "official": 0.375
+        },
+        "vt26/n3": {
+          "n": 8,
+          "official": 0.5
+        },
+        "vt26/n4": {
+          "n": 8,
+          "official": 0.75
+        },
+        "vt26/n5": {
+          "n": 8,
+          "official": 0.375
+        },
+        "vt27/n0": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt27/n1": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt27/n2": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt27/n3": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt27/n4": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt27/n5": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt28/n0": {
+          "n": 8,
+          "official": 0.875
+        },
+        "vt28/n1": {
+          "n": 8,
+          "official": 0.875
+        },
+        "vt28/n2": {
+          "n": 8,
+          "official": 0.875
+        },
+        "vt28/n3": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt28/n4": {
+          "n": 8,
+          "official": 0.5
+        },
+        "vt28/n5": {
+          "n": 8,
+          "official": 0.5
+        },
+        "vt29/n0": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt29/n1": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt29/n2": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt29/n3": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt29/n4": {
+          "n": 8,
+          "official": 0.625
+        },
+        "vt29/n5": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt30/n0": {
+          "n": 8,
+          "official": 0.375
+        },
+        "vt30/n1": {
+          "n": 8,
+          "official": 0.625
+        },
+        "vt30/n2": {
+          "n": 8,
+          "official": 0.25
+        },
+        "vt30/n3": {
+          "n": 8,
+          "official": 0.125
+        },
+        "vt30/n4": {
+          "n": 8,
+          "official": 0.5
+        },
+        "vt30/n5": {
+          "n": 8,
+          "official": 0.375
+        },
+        "vt31/n0": {
+          "n": 8,
+          "official": 0.125
+        },
+        "vt31/n1": {
+          "n": 8,
+          "official": 0.375
+        },
+        "vt31/n2": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt31/n3": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt31/n4": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt31/n5": {
+          "n": 8,
+          "official": 0.125
+        }
+      },
+      "level": {
+        "0": {
+          "families": 4,
+          "official": 0.9114583333333334,
+          "answer": 0.9427083333333333,
+          "gold_nll": 0.0036973554617532045,
+          "memorized_answer": 0.0
+        },
+        "1": {
+          "families": 4,
+          "official": 0.3125,
+          "answer": 0.6979166666666666,
+          "gold_nll": 0.023615016021873693,
+          "memorized_answer": 0.0
+        },
+        "2": {
+          "families": 4,
+          "official": 0.421875,
+          "answer": 0.6197916666666666,
+          "gold_nll": 0.03328045096338883,
+          "memorized_answer": 0.0
+        },
+        "3": {
+          "families": 4,
+          "official": 0.08333333333333334,
+          "answer": 0.4375,
+          "gold_nll": 0.05481023979397529,
+          "memorized_answer": 0.0
+        }
+      },
+      "first_error": {
+        "ok": 332,
+        "missing_step": 327,
+        "arithmetic": 10,
+        "format": 68,
+        "binding": 31
+      }
+    },
+    "SW": {
+      "n": 768,
+      "family": {
+        "vt16": {
+          "n": 48,
+          "level": 0,
+          "exposures": 10240,
+          "depth": 6,
+          "official": 0.9791666666666666,
+          "answer": 0.9791666666666666,
+          "gold_nll": 0.0009086693225223522,
+          "memorized_answer": 0.0
+        },
+        "vt17": {
+          "n": 48,
+          "level": 1,
+          "exposures": 512,
+          "depth": 6,
+          "official": 0.9791666666666666,
+          "answer": 0.9791666666666666,
+          "gold_nll": 0.001619606146505248,
+          "memorized_answer": 0.0
+        },
+        "vt18": {
+          "n": 48,
+          "level": 2,
+          "exposures": 128,
+          "depth": 6,
+          "official": 0.6666666666666666,
+          "answer": 0.6875,
+          "gold_nll": 0.016970852959578526,
+          "memorized_answer": 0.0
+        },
+        "vt19": {
+          "n": 48,
+          "level": 3,
+          "exposures": 32,
+          "depth": 6,
+          "official": 0.08333333333333333,
+          "answer": 0.375,
+          "gold_nll": 0.04595137346768752,
+          "memorized_answer": 0.0
+        },
+        "vt20": {
+          "n": 48,
+          "level": 0,
+          "exposures": 10240,
+          "depth": 7,
+          "official": 1.0,
+          "answer": 1.0,
+          "gold_nll": 0.0002325814296379273,
+          "memorized_answer": 0.0
+        },
+        "vt21": {
+          "n": 48,
+          "level": 1,
+          "exposures": 512,
+          "depth": 7,
+          "official": 0.375,
+          "answer": 0.875,
+          "gold_nll": 0.027607196442356024,
+          "memorized_answer": 0.0
+        },
+        "vt22": {
+          "n": 48,
+          "level": 2,
+          "exposures": 128,
+          "depth": 7,
+          "official": 0.3333333333333333,
+          "answer": 0.8541666666666666,
+          "gold_nll": 0.042787000999548276,
+          "memorized_answer": 0.0
+        },
+        "vt23": {
+          "n": 48,
+          "level": 3,
+          "exposures": 32,
+          "depth": 7,
+          "official": 0.020833333333333332,
+          "answer": 0.5208333333333334,
+          "gold_nll": 0.04655462614997911,
+          "memorized_answer": 0.0
+        },
+        "vt24": {
+          "n": 48,
+          "level": 0,
+          "exposures": 10240,
+          "depth": 8,
+          "official": 0.9791666666666666,
+          "answer": 0.9791666666666666,
+          "gold_nll": 0.0011089603575555884,
+          "memorized_answer": 0.0
+        },
+        "vt25": {
+          "n": 48,
+          "level": 1,
+          "exposures": 512,
+          "depth": 8,
+          "official": 0.3125,
+          "answer": 0.7291666666666666,
+          "gold_nll": 0.019649920156856144,
+          "memorized_answer": 0.0
+        },
+        "vt26": {
+          "n": 48,
+          "level": 2,
+          "exposures": 128,
+          "depth": 8,
+          "official": 0.375,
+          "answer": 0.4583333333333333,
+          "gold_nll": 0.02874758846974146,
+          "memorized_answer": 0.0
+        },
+        "vt27": {
+          "n": 48,
+          "level": 3,
+          "exposures": 32,
+          "depth": 8,
+          "official": 0.020833333333333332,
+          "answer": 0.3958333333333333,
+          "gold_nll": 0.06531962438020855,
+          "memorized_answer": 0.0
+        },
+        "vt28": {
+          "n": 48,
+          "level": 0,
+          "exposures": 10240,
+          "depth": 9,
+          "official": 0.7708333333333334,
+          "answer": 0.8333333333333334,
+          "gold_nll": 0.0076439890118156955,
+          "memorized_answer": 0.0
+        },
+        "vt29": {
+          "n": 48,
+          "level": 1,
+          "exposures": 512,
+          "depth": 9,
+          "official": 0.3958333333333333,
+          "answer": 0.7916666666666666,
+          "gold_nll": 0.01573937809371273,
+          "memorized_answer": 0.0
+        },
+        "vt30": {
+          "n": 48,
+          "level": 2,
+          "exposures": 128,
+          "depth": 9,
+          "official": 0.2916666666666667,
+          "answer": 0.3958333333333333,
+          "gold_nll": 0.03008823496838886,
+          "memorized_answer": 0.0
+        },
+        "vt31": {
+          "n": 48,
+          "level": 3,
+          "exposures": 32,
+          "depth": 9,
+          "official": 0.041666666666666664,
+          "answer": 0.25,
+          "gold_nll": 0.06698458307801047,
+          "memorized_answer": 0.0
+        }
+      },
+      "unit": {
+        "vt16/w0": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt16/w1": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt16/w2": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt16/w3": {
+          "n": 8,
+          "official": 0.875
+        },
+        "vt16/w4": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt16/w5": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt17/w0": {
+          "n": 8,
+          "official": 0.875
+        },
+        "vt17/w1": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt17/w2": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt17/w3": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt17/w4": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt17/w5": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt18/w0": {
+          "n": 8,
+          "official": 0.875
+        },
+        "vt18/w1": {
+          "n": 8,
+          "official": 0.375
+        },
+        "vt18/w2": {
+          "n": 8,
+          "official": 0.375
+        },
+        "vt18/w3": {
+          "n": 8,
+          "official": 0.875
+        },
+        "vt18/w4": {
+          "n": 8,
+          "official": 0.625
+        },
+        "vt18/w5": {
+          "n": 8,
+          "official": 0.875
+        },
+        "vt19/w0": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt19/w1": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt19/w2": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt19/w3": {
+          "n": 8,
+          "official": 0.125
+        },
+        "vt19/w4": {
+          "n": 8,
+          "official": 0.375
+        },
+        "vt19/w5": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt20/w0": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt20/w1": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt20/w2": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt20/w3": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt20/w4": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt20/w5": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt21/w0": {
+          "n": 8,
+          "official": 0.375
+        },
+        "vt21/w1": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt21/w2": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt21/w3": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt21/w4": {
+          "n": 8,
+          "official": 0.875
+        },
+        "vt21/w5": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt22/w0": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt22/w1": {
+          "n": 8,
+          "official": 0.5
+        },
+        "vt22/w2": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt22/w3": {
+          "n": 8,
+          "official": 0.75
+        },
+        "vt22/w4": {
+          "n": 8,
+          "official": 0.75
+        },
+        "vt22/w5": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt23/w0": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt23/w1": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt23/w2": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt23/w3": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt23/w4": {
+          "n": 8,
+          "official": 0.125
+        },
+        "vt23/w5": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt24/w0": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt24/w1": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt24/w2": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt24/w3": {
+          "n": 8,
+          "official": 0.875
+        },
+        "vt24/w4": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt24/w5": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt25/w0": {
+          "n": 8,
+          "official": 0.875
+        },
+        "vt25/w1": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt25/w2": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt25/w3": {
+          "n": 8,
+          "official": 0.125
+        },
+        "vt25/w4": {
+          "n": 8,
+          "official": 0.375
+        },
+        "vt25/w5": {
+          "n": 8,
+          "official": 0.5
+        },
+        "vt26/w0": {
+          "n": 8,
+          "official": 0.25
+        },
+        "vt26/w1": {
+          "n": 8,
+          "official": 0.125
+        },
+        "vt26/w2": {
+          "n": 8,
+          "official": 0.75
+        },
+        "vt26/w3": {
+          "n": 8,
+          "official": 0.75
+        },
+        "vt26/w4": {
+          "n": 8,
+          "official": 0.25
+        },
+        "vt26/w5": {
+          "n": 8,
+          "official": 0.125
+        },
+        "vt27/w0": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt27/w1": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt27/w2": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt27/w3": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt27/w4": {
+          "n": 8,
+          "official": 0.125
+        },
+        "vt27/w5": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt28/w0": {
+          "n": 8,
+          "official": 1.0
+        },
+        "vt28/w1": {
+          "n": 8,
+          "official": 0.625
+        },
+        "vt28/w2": {
+          "n": 8,
+          "official": 0.625
+        },
+        "vt28/w3": {
+          "n": 8,
+          "official": 0.875
+        },
+        "vt28/w4": {
+          "n": 8,
+          "official": 0.875
+        },
+        "vt28/w5": {
+          "n": 8,
+          "official": 0.625
+        },
+        "vt29/w0": {
+          "n": 8,
+          "official": 0.25
+        },
+        "vt29/w1": {
+          "n": 8,
+          "official": 0.5
+        },
+        "vt29/w2": {
+          "n": 8,
+          "official": 0.125
+        },
+        "vt29/w3": {
+          "n": 8,
+          "official": 0.5
+        },
+        "vt29/w4": {
+          "n": 8,
+          "official": 0.625
+        },
+        "vt29/w5": {
+          "n": 8,
+          "official": 0.375
+        },
+        "vt30/w0": {
+          "n": 8,
+          "official": 0.125
+        },
+        "vt30/w1": {
+          "n": 8,
+          "official": 0.375
+        },
+        "vt30/w2": {
+          "n": 8,
+          "official": 0.5
+        },
+        "vt30/w3": {
+          "n": 8,
+          "official": 0.5
+        },
+        "vt30/w4": {
+          "n": 8,
+          "official": 0.125
+        },
+        "vt30/w5": {
+          "n": 8,
+          "official": 0.125
+        },
+        "vt31/w0": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt31/w1": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt31/w2": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt31/w3": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt31/w4": {
+          "n": 8,
+          "official": 0.0
+        },
+        "vt31/w5": {
+          "n": 8,
+          "official": 0.25
+        }
+      },
+      "level": {
+        "0": {
+          "families": 4,
+          "official": 0.9322916666666666,
+          "answer": 0.9479166666666666,
+          "gold_nll": 0.002473550030382891,
+          "memorized_answer": 0.0
+        },
+        "1": {
+          "families": 4,
+          "official": 0.515625,
+          "answer": 0.84375,
+          "gold_nll": 0.016154025209857537,
+          "memorized_answer": 0.0
+        },
+        "2": {
+          "families": 4,
+          "official": 0.41666666666666663,
+          "answer": 0.5989583333333333,
+          "gold_nll": 0.02964841934931428,
+          "memorized_answer": 0.0
+        },
+        "3": {
+          "families": 4,
+          "official": 0.041666666666666664,
+          "answer": 0.3854166666666667,
+          "gold_nll": 0.05620255176897141,
+          "memorized_answer": 0.0
+        }
+      },
+      "first_error": {
+        "ok": 366,
+        "missing_step": 290,
+        "binding": 35,
+        "arithmetic": 23,
+        "format": 54
+      }
+    },
+    "CF": {
+      "n": 256,
+      "family": {
+        "vt16": {
+          "n": 16,
+          "level": 0,
+          "exposures": 10240,
+          "depth": 6,
+          "official": 1.0,
+          "answer": 1.0,
+          "gold_nll": 0.0002384907291457239,
+          "memorized_answer": 0.0
+        },
+        "vt17": {
+          "n": 16,
+          "level": 1,
+          "exposures": 512,
+          "depth": 6,
+          "official": 1.0,
+          "answer": 1.0,
+          "gold_nll": 0.00016697525211384345,
+          "memorized_answer": 0.0
+        },
+        "vt18": {
+          "n": 16,
+          "level": 2,
+          "exposures": 128,
+          "depth": 6,
+          "official": 0.9375,
+          "answer": 0.9375,
+          "gold_nll": 0.002436643125520277,
+          "memorized_answer": 0.0
+        },
+        "vt19": {
+          "n": 16,
+          "level": 3,
+          "exposures": 32,
+          "depth": 6,
+          "official": 0.8125,
+          "answer": 0.8125,
+          "gold_nll": 0.017457685627960018,
+          "memorized_answer": 0.0
+        },
+        "vt20": {
+          "n": 16,
+          "level": 0,
+          "exposures": 10240,
+          "depth": 7,
+          "official": 1.0,
+          "answer": 1.0,
+          "gold_nll": 0.00014411400468361535,
+          "memorized_answer": 0.0
+        },
+        "vt21": {
+          "n": 16,
+          "level": 1,
+          "exposures": 512,
+          "depth": 7,
+          "official": 0.9375,
+          "answer": 0.9375,
+          "gold_nll": 0.0010263072881571134,
+          "memorized_answer": 0.0
+        },
+        "vt22": {
+          "n": 16,
+          "level": 2,
+          "exposures": 128,
+          "depth": 7,
+          "official": 0.75,
+          "answer": 1.0,
+          "gold_nll": 0.0201154312617291,
+          "memorized_answer": 0.0
+        },
+        "vt23": {
+          "n": 16,
+          "level": 3,
+          "exposures": 32,
+          "depth": 7,
+          "official": 0.75,
+          "answer": 0.8125,
+          "gold_nll": 0.009848160464571265,
+          "memorized_answer": 0.0625
+        },
+        "vt24": {
+          "n": 16,
+          "level": 0,
+          "exposures": 10240,
+          "depth": 8,
+          "official": 1.0,
+          "answer": 1.0,
+          "gold_nll": 5.7642166268578876e-05,
+          "memorized_answer": 0.0
+        },
+        "vt25": {
+          "n": 16,
+          "level": 1,
+          "exposures": 512,
+          "depth": 8,
+          "official": 0.9375,
+          "answer": 0.9375,
+          "gold_nll": 0.0015929827040963573,
+          "memorized_answer": 0.0
+        },
+        "vt26": {
+          "n": 16,
+          "level": 2,
+          "exposures": 128,
+          "depth": 8,
+          "official": 0.75,
+          "answer": 0.75,
+          "gold_nll": 0.01026914154226688,
+          "memorized_answer": 0.0
+        },
+        "vt27": {
+          "n": 16,
+          "level": 3,
+          "exposures": 32,
+          "depth": 8,
+          "official": 0.5625,
+          "answer": 0.9375,
+          "gold_nll": 0.009772533245268278,
+          "memorized_answer": 0.0
+        },
+        "vt28": {
+          "n": 16,
+          "level": 0,
+          "exposures": 10240,
+          "depth": 9,
+          "official": 1.0,
+          "answer": 1.0,
+          "gold_nll": 0.00010202031245398757,
+          "memorized_answer": 0.0
+        },
+        "vt29": {
+          "n": 16,
+          "level": 1,
+          "exposures": 512,
+          "depth": 9,
+          "official": 0.8125,
+          "answer": 0.9375,
+          "gold_nll": 0.004638169309146178,
+          "memorized_answer": 0.0
+        },
+        "vt30": {
+          "n": 16,
+          "level": 2,
+          "exposures": 128,
+          "depth": 9,
+          "official": 0.75,
+          "answer": 0.875,
+          "gold_nll": 0.022115837531600846,
+          "memorized_answer": 0.0
+        },
+        "vt31": {
+          "n": 16,
+          "level": 3,
+          "exposures": 32,
+          "depth": 9,
+          "official": 0.625,
+          "answer": 0.625,
+          "gold_nll": 0.014714742283103988,
+          "memorized_answer": 0.0
+        }
+      },
+      "unit": {
+        "vt16/cf": {
+          "n": 16,
+          "official": 1.0
+        },
+        "vt17/cf": {
+          "n": 16,
+          "official": 1.0
+        },
+        "vt18/cf": {
+          "n": 16,
+          "official": 0.9375
+        },
+        "vt19/cf": {
+          "n": 16,
+          "official": 0.8125
+        },
+        "vt20/cf": {
+          "n": 16,
+          "official": 1.0
+        },
+        "vt21/cf": {
+          "n": 16,
+          "official": 0.9375
+        },
+        "vt22/cf": {
+          "n": 16,
+          "official": 0.75
+        },
+        "vt23/cf": {
+          "n": 16,
+          "official": 0.75
+        },
+        "vt24/cf": {
+          "n": 16,
+          "official": 1.0
+        },
+        "vt25/cf": {
+          "n": 16,
+          "official": 0.9375
+        },
+        "vt26/cf": {
+          "n": 16,
+          "official": 0.75
+        },
+        "vt27/cf": {
+          "n": 16,
+          "official": 0.5625
+        },
+        "vt28/cf": {
+          "n": 16,
+          "official": 1.0
+        },
+        "vt29/cf": {
+          "n": 16,
+          "official": 0.8125
+        },
+        "vt30/cf": {
+          "n": 16,
+          "official": 0.75
+        },
+        "vt31/cf": {
+          "n": 16,
+          "official": 0.625
+        }
+      },
+      "level": {
+        "0": {
+          "families": 4,
+          "official": 1.0,
+          "answer": 1.0,
+          "gold_nll": 0.00013556680313797642,
+          "memorized_answer": 0.0
+        },
+        "1": {
+          "families": 4,
+          "official": 0.921875,
+          "answer": 0.953125,
+          "gold_nll": 0.0018561086383783731,
+          "memorized_answer": 0.0
+        },
+        "2": {
+          "families": 4,
+          "official": 0.796875,
+          "answer": 0.890625,
+          "gold_nll": 0.013734263365279276,
+          "memorized_answer": 0.0
+        },
+        "3": {
+          "families": 4,
+          "official": 0.6875,
+          "answer": 0.796875,
+          "gold_nll": 0.012948280405225887,
+          "memorized_answer": 0.015625
+        }
+      },
+      "first_error": {
+        "ok": 218,
+        "missing_step": 27,
+        "binding": 3,
+        "arithmetic": 2,
+        "format": 6
+      }
+    }
+  },
+  "elapsed_seconds": 333.03687930107117,
+  "host": "alibaba-10",
+  "gpu_peak_allocated_gb": 30.72648192,
+  "files": [
+    {
+      "name": "CF.jsonl",
+      "sha256": "edbc406a2be21762712866ea5270dd219270f8a68c0befe9fff1cb6ab2ca5479"
+    },
+    {
+      "name": "CF_SUMMARY.json",
+      "sha256": "bacdbd7dbcb36247a72c66dc5e61da0f451187fecd6d2d7a8f638a62c30c0c9d"
+    },
+    {
+      "name": "G1.jsonl",
+      "sha256": "13bac578bbad5d13302a9f44f827abd6fa32ecf061919fdc59a9331d773e7777"
+    },
+    {
+      "name": "G1_SUMMARY.json",
+      "sha256": "c2226f042b467dbf9bbd95b4dcaf9e0d92a77752e58693342e5f43c9178dd27b"
+    },
+    {
+      "name": "G2.jsonl",
+      "sha256": "c935418c85469c1c86ce222a43fcaf44f53303844477e7693732ce8aac1e50cf"
+    },
+    {
+      "name": "G2_SUMMARY.json",
+      "sha256": "a025c4440f66bb420abafc0109db69559a113e585709de0ca48cfbf294cbf8ce"
+    },
+    {
+      "name": "M.jsonl",
+      "sha256": "2be428dd13b05e6d1c1ed24d9ee2cf49798304b2108e38d7b6e1801a6dbb47dc"
+    },
+    {
+      "name": "M_SUMMARY.json",
+      "sha256": "3a7e8406f22e98757554afbaac597b537e08aff6462f1dad214efc459c8fd9fe"
+    },
+    {
+      "name": "SW.jsonl",
+      "sha256": "3bb853109197d7316787281be0695b98567302aec991140a19f721ef46a3ca17"
+    },
+    {
+      "name": "SW_SUMMARY.json",
+      "sha256": "1088399ecde60b67b9d48bb6d20e02e351f82dc07868745fd99e1b0acbd6c4af"
+    }
+  ],
+  "weights_deleted_after_scoring": true
+}

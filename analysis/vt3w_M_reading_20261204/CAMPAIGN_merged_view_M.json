@@ -1,0 +1,4838 @@
+{
+ "cells": [
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_cov",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_cov/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "id": "rrvt3-130m-w0-anchor_cov-M-adamw-lr3e-5",
+   "lr_role": "main",
+   "main_lr": 3e-05,
+   "matmul_precision": "tf32",
+   "optimizer": "adamw",
+   "order_seed": 20261022,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_cov/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "7202cc903662096baf9d7fd5c6165f3e65c458b9c0b6c468062139dc4d84a01f"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_cov/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "615e2d7fad529b74258bea4ce298272f92b386f11732a24b54219b23f5becbbb"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_cov/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "523d7b622a5a9d85b94b16f9c2dd6b2a28ad0e07e830e6cc7a6701d0d50f3a54"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_cov/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "24c04f4cc523a4815e0b445da86887e006523c932aa39e4a46604d2561b0217e"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_cov/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "0b08c934d2be7996afc090506f01b0ccf5f00a08612f4d5cd9a0278e807ba7ae"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_cov/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "4e6191913bca7981566d39fd4841149892228cd435998d2a6effd05f1ed32e27"
+    }
+   },
+   "regime": "anchor_cov",
+   "role_predictability": 0.803315756881736,
+   "rotation": 0,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vartrace_v3_cov/130m/rrvt3-130m-w0-anchor_cov-M-adamw-lr3e-5",
+   "schedule": "schedules/schedule_k0_s20261022.jsonl",
+   "schedule_sha256": "146a7c22df967a7225fcb1d8d4dfcd48790a0c8f3d4f865e534a29c61d3ac24a",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_cov/train.jsonl",
+   "unit": "w0-anchor_cov",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 0
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_cov",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_cov/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "id": "rrvt3-130m-w0-anchor_cov-M-muon-lr3e-4",
+   "lr_role": "main",
+   "main_lr": 0.0003,
+   "matmul_precision": "tf32",
+   "optimizer": "muon",
+   "order_seed": 20261022,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_cov/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "7202cc903662096baf9d7fd5c6165f3e65c458b9c0b6c468062139dc4d84a01f"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_cov/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "615e2d7fad529b74258bea4ce298272f92b386f11732a24b54219b23f5becbbb"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_cov/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "523d7b622a5a9d85b94b16f9c2dd6b2a28ad0e07e830e6cc7a6701d0d50f3a54"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_cov/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "24c04f4cc523a4815e0b445da86887e006523c932aa39e4a46604d2561b0217e"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_cov/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "0b08c934d2be7996afc090506f01b0ccf5f00a08612f4d5cd9a0278e807ba7ae"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_cov/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "4e6191913bca7981566d39fd4841149892228cd435998d2a6effd05f1ed32e27"
+    }
+   },
+   "regime": "anchor_cov",
+   "role_predictability": 0.803315756881736,
+   "rotation": 0,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vartrace_v3_cov/130m/rrvt3-130m-w0-anchor_cov-M-muon-lr3e-4",
+   "schedule": "schedules/schedule_k0_s20261022.jsonl",
+   "schedule_sha256": "146a7c22df967a7225fcb1d8d4dfcd48790a0c8f3d4f865e534a29c61d3ac24a",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_cov/train.jsonl",
+   "unit": "w0-anchor_cov",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 0
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_cov",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_cov/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "id": "rrvt3-130m-w0-perm_cov-M-adamw-lr3e-5",
+   "lr_role": "main",
+   "main_lr": 3e-05,
+   "matmul_precision": "tf32",
+   "optimizer": "adamw",
+   "order_seed": 20261022,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_cov/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "dc82e51b2424f4d15b02d6fabb1909b96e803eff10cea7ec167c0ede9a8104cf"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_cov/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "615e2d7fad529b74258bea4ce298272f92b386f11732a24b54219b23f5becbbb"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_cov/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "523d7b622a5a9d85b94b16f9c2dd6b2a28ad0e07e830e6cc7a6701d0d50f3a54"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_cov/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "f5f534e680c4afa18fb3cab1e0668462464d9fffa8e67829aeecc03a20d53e88"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_cov/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "0b08c934d2be7996afc090506f01b0ccf5f00a08612f4d5cd9a0278e807ba7ae"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_cov/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "4e6191913bca7981566d39fd4841149892228cd435998d2a6effd05f1ed32e27"
+    }
+   },
+   "regime": "perm_cov",
+   "role_predictability": 0.21555877069030147,
+   "rotation": 0,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vartrace_v3_cov/130m/rrvt3-130m-w0-perm_cov-M-adamw-lr3e-5",
+   "schedule": "schedules/schedule_k0_s20261022.jsonl",
+   "schedule_sha256": "ab6fa5dde6a14a38d99a7c79c954ec6bb12073ec59344d5ff351186532d2d8f8",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_cov/train.jsonl",
+   "unit": "w0-perm_cov",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 0
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_cov",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_cov/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "id": "rrvt3-130m-w0-perm_cov-M-muon-lr3e-4",
+   "lr_role": "main",
+   "main_lr": 0.0003,
+   "matmul_precision": "tf32",
+   "optimizer": "muon",
+   "order_seed": 20261022,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_cov/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "dc82e51b2424f4d15b02d6fabb1909b96e803eff10cea7ec167c0ede9a8104cf"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_cov/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "615e2d7fad529b74258bea4ce298272f92b386f11732a24b54219b23f5becbbb"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_cov/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "523d7b622a5a9d85b94b16f9c2dd6b2a28ad0e07e830e6cc7a6701d0d50f3a54"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_cov/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "f5f534e680c4afa18fb3cab1e0668462464d9fffa8e67829aeecc03a20d53e88"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_cov/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "0b08c934d2be7996afc090506f01b0ccf5f00a08612f4d5cd9a0278e807ba7ae"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_cov/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "4e6191913bca7981566d39fd4841149892228cd435998d2a6effd05f1ed32e27"
+    }
+   },
+   "regime": "perm_cov",
+   "role_predictability": 0.21555877069030147,
+   "rotation": 0,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vartrace_v3_cov/130m/rrvt3-130m-w0-perm_cov-M-muon-lr3e-4",
+   "schedule": "schedules/schedule_k0_s20261022.jsonl",
+   "schedule_sha256": "ab6fa5dde6a14a38d99a7c79c954ec6bb12073ec59344d5ff351186532d2d8f8",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_cov/train.jsonl",
+   "unit": "w0-perm_cov",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 0
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_cov",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_cov/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "id": "rrvt3-130m-w1-anchor_cov-M-adamw-lr3e-5",
+   "lr_role": "main",
+   "main_lr": 3e-05,
+   "matmul_precision": "tf32",
+   "optimizer": "adamw",
+   "order_seed": 20261022,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_cov/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "8d7e378b567d8d25e9c4092889aca6f8dcbd24461f2e217814694f01279fdcb8"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_cov/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "a4cbb138d3a6cd74a2321772b9b502039e63f17e906968c5a8a9a2a5b35d8a87"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_cov/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "7144a6527bfbc1e1407811ecaa6ac9b37e8fe4192b9d306dbe972a966e07aea0"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_cov/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "b04de9cdfbb0e73461bd6c06f342e0df0da9d491f527cca9217f9de8c2677873"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_cov/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "be98b809a045060272dcac40cf11b98bbc1031d80f2014a286725a40298666cc"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_cov/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "52d53fce21d36166c0dbdefcdba279cc72501b6258118e8fec98fda06ed825c0"
+    }
+   },
+   "regime": "anchor_cov",
+   "role_predictability": 0.8034719954321395,
+   "rotation": 1,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vartrace_v3_cov/130m/rrvt3-130m-w1-anchor_cov-M-adamw-lr3e-5",
+   "schedule": "schedules/schedule_k1_s20261022.jsonl",
+   "schedule_sha256": "800022497f6c65e9f0814afdb3b35706962538912450f0644ce04c397ec67a3b",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_cov/train.jsonl",
+   "unit": "w1-anchor_cov",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 1
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_cov",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_cov/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "id": "rrvt3-130m-w1-anchor_cov-M-muon-lr3e-4",
+   "lr_role": "main",
+   "main_lr": 0.0003,
+   "matmul_precision": "tf32",
+   "optimizer": "muon",
+   "order_seed": 20261022,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_cov/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "8d7e378b567d8d25e9c4092889aca6f8dcbd24461f2e217814694f01279fdcb8"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_cov/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "a4cbb138d3a6cd74a2321772b9b502039e63f17e906968c5a8a9a2a5b35d8a87"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_cov/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "7144a6527bfbc1e1407811ecaa6ac9b37e8fe4192b9d306dbe972a966e07aea0"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_cov/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "b04de9cdfbb0e73461bd6c06f342e0df0da9d491f527cca9217f9de8c2677873"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_cov/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "be98b809a045060272dcac40cf11b98bbc1031d80f2014a286725a40298666cc"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_cov/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "52d53fce21d36166c0dbdefcdba279cc72501b6258118e8fec98fda06ed825c0"
+    }
+   },
+   "regime": "anchor_cov",
+   "role_predictability": 0.8034719954321395,
+   "rotation": 1,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vartrace_v3_cov/130m/rrvt3-130m-w1-anchor_cov-M-muon-lr3e-4",
+   "schedule": "schedules/schedule_k1_s20261022.jsonl",
+   "schedule_sha256": "800022497f6c65e9f0814afdb3b35706962538912450f0644ce04c397ec67a3b",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_cov/train.jsonl",
+   "unit": "w1-anchor_cov",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 1
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_cov",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_cov/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "id": "rrvt3-130m-w1-perm_cov-M-adamw-lr3e-5",
+   "lr_role": "main",
+   "main_lr": 3e-05,
+   "matmul_precision": "tf32",
+   "optimizer": "adamw",
+   "order_seed": 20261022,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_cov/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "f38d4f13c002f97dfe3c7450d584a9be0092e3a42e9c222ddd1f944739f0acf4"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_cov/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "a4cbb138d3a6cd74a2321772b9b502039e63f17e906968c5a8a9a2a5b35d8a87"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_cov/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "7144a6527bfbc1e1407811ecaa6ac9b37e8fe4192b9d306dbe972a966e07aea0"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_cov/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "d6b2b660ca7c57ec19842158c24a0e26b7acd6b782d3c6a99b3949eac32ac7a9"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_cov/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "be98b809a045060272dcac40cf11b98bbc1031d80f2014a286725a40298666cc"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_cov/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "52d53fce21d36166c0dbdefcdba279cc72501b6258118e8fec98fda06ed825c0"
+    }
+   },
+   "regime": "perm_cov",
+   "role_predictability": 0.21519227351289114,
+   "rotation": 1,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vartrace_v3_cov/130m/rrvt3-130m-w1-perm_cov-M-adamw-lr3e-5",
+   "schedule": "schedules/schedule_k1_s20261022.jsonl",
+   "schedule_sha256": "3019b334815a87b9862ef8f1a5bcbb2bfa6f1803e6a4156dd402551dcb981b67",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_cov/train.jsonl",
+   "unit": "w1-perm_cov",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 1
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_cov",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_cov/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "id": "rrvt3-130m-w1-perm_cov-M-muon-lr3e-4",
+   "lr_role": "main",
+   "main_lr": 0.0003,
+   "matmul_precision": "tf32",
+   "optimizer": "muon",
+   "order_seed": 20261022,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_cov/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "f38d4f13c002f97dfe3c7450d584a9be0092e3a42e9c222ddd1f944739f0acf4"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_cov/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "a4cbb138d3a6cd74a2321772b9b502039e63f17e906968c5a8a9a2a5b35d8a87"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_cov/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "7144a6527bfbc1e1407811ecaa6ac9b37e8fe4192b9d306dbe972a966e07aea0"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_cov/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "d6b2b660ca7c57ec19842158c24a0e26b7acd6b782d3c6a99b3949eac32ac7a9"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_cov/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "be98b809a045060272dcac40cf11b98bbc1031d80f2014a286725a40298666cc"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_cov/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "52d53fce21d36166c0dbdefcdba279cc72501b6258118e8fec98fda06ed825c0"
+    }
+   },
+   "regime": "perm_cov",
+   "role_predictability": 0.21519227351289114,
+   "rotation": 1,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vartrace_v3_cov/130m/rrvt3-130m-w1-perm_cov-M-muon-lr3e-4",
+   "schedule": "schedules/schedule_k1_s20261022.jsonl",
+   "schedule_sha256": "3019b334815a87b9862ef8f1a5bcbb2bfa6f1803e6a4156dd402551dcb981b67",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_cov/train.jsonl",
+   "unit": "w1-perm_cov",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 1
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_cov",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_cov/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "id": "rrvt3-130m-w2-anchor_cov-M-adamw-lr3e-5",
+   "lr_role": "main",
+   "main_lr": 3e-05,
+   "matmul_precision": "tf32",
+   "optimizer": "adamw",
+   "order_seed": 20261022,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_cov/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "aef688e1ac21e1a4171544721cb7fb30494cd6d5bcd795cc1832032fcac6111a"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_cov/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "a399859d96361cf2d93f2264ef74daa3bbb13393f77ebff6a418dfd782f6b4d9"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_cov/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "7e31762a382a08e57830a58577e9f8658fa2c75c8acc10bd855c2980715c8d8f"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_cov/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "ac400c8a3a6e0de0a390c9e6ced2ebfe02779ec1946118242542aeac7c04285c"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_cov/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "8e51d9af26da150d77ab59ff6e3e597c068a3e3a91fdc45707e8acdbd840fb7b"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_cov/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "6b17e3bc6ba6dbca80eab0a2185f9800b320f6cd62630a34d7cf837957898b76"
+    }
+   },
+   "regime": "anchor_cov",
+   "role_predictability": 0.8031112516769254,
+   "rotation": 2,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vartrace_v3_cov/130m/rrvt3-130m-w2-anchor_cov-M-adamw-lr3e-5",
+   "schedule": "schedules/schedule_k2_s20261022.jsonl",
+   "schedule_sha256": "9a5fd8e73b3aa94299dd170bffd7b81987ddcad1bac135e8ea021bd78a8efbf9",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_cov/train.jsonl",
+   "unit": "w2-anchor_cov",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 2
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_cov",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_cov/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "id": "rrvt3-130m-w2-anchor_cov-M-muon-lr3e-4",
+   "lr_role": "main",
+   "main_lr": 0.0003,
+   "matmul_precision": "tf32",
+   "optimizer": "muon",
+   "order_seed": 20261022,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_cov/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "aef688e1ac21e1a4171544721cb7fb30494cd6d5bcd795cc1832032fcac6111a"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_cov/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "a399859d96361cf2d93f2264ef74daa3bbb13393f77ebff6a418dfd782f6b4d9"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_cov/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "7e31762a382a08e57830a58577e9f8658fa2c75c8acc10bd855c2980715c8d8f"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_cov/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "ac400c8a3a6e0de0a390c9e6ced2ebfe02779ec1946118242542aeac7c04285c"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_cov/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "8e51d9af26da150d77ab59ff6e3e597c068a3e3a91fdc45707e8acdbd840fb7b"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_cov/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "6b17e3bc6ba6dbca80eab0a2185f9800b320f6cd62630a34d7cf837957898b76"
+    }
+   },
+   "regime": "anchor_cov",
+   "role_predictability": 0.8031112516769254,
+   "rotation": 2,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vartrace_v3_cov/130m/rrvt3-130m-w2-anchor_cov-M-muon-lr3e-4",
+   "schedule": "schedules/schedule_k2_s20261022.jsonl",
+   "schedule_sha256": "9a5fd8e73b3aa94299dd170bffd7b81987ddcad1bac135e8ea021bd78a8efbf9",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_cov/train.jsonl",
+   "unit": "w2-anchor_cov",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 2
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_cov",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_cov/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "id": "rrvt3-130m-w2-perm_cov-M-adamw-lr3e-5",
+   "lr_role": "main",
+   "main_lr": 3e-05,
+   "matmul_precision": "tf32",
+   "optimizer": "adamw",
+   "order_seed": 20261022,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_cov/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "0d73cd8fbe6407bc4350af4685e675a1399b44799c897bff68b5617ae3838dfb"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_cov/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "a399859d96361cf2d93f2264ef74daa3bbb13393f77ebff6a418dfd782f6b4d9"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_cov/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "7e31762a382a08e57830a58577e9f8658fa2c75c8acc10bd855c2980715c8d8f"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_cov/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "84a1737eef93ece5a667d804a268d75232a5e1200cdab632f4c9e9cb64995ad3"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_cov/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "8e51d9af26da150d77ab59ff6e3e597c068a3e3a91fdc45707e8acdbd840fb7b"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_cov/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "6b17e3bc6ba6dbca80eab0a2185f9800b320f6cd62630a34d7cf837957898b76"
+    }
+   },
+   "regime": "perm_cov",
+   "role_predictability": 0.2233544860223327,
+   "rotation": 2,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vartrace_v3_cov/130m/rrvt3-130m-w2-perm_cov-M-adamw-lr3e-5",
+   "schedule": "schedules/schedule_k2_s20261022.jsonl",
+   "schedule_sha256": "f85dde3f5e8cf25221e3580e74d5ad40572d64ce1d33110394384c8ff2f03dfa",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_cov/train.jsonl",
+   "unit": "w2-perm_cov",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 2
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_cov",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_cov/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "id": "rrvt3-130m-w2-perm_cov-M-muon-lr3e-4",
+   "lr_role": "main",
+   "main_lr": 0.0003,
+   "matmul_precision": "tf32",
+   "optimizer": "muon",
+   "order_seed": 20261022,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_cov/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "0d73cd8fbe6407bc4350af4685e675a1399b44799c897bff68b5617ae3838dfb"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_cov/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "a399859d96361cf2d93f2264ef74daa3bbb13393f77ebff6a418dfd782f6b4d9"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_cov/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "7e31762a382a08e57830a58577e9f8658fa2c75c8acc10bd855c2980715c8d8f"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_cov/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "84a1737eef93ece5a667d804a268d75232a5e1200cdab632f4c9e9cb64995ad3"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_cov/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "8e51d9af26da150d77ab59ff6e3e597c068a3e3a91fdc45707e8acdbd840fb7b"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_cov/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "6b17e3bc6ba6dbca80eab0a2185f9800b320f6cd62630a34d7cf837957898b76"
+    }
+   },
+   "regime": "perm_cov",
+   "role_predictability": 0.2233544860223327,
+   "rotation": 2,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vartrace_v3_cov/130m/rrvt3-130m-w2-perm_cov-M-muon-lr3e-4",
+   "schedule": "schedules/schedule_k2_s20261022.jsonl",
+   "schedule_sha256": "f85dde3f5e8cf25221e3580e74d5ad40572d64ce1d33110394384c8ff2f03dfa",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_cov/train.jsonl",
+   "unit": "w2-perm_cov",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 2
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_unc",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_unc/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "id": "rrvt3-130m-w0-anchor_unc-M-adamw-lr3e-5",
+   "lr_role": "main",
+   "main_lr": 3e-05,
+   "matmul_precision": "tf32",
+   "optimizer": "adamw",
+   "order_seed": 20261022,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_unc/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "7a52636154d2118cfb8656e09cb1c8e56e39971bce5cece766a34e0d7664305d"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_unc/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "615e2d7fad529b74258bea4ce298272f92b386f11732a24b54219b23f5becbbb"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_unc/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "523d7b622a5a9d85b94b16f9c2dd6b2a28ad0e07e830e6cc7a6701d0d50f3a54"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_unc/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "6b57e03bb746d482aac7786438948819a7f69a5b253831c4835f3449db5aaeff"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_unc/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "0b08c934d2be7996afc090506f01b0ccf5f00a08612f4d5cd9a0278e807ba7ae"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_unc/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "4e6191913bca7981566d39fd4841149892228cd435998d2a6effd05f1ed32e27"
+    }
+   },
+   "regime": "anchor_unc",
+   "role_predictability": 0.8088793161455515,
+   "rotation": 0,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vartrace_v3_cov/130m/rrvt3-130m-w0-anchor_unc-M-adamw-lr3e-5",
+   "schedule": "schedules/schedule_k0_s20261022.jsonl",
+   "schedule_sha256": "d676e307a37e792d71a3c5552f361232924be723f6c7636644b494e7c7e8125d",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_unc/train.jsonl",
+   "unit": "w0-anchor_unc",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 0
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_unc",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_unc/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "id": "rrvt3-130m-w0-anchor_unc-M-muon-lr3e-4",
+   "lr_role": "main",
+   "main_lr": 0.0003,
+   "matmul_precision": "tf32",
+   "optimizer": "muon",
+   "order_seed": 20261022,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_unc/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "7a52636154d2118cfb8656e09cb1c8e56e39971bce5cece766a34e0d7664305d"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_unc/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "615e2d7fad529b74258bea4ce298272f92b386f11732a24b54219b23f5becbbb"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_unc/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "523d7b622a5a9d85b94b16f9c2dd6b2a28ad0e07e830e6cc7a6701d0d50f3a54"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_unc/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "6b57e03bb746d482aac7786438948819a7f69a5b253831c4835f3449db5aaeff"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_unc/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "0b08c934d2be7996afc090506f01b0ccf5f00a08612f4d5cd9a0278e807ba7ae"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_unc/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "4e6191913bca7981566d39fd4841149892228cd435998d2a6effd05f1ed32e27"
+    }
+   },
+   "regime": "anchor_unc",
+   "role_predictability": 0.8088793161455515,
+   "rotation": 0,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vartrace_v3_cov/130m/rrvt3-130m-w0-anchor_unc-M-muon-lr3e-4",
+   "schedule": "schedules/schedule_k0_s20261022.jsonl",
+   "schedule_sha256": "d676e307a37e792d71a3c5552f361232924be723f6c7636644b494e7c7e8125d",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_unc/train.jsonl",
+   "unit": "w0-anchor_unc",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 0
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_unc",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_unc/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "id": "rrvt3-130m-w0-perm_unc-M-adamw-lr3e-5",
+   "lr_role": "main",
+   "main_lr": 3e-05,
+   "matmul_precision": "tf32",
+   "optimizer": "adamw",
+   "order_seed": 20261022,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_unc/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "2ae430808f105b58689fa909425a370b408df0ffb739e7fe5bfa82153d836711"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_unc/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "615e2d7fad529b74258bea4ce298272f92b386f11732a24b54219b23f5becbbb"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_unc/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "523d7b622a5a9d85b94b16f9c2dd6b2a28ad0e07e830e6cc7a6701d0d50f3a54"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_unc/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "ff2d8c0cb5a3570f3342df412a1cfbd43a51f1bcd29a4c11780e08e3ffab887b"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_unc/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "0b08c934d2be7996afc090506f01b0ccf5f00a08612f4d5cd9a0278e807ba7ae"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_unc/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "4e6191913bca7981566d39fd4841149892228cd435998d2a6effd05f1ed32e27"
+    }
+   },
+   "regime": "perm_unc",
+   "role_predictability": 0.22092401413690477,
+   "rotation": 0,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vartrace_v3_cov/130m/rrvt3-130m-w0-perm_unc-M-adamw-lr3e-5",
+   "schedule": "schedules/schedule_k0_s20261022.jsonl",
+   "schedule_sha256": "2a3cb5f6afda907249a9d61b7656e28520652dba4caad7f722331574dfba3639",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_unc/train.jsonl",
+   "unit": "w0-perm_unc",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 0
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_unc",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_unc/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "id": "rrvt3-130m-w0-perm_unc-M-muon-lr3e-4",
+   "lr_role": "main",
+   "main_lr": 0.0003,
+   "matmul_precision": "tf32",
+   "optimizer": "muon",
+   "order_seed": 20261022,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_unc/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "2ae430808f105b58689fa909425a370b408df0ffb739e7fe5bfa82153d836711"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_unc/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "615e2d7fad529b74258bea4ce298272f92b386f11732a24b54219b23f5becbbb"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_unc/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "523d7b622a5a9d85b94b16f9c2dd6b2a28ad0e07e830e6cc7a6701d0d50f3a54"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_unc/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "ff2d8c0cb5a3570f3342df412a1cfbd43a51f1bcd29a4c11780e08e3ffab887b"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_unc/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "0b08c934d2be7996afc090506f01b0ccf5f00a08612f4d5cd9a0278e807ba7ae"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_unc/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "4e6191913bca7981566d39fd4841149892228cd435998d2a6effd05f1ed32e27"
+    }
+   },
+   "regime": "perm_unc",
+   "role_predictability": 0.22092401413690477,
+   "rotation": 0,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vartrace_v3_cov/130m/rrvt3-130m-w0-perm_unc-M-muon-lr3e-4",
+   "schedule": "schedules/schedule_k0_s20261022.jsonl",
+   "schedule_sha256": "2a3cb5f6afda907249a9d61b7656e28520652dba4caad7f722331574dfba3639",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_unc/train.jsonl",
+   "unit": "w0-perm_unc",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 0
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_unc",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_unc/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "id": "rrvt3-130m-w1-anchor_unc-M-adamw-lr3e-5",
+   "lr_role": "main",
+   "main_lr": 3e-05,
+   "matmul_precision": "tf32",
+   "optimizer": "adamw",
+   "order_seed": 20261022,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_unc/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "632a20ecebbc5fb1b8bb6a5e06b000f4df2bc667e587a89ddc651a694d8d0685"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_unc/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "a4cbb138d3a6cd74a2321772b9b502039e63f17e906968c5a8a9a2a5b35d8a87"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_unc/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "7144a6527bfbc1e1407811ecaa6ac9b37e8fe4192b9d306dbe972a966e07aea0"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_unc/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "84044ddcde88f3e6561f70fa3ff9cf087822e3abc3377619c2bee13edde654bd"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_unc/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "be98b809a045060272dcac40cf11b98bbc1031d80f2014a286725a40298666cc"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_unc/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "52d53fce21d36166c0dbdefcdba279cc72501b6258118e8fec98fda06ed825c0"
+    }
+   },
+   "regime": "anchor_unc",
+   "role_predictability": 0.8088245672581,
+   "rotation": 1,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vartrace_v3_cov/130m/rrvt3-130m-w1-anchor_unc-M-adamw-lr3e-5",
+   "schedule": "schedules/schedule_k1_s20261022.jsonl",
+   "schedule_sha256": "a5e71dede2548a1024c9bc23f59580f7d7f56ead7a61669336cd26cb0e3d7026",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_unc/train.jsonl",
+   "unit": "w1-anchor_unc",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 1
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_unc",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_unc/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "id": "rrvt3-130m-w1-anchor_unc-M-muon-lr3e-4",
+   "lr_role": "main",
+   "main_lr": 0.0003,
+   "matmul_precision": "tf32",
+   "optimizer": "muon",
+   "order_seed": 20261022,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_unc/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "632a20ecebbc5fb1b8bb6a5e06b000f4df2bc667e587a89ddc651a694d8d0685"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_unc/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "a4cbb138d3a6cd74a2321772b9b502039e63f17e906968c5a8a9a2a5b35d8a87"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_unc/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "7144a6527bfbc1e1407811ecaa6ac9b37e8fe4192b9d306dbe972a966e07aea0"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_unc/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "84044ddcde88f3e6561f70fa3ff9cf087822e3abc3377619c2bee13edde654bd"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_unc/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "be98b809a045060272dcac40cf11b98bbc1031d80f2014a286725a40298666cc"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_unc/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "52d53fce21d36166c0dbdefcdba279cc72501b6258118e8fec98fda06ed825c0"
+    }
+   },
+   "regime": "anchor_unc",
+   "role_predictability": 0.8088245672581,
+   "rotation": 1,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vartrace_v3_cov/130m/rrvt3-130m-w1-anchor_unc-M-muon-lr3e-4",
+   "schedule": "schedules/schedule_k1_s20261022.jsonl",
+   "schedule_sha256": "a5e71dede2548a1024c9bc23f59580f7d7f56ead7a61669336cd26cb0e3d7026",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_unc/train.jsonl",
+   "unit": "w1-anchor_unc",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 1
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_unc",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_unc/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "id": "rrvt3-130m-w1-perm_unc-M-adamw-lr3e-5",
+   "lr_role": "main",
+   "main_lr": 3e-05,
+   "matmul_precision": "tf32",
+   "optimizer": "adamw",
+   "order_seed": 20261022,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_unc/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "9e3d2780a93b04e33d022837186b05547e10bc047c06e6a7e5e9164f6a5ff85a"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_unc/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "a4cbb138d3a6cd74a2321772b9b502039e63f17e906968c5a8a9a2a5b35d8a87"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_unc/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "7144a6527bfbc1e1407811ecaa6ac9b37e8fe4192b9d306dbe972a966e07aea0"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_unc/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "0c9450d1dfd86e150d733569a6b840e272fe5210d9a10019c70efd2b6eae0d76"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_unc/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "be98b809a045060272dcac40cf11b98bbc1031d80f2014a286725a40298666cc"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_unc/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "52d53fce21d36166c0dbdefcdba279cc72501b6258118e8fec98fda06ed825c0"
+    }
+   },
+   "regime": "perm_unc",
+   "role_predictability": 0.22090785479304764,
+   "rotation": 1,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vartrace_v3_cov/130m/rrvt3-130m-w1-perm_unc-M-adamw-lr3e-5",
+   "schedule": "schedules/schedule_k1_s20261022.jsonl",
+   "schedule_sha256": "680a1b0c3725f1be0b7515085088aa1a21bcdcaa010b658fb020fc23f1b184ed",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_unc/train.jsonl",
+   "unit": "w1-perm_unc",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 1
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_unc",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_unc/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "id": "rrvt3-130m-w1-perm_unc-M-muon-lr3e-4",
+   "lr_role": "main",
+   "main_lr": 0.0003,
+   "matmul_precision": "tf32",
+   "optimizer": "muon",
+   "order_seed": 20261022,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_unc/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "9e3d2780a93b04e33d022837186b05547e10bc047c06e6a7e5e9164f6a5ff85a"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_unc/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "a4cbb138d3a6cd74a2321772b9b502039e63f17e906968c5a8a9a2a5b35d8a87"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_unc/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "7144a6527bfbc1e1407811ecaa6ac9b37e8fe4192b9d306dbe972a966e07aea0"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_unc/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "0c9450d1dfd86e150d733569a6b840e272fe5210d9a10019c70efd2b6eae0d76"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_unc/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "be98b809a045060272dcac40cf11b98bbc1031d80f2014a286725a40298666cc"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_unc/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "52d53fce21d36166c0dbdefcdba279cc72501b6258118e8fec98fda06ed825c0"
+    }
+   },
+   "regime": "perm_unc",
+   "role_predictability": 0.22090785479304764,
+   "rotation": 1,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vartrace_v3_cov/130m/rrvt3-130m-w1-perm_unc-M-muon-lr3e-4",
+   "schedule": "schedules/schedule_k1_s20261022.jsonl",
+   "schedule_sha256": "680a1b0c3725f1be0b7515085088aa1a21bcdcaa010b658fb020fc23f1b184ed",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_unc/train.jsonl",
+   "unit": "w1-perm_unc",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 1
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_unc",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_unc/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "id": "rrvt3-130m-w2-anchor_unc-M-adamw-lr3e-5",
+   "lr_role": "main",
+   "main_lr": 3e-05,
+   "matmul_precision": "tf32",
+   "optimizer": "adamw",
+   "order_seed": 20261022,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_unc/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "c00bdac4b3501ff8e62fab634a0d0c667c4f6f0a6924f9e71738001621a8d8e8"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_unc/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "a399859d96361cf2d93f2264ef74daa3bbb13393f77ebff6a418dfd782f6b4d9"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_unc/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "7e31762a382a08e57830a58577e9f8658fa2c75c8acc10bd855c2980715c8d8f"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_unc/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "b9eeacace97b8b8000654b21d6626774ff6edf855cba1d8fddf2c5b91ab9c489"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_unc/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "8e51d9af26da150d77ab59ff6e3e597c068a3e3a91fdc45707e8acdbd840fb7b"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_unc/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "6b17e3bc6ba6dbca80eab0a2185f9800b320f6cd62630a34d7cf837957898b76"
+    }
+   },
+   "regime": "anchor_unc",
+   "role_predictability": 0.8089792204797699,
+   "rotation": 2,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vartrace_v3_cov/130m/rrvt3-130m-w2-anchor_unc-M-adamw-lr3e-5",
+   "schedule": "schedules/schedule_k2_s20261022.jsonl",
+   "schedule_sha256": "27c732a4a2b934ac0e3e66eb5af26bbbf3b44b7d4b8df0055db76f83a50323bc",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_unc/train.jsonl",
+   "unit": "w2-anchor_unc",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 2
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_unc",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_unc/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "id": "rrvt3-130m-w2-anchor_unc-M-muon-lr3e-4",
+   "lr_role": "main",
+   "main_lr": 0.0003,
+   "matmul_precision": "tf32",
+   "optimizer": "muon",
+   "order_seed": 20261022,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_unc/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "c00bdac4b3501ff8e62fab634a0d0c667c4f6f0a6924f9e71738001621a8d8e8"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_unc/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "a399859d96361cf2d93f2264ef74daa3bbb13393f77ebff6a418dfd782f6b4d9"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_unc/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "7e31762a382a08e57830a58577e9f8658fa2c75c8acc10bd855c2980715c8d8f"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_unc/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "b9eeacace97b8b8000654b21d6626774ff6edf855cba1d8fddf2c5b91ab9c489"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_unc/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "8e51d9af26da150d77ab59ff6e3e597c068a3e3a91fdc45707e8acdbd840fb7b"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_unc/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "6b17e3bc6ba6dbca80eab0a2185f9800b320f6cd62630a34d7cf837957898b76"
+    }
+   },
+   "regime": "anchor_unc",
+   "role_predictability": 0.8089792204797699,
+   "rotation": 2,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vartrace_v3_cov/130m/rrvt3-130m-w2-anchor_unc-M-muon-lr3e-4",
+   "schedule": "schedules/schedule_k2_s20261022.jsonl",
+   "schedule_sha256": "27c732a4a2b934ac0e3e66eb5af26bbbf3b44b7d4b8df0055db76f83a50323bc",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_unc/train.jsonl",
+   "unit": "w2-anchor_unc",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 2
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_unc",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_unc/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "id": "rrvt3-130m-w2-perm_unc-M-adamw-lr3e-5",
+   "lr_role": "main",
+   "main_lr": 3e-05,
+   "matmul_precision": "tf32",
+   "optimizer": "adamw",
+   "order_seed": 20261022,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_unc/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "8388dbd0310824dcca173714935a0bf3a7314d0dce30b97f3f4196a1ca47d993"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_unc/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "a399859d96361cf2d93f2264ef74daa3bbb13393f77ebff6a418dfd782f6b4d9"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_unc/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "7e31762a382a08e57830a58577e9f8658fa2c75c8acc10bd855c2980715c8d8f"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_unc/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "9ee894863d7bfad26342fde9d0f6f234519993fec573fc9b973ccac433ed98b4"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_unc/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "8e51d9af26da150d77ab59ff6e3e597c068a3e3a91fdc45707e8acdbd840fb7b"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_unc/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "6b17e3bc6ba6dbca80eab0a2185f9800b320f6cd62630a34d7cf837957898b76"
+    }
+   },
+   "regime": "perm_unc",
+   "role_predictability": 0.2292240313465289,
+   "rotation": 2,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vartrace_v3_cov/130m/rrvt3-130m-w2-perm_unc-M-adamw-lr3e-5",
+   "schedule": "schedules/schedule_k2_s20261022.jsonl",
+   "schedule_sha256": "cd4626708e01b5f34aeacc5e8de4c47abd55217ec263f3811bc8f164b513c3cb",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_unc/train.jsonl",
+   "unit": "w2-perm_unc",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 2
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_unc",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_unc/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "id": "rrvt3-130m-w2-perm_unc-M-muon-lr3e-4",
+   "lr_role": "main",
+   "main_lr": 0.0003,
+   "matmul_precision": "tf32",
+   "optimizer": "muon",
+   "order_seed": 20261022,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_unc/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "8388dbd0310824dcca173714935a0bf3a7314d0dce30b97f3f4196a1ca47d993"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_unc/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "a399859d96361cf2d93f2264ef74daa3bbb13393f77ebff6a418dfd782f6b4d9"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_unc/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "7e31762a382a08e57830a58577e9f8658fa2c75c8acc10bd855c2980715c8d8f"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_unc/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "9ee894863d7bfad26342fde9d0f6f234519993fec573fc9b973ccac433ed98b4"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_unc/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "8e51d9af26da150d77ab59ff6e3e597c068a3e3a91fdc45707e8acdbd840fb7b"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_unc/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "6b17e3bc6ba6dbca80eab0a2185f9800b320f6cd62630a34d7cf837957898b76"
+    }
+   },
+   "regime": "perm_unc",
+   "role_predictability": 0.2292240313465289,
+   "rotation": 2,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vartrace_v3_cov/130m/rrvt3-130m-w2-perm_unc-M-muon-lr3e-4",
+   "schedule": "schedules/schedule_k2_s20261022.jsonl",
+   "schedule_sha256": "cd4626708e01b5f34aeacc5e8de4c47abd55217ec263f3811bc8f164b513c3cb",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_unc/train.jsonl",
+   "unit": "w2-perm_unc",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 2
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_cov",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_cov/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "export": false,
+   "id": "rrvt3-130m-w3-anchor_cov-M-adamw-lr3e-5",
+   "lr_role": "main",
+   "main_lr": 3e-05,
+   "matmul_precision": "tf32",
+   "optimizer": "adamw",
+   "order_seed": 20261022,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_cov/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "b963834e54c73556219fce289a35361e845ae56fbab623fc43d83a44a16ac0d2"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_cov/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "4348ac1d53cc60b67ea31206fef5ed3966190b3df189ef41d29dd8ba57c3e4cd"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_cov/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "0251a8ff76c42890b1b4d58b57d556bbbe9d480be27004474e82dd775f766e04"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_cov/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "e2135120cce7195635c87608845495589d125470c0c024a150b712eff523c0bc"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_cov/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "4bee3a8c4fc92147d03e6a623fa0b5d388bbb46b2eb35642483e9d3f637d07ec"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_cov/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "407cb09592733c84627609870ea0e817afa01e0da1b27d455818ceb62e17b23a"
+    }
+   },
+   "regime": "anchor_cov",
+   "role_predictability": 0.8033410186547393,
+   "rotation": 3,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vt3w/130m/rrvt3-130m-w3-anchor_cov-M-adamw-lr3e-5",
+   "schedule": "schedules/schedule_k3_s20261022.jsonl",
+   "schedule_sha256": "d2daf0185e570d03c0a4abc4424194c59272d4b14dd15ce3090e742f019a78bc",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_cov/train.jsonl",
+   "unit": "w3-anchor_cov",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 3
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_cov",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_cov/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "export": false,
+   "id": "rrvt3-130m-w3-anchor_cov-M-muon-lr3e-4",
+   "lr_role": "main",
+   "main_lr": 0.0003,
+   "matmul_precision": "tf32",
+   "optimizer": "muon",
+   "order_seed": 20261022,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_cov/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "b963834e54c73556219fce289a35361e845ae56fbab623fc43d83a44a16ac0d2"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_cov/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "4348ac1d53cc60b67ea31206fef5ed3966190b3df189ef41d29dd8ba57c3e4cd"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_cov/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "0251a8ff76c42890b1b4d58b57d556bbbe9d480be27004474e82dd775f766e04"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_cov/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "e2135120cce7195635c87608845495589d125470c0c024a150b712eff523c0bc"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_cov/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "4bee3a8c4fc92147d03e6a623fa0b5d388bbb46b2eb35642483e9d3f637d07ec"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_cov/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "407cb09592733c84627609870ea0e817afa01e0da1b27d455818ceb62e17b23a"
+    }
+   },
+   "regime": "anchor_cov",
+   "role_predictability": 0.8033410186547393,
+   "rotation": 3,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vt3w/130m/rrvt3-130m-w3-anchor_cov-M-muon-lr3e-4",
+   "schedule": "schedules/schedule_k3_s20261022.jsonl",
+   "schedule_sha256": "d2daf0185e570d03c0a4abc4424194c59272d4b14dd15ce3090e742f019a78bc",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_cov/train.jsonl",
+   "unit": "w3-anchor_cov",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 3
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_cov",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_cov/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "export": false,
+   "id": "rrvt3-130m-w3-perm_cov-M-adamw-lr3e-5",
+   "lr_role": "main",
+   "main_lr": 3e-05,
+   "matmul_precision": "tf32",
+   "optimizer": "adamw",
+   "order_seed": 20261022,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_cov/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "7f9d2c642b5d914e2871fa3def61582a15a0da9ad4f89af3856fecc41ab885ab"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_cov/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "4348ac1d53cc60b67ea31206fef5ed3966190b3df189ef41d29dd8ba57c3e4cd"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_cov/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "0251a8ff76c42890b1b4d58b57d556bbbe9d480be27004474e82dd775f766e04"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_cov/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "f4f2ff91d54ed6f603ddc3efcaedf7e63a41292ca5bc49e41d3b4b90cb04ce85"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_cov/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "4bee3a8c4fc92147d03e6a623fa0b5d388bbb46b2eb35642483e9d3f637d07ec"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_cov/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "407cb09592733c84627609870ea0e817afa01e0da1b27d455818ceb62e17b23a"
+    }
+   },
+   "regime": "perm_cov",
+   "role_predictability": 0.21354143987658392,
+   "rotation": 3,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vt3w/130m/rrvt3-130m-w3-perm_cov-M-adamw-lr3e-5",
+   "schedule": "schedules/schedule_k3_s20261022.jsonl",
+   "schedule_sha256": "bc80b4553ac06afd9339a8f04e01fb2702bb3c01db11ebbc129374bde1cc56e3",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_cov/train.jsonl",
+   "unit": "w3-perm_cov",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 3
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_cov",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_cov/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "export": false,
+   "id": "rrvt3-130m-w3-perm_cov-M-muon-lr3e-4",
+   "lr_role": "main",
+   "main_lr": 0.0003,
+   "matmul_precision": "tf32",
+   "optimizer": "muon",
+   "order_seed": 20261022,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_cov/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "7f9d2c642b5d914e2871fa3def61582a15a0da9ad4f89af3856fecc41ab885ab"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_cov/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "4348ac1d53cc60b67ea31206fef5ed3966190b3df189ef41d29dd8ba57c3e4cd"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_cov/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "0251a8ff76c42890b1b4d58b57d556bbbe9d480be27004474e82dd775f766e04"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_cov/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "f4f2ff91d54ed6f603ddc3efcaedf7e63a41292ca5bc49e41d3b4b90cb04ce85"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_cov/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "4bee3a8c4fc92147d03e6a623fa0b5d388bbb46b2eb35642483e9d3f637d07ec"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_cov/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "407cb09592733c84627609870ea0e817afa01e0da1b27d455818ceb62e17b23a"
+    }
+   },
+   "regime": "perm_cov",
+   "role_predictability": 0.21354143987658392,
+   "rotation": 3,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vt3w/130m/rrvt3-130m-w3-perm_cov-M-muon-lr3e-4",
+   "schedule": "schedules/schedule_k3_s20261022.jsonl",
+   "schedule_sha256": "bc80b4553ac06afd9339a8f04e01fb2702bb3c01db11ebbc129374bde1cc56e3",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_cov/train.jsonl",
+   "unit": "w3-perm_cov",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 3
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_cov",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_cov/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "export": false,
+   "id": "rrvt3-130m-w4-anchor_cov-M-adamw-lr3e-5",
+   "lr_role": "main",
+   "main_lr": 3e-05,
+   "matmul_precision": "tf32",
+   "optimizer": "adamw",
+   "order_seed": 20261021,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_cov/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "bb07249a5b4132f2b2b48c94619dbfe7e9b21db5f69c8883cf85012ca508ea56"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_cov/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "0e2310757c2001ea66b7052a25aeddc72aa807cd562e22de9626fce78425bf26"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_cov/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "b1690c01f942aa7c8a770ce1f31f2ef0de48052dfb883601d283d6f922bcf5d6"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_cov/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "5aab815cf08903581cef046cdbc489ac3055ff3f83cc372c1e86c25925132bc7"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_cov/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "8a231cb913080191d106c8875ed239ead5b9d535f849d74488d3a20ed0c3e352"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_cov/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "25e90ed65013c4f06f51d3e63e2e8a0726a01f9927cc28449d789da2b7d2a4a2"
+    }
+   },
+   "regime": "anchor_cov",
+   "role_predictability": 0.8034858098105778,
+   "rotation": 0,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vt3w/130m/rrvt3-130m-w4-anchor_cov-M-adamw-lr3e-5",
+   "schedule": "schedules/schedule_k0_s20261021.jsonl",
+   "schedule_sha256": "c6b2f65d1c040af4bb4714091af499b832fa61d506f15f152e2477cf1197657b",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_cov/train.jsonl",
+   "unit": "w4-anchor_cov",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 4
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_cov",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_cov/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "export": false,
+   "id": "rrvt3-130m-w4-anchor_cov-M-muon-lr3e-4",
+   "lr_role": "main",
+   "main_lr": 0.0003,
+   "matmul_precision": "tf32",
+   "optimizer": "muon",
+   "order_seed": 20261021,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_cov/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "bb07249a5b4132f2b2b48c94619dbfe7e9b21db5f69c8883cf85012ca508ea56"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_cov/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "0e2310757c2001ea66b7052a25aeddc72aa807cd562e22de9626fce78425bf26"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_cov/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "b1690c01f942aa7c8a770ce1f31f2ef0de48052dfb883601d283d6f922bcf5d6"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_cov/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "5aab815cf08903581cef046cdbc489ac3055ff3f83cc372c1e86c25925132bc7"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_cov/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "8a231cb913080191d106c8875ed239ead5b9d535f849d74488d3a20ed0c3e352"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_cov/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "25e90ed65013c4f06f51d3e63e2e8a0726a01f9927cc28449d789da2b7d2a4a2"
+    }
+   },
+   "regime": "anchor_cov",
+   "role_predictability": 0.8034858098105778,
+   "rotation": 0,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vt3w/130m/rrvt3-130m-w4-anchor_cov-M-muon-lr3e-4",
+   "schedule": "schedules/schedule_k0_s20261021.jsonl",
+   "schedule_sha256": "c6b2f65d1c040af4bb4714091af499b832fa61d506f15f152e2477cf1197657b",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_cov/train.jsonl",
+   "unit": "w4-anchor_cov",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 4
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_cov",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_cov/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "export": false,
+   "id": "rrvt3-130m-w4-perm_cov-M-adamw-lr3e-5",
+   "lr_role": "main",
+   "main_lr": 3e-05,
+   "matmul_precision": "tf32",
+   "optimizer": "adamw",
+   "order_seed": 20261021,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_cov/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "e11f4eaa22d5a6fcecf0dc6fdd0d698e8293aed856f349bec34e771156a79cd1"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_cov/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "0e2310757c2001ea66b7052a25aeddc72aa807cd562e22de9626fce78425bf26"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_cov/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "b1690c01f942aa7c8a770ce1f31f2ef0de48052dfb883601d283d6f922bcf5d6"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_cov/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "f2415029fc577ccb67d54970a7dc27b8b9fa2bf307906eb5096a8d9b5e448fc3"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_cov/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "8a231cb913080191d106c8875ed239ead5b9d535f849d74488d3a20ed0c3e352"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_cov/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "25e90ed65013c4f06f51d3e63e2e8a0726a01f9927cc28449d789da2b7d2a4a2"
+    }
+   },
+   "regime": "perm_cov",
+   "role_predictability": 0.2200392091429079,
+   "rotation": 0,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vt3w/130m/rrvt3-130m-w4-perm_cov-M-adamw-lr3e-5",
+   "schedule": "schedules/schedule_k0_s20261021.jsonl",
+   "schedule_sha256": "b8d31a01e8a7d08743909b1b82f2316e03a43faf307ace6eaa84b12e5313d533",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_cov/train.jsonl",
+   "unit": "w4-perm_cov",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 4
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_cov",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_cov/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "export": false,
+   "id": "rrvt3-130m-w4-perm_cov-M-muon-lr3e-4",
+   "lr_role": "main",
+   "main_lr": 0.0003,
+   "matmul_precision": "tf32",
+   "optimizer": "muon",
+   "order_seed": 20261021,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_cov/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "e11f4eaa22d5a6fcecf0dc6fdd0d698e8293aed856f349bec34e771156a79cd1"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_cov/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "0e2310757c2001ea66b7052a25aeddc72aa807cd562e22de9626fce78425bf26"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_cov/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "b1690c01f942aa7c8a770ce1f31f2ef0de48052dfb883601d283d6f922bcf5d6"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_cov/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "f2415029fc577ccb67d54970a7dc27b8b9fa2bf307906eb5096a8d9b5e448fc3"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_cov/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "8a231cb913080191d106c8875ed239ead5b9d535f849d74488d3a20ed0c3e352"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_cov/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "25e90ed65013c4f06f51d3e63e2e8a0726a01f9927cc28449d789da2b7d2a4a2"
+    }
+   },
+   "regime": "perm_cov",
+   "role_predictability": 0.2200392091429079,
+   "rotation": 0,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vt3w/130m/rrvt3-130m-w4-perm_cov-M-muon-lr3e-4",
+   "schedule": "schedules/schedule_k0_s20261021.jsonl",
+   "schedule_sha256": "b8d31a01e8a7d08743909b1b82f2316e03a43faf307ace6eaa84b12e5313d533",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_cov/train.jsonl",
+   "unit": "w4-perm_cov",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 4
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_cov",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_cov/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "export": false,
+   "id": "rrvt3-130m-w5-anchor_cov-M-adamw-lr3e-5",
+   "lr_role": "main",
+   "main_lr": 3e-05,
+   "matmul_precision": "tf32",
+   "optimizer": "adamw",
+   "order_seed": 20261021,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_cov/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "aaad18a44790b0993738d09b3b908e4bcd7049e0c4ff8df81674afd0092403dc"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_cov/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "6dac46b346b498e3d4ce259b7b50fc244f38a41f98b702e05d07dbf7f1fe25e1"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_cov/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "4a023c12ae12fa01fa6883560dd6dab2633384d32af6f7156f9ade4673bc8768"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_cov/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "ca2e44bb2aaf314496ca250aa2b11e1b57f6ee2eb001b37c1a914ac9853d48b4"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_cov/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "0b36df79a5e7c6361f77ebec79fce566a907c5b250538aaa6b2607d26612018f"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_cov/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "3219f1026c48efb939609563b650ad05221885ce3eb09c5dd2a8d2555670b717"
+    }
+   },
+   "regime": "anchor_cov",
+   "role_predictability": 0.8033288820825444,
+   "rotation": 1,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vt3w/130m/rrvt3-130m-w5-anchor_cov-M-adamw-lr3e-5",
+   "schedule": "schedules/schedule_k1_s20261021.jsonl",
+   "schedule_sha256": "16a3541a75a516f8455ee18636f3b4354338dbc1f3c756e088d207b4d65aa464",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_cov/train.jsonl",
+   "unit": "w5-anchor_cov",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 5
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_cov",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_cov/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "export": false,
+   "id": "rrvt3-130m-w5-anchor_cov-M-muon-lr3e-4",
+   "lr_role": "main",
+   "main_lr": 0.0003,
+   "matmul_precision": "tf32",
+   "optimizer": "muon",
+   "order_seed": 20261021,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_cov/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "aaad18a44790b0993738d09b3b908e4bcd7049e0c4ff8df81674afd0092403dc"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_cov/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "6dac46b346b498e3d4ce259b7b50fc244f38a41f98b702e05d07dbf7f1fe25e1"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_cov/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "4a023c12ae12fa01fa6883560dd6dab2633384d32af6f7156f9ade4673bc8768"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_cov/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "ca2e44bb2aaf314496ca250aa2b11e1b57f6ee2eb001b37c1a914ac9853d48b4"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_cov/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "0b36df79a5e7c6361f77ebec79fce566a907c5b250538aaa6b2607d26612018f"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_cov/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "3219f1026c48efb939609563b650ad05221885ce3eb09c5dd2a8d2555670b717"
+    }
+   },
+   "regime": "anchor_cov",
+   "role_predictability": 0.8033288820825444,
+   "rotation": 1,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vt3w/130m/rrvt3-130m-w5-anchor_cov-M-muon-lr3e-4",
+   "schedule": "schedules/schedule_k1_s20261021.jsonl",
+   "schedule_sha256": "16a3541a75a516f8455ee18636f3b4354338dbc1f3c756e088d207b4d65aa464",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_cov/train.jsonl",
+   "unit": "w5-anchor_cov",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 5
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_cov",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_cov/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "export": false,
+   "id": "rrvt3-130m-w5-perm_cov-M-adamw-lr3e-5",
+   "lr_role": "main",
+   "main_lr": 3e-05,
+   "matmul_precision": "tf32",
+   "optimizer": "adamw",
+   "order_seed": 20261021,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_cov/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "db405b669dd336a42b556e9ff3187686e23d2e0c377c15af858a713a2bc38787"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_cov/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "6dac46b346b498e3d4ce259b7b50fc244f38a41f98b702e05d07dbf7f1fe25e1"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_cov/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "4a023c12ae12fa01fa6883560dd6dab2633384d32af6f7156f9ade4673bc8768"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_cov/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "caed61ee98245c90ca5ccc8175291fe7920123220098eb70543313cc98ee3a60"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_cov/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "0b36df79a5e7c6361f77ebec79fce566a907c5b250538aaa6b2607d26612018f"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_cov/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "3219f1026c48efb939609563b650ad05221885ce3eb09c5dd2a8d2555670b717"
+    }
+   },
+   "regime": "perm_cov",
+   "role_predictability": 0.22053231023262765,
+   "rotation": 1,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vt3w/130m/rrvt3-130m-w5-perm_cov-M-adamw-lr3e-5",
+   "schedule": "schedules/schedule_k1_s20261021.jsonl",
+   "schedule_sha256": "0addd589fd8c70752815efb6d12a1ccde813434618cf4c551c9b7bba6a33f5d7",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_cov/train.jsonl",
+   "unit": "w5-perm_cov",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 5
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_cov",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_cov/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "export": false,
+   "id": "rrvt3-130m-w5-perm_cov-M-muon-lr3e-4",
+   "lr_role": "main",
+   "main_lr": 0.0003,
+   "matmul_precision": "tf32",
+   "optimizer": "muon",
+   "order_seed": 20261021,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_cov/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "db405b669dd336a42b556e9ff3187686e23d2e0c377c15af858a713a2bc38787"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_cov/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "6dac46b346b498e3d4ce259b7b50fc244f38a41f98b702e05d07dbf7f1fe25e1"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_cov/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "4a023c12ae12fa01fa6883560dd6dab2633384d32af6f7156f9ade4673bc8768"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_cov/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "caed61ee98245c90ca5ccc8175291fe7920123220098eb70543313cc98ee3a60"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_cov/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "0b36df79a5e7c6361f77ebec79fce566a907c5b250538aaa6b2607d26612018f"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_cov/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "3219f1026c48efb939609563b650ad05221885ce3eb09c5dd2a8d2555670b717"
+    }
+   },
+   "regime": "perm_cov",
+   "role_predictability": 0.22053231023262765,
+   "rotation": 1,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vt3w/130m/rrvt3-130m-w5-perm_cov-M-muon-lr3e-4",
+   "schedule": "schedules/schedule_k1_s20261021.jsonl",
+   "schedule_sha256": "0addd589fd8c70752815efb6d12a1ccde813434618cf4c551c9b7bba6a33f5d7",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_cov/train.jsonl",
+   "unit": "w5-perm_cov",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 5
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_unc",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_unc/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "export": false,
+   "id": "rrvt3-130m-w3-anchor_unc-M-adamw-lr3e-5",
+   "lr_role": "main",
+   "main_lr": 3e-05,
+   "matmul_precision": "tf32",
+   "optimizer": "adamw",
+   "order_seed": 20261022,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_unc/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "eb6516dcf97760198fe673a0d1ba361ccce5b34d16decd2c6880bc56f5567ac9"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_unc/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "4348ac1d53cc60b67ea31206fef5ed3966190b3df189ef41d29dd8ba57c3e4cd"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_unc/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "0251a8ff76c42890b1b4d58b57d556bbbe9d480be27004474e82dd775f766e04"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_unc/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "53d6489f6bdf6215f8e6508071743291bf64937104fb56b93c75c00907afb066"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_unc/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "4bee3a8c4fc92147d03e6a623fa0b5d388bbb46b2eb35642483e9d3f637d07ec"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_unc/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "407cb09592733c84627609870ea0e817afa01e0da1b27d455818ceb62e17b23a"
+    }
+   },
+   "regime": "anchor_unc",
+   "role_predictability": 0.8083842620189056,
+   "rotation": 3,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vt3w/130m/rrvt3-130m-w3-anchor_unc-M-adamw-lr3e-5",
+   "schedule": "schedules/schedule_k3_s20261022.jsonl",
+   "schedule_sha256": "e3737825226c7bf2487c13e18341233d5a98c0639e3f6701e218c1a5375f822b",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_unc/train.jsonl",
+   "unit": "w3-anchor_unc",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 3
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_unc",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_unc/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "export": false,
+   "id": "rrvt3-130m-w3-anchor_unc-M-muon-lr3e-4",
+   "lr_role": "main",
+   "main_lr": 0.0003,
+   "matmul_precision": "tf32",
+   "optimizer": "muon",
+   "order_seed": 20261022,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_unc/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "eb6516dcf97760198fe673a0d1ba361ccce5b34d16decd2c6880bc56f5567ac9"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_unc/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "4348ac1d53cc60b67ea31206fef5ed3966190b3df189ef41d29dd8ba57c3e4cd"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_unc/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "0251a8ff76c42890b1b4d58b57d556bbbe9d480be27004474e82dd775f766e04"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_unc/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "53d6489f6bdf6215f8e6508071743291bf64937104fb56b93c75c00907afb066"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_unc/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "4bee3a8c4fc92147d03e6a623fa0b5d388bbb46b2eb35642483e9d3f637d07ec"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_unc/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "407cb09592733c84627609870ea0e817afa01e0da1b27d455818ceb62e17b23a"
+    }
+   },
+   "regime": "anchor_unc",
+   "role_predictability": 0.8083842620189056,
+   "rotation": 3,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vt3w/130m/rrvt3-130m-w3-anchor_unc-M-muon-lr3e-4",
+   "schedule": "schedules/schedule_k3_s20261022.jsonl",
+   "schedule_sha256": "e3737825226c7bf2487c13e18341233d5a98c0639e3f6701e218c1a5375f822b",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/anchor_unc/train.jsonl",
+   "unit": "w3-anchor_unc",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 3
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_unc",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_unc/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "export": false,
+   "id": "rrvt3-130m-w3-perm_unc-M-adamw-lr3e-5",
+   "lr_role": "main",
+   "main_lr": 3e-05,
+   "matmul_precision": "tf32",
+   "optimizer": "adamw",
+   "order_seed": 20261022,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_unc/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "8f51c12aff6ea5e93d006ce6b882c3a096768bdb99af091813849faef8795d4a"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_unc/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "4348ac1d53cc60b67ea31206fef5ed3966190b3df189ef41d29dd8ba57c3e4cd"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_unc/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "0251a8ff76c42890b1b4d58b57d556bbbe9d480be27004474e82dd775f766e04"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_unc/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "923a6d2b52feba4e0b47bce83b9b007ae6ca022e19990c885245eda7d8539ff6"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_unc/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "4bee3a8c4fc92147d03e6a623fa0b5d388bbb46b2eb35642483e9d3f637d07ec"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_unc/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "407cb09592733c84627609870ea0e817afa01e0da1b27d455818ceb62e17b23a"
+    }
+   },
+   "regime": "perm_unc",
+   "role_predictability": 0.21885256196169284,
+   "rotation": 3,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vt3w/130m/rrvt3-130m-w3-perm_unc-M-adamw-lr3e-5",
+   "schedule": "schedules/schedule_k3_s20261022.jsonl",
+   "schedule_sha256": "ea81aa772dc3befcc7b7d147af0f214fb5fc2708107cc5b82a6c10fc44f18b3f",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_unc/train.jsonl",
+   "unit": "w3-perm_unc",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 3
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_unc",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_unc/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "export": false,
+   "id": "rrvt3-130m-w3-perm_unc-M-muon-lr3e-4",
+   "lr_role": "main",
+   "main_lr": 0.0003,
+   "matmul_precision": "tf32",
+   "optimizer": "muon",
+   "order_seed": 20261022,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_unc/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "8f51c12aff6ea5e93d006ce6b882c3a096768bdb99af091813849faef8795d4a"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_unc/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "4348ac1d53cc60b67ea31206fef5ed3966190b3df189ef41d29dd8ba57c3e4cd"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_unc/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "0251a8ff76c42890b1b4d58b57d556bbbe9d480be27004474e82dd775f766e04"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_unc/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "923a6d2b52feba4e0b47bce83b9b007ae6ca022e19990c885245eda7d8539ff6"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_unc/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "4bee3a8c4fc92147d03e6a623fa0b5d388bbb46b2eb35642483e9d3f637d07ec"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_unc/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "407cb09592733c84627609870ea0e817afa01e0da1b27d455818ceb62e17b23a"
+    }
+   },
+   "regime": "perm_unc",
+   "role_predictability": 0.21885256196169284,
+   "rotation": 3,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vt3w/130m/rrvt3-130m-w3-perm_unc-M-muon-lr3e-4",
+   "schedule": "schedules/schedule_k3_s20261022.jsonl",
+   "schedule_sha256": "ea81aa772dc3befcc7b7d147af0f214fb5fc2708107cc5b82a6c10fc44f18b3f",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w3/perm_unc/train.jsonl",
+   "unit": "w3-perm_unc",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 3
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_unc",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_unc/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "export": false,
+   "id": "rrvt3-130m-w4-anchor_unc-M-adamw-lr3e-5",
+   "lr_role": "main",
+   "main_lr": 3e-05,
+   "matmul_precision": "tf32",
+   "optimizer": "adamw",
+   "order_seed": 20261021,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_unc/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "1e73a00a6fa2dff21909636acf074fcded7f8d7fb4e2e16d58acad9e84ce6d93"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_unc/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "0e2310757c2001ea66b7052a25aeddc72aa807cd562e22de9626fce78425bf26"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_unc/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "b1690c01f942aa7c8a770ce1f31f2ef0de48052dfb883601d283d6f922bcf5d6"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_unc/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "0b82e9c85fdf580413b449042b03db80a7d9afd6442d357c68770078077fdb4f"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_unc/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "8a231cb913080191d106c8875ed239ead5b9d535f849d74488d3a20ed0c3e352"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_unc/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "25e90ed65013c4f06f51d3e63e2e8a0726a01f9927cc28449d789da2b7d2a4a2"
+    }
+   },
+   "regime": "anchor_unc",
+   "role_predictability": 0.8092309178384006,
+   "rotation": 0,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vt3w/130m/rrvt3-130m-w4-anchor_unc-M-adamw-lr3e-5",
+   "schedule": "schedules/schedule_k0_s20261021.jsonl",
+   "schedule_sha256": "df5afdcded8ac8067dd1396b4cfcd92e4058d4be88e73b42e71b5e93beaf05d8",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_unc/train.jsonl",
+   "unit": "w4-anchor_unc",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 4
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_unc",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_unc/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "export": false,
+   "id": "rrvt3-130m-w4-anchor_unc-M-muon-lr3e-4",
+   "lr_role": "main",
+   "main_lr": 0.0003,
+   "matmul_precision": "tf32",
+   "optimizer": "muon",
+   "order_seed": 20261021,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_unc/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "1e73a00a6fa2dff21909636acf074fcded7f8d7fb4e2e16d58acad9e84ce6d93"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_unc/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "0e2310757c2001ea66b7052a25aeddc72aa807cd562e22de9626fce78425bf26"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_unc/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "b1690c01f942aa7c8a770ce1f31f2ef0de48052dfb883601d283d6f922bcf5d6"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_unc/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "0b82e9c85fdf580413b449042b03db80a7d9afd6442d357c68770078077fdb4f"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_unc/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "8a231cb913080191d106c8875ed239ead5b9d535f849d74488d3a20ed0c3e352"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_unc/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "25e90ed65013c4f06f51d3e63e2e8a0726a01f9927cc28449d789da2b7d2a4a2"
+    }
+   },
+   "regime": "anchor_unc",
+   "role_predictability": 0.8092309178384006,
+   "rotation": 0,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vt3w/130m/rrvt3-130m-w4-anchor_unc-M-muon-lr3e-4",
+   "schedule": "schedules/schedule_k0_s20261021.jsonl",
+   "schedule_sha256": "df5afdcded8ac8067dd1396b4cfcd92e4058d4be88e73b42e71b5e93beaf05d8",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/anchor_unc/train.jsonl",
+   "unit": "w4-anchor_unc",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 4
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_unc",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_unc/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "export": false,
+   "id": "rrvt3-130m-w4-perm_unc-M-adamw-lr3e-5",
+   "lr_role": "main",
+   "main_lr": 3e-05,
+   "matmul_precision": "tf32",
+   "optimizer": "adamw",
+   "order_seed": 20261021,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_unc/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "33b84e47b6c33a57252ff2fef511341407b036a1aaf9d6a23f8adf083ed6ea5e"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_unc/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "0e2310757c2001ea66b7052a25aeddc72aa807cd562e22de9626fce78425bf26"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_unc/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "b1690c01f942aa7c8a770ce1f31f2ef0de48052dfb883601d283d6f922bcf5d6"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_unc/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "b38b40f5100e03a829047afc91deb5d0d9cc81d88639f34675f5d1e37d1e8b06"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_unc/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "8a231cb913080191d106c8875ed239ead5b9d535f849d74488d3a20ed0c3e352"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_unc/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "25e90ed65013c4f06f51d3e63e2e8a0726a01f9927cc28449d789da2b7d2a4a2"
+    }
+   },
+   "regime": "perm_unc",
+   "role_predictability": 0.22568339778575372,
+   "rotation": 0,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vt3w/130m/rrvt3-130m-w4-perm_unc-M-adamw-lr3e-5",
+   "schedule": "schedules/schedule_k0_s20261021.jsonl",
+   "schedule_sha256": "b613a84ae40a184fdfcd95b56b5e0352d1c62ff4971d9a7905dc17ca20363410",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_unc/train.jsonl",
+   "unit": "w4-perm_unc",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 4
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_unc",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_unc/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "export": false,
+   "id": "rrvt3-130m-w4-perm_unc-M-muon-lr3e-4",
+   "lr_role": "main",
+   "main_lr": 0.0003,
+   "matmul_precision": "tf32",
+   "optimizer": "muon",
+   "order_seed": 20261021,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_unc/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "33b84e47b6c33a57252ff2fef511341407b036a1aaf9d6a23f8adf083ed6ea5e"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_unc/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "0e2310757c2001ea66b7052a25aeddc72aa807cd562e22de9626fce78425bf26"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_unc/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "b1690c01f942aa7c8a770ce1f31f2ef0de48052dfb883601d283d6f922bcf5d6"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_unc/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "b38b40f5100e03a829047afc91deb5d0d9cc81d88639f34675f5d1e37d1e8b06"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_unc/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "8a231cb913080191d106c8875ed239ead5b9d535f849d74488d3a20ed0c3e352"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_unc/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "25e90ed65013c4f06f51d3e63e2e8a0726a01f9927cc28449d789da2b7d2a4a2"
+    }
+   },
+   "regime": "perm_unc",
+   "role_predictability": 0.22568339778575372,
+   "rotation": 0,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vt3w/130m/rrvt3-130m-w4-perm_unc-M-muon-lr3e-4",
+   "schedule": "schedules/schedule_k0_s20261021.jsonl",
+   "schedule_sha256": "b613a84ae40a184fdfcd95b56b5e0352d1c62ff4971d9a7905dc17ca20363410",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w4/perm_unc/train.jsonl",
+   "unit": "w4-perm_unc",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 4
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_unc",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_unc/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "export": false,
+   "id": "rrvt3-130m-w5-anchor_unc-M-adamw-lr3e-5",
+   "lr_role": "main",
+   "main_lr": 3e-05,
+   "matmul_precision": "tf32",
+   "optimizer": "adamw",
+   "order_seed": 20261021,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_unc/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "be2b9e71867848bb30d73ccea6486a99d84b8c993e7eb955337a9b06faebc83e"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_unc/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "6dac46b346b498e3d4ce259b7b50fc244f38a41f98b702e05d07dbf7f1fe25e1"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_unc/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "4a023c12ae12fa01fa6883560dd6dab2633384d32af6f7156f9ade4673bc8768"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_unc/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "7eb4c5afee9c9946595b729ad8356f90701fa84ec987ed28b82749ed05e22da5"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_unc/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "0b36df79a5e7c6361f77ebec79fce566a907c5b250538aaa6b2607d26612018f"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_unc/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "3219f1026c48efb939609563b650ad05221885ce3eb09c5dd2a8d2555670b717"
+    }
+   },
+   "regime": "anchor_unc",
+   "role_predictability": 0.8086185163577742,
+   "rotation": 1,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vt3w/130m/rrvt3-130m-w5-anchor_unc-M-adamw-lr3e-5",
+   "schedule": "schedules/schedule_k1_s20261021.jsonl",
+   "schedule_sha256": "10cf5b21cae669a44019ab3865b8fcae7d3dc8bdb9b2dad7e985529ae392f01c",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_unc/train.jsonl",
+   "unit": "w5-anchor_unc",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 5
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_unc",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_unc/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "export": false,
+   "id": "rrvt3-130m-w5-anchor_unc-M-muon-lr3e-4",
+   "lr_role": "main",
+   "main_lr": 0.0003,
+   "matmul_precision": "tf32",
+   "optimizer": "muon",
+   "order_seed": 20261021,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_unc/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "be2b9e71867848bb30d73ccea6486a99d84b8c993e7eb955337a9b06faebc83e"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_unc/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "6dac46b346b498e3d4ce259b7b50fc244f38a41f98b702e05d07dbf7f1fe25e1"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_unc/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "4a023c12ae12fa01fa6883560dd6dab2633384d32af6f7156f9ade4673bc8768"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_unc/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "7eb4c5afee9c9946595b729ad8356f90701fa84ec987ed28b82749ed05e22da5"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_unc/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "0b36df79a5e7c6361f77ebec79fce566a907c5b250538aaa6b2607d26612018f"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_unc/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "3219f1026c48efb939609563b650ad05221885ce3eb09c5dd2a8d2555670b717"
+    }
+   },
+   "regime": "anchor_unc",
+   "role_predictability": 0.8086185163577742,
+   "rotation": 1,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vt3w/130m/rrvt3-130m-w5-anchor_unc-M-muon-lr3e-4",
+   "schedule": "schedules/schedule_k1_s20261021.jsonl",
+   "schedule_sha256": "10cf5b21cae669a44019ab3865b8fcae7d3dc8bdb9b2dad7e985529ae392f01c",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/anchor_unc/train.jsonl",
+   "unit": "w5-anchor_unc",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 5
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_unc",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_unc/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "export": false,
+   "id": "rrvt3-130m-w5-perm_unc-M-adamw-lr3e-5",
+   "lr_role": "main",
+   "main_lr": 3e-05,
+   "matmul_precision": "tf32",
+   "optimizer": "adamw",
+   "order_seed": 20261021,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_unc/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "44683ce0ef20750c758734cda24a31e7d92c4e6862b739eb9a69da433a8c1e19"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_unc/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "6dac46b346b498e3d4ce259b7b50fc244f38a41f98b702e05d07dbf7f1fe25e1"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_unc/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "4a023c12ae12fa01fa6883560dd6dab2633384d32af6f7156f9ade4673bc8768"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_unc/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "e5f51d6c0606427d0381433005d73af6df6534928ebc1b050655fdeeb7b827e6"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_unc/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "0b36df79a5e7c6361f77ebec79fce566a907c5b250538aaa6b2607d26612018f"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_unc/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "3219f1026c48efb939609563b650ad05221885ce3eb09c5dd2a8d2555670b717"
+    }
+   },
+   "regime": "perm_unc",
+   "role_predictability": 0.2264779117028263,
+   "rotation": 1,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vt3w/130m/rrvt3-130m-w5-perm_unc-M-adamw-lr3e-5",
+   "schedule": "schedules/schedule_k1_s20261021.jsonl",
+   "schedule_sha256": "eb0d4191f61c57ff36227b03ff49d2ee5dbcf939e71678d079fd4c8bc24fd095",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_unc/train.jsonl",
+   "unit": "w5-perm_unc",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 5
+  },
+  {
+   "aux_lr": 3e-05,
+   "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_unc",
+   "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_unc/dev_monitor.jsonl",
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "export": false,
+   "id": "rrvt3-130m-w5-perm_unc-M-muon-lr3e-4",
+   "lr_role": "main",
+   "main_lr": 0.0003,
+   "matmul_precision": "tf32",
+   "optimizer": "muon",
+   "order_seed": 20261021,
+   "probes": {
+    "CF": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_unc/probe_CF.jsonl",
+     "rows": 256,
+     "sha256": "44683ce0ef20750c758734cda24a31e7d92c4e6862b739eb9a69da433a8c1e19"
+    },
+    "G1": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_unc/probe_G1.jsonl",
+     "rows": 256,
+     "sha256": "6dac46b346b498e3d4ce259b7b50fc244f38a41f98b702e05d07dbf7f1fe25e1"
+    },
+    "G2": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_unc/probe_G2.jsonl",
+     "rows": 768,
+     "sha256": "4a023c12ae12fa01fa6883560dd6dab2633384d32af6f7156f9ade4673bc8768"
+    },
+    "M": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_unc/probe_M.jsonl",
+     "rows": 256,
+     "sha256": "e5f51d6c0606427d0381433005d73af6df6534928ebc1b050655fdeeb7b827e6"
+    },
+    "S": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_unc/probe_S.jsonl",
+     "rows": 512,
+     "sha256": "0b36df79a5e7c6361f77ebec79fce566a907c5b250538aaa6b2607d26612018f"
+    },
+    "SW": {
+     "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_unc/probe_SW.jsonl",
+     "rows": 768,
+     "sha256": "3219f1026c48efb939609563b650ad05221885ce3eb09c5dd2a8d2555670b717"
+    }
+   },
+   "regime": "perm_unc",
+   "role_predictability": 0.2264779117028263,
+   "rotation": 1,
+   "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vt3w/130m/rrvt3-130m-w5-perm_unc-M-muon-lr3e-4",
+   "schedule": "schedules/schedule_k1_s20261021.jsonl",
+   "schedule_sha256": "eb0d4191f61c57ff36227b03ff49d2ee5dbcf939e71678d079fd4c8bc24fd095",
+   "schedule_total_steps": 682,
+   "size": "130m",
+   "source": "M",
+   "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_130m_4",
+   "steps": 682,
+   "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w5/perm_unc/train.jsonl",
+   "unit": "w5-perm_unc",
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+   ],
+   "world": 5
+  }
+ ],
+ "code_files": [
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_vartrace_v3_coverage_20261026/train_surface.py",
+   "sha256": "42fbc14b2a1f5308f38f551c2c4fc3d2008f7e02bdf665aef7c39e0c8989b8ed"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_vartrace_v3_coverage_20261026/surface_contract.py",
+   "sha256": "32d2f8a88d79faedb4c40cede45a5f0b80d3be45541ff7591978b62ae791e765"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_vartrace_v3_coverage_20261026/TRAINER_CODE_SHA256.json",
+   "sha256": "d76bd0152df1262eb13acf102a7d062e69e84c40d8739f8adc9b2628f25179c7"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_vartrace_v3_coverage_20261026/vt_task.py",
+   "sha256": "3c8c7367093f1a2d841fbeedef7622331629d6b2ac4b49d32aecf23103567de8"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_vartrace_v3_coverage_20261026/vt_generate.py",
+   "sha256": "b470b5b335fbaed5110f86f75585d9ff2ecbf7059e5c1206f53d9dff1617de45"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_vartrace_v3_coverage_20261026/vt2_generate.py",
+   "sha256": "69c0b1c16f4133081022d21793eb328c8297e16fb18b1798b535fe97880e62cd"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_vartrace_v3_coverage_20261026/vt3_generate.py",
+   "sha256": "a07d9296da8e4043e71c6d16be5a2a1fdd4891997c8c90129d7b14d3898f1a9f"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_vartrace_v3_coverage_20261026/vt3_audit.py",
+   "sha256": "810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_vartrace_v3_coverage_20261026/vt2_eval.py",
+   "sha256": "a0dff24f0ce495f4b56867cdfd99ef8b2432191f67ad0bf397bf31d4ed0aa588"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_vartrace_v3_coverage_20261026/worker_vt2.py",
+   "sha256": "a4e6e6d5497dfb3905caf3f6622f9ff94382c61d1adfcc2647140c83076ec428"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_vartrace_v3_coverage_20261026/run_vt2.py",
+   "sha256": "32506a57aaf8f5f251811889715a9449a6bb8ea2185a55e0539cfcc6191caaa9"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_vartrace_v3_coverage_20261026/prepare_vt3_campaign.py",
+   "sha256": "bd6753b32ffcdb4b93a5d5ada9411c33008c4030e0c5d9325c6adc7f1d398288"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_vartrace_v3_coverage_20261026/gate_vt2.py",
+   "sha256": "87bd532d88da9ddfa4ce6545d4f6beee7442ac0809c9207827b60e427e3220cc"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_vartrace_v3_coverage_20261026/smoke_summary_vt.py",
+   "sha256": "b6c54d9c75f060fe5531093c14e8ae608a97a3fa11c40d5002a7567891b046ac"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_vartrace_v3_coverage_20261026/reuse/optim.py",
+   "sha256": "16f1647d395440648c403b5dd4ee99c9f18a0b839bbc10bb9f6dd53b31be615b"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_vartrace_v3_coverage_20261026/reuse/optim_e4c.py",
+   "sha256": "a144ebaeeac6256eb05c87c11846509c15a128279ba00f672c606eae9f120fdd"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_vartrace_v3_coverage_20261026/reuse/fantastic_loader.py",
+   "sha256": "12b1f2b23331c8565f6cf737a9a4c10335a0cbce712e96bfc778a5a5f0e11246"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_vartrace_v3_coverage_20261026/reuse/protocol.py",
+   "sha256": "ecaf273b27c74c42cfb654c836bdad0828a856249d22c478a22a972e5203d64d"
+  }
+ ],
+ "created_utc": "2026-10-26T08:08:35.134900+00:00",
+ "data_files": [
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_cov/DATA_AUDIT.json",
+   "sha256": "75526a3e6ac106905d4603c6824ae80e92245b78b05500f8b2c1aa0ff5edd206"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_cov/dev_monitor.jsonl",
+   "sha256": "bc1106ed586ec8b5a13ae9206130dbc8503d19aaacd465a3ec1a1581cb70e808"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_cov/eval_plan.json",
+   "sha256": "dfad17c40b35c583b567fc0a4e7748410d3eff349e6c18443d4ef9a54751de53"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_cov/manifest.json",
+   "sha256": "b8ba1a60924f70a698ee9ff804211b1e7230e7f68a1f544c40fbd5e3fff9efa2"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_cov/probe_CF.jsonl",
+   "sha256": "7202cc903662096baf9d7fd5c6165f3e65c458b9c0b6c468062139dc4d84a01f"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_cov/probe_G1.jsonl",
+   "sha256": "615e2d7fad529b74258bea4ce298272f92b386f11732a24b54219b23f5becbbb"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_cov/probe_G2.jsonl",
+   "sha256": "523d7b622a5a9d85b94b16f9c2dd6b2a28ad0e07e830e6cc7a6701d0d50f3a54"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_cov/probe_M.jsonl",
+   "sha256": "24c04f4cc523a4815e0b445da86887e006523c932aa39e4a46604d2561b0217e"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_cov/probe_S.jsonl",
+   "sha256": "0b08c934d2be7996afc090506f01b0ccf5f00a08612f4d5cd9a0278e807ba7ae"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_cov/probe_SW.jsonl",
+   "sha256": "4e6191913bca7981566d39fd4841149892228cd435998d2a6effd05f1ed32e27"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_cov/schedules/schedule_k0_s20261022.jsonl",
+   "sha256": "146a7c22df967a7225fcb1d8d4dfcd48790a0c8f3d4f865e534a29c61d3ac24a"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_cov/train.jsonl",
+   "sha256": "880a588031015350328e9c38391e0044a4e9a42f3208eb7013503757262c3923"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_unc/DATA_AUDIT.json",
+   "sha256": "6c6614abdbdf854f3095e8072e42e87c32258a86807c8e82fd5a8c219ac33329"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_unc/dev_monitor.jsonl",
+   "sha256": "e8834e8338925ffb35918567689fd5adf4b7ff646c783895ac4b622d53f394b9"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_unc/eval_plan.json",
+   "sha256": "bbbb755f99f7ddba1452aefc71533100f36cd4bf6ad164fec5ae2152dd64037e"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_unc/manifest.json",
+   "sha256": "19565ad3ae487388c3fe1d4f035830af9d03e6ffb3ad6ddb4902c5969b1f6aad"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_unc/probe_CF.jsonl",
+   "sha256": "7a52636154d2118cfb8656e09cb1c8e56e39971bce5cece766a34e0d7664305d"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_unc/probe_G1.jsonl",
+   "sha256": "615e2d7fad529b74258bea4ce298272f92b386f11732a24b54219b23f5becbbb"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_unc/probe_G2.jsonl",
+   "sha256": "523d7b622a5a9d85b94b16f9c2dd6b2a28ad0e07e830e6cc7a6701d0d50f3a54"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_unc/probe_M.jsonl",
+   "sha256": "6b57e03bb746d482aac7786438948819a7f69a5b253831c4835f3449db5aaeff"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_unc/probe_S.jsonl",
+   "sha256": "0b08c934d2be7996afc090506f01b0ccf5f00a08612f4d5cd9a0278e807ba7ae"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_unc/probe_SW.jsonl",
+   "sha256": "4e6191913bca7981566d39fd4841149892228cd435998d2a6effd05f1ed32e27"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_unc/schedules/schedule_k0_s20261022.jsonl",
+   "sha256": "d676e307a37e792d71a3c5552f361232924be723f6c7636644b494e7c7e8125d"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/anchor_unc/train.jsonl",
+   "sha256": "e4fa841fbfaa565816253c1cb1d16ec3586d50d31bb7e8851543661a78f1e95f"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_cov/DATA_AUDIT.json",
+   "sha256": "b5899d274c5435782f86ae591157d511c6518fe87c843dd99dad1203e081f3c8"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_cov/dev_monitor.jsonl",
+   "sha256": "6eeda520b629ac5d8b5de5f4a9703194103c09e3ae22694ba4ba9a7b654e012f"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_cov/eval_plan.json",
+   "sha256": "13ad73988b6b1146976064db1a1bc1edbd56116e4796f089953e14b2aad9b312"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_cov/manifest.json",
+   "sha256": "ae6d4c79783334ac7615a8d63a7f04325e240d05ac81a76e5350e28c6ef4afaf"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_cov/probe_CF.jsonl",
+   "sha256": "dc82e51b2424f4d15b02d6fabb1909b96e803eff10cea7ec167c0ede9a8104cf"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_cov/probe_G1.jsonl",
+   "sha256": "615e2d7fad529b74258bea4ce298272f92b386f11732a24b54219b23f5becbbb"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_cov/probe_G2.jsonl",
+   "sha256": "523d7b622a5a9d85b94b16f9c2dd6b2a28ad0e07e830e6cc7a6701d0d50f3a54"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_cov/probe_M.jsonl",
+   "sha256": "f5f534e680c4afa18fb3cab1e0668462464d9fffa8e67829aeecc03a20d53e88"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_cov/probe_S.jsonl",
+   "sha256": "0b08c934d2be7996afc090506f01b0ccf5f00a08612f4d5cd9a0278e807ba7ae"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_cov/probe_SW.jsonl",
+   "sha256": "4e6191913bca7981566d39fd4841149892228cd435998d2a6effd05f1ed32e27"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_cov/schedules/schedule_k0_s20261022.jsonl",
+   "sha256": "ab6fa5dde6a14a38d99a7c79c954ec6bb12073ec59344d5ff351186532d2d8f8"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_cov/train.jsonl",
+   "sha256": "ed33c6728026a48809a6850fd1771e48b175fa682186410f88bed38e82c271cc"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_unc/DATA_AUDIT.json",
+   "sha256": "d7117821cd60eceecbf88bc77916ef6b7902d4e8749b6141aa60650fda4b488f"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_unc/dev_monitor.jsonl",
+   "sha256": "02dacd7bf56a41c86de0f56575cf0a52b3bd239d1ebf10bdac3799a725e5c1b5"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_unc/eval_plan.json",
+   "sha256": "6dd5f3ae44a2eda7196dd54412ba36f516dd7b8f76182873f935b63df5aa8069"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_unc/manifest.json",
+   "sha256": "b47a744c60253c7f95c10eb5a9a60637fae3222415bb4bdb62850b296871108e"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_unc/probe_CF.jsonl",
+   "sha256": "2ae430808f105b58689fa909425a370b408df0ffb739e7fe5bfa82153d836711"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_unc/probe_G1.jsonl",
+   "sha256": "615e2d7fad529b74258bea4ce298272f92b386f11732a24b54219b23f5becbbb"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_unc/probe_G2.jsonl",
+   "sha256": "523d7b622a5a9d85b94b16f9c2dd6b2a28ad0e07e830e6cc7a6701d0d50f3a54"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_unc/probe_M.jsonl",
+   "sha256": "ff2d8c0cb5a3570f3342df412a1cfbd43a51f1bcd29a4c11780e08e3ffab887b"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_unc/probe_S.jsonl",
+   "sha256": "0b08c934d2be7996afc090506f01b0ccf5f00a08612f4d5cd9a0278e807ba7ae"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_unc/probe_SW.jsonl",
+   "sha256": "4e6191913bca7981566d39fd4841149892228cd435998d2a6effd05f1ed32e27"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_unc/schedules/schedule_k0_s20261022.jsonl",
+   "sha256": "2a3cb5f6afda907249a9d61b7656e28520652dba4caad7f722331574dfba3639"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w0/perm_unc/train.jsonl",
+   "sha256": "ae06b2f508f24a4e4412f91fa8af318d4f1229d7f4d8cea4324f063cd1214239"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_cov/DATA_AUDIT.json",
+   "sha256": "21c48925f195ed45168b63467cc9168af411006d334139985abd4e39fb3d45ed"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_cov/dev_monitor.jsonl",
+   "sha256": "cfddef8ba039acef7feeb584ccf37db9dc725a2ed5f490ed2307d3019e958dfe"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_cov/eval_plan.json",
+   "sha256": "f0a208858316dc56ff5fc4199efa29892b1dc12c082dd85a92b54ceb300098d9"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_cov/manifest.json",
+   "sha256": "27ca3dd1869fcada5b30544a465dc8b618e85a9b5e8c01029afa4dd0992ee570"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_cov/probe_CF.jsonl",
+   "sha256": "8d7e378b567d8d25e9c4092889aca6f8dcbd24461f2e217814694f01279fdcb8"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_cov/probe_G1.jsonl",
+   "sha256": "a4cbb138d3a6cd74a2321772b9b502039e63f17e906968c5a8a9a2a5b35d8a87"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_cov/probe_G2.jsonl",
+   "sha256": "7144a6527bfbc1e1407811ecaa6ac9b37e8fe4192b9d306dbe972a966e07aea0"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_cov/probe_M.jsonl",
+   "sha256": "b04de9cdfbb0e73461bd6c06f342e0df0da9d491f527cca9217f9de8c2677873"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_cov/probe_S.jsonl",
+   "sha256": "be98b809a045060272dcac40cf11b98bbc1031d80f2014a286725a40298666cc"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_cov/probe_SW.jsonl",
+   "sha256": "52d53fce21d36166c0dbdefcdba279cc72501b6258118e8fec98fda06ed825c0"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_cov/schedules/schedule_k1_s20261022.jsonl",
+   "sha256": "800022497f6c65e9f0814afdb3b35706962538912450f0644ce04c397ec67a3b"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_cov/train.jsonl",
+   "sha256": "6a5a1d5c4fba8f3de01bd7262a4715ba4e725496f7afcbddd52e16ffbdc621f6"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_unc/DATA_AUDIT.json",
+   "sha256": "425e8a7d1615dc7d787aa6def8fd12dcaf91e2053030e4d55fa82f4c4cbd489f"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_unc/dev_monitor.jsonl",
+   "sha256": "01d8f3cbf2a9faee8b9a0ee424e5e1dcdc2aa3bfb04a93a76ae08079e7ecfeb8"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_unc/eval_plan.json",
+   "sha256": "a6f25b40d6f37c12f0b45e72b796f3b540381dd027c3cc0c8eace930200a09c5"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_unc/manifest.json",
+   "sha256": "8093a8f866e617051f3320dc35992d2a7dda3822c819b308de5d56f8c73bbae8"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_unc/probe_CF.jsonl",
+   "sha256": "632a20ecebbc5fb1b8bb6a5e06b000f4df2bc667e587a89ddc651a694d8d0685"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_unc/probe_G1.jsonl",
+   "sha256": "a4cbb138d3a6cd74a2321772b9b502039e63f17e906968c5a8a9a2a5b35d8a87"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_unc/probe_G2.jsonl",
+   "sha256": "7144a6527bfbc1e1407811ecaa6ac9b37e8fe4192b9d306dbe972a966e07aea0"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_unc/probe_M.jsonl",
+   "sha256": "84044ddcde88f3e6561f70fa3ff9cf087822e3abc3377619c2bee13edde654bd"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_unc/probe_S.jsonl",
+   "sha256": "be98b809a045060272dcac40cf11b98bbc1031d80f2014a286725a40298666cc"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_unc/probe_SW.jsonl",
+   "sha256": "52d53fce21d36166c0dbdefcdba279cc72501b6258118e8fec98fda06ed825c0"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_unc/schedules/schedule_k1_s20261022.jsonl",
+   "sha256": "a5e71dede2548a1024c9bc23f59580f7d7f56ead7a61669336cd26cb0e3d7026"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/anchor_unc/train.jsonl",
+   "sha256": "4a5874c5db71643d47e6e23b390a23260c16eac1042a89d6803d60e41e6cf92d"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_cov/DATA_AUDIT.json",
+   "sha256": "a0371fe8c52f3794c4b88ee7eb0d3dba09289fd77f3f7e7359837858569ca4f6"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_cov/dev_monitor.jsonl",
+   "sha256": "f872411d716768a3fdcdb35d962772143c11410c598d233deb74a1cee564b4e9"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_cov/eval_plan.json",
+   "sha256": "90bb7053be9c32135ade6a86981df1443dcf9fab26b87b113fdd703118f9a1ba"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_cov/manifest.json",
+   "sha256": "f6cf590966b8c1fc04cc99cc3aa86d7042fb087990c563d43d5c76371463ba4f"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_cov/probe_CF.jsonl",
+   "sha256": "f38d4f13c002f97dfe3c7450d584a9be0092e3a42e9c222ddd1f944739f0acf4"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_cov/probe_G1.jsonl",
+   "sha256": "a4cbb138d3a6cd74a2321772b9b502039e63f17e906968c5a8a9a2a5b35d8a87"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_cov/probe_G2.jsonl",
+   "sha256": "7144a6527bfbc1e1407811ecaa6ac9b37e8fe4192b9d306dbe972a966e07aea0"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_cov/probe_M.jsonl",
+   "sha256": "d6b2b660ca7c57ec19842158c24a0e26b7acd6b782d3c6a99b3949eac32ac7a9"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_cov/probe_S.jsonl",
+   "sha256": "be98b809a045060272dcac40cf11b98bbc1031d80f2014a286725a40298666cc"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_cov/probe_SW.jsonl",
+   "sha256": "52d53fce21d36166c0dbdefcdba279cc72501b6258118e8fec98fda06ed825c0"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_cov/schedules/schedule_k1_s20261022.jsonl",
+   "sha256": "3019b334815a87b9862ef8f1a5bcbb2bfa6f1803e6a4156dd402551dcb981b67"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_cov/train.jsonl",
+   "sha256": "81945f6c26bc986f4f519e738ba6c6c8d4d0997f5012ba592c82e1489ddae9e5"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_unc/DATA_AUDIT.json",
+   "sha256": "bebb1d4e95f7c73f3527f9a461f769362728d72ac70cd02251c7d2d8c0ed7129"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_unc/dev_monitor.jsonl",
+   "sha256": "2947a68984c4afe4e2a720fc89eb0783d24221270c55bcd9ae4dd207f043327b"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_unc/eval_plan.json",
+   "sha256": "4ff4de1a25cfad41f57c0635f9c391a44b78d8cf5bf2fd4ddbe4f5bc38fc5a76"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_unc/manifest.json",
+   "sha256": "a8360cbbab94a42caa6fb44c8fc83f1b227e4dde5ef865f4f0ae1b4613be4104"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_unc/probe_CF.jsonl",
+   "sha256": "9e3d2780a93b04e33d022837186b05547e10bc047c06e6a7e5e9164f6a5ff85a"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_unc/probe_G1.jsonl",
+   "sha256": "a4cbb138d3a6cd74a2321772b9b502039e63f17e906968c5a8a9a2a5b35d8a87"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_unc/probe_G2.jsonl",
+   "sha256": "7144a6527bfbc1e1407811ecaa6ac9b37e8fe4192b9d306dbe972a966e07aea0"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_unc/probe_M.jsonl",
+   "sha256": "0c9450d1dfd86e150d733569a6b840e272fe5210d9a10019c70efd2b6eae0d76"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_unc/probe_S.jsonl",
+   "sha256": "be98b809a045060272dcac40cf11b98bbc1031d80f2014a286725a40298666cc"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_unc/probe_SW.jsonl",
+   "sha256": "52d53fce21d36166c0dbdefcdba279cc72501b6258118e8fec98fda06ed825c0"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_unc/schedules/schedule_k1_s20261022.jsonl",
+   "sha256": "680a1b0c3725f1be0b7515085088aa1a21bcdcaa010b658fb020fc23f1b184ed"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w1/perm_unc/train.jsonl",
+   "sha256": "1e07e66023f91d029e27194c8bd60da9d3f8ab2e0a50ec9d400605c84ac290fb"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_cov/DATA_AUDIT.json",
+   "sha256": "016cec20f536cec9f1f7426ffae62a9d7d1f9683ce5cbbdad2253e866b745603"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_cov/dev_monitor.jsonl",
+   "sha256": "5495ba6f819143ee3eb6eb5b1d4bd1bbcac7ce29fdef64afd4903b89fb13cb56"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_cov/eval_plan.json",
+   "sha256": "393da49230e2d18d6aa2f2675c9716cefb419888433a05085046e6cf0b30b598"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_cov/manifest.json",
+   "sha256": "43666d686fa3938475607b8c981c0febb608e93ea349a5d2f1bdbf37056f15bb"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_cov/probe_CF.jsonl",
+   "sha256": "aef688e1ac21e1a4171544721cb7fb30494cd6d5bcd795cc1832032fcac6111a"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_cov/probe_G1.jsonl",
+   "sha256": "a399859d96361cf2d93f2264ef74daa3bbb13393f77ebff6a418dfd782f6b4d9"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_cov/probe_G2.jsonl",
+   "sha256": "7e31762a382a08e57830a58577e9f8658fa2c75c8acc10bd855c2980715c8d8f"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_cov/probe_M.jsonl",
+   "sha256": "ac400c8a3a6e0de0a390c9e6ced2ebfe02779ec1946118242542aeac7c04285c"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_cov/probe_S.jsonl",
+   "sha256": "8e51d9af26da150d77ab59ff6e3e597c068a3e3a91fdc45707e8acdbd840fb7b"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_cov/probe_SW.jsonl",
+   "sha256": "6b17e3bc6ba6dbca80eab0a2185f9800b320f6cd62630a34d7cf837957898b76"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_cov/schedules/schedule_k2_s20261022.jsonl",
+   "sha256": "9a5fd8e73b3aa94299dd170bffd7b81987ddcad1bac135e8ea021bd78a8efbf9"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_cov/train.jsonl",
+   "sha256": "2cc976f74af89a193b69404c0f864ea597b3e5ae238a26bef6707cd6b80d91ae"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_unc/DATA_AUDIT.json",
+   "sha256": "6cdfd810dba56a4087805a482825e71fc2f2ebc7b6f7544644af7ce9b08dd0e6"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_unc/dev_monitor.jsonl",
+   "sha256": "790a40c658cad2e60431fb98ec1cee7c642ff0755e7989c465dea5f8aad57fab"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_unc/eval_plan.json",
+   "sha256": "ca06213d26eb91f1c86406b085a246357d8a85350bc582c2e4da71c3f1c712c6"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_unc/manifest.json",
+   "sha256": "b9afd6a792bca766cef848ab386738b3811bf39c49904a856b5b12208d89552a"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_unc/probe_CF.jsonl",
+   "sha256": "c00bdac4b3501ff8e62fab634a0d0c667c4f6f0a6924f9e71738001621a8d8e8"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_unc/probe_G1.jsonl",
+   "sha256": "a399859d96361cf2d93f2264ef74daa3bbb13393f77ebff6a418dfd782f6b4d9"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_unc/probe_G2.jsonl",
+   "sha256": "7e31762a382a08e57830a58577e9f8658fa2c75c8acc10bd855c2980715c8d8f"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_unc/probe_M.jsonl",
+   "sha256": "b9eeacace97b8b8000654b21d6626774ff6edf855cba1d8fddf2c5b91ab9c489"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_unc/probe_S.jsonl",
+   "sha256": "8e51d9af26da150d77ab59ff6e3e597c068a3e3a91fdc45707e8acdbd840fb7b"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_unc/probe_SW.jsonl",
+   "sha256": "6b17e3bc6ba6dbca80eab0a2185f9800b320f6cd62630a34d7cf837957898b76"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_unc/schedules/schedule_k2_s20261022.jsonl",
+   "sha256": "27c732a4a2b934ac0e3e66eb5af26bbbf3b44b7d4b8df0055db76f83a50323bc"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/anchor_unc/train.jsonl",
+   "sha256": "f7145564a599769312de605acbf912cbc3c103721fd0058e2eea5b71c1852f24"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_cov/DATA_AUDIT.json",
+   "sha256": "62445765ac734f0c5fc94b4f1f55d39b9fccd8ed02b04187a55c82ca07efa1ed"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_cov/dev_monitor.jsonl",
+   "sha256": "38263d444458987717fc46f4b8a6744064503097662ed27453e98502673e0f84"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_cov/eval_plan.json",
+   "sha256": "df309df489580bfe95dc099868617966eb1d42064131b291da19fc3aa21f910d"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_cov/manifest.json",
+   "sha256": "35f43f545ab3de6869376515705f11fe5094d4c2fdaaad48c997e87abe5453c9"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_cov/probe_CF.jsonl",
+   "sha256": "0d73cd8fbe6407bc4350af4685e675a1399b44799c897bff68b5617ae3838dfb"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_cov/probe_G1.jsonl",
+   "sha256": "a399859d96361cf2d93f2264ef74daa3bbb13393f77ebff6a418dfd782f6b4d9"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_cov/probe_G2.jsonl",
+   "sha256": "7e31762a382a08e57830a58577e9f8658fa2c75c8acc10bd855c2980715c8d8f"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_cov/probe_M.jsonl",
+   "sha256": "84a1737eef93ece5a667d804a268d75232a5e1200cdab632f4c9e9cb64995ad3"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_cov/probe_S.jsonl",
+   "sha256": "8e51d9af26da150d77ab59ff6e3e597c068a3e3a91fdc45707e8acdbd840fb7b"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_cov/probe_SW.jsonl",
+   "sha256": "6b17e3bc6ba6dbca80eab0a2185f9800b320f6cd62630a34d7cf837957898b76"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_cov/schedules/schedule_k2_s20261022.jsonl",
+   "sha256": "f85dde3f5e8cf25221e3580e74d5ad40572d64ce1d33110394384c8ff2f03dfa"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_cov/train.jsonl",
+   "sha256": "bcbfb4707814dcb287652f1e85e89b195b663d59071acc5f2c5a75bfa4d3bc5c"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_unc/DATA_AUDIT.json",
+   "sha256": "1972d35701da064e8d110c743e85561ef061b60c2c20da39c3773278cc4f327b"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_unc/dev_monitor.jsonl",
+   "sha256": "6b826dceb5bea15098036d71d732887615d3a814a2506e8f8419e55028d5c260"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_unc/eval_plan.json",
+   "sha256": "e68fb9c03ceb23a7cb62570cad14375bd00991cc2f530663006586bd8738ca35"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_unc/manifest.json",
+   "sha256": "18894385fdd517f7c2fd0721aacf01f2df716b46eb9f369ae2bf533861965aa3"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_unc/probe_CF.jsonl",
+   "sha256": "8388dbd0310824dcca173714935a0bf3a7314d0dce30b97f3f4196a1ca47d993"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_unc/probe_G1.jsonl",
+   "sha256": "a399859d96361cf2d93f2264ef74daa3bbb13393f77ebff6a418dfd782f6b4d9"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_unc/probe_G2.jsonl",
+   "sha256": "7e31762a382a08e57830a58577e9f8658fa2c75c8acc10bd855c2980715c8d8f"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_unc/probe_M.jsonl",
+   "sha256": "9ee894863d7bfad26342fde9d0f6f234519993fec573fc9b973ccac433ed98b4"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_unc/probe_S.jsonl",
+   "sha256": "8e51d9af26da150d77ab59ff6e3e597c068a3e3a91fdc45707e8acdbd840fb7b"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_unc/probe_SW.jsonl",
+   "sha256": "6b17e3bc6ba6dbca80eab0a2185f9800b320f6cd62630a34d7cf837957898b76"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_unc/schedules/schedule_k2_s20261022.jsonl",
+   "sha256": "cd4626708e01b5f34aeacc5e8de4c47abd55217ec263f3811bc8f164b513c3cb"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov/w2/perm_unc/train.jsonl",
+   "sha256": "dea5df17dda3c069dac2b4602dfd87ae082a7b16ede284a076c93182a59eade9"
+  },
+  {
+   "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/reports/RR_VARTRACE_V1_20261024/EXPECTED_SOURCES_130m.json",
+   "sha256": "644c502461a51f3a6ebd46b0c2868fab6aa8928a74c25094e7837f13c9b89b87"
+  }
+ ],
+ "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_vartrace_v3_cov",
+ "eval_root": "/local/scratch/wang.21020/Muon_reasoning/_vt3w_merge_M_20261203/evaluations",
+ "evaluator": "vt2_eval.py",
+ "hosts": {
+  "h100": {
+   "gpus": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "hostname": "ece-cnc197130s.coeit.osu.edu",
+   "microbatch": 32,
+   "min_free_to_claim": 1,
+   "python": "/local/scratch/wang.21020/Muon_reasoning/venv/bin/python"
+  },
+  "h200": {
+   "gpus": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "hostname": "ece-drf95318s.coeit.osu.edu",
+   "microbatch": 64,
+   "min_free_to_claim": 1,
+   "python": "/local/scratch2/wang.21020/Muon_reasoning/venv/bin/python"
+  }
+ },
+ "lrs": {
+  "adamw": 3e-05,
+  "muon": 0.0003
+ },
+ "merge_note": "Analysis view built by merge_vt3_campaigns.py. NOT a registered campaign: it is not gated, nothing may be run from it, and no registered file was modified to create it. The evaluations directory holds symlinks to the source campaigns' own evaluation directories.",
+ "merged_from": [
+  {
+   "campaign": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/reports/RR_VARTRACE_V3_COV_20261026/main/CAMPAIGN.json",
+   "cells": 24,
+   "sha256_of_source": null,
+   "worlds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "campaign": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/reports/RR_VT3W_130M_20261203/main_130m_M/CAMPAIGN.json",
+   "cells": 24,
+   "sha256_of_source": null,
+   "worlds": [
+    3,
+    4,
+    5
+   ]
+  }
+ ],
+ "phase": "MAIN",
+ "report_root": "/local/scratch/wang.21020/Muon_reasoning/_vt3w_merge_M_20261203",
+ "root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning",
+ "run_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_vartrace_v3_cov/130m",
+ "schema": "rr-vartrace-v2-campaign",
+ "size": "130m",
+ "source_manifest_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/reports/RR_VARTRACE_V1_20261024/EXPECTED_SOURCES_130m.json",
+ "status": "analysis_view_not_a_registered_campaign",
+ "study": "RR-vartrace-v3-coverage",
+ "task": "vartrace",
+ "trainer_protocol": "RR-surface-v5-SCALE",
+ "units": [
+  {
+   "cells": [
+    "rrvt3-130m-w0-anchor_cov-M-adamw-lr3e-5",
+    "rrvt3-130m-w0-anchor_cov-M-muon-lr3e-4"
+   ],
+   "id": "w0-anchor_cov",
+   "launch_order": 0
+  },
+  {
+   "cells": [
+    "rrvt3-130m-w0-perm_cov-M-adamw-lr3e-5",
+    "rrvt3-130m-w0-perm_cov-M-muon-lr3e-4"
+   ],
+   "id": "w0-perm_cov",
+   "launch_order": 1
+  },
+  {
+   "cells": [
+    "rrvt3-130m-w1-anchor_cov-M-adamw-lr3e-5",
+    "rrvt3-130m-w1-anchor_cov-M-muon-lr3e-4"
+   ],
+   "id": "w1-anchor_cov",
+   "launch_order": 2
+  },
+  {
+   "cells": [
+    "rrvt3-130m-w1-perm_cov-M-adamw-lr3e-5",
+    "rrvt3-130m-w1-perm_cov-M-muon-lr3e-4"
+   ],
+   "id": "w1-perm_cov",
+   "launch_order": 3
+  },
+  {
+   "cells": [
+    "rrvt3-130m-w2-anchor_cov-M-adamw-lr3e-5",
+    "rrvt3-130m-w2-anchor_cov-M-muon-lr3e-4"
+   ],
+   "id": "w2-anchor_cov",
+   "launch_order": 4
+  },
+  {
+   "cells": [
+    "rrvt3-130m-w2-perm_cov-M-adamw-lr3e-5",
+    "rrvt3-130m-w2-perm_cov-M-muon-lr3e-4"
+   ],
+   "id": "w2-perm_cov",
+   "launch_order": 5
+  },
+  {
+   "cells": [
+    "rrvt3-130m-w0-anchor_unc-M-adamw-lr3e-5",
+    "rrvt3-130m-w0-anchor_unc-M-muon-lr3e-4"
+   ],
+   "id": "w0-anchor_unc",
+   "launch_order": 6
+  },
+  {
+   "cells": [
+    "rrvt3-130m-w0-perm_unc-M-adamw-lr3e-5",
+    "rrvt3-130m-w0-perm_unc-M-muon-lr3e-4"
+   ],
+   "id": "w0-perm_unc",
+   "launch_order": 7
+  },
+  {
+   "cells": [
+    "rrvt3-130m-w1-anchor_unc-M-adamw-lr3e-5",
+    "rrvt3-130m-w1-anchor_unc-M-muon-lr3e-4"
+   ],
+   "id": "w1-anchor_unc",
+   "launch_order": 8
+  },
+  {
+   "cells": [
+    "rrvt3-130m-w1-perm_unc-M-adamw-lr3e-5",
+    "rrvt3-130m-w1-perm_unc-M-muon-lr3e-4"
+   ],
+   "id": "w1-perm_unc",
+   "launch_order": 9
+  },
+  {
+   "cells": [
+    "rrvt3-130m-w2-anchor_unc-M-adamw-lr3e-5",
+    "rrvt3-130m-w2-anchor_unc-M-muon-lr3e-4"
+   ],
+   "id": "w2-anchor_unc",
+   "launch_order": 10
+  },
+  {
+   "cells": [
+    "rrvt3-130m-w2-perm_unc-M-adamw-lr3e-5",
+    "rrvt3-130m-w2-perm_unc-M-muon-lr3e-4"
+   ],
+   "id": "w2-perm_unc",
+   "launch_order": 11
+  },
+  {
+   "cells": [
+    "rrvt3-130m-w3-anchor_cov-M-adamw-lr3e-5",
+    "rrvt3-130m-w3-anchor_cov-M-muon-lr3e-4"
+   ],
+   "id": "w3-anchor_cov",
+   "launch_order": 0
+  },
+  {
+   "cells": [
+    "rrvt3-130m-w3-perm_cov-M-adamw-lr3e-5",
+    "rrvt3-130m-w3-perm_cov-M-muon-lr3e-4"
+   ],
+   "id": "w3-perm_cov",
+   "launch_order": 1
+  },
+  {
+   "cells": [
+    "rrvt3-130m-w4-anchor_cov-M-adamw-lr3e-5",
+    "rrvt3-130m-w4-anchor_cov-M-muon-lr3e-4"
+   ],
+   "id": "w4-anchor_cov",
+   "launch_order": 2
+  },
+  {
+   "cells": [
+    "rrvt3-130m-w4-perm_cov-M-adamw-lr3e-5",
+    "rrvt3-130m-w4-perm_cov-M-muon-lr3e-4"
+   ],
+   "id": "w4-perm_cov",
+   "launch_order": 3
+  },
+  {
+   "cells": [
+    "rrvt3-130m-w5-anchor_cov-M-adamw-lr3e-5",
+    "rrvt3-130m-w5-anchor_cov-M-muon-lr3e-4"
+   ],
+   "id": "w5-anchor_cov",
+   "launch_order": 4
+  },
+  {
+   "cells": [
+    "rrvt3-130m-w5-perm_cov-M-adamw-lr3e-5",
+    "rrvt3-130m-w5-perm_cov-M-muon-lr3e-4"
+   ],
+   "id": "w5-perm_cov",
+   "launch_order": 5
+  },
+  {
+   "cells": [
+    "rrvt3-130m-w3-anchor_unc-M-adamw-lr3e-5",
+    "rrvt3-130m-w3-anchor_unc-M-muon-lr3e-4"
+   ],
+   "id": "w3-anchor_unc",
+   "launch_order": 6
+  },
+  {
+   "cells": [
+    "rrvt3-130m-w3-perm_unc-M-adamw-lr3e-5",
+    "rrvt3-130m-w3-perm_unc-M-muon-lr3e-4"
+   ],
+   "id": "w3-perm_unc",
+   "launch_order": 7
+  },
+  {
+   "cells": [
+    "rrvt3-130m-w4-anchor_unc-M-adamw-lr3e-5",
+    "rrvt3-130m-w4-anchor_unc-M-muon-lr3e-4"
+   ],
+   "id": "w4-anchor_unc",
+   "launch_order": 8
+  },
+  {
+   "cells": [
+    "rrvt3-130m-w4-perm_unc-M-adamw-lr3e-5",
+    "rrvt3-130m-w4-perm_unc-M-muon-lr3e-4"
+   ],
+   "id": "w4-perm_unc",
+   "launch_order": 9
+  },
+  {
+   "cells": [
+    "rrvt3-130m-w5-anchor_unc-M-adamw-lr3e-5",
+    "rrvt3-130m-w5-anchor_unc-M-muon-lr3e-4"
+   ],
+   "id": "w5-anchor_unc",
+   "launch_order": 10
+  },
+  {
+   "cells": [
+    "rrvt3-130m-w5-perm_unc-M-adamw-lr3e-5",
+    "rrvt3-130m-w5-perm_unc-M-muon-lr3e-4"
+   ],
+   "id": "w5-perm_unc",
+   "launch_order": 11
+  }
+ ],
+ "wandb_entity": "wenbinwang248-nanyang-technological-university-singapore",
+ "wandb_group": "rr-vt3-130m-main",
+ "wandb_mode": "online",
+ "wandb_project": "Muon Tail-end Reasoning"
+}

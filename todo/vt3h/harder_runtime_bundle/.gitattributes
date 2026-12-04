@@ -1,0 +1,4 @@
+# This bundle exists so another host can reproduce the frozen runtime bit for bit, and
+# BUNDLE_MANIFEST.json carries a sha256 for every file. Git's end-of-line normalisation would
+# rewrite those bytes on checkout and every hash would fail to verify. Disable all conversion here.
+* -text

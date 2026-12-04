@@ -1,0 +1,12 @@
+{
+  "protocol": "RR-surface-v5-SCALE",
+  "base": "rr_surface_v4_e4c_20261022 trainer (SHA 9a39817c) + v5 patch: --matmul-precision {fp32,tf32} (tf32 pairs with SDPA attention), offline W&B allowed; VarTrace contract as surface_contract.py",
+  "files": {
+    "train_surface.py": "42fbc14b2a1f5308f38f551c2c4fc3d2008f7e02bdf665aef7c39e0c8989b8ed",
+    "surface_contract.py": "32d2f8a88d79faedb4c40cede45a5f0b80d3be45541ff7591978b62ae791e765",
+    "reuse/optim.py": "16f1647d395440648c403b5dd4ee99c9f18a0b839bbc10bb9f6dd53b31be615b",
+    "reuse/optim_e4c.py": "a144ebaeeac6256eb05c87c11846509c15a128279ba00f672c606eae9f120fdd",
+    "reuse/fantastic_loader.py": "12b1f2b23331c8565f6cf737a9a4c10335a0cbce712e96bfc778a5a5f0e11246",
+    "reuse/protocol.py": "ecaf273b27c74c42cfb654c836bdad0828a856249d22c478a22a972e5203d64d"
+  }
+}

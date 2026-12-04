@@ -1,13 +1,15 @@
-"""Relay a private transfer bundle to a PRIVATE Hugging Face dataset repository.
+"""Relay a transfer bundle to a PUBLIC Hugging Face dataset repository.
 
 Written 2026-11-27 to carry `osu-complete.tar.gz` from OSU to the 8xH100 host, which can reach
 hf-mirror.com but not OSU, the A100, or Hugging Face directly.
 
+Revised 2026-12-05: every upload goes to a PUBLIC repository. The private account is full, and the
+rule is now that nothing new is created private. The bundle still carries real absolute paths, so
+pick a repo name that says what it is; anyone can read it.
+
 This is deliberately a separate tool from `scripts/rr_hf_upload_tools_20261122/hfx_upload_hf.py`,
 which publishes PUBLIC model repositories and states that "an existing private repository is never
-written to". That rule is right for published artefacts and wrong for a transfer bundle: this
-archive carries real absolute paths and experiment data and must never be public. Neither tool is
-changed by the other's existence.
+written to". Neither tool is changed by the other's existence.
 
   HF_TOKEN=... python3 -I relay_to_hf.py --file osu-complete.tar.gz \
       --sha256 <expected> --repo <owner>/<name> [--chunk-mb 400] [--dry-run]
@@ -16,8 +18,8 @@ The token is read from the environment, never written to disk and never logged.
 
 What it guarantees:
   * the local file's SHA256 is checked against --sha256 before anything is sent;
-  * the repository is created PRIVATE, and if it already exists and is public, the upload is
-    refused rather than leaking the bundle;
+  * the repository is created PUBLIC, and if it already exists and is private, the upload is
+    refused (an existing private repo is never silently republished);
   * large files go up in chunks, because a single large transfer over these links gets reset;
   * a RECEIPT.json goes up beside the parts, naming the whole-file hash and each part's hash, so
     the receiving host can verify without trusting the transport.
@@ -99,16 +101,19 @@ print("authenticated as %s%s" % (who, " via " + A.endpoint if A.endpoint else ""
 
 try:
     info = api.repo_info(A.repo, repo_type="dataset")
-    if not info.private:
-        sys.exit("REFUSING: %s exists and is PUBLIC. This bundle carries real paths and "
-                 "experiment data and must not be published." % A.repo)
-    print("repository exists and is private", flush=True)
+    if info.private:
+        sys.exit("REFUSING: %s exists and is PRIVATE. Every upload goes to a public repository now "
+                 "(the private account is full); pick a new, public repo name rather than "
+                 "republishing this one." % A.repo)
+    print("repository exists and is public", flush=True)
+except SystemExit:
+    raise
 except Exception:
-    api.create_repo(A.repo, repo_type="dataset", private=True, exist_ok=True)
-    print("created private dataset repository %s" % A.repo, flush=True)
+    api.create_repo(A.repo, repo_type="dataset", private=False, exist_ok=True)
+    print("created public dataset repository %s" % A.repo, flush=True)
     info = api.repo_info(A.repo, repo_type="dataset")
-    if not info.private:
-        sys.exit("REFUSING: %s did not come back private after creation." % A.repo)
+    if info.private:
+        sys.exit("REFUSING: %s did not come back public after creation." % A.repo)
 
 for name in sorted(part_hashes) + ["RECEIPT.json"]:
     src = parts_dir / name
@@ -130,6 +135,8 @@ if bad:
     for k, v, g in bad:
         print("  MISMATCH %s: expected %s, repo has %s" % (k, v, g))
     sys.exit("the repository does not hold what was uploaded; do not rely on this transfer")
+if info.private:
+    sys.exit("the repository is private; every upload must land in a public one")
 print("  all %d parts present with the right size; repo private=%s" % (len(want), info.private))
 
 print("\ndone. On the receiving host:")

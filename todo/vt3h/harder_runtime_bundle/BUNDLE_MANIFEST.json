@@ -1,0 +1,491 @@
+{
+ "bundle": "vt3h-harder-runtime-20261205",
+ "purpose": "Everything a host other than the A100 needs to register and run a scale of the VarTrace v3 harder variant (VT3H, DESIGN_VT3H_20261203.json, sha256 bb149bcb9b6207c3024143fcc5c5d777492baccb303eaf3cae5202369f8a2115) without access to the A100. Built for the H100X assignment of the 1.2B stage; see todo/H100X_ASSIGNMENT_20261205.md.",
+ "source_host": "A100 (alibaba-10), /home/wenbin/Muon_reasoning, read 2026-12-05 04:34 CST; nothing on the A100 was modified",
+ "transfer_archive_sha256": "c812cc15439ac89303ecc1a7e86c1d1af34dabc8df7822799c0a67cafda0e7b4",
+ "contents": {
+  "harder_runtime/": "scripts/rr_vartrace_v3_harder_20261203 in full, minus __pycache__: the derived runtime the A100 grid runs (trainer, evaluator, registrar prepare_vt3h_campaign.py, gate_vt2.py, run_vt2.py, worker_vt2.py, vt3h_generate.py, vt3_audit.py, vt3_analyze.py, pilot_calibrate.py, reuse/, TRAINER_CODE_SHA256.json, RUNTIME_PROVENANCE.json). run_vt3h_full.sh hardcodes the A100's root, host class, hostname and GPUs 4-7: derive a host launcher from it, do not edit it in place.",
+  "design/": "DESIGN_VT3H_20261203.json (unchanged since registration), the two A100 amendments of 2026-12-04, and the sha256 of every campaign the A100 has registered under this design.",
+  "pilot_gate/": "The two pilot report directories reduced to what pilot_calibrate.py reads (CAMPAIGN.json, EXECUTION_GATE.json, evaluations/<cell>/step*/COMPLETE.json), plus the tool's output on the A100 originals and on this copy. The two outputs are byte-identical and end 'GATE: accept' (source A 50.5, source M 53.3, band [30, 70]).",
+  "manifests/": "EXPECTED_SOURCES_{300m,520m,1.2b}.json exactly as the A100 launcher reads them (1.2b from RR_GSMS_1P2B_A100_20261030, the others from RR_VARTRACE_V1_20261024). Paths inside are A100 paths.",
+  "data_sha256/": "sha256 of all 156 files of data/rr_vartrace_v3_harder_d69/w{0,1,2} on the A100 (13 files per regime-world). The data itself (539 MB) is not shipped: vt3h_generate.py is deterministic in (--world, --rotation, --seed, --family-offset)."
+ },
+ "how_to_use": [
+  "Verify every file below by size and sha256 before using any of them.",
+  "Regenerate the data into its FINAL path (the manifest records the compile-time path and the contract compares it by resolve()): for w in 0 1 2: vt3h_generate.py --world $w --rotation $w --seed 20261022 --out <data>/rr_vartrace_v3_harder_d69/w$w --family-offset 16",
+  "Compare against data_sha256/: every *.jsonl file of each regime-world, schedule included, must match byte for byte. manifest.json, DATA_AUDIT.json, eval_plan.json and PROBE_NOVELTY.json may differ only where they record an absolute path; report any other difference and stop.",
+  "Run vt3_audit.py on all 12 regime-worlds; every one must print status pass.",
+  "Re-open the gate with the unmodified tool: pilot_calibrate.py --read mean pilot_gate/pilot_main_A pilot_gate/pilot_main_M must print 'GATE: accept'.",
+  "Register fresh on the host (SMOKE first, report dir named smoke*; then MAIN, one campaign per source). Never copy or edit an A100 CAMPAIGN.json."
+ ],
+ "blinding": "The gate was read blind and accepted on 2026-12-03 and the knob is closed; it is not re-opened whatever any optimizer gap turns out to be. The pilot cells are the w0/anchor_unc pair of the 300M main grid. Their per-optimizer numbers are in the COMPLETE.json files shipped here; they are to be used for re-running the gate tool only, not for any decision.",
+ "integrity": "sha256 and byte size per file, computed on the copy committed to this repository",
+ "file_count": 93,
+ "files": [
+  {
+   "path": "data_sha256/rr_vartrace_v3_harder_d69.sha256",
+   "bytes": 14964,
+   "sha256": "db1a1d9f88f414764b9effb1a645cdd806451c1ea5d5fe9a8718a5d648e1bc74"
+  },
+  {
+   "path": "design/A100_CAMPAIGN_SHA256.txt",
+   "bytes": 386,
+   "sha256": "71e59d5e8137a3b6b3b1f055015e157b2c464b536341a7d82b8f82a219380269"
+  },
+  {
+   "path": "design/AMENDMENT_VT3H_PILOT_EVAL_REUSE_20261204.md",
+   "bytes": 3441,
+   "sha256": "8dc4361b5f294ce0841433cb15a1845b1849f91defa5264732716a538282464b"
+  },
+  {
+   "path": "design/AMENDMENT_VT3H_SCALE_QUEUE_20261204.md",
+   "bytes": 3980,
+   "sha256": "4618fc4533de8d66428039bda2866dde8ed62a080cbf819ae318e9d91ab1339e"
+  },
+  {
+   "path": "design/DESIGN_VT3H_20261203.json",
+   "bytes": 8424,
+   "sha256": "bb149bcb9b6207c3024143fcc5c5d777492baccb303eaf3cae5202369f8a2115"
+  },
+  {
+   "path": "harder_runtime/DESIGN.md",
+   "bytes": 4609,
+   "sha256": "a9a6828c316c3832ec38800c0799bf07e761e1be3e7aad4938ac1a047e80ca03"
+  },
+  {
+   "path": "harder_runtime/RUNTIME_PROVENANCE.json",
+   "bytes": 8358,
+   "sha256": "faa2ffff2c4d4fc113fe17b8cc43c4485124d919e045661fc59a4117edfd4131"
+  },
+  {
+   "path": "harder_runtime/TRAINER_CODE_SHA256.json",
+   "bytes": 824,
+   "sha256": "d76bd0152df1262eb13acf102a7d062e69e84c40d8739f8adc9b2628f25179c7"
+  },
+  {
+   "path": "harder_runtime/gate_vt.py",
+   "bytes": 2577,
+   "sha256": "a76a3fc8ddc2964edff6c5ce8815a56545888c0076951d31f4ebde49c5813d05"
+  },
+  {
+   "path": "harder_runtime/gate_vt2.py",
+   "bytes": 2692,
+   "sha256": "87bd532d88da9ddfa4ce6545d4f6beee7442ac0809c9207827b60e427e3220cc"
+  },
+  {
+   "path": "harder_runtime/pilot_calibrate.py",
+   "bytes": 7557,
+   "sha256": "71e22cf164e3868584c3805589dc04f0b72789fd1f7539f275ce62dab33e8485"
+  },
+  {
+   "path": "harder_runtime/prepare_vt2_campaign.py",
+   "bytes": 8322,
+   "sha256": "e2ffb891cc3bc343575454a7d099c1ca027581d0677c5278b068bd72288d9545"
+  },
+  {
+   "path": "harder_runtime/prepare_vt3_campaign.py",
+   "bytes": 7819,
+   "sha256": "bd6753b32ffcdb4b93a5d5ada9411c33008c4030e0c5d9325c6adc7f1d398288"
+  },
+  {
+   "path": "harder_runtime/prepare_vt3h_campaign.py",
+   "bytes": 14570,
+   "sha256": "ee44ade93f69587535e018195ecddc75677481d40603eedf60a606314a9585bc"
+  },
+  {
+   "path": "harder_runtime/run_e1.py",
+   "bytes": 7143,
+   "sha256": "992b385dab747d963089111434941e033f37a1d977d5d8d11eb7219931046588"
+  },
+  {
+   "path": "harder_runtime/run_vt2.py",
+   "bytes": 7179,
+   "sha256": "32506a57aaf8f5f251811889715a9449a6bb8ea2185a55e0539cfcc6191caaa9"
+  },
+  {
+   "path": "harder_runtime/run_vt2_chain.sh",
+   "bytes": 2632,
+   "sha256": "3a3480d464df692c7b082f7ba668f46ec10db4b1807440d62465770f0264bed0"
+  },
+  {
+   "path": "harder_runtime/run_vt3_chain.sh",
+   "bytes": 3020,
+   "sha256": "04fbf169faf3b0f0d1ebc2e5eb1d91403fba17d8b4ed731fc336586771d88e76"
+  },
+  {
+   "path": "harder_runtime/run_vt3h_full.sh",
+   "bytes": 6527,
+   "sha256": "e06251e4dba9213be372b55829d07acd7cd01cffae4751dc9be9a685d91094c9"
+  },
+  {
+   "path": "harder_runtime/run_vt3h_pilot.sh",
+   "bytes": 2149,
+   "sha256": "4f2628594a7d7ee693bab00108c106ebe97ea83737f22b500494de467dd8795e"
+  },
+  {
+   "path": "harder_runtime/select_lr_scale.py",
+   "bytes": 3722,
+   "sha256": "061991ed4c9485a03c425302ac078fcac52158b84f7a6d09d69ce42333f16e04"
+  },
+  {
+   "path": "harder_runtime/select_lr_vt.py",
+   "bytes": 4738,
+   "sha256": "532deb99f8a7856b73083129bf58d707168a903f13defa50fce9d3f726638203"
+  },
+  {
+   "path": "harder_runtime/smoke_summary_vt.py",
+   "bytes": 2791,
+   "sha256": "b6c54d9c75f060fe5531093c14e8ae608a97a3fa11c40d5002a7567891b046ac"
+  },
+  {
+   "path": "harder_runtime/surface_contract.py",
+   "bytes": 9904,
+   "sha256": "32d2f8a88d79faedb4c40cede45a5f0b80d3be45541ff7591978b62ae791e765"
+  },
+  {
+   "path": "harder_runtime/train_surface.py",
+   "bytes": 68356,
+   "sha256": "42fbc14b2a1f5308f38f551c2c4fc3d2008f7e02bdf665aef7c39e0c8989b8ed"
+  },
+  {
+   "path": "harder_runtime/vt2_analyze.py",
+   "bytes": 19186,
+   "sha256": "ad8bdf6b384663a9e1b71f6f588420f025caaab853f34474f2601209ac6f1b68"
+  },
+  {
+   "path": "harder_runtime/vt2_audit.py",
+   "bytes": 11078,
+   "sha256": "b3ca065cfac9af246d4068b00b13809f4b32325783bad966323724b6d24ea965"
+  },
+  {
+   "path": "harder_runtime/vt2_eval.py",
+   "bytes": 18186,
+   "sha256": "a0dff24f0ce495f4b56867cdfd99ef8b2432191f67ad0bf397bf31d4ed0aa588"
+  },
+  {
+   "path": "harder_runtime/vt2_explore.py",
+   "bytes": 10764,
+   "sha256": "65a112e4c182f10f363321d8d392cdec4a389f507e881001c181e71237985c59"
+  },
+  {
+   "path": "harder_runtime/vt2_generate.py",
+   "bytes": 21118,
+   "sha256": "69c0b1c16f4133081022d21793eb328c8297e16fb18b1798b535fe97880e62cd"
+  },
+  {
+   "path": "harder_runtime/vt3_analyze.py",
+   "bytes": 15115,
+   "sha256": "caa92e51dc36fb9b749611c8008368fc84ce473c25d2a9908edaf10d56d28389"
+  },
+  {
+   "path": "harder_runtime/vt3_analyze_at.py",
+   "bytes": 16891,
+   "sha256": "6b4eb03f68d70e3c133f85663d9c91e49896120c8e0ecd49b54b1255bf58e975"
+  },
+  {
+   "path": "harder_runtime/vt3_audit.py",
+   "bytes": 16439,
+   "sha256": "810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641"
+  },
+  {
+   "path": "harder_runtime/vt3_generate.py",
+   "bytes": 23320,
+   "sha256": "a07d9296da8e4043e71c6d16be5a2a1fdd4891997c8c90129d7b14d3898f1a9f"
+  },
+  {
+   "path": "harder_runtime/vt3h_generate.py",
+   "bytes": 26023,
+   "sha256": "dd897aa3992c00e872d2831323741d4671e9a1afbe70734fad9121488ed3ada3"
+  },
+  {
+   "path": "harder_runtime/vt_eval.py",
+   "bytes": 18032,
+   "sha256": "e2139f2ce42325dcedcc71a26fdc5801aa8f15cdd702273055430b8689b4f21b"
+  },
+  {
+   "path": "harder_runtime/vt_generate.py",
+   "bytes": 14596,
+   "sha256": "b470b5b335fbaed5110f86f75585d9ff2ecbf7059e5c1206f53d9dff1617de45"
+  },
+  {
+   "path": "harder_runtime/vt_task.py",
+   "bytes": 7994,
+   "sha256": "3c8c7367093f1a2d841fbeedef7622331629d6b2ac4b49d32aecf23103567de8"
+  },
+  {
+   "path": "harder_runtime/worker_e1.py",
+   "bytes": 9873,
+   "sha256": "d82dc2d20a5b4dd7187d72c7e318dff24d0fcf1ad371a572dc6b13a5e6720e63"
+  },
+  {
+   "path": "harder_runtime/worker_vt2.py",
+   "bytes": 9837,
+   "sha256": "a4e6e6d5497dfb3905caf3f6622f9ff94382c61d1adfcc2647140c83076ec428"
+  },
+  {
+   "path": "harder_runtime/reuse/fantastic_loader.py",
+   "bytes": 22702,
+   "sha256": "12b1f2b23331c8565f6cf737a9a4c10335a0cbce712e96bfc778a5a5f0e11246"
+  },
+  {
+   "path": "harder_runtime/reuse/optim.py",
+   "bytes": 3635,
+   "sha256": "16f1647d395440648c403b5dd4ee99c9f18a0b839bbc10bb9f6dd53b31be615b"
+  },
+  {
+   "path": "harder_runtime/reuse/optim_e4c.py",
+   "bytes": 5924,
+   "sha256": "a144ebaeeac6256eb05c87c11846509c15a128279ba00f672c606eae9f120fdd"
+  },
+  {
+   "path": "harder_runtime/reuse/protocol.py",
+   "bytes": 376,
+   "sha256": "ecaf273b27c74c42cfb654c836bdad0828a856249d22c478a22a972e5203d64d"
+  },
+  {
+   "path": "manifests/EXPECTED_SOURCES_1.2b.json",
+   "bytes": 1896,
+   "sha256": "38cbbe4f052e94c7a865ddb146997f8dfcf0c7d0dd68dc97fdb9ce6d94db2207"
+  },
+  {
+   "path": "manifests/EXPECTED_SOURCES_300m.json",
+   "bytes": 1896,
+   "sha256": "2d1663204cbd251d886f3ba6c28e7cc35a9a3b1bc07bf415db9e32ea6691151d"
+  },
+  {
+   "path": "manifests/EXPECTED_SOURCES_520m.json",
+   "bytes": 1896,
+   "sha256": "38eff86450e2b0bfa6ff8f6a983fce92ec44074e4946221d6e1a423a84a96c3a"
+  },
+  {
+   "path": "pilot_gate/GATE_OUTPUT_a100_original.txt",
+   "bytes": 610,
+   "sha256": "92e75271b7cedb0bf0faa39413f1cb94e019bca001e38a535af9fb6cfc5708c2"
+  },
+  {
+   "path": "pilot_gate/GATE_OUTPUT_from_bundle_copy.txt",
+   "bytes": 610,
+   "sha256": "92e75271b7cedb0bf0faa39413f1cb94e019bca001e38a535af9fb6cfc5708c2"
+  },
+  {
+   "path": "pilot_gate/pilot_main_A/CAMPAIGN.json",
+   "bytes": 14251,
+   "sha256": "33cae9c3984ca9696dd90ca8adb95e1f267dcf78751b6c90c6c29f12e24cff3e"
+  },
+  {
+   "path": "pilot_gate/pilot_main_A/EXECUTION_GATE.json",
+   "bytes": 829,
+   "sha256": "c93f2d2e732cbf2b3f1fe9212cb0e28eb310a6b7207f4aee3db21bf4f0fc336e"
+  },
+  {
+   "path": "pilot_gate/pilot_main_A/evaluations/rrvt3h-300m-w0-anchor_unc-A-adamw-lr1e-4/step0020/COMPLETE.json",
+   "bytes": 45902,
+   "sha256": "0d5ec902ccd1e577e99f6b0ac8daf3b7394225c1ad5124aa5d3c5aab57e25e13"
+  },
+  {
+   "path": "pilot_gate/pilot_main_A/evaluations/rrvt3h-300m-w0-anchor_unc-A-adamw-lr1e-4/step0030/COMPLETE.json",
+   "bytes": 45260,
+   "sha256": "481aac4fcdbb742d862fec9ca072c93169aec9fe68f6836effa2d97a5e936605"
+  },
+  {
+   "path": "pilot_gate/pilot_main_A/evaluations/rrvt3h-300m-w0-anchor_unc-A-adamw-lr1e-4/step0045/COMPLETE.json",
+   "bytes": 45248,
+   "sha256": "4e64a6ae7a09377eda202db3e3f1fbf7e0bdfc9f670392d829d0c2737de92af4"
+  },
+  {
+   "path": "pilot_gate/pilot_main_A/evaluations/rrvt3h-300m-w0-anchor_unc-A-adamw-lr1e-4/step0070/COMPLETE.json",
+   "bytes": 45638,
+   "sha256": "40168ff7a1036330a00ebe1d69d3b684c134fa1ec38536b3b8533b3328f3e0c9"
+  },
+  {
+   "path": "pilot_gate/pilot_main_A/evaluations/rrvt3h-300m-w0-anchor_unc-A-adamw-lr1e-4/step0100/COMPLETE.json",
+   "bytes": 45910,
+   "sha256": "eb409f5db072abce58b42bc15c6fb0d3f66aa57291f8a37e8c6b352e826c15f8"
+  },
+  {
+   "path": "pilot_gate/pilot_main_A/evaluations/rrvt3h-300m-w0-anchor_unc-A-adamw-lr1e-4/step0150/COMPLETE.json",
+   "bytes": 46152,
+   "sha256": "0a1c54930a973cf6140badd14bc3f59a936657b9aae9d4f89c7f88e245d8b7fb"
+  },
+  {
+   "path": "pilot_gate/pilot_main_A/evaluations/rrvt3h-300m-w0-anchor_unc-A-adamw-lr1e-4/step0220/COMPLETE.json",
+   "bytes": 46281,
+   "sha256": "50e1a61a5f7ee4d299be8008b0154901c1b94dabb555db47473c2d1e7ae11d5c"
+  },
+  {
+   "path": "pilot_gate/pilot_main_A/evaluations/rrvt3h-300m-w0-anchor_unc-A-adamw-lr1e-4/step0320/COMPLETE.json",
+   "bytes": 46406,
+   "sha256": "1b17af6f3e88580413d373af4d79b81c90ce24489856e6b3e096c1ca1e8c5233"
+  },
+  {
+   "path": "pilot_gate/pilot_main_A/evaluations/rrvt3h-300m-w0-anchor_unc-A-adamw-lr1e-4/step0460/COMPLETE.json",
+   "bytes": 46249,
+   "sha256": "c754d84cd2381bd1e86dc7d6da6171754a0157ce2dfd650c26542e149f87de73"
+  },
+  {
+   "path": "pilot_gate/pilot_main_A/evaluations/rrvt3h-300m-w0-anchor_unc-A-adamw-lr1e-4/step0682/COMPLETE.json",
+   "bytes": 53765,
+   "sha256": "71855d4dc7113ae17d15d7ce4363e475187e3076029f40a5b1aa23f57b7425ca"
+  },
+  {
+   "path": "pilot_gate/pilot_main_A/evaluations/rrvt3h-300m-w0-anchor_unc-A-muon-lr1e-3/step0020/COMPLETE.json",
+   "bytes": 45244,
+   "sha256": "8aee74c269c74bb71436b7316e87bad82e49775b154b31a668ac53887398f24a"
+  },
+  {
+   "path": "pilot_gate/pilot_main_A/evaluations/rrvt3h-300m-w0-anchor_unc-A-muon-lr1e-3/step0030/COMPLETE.json",
+   "bytes": 44601,
+   "sha256": "04bc352d6bd970bdf4d863566110ccbb3546357488acd69145238ad7045b593a"
+  },
+  {
+   "path": "pilot_gate/pilot_main_A/evaluations/rrvt3h-300m-w0-anchor_unc-A-muon-lr1e-3/step0045/COMPLETE.json",
+   "bytes": 45239,
+   "sha256": "f2717bbfcc627df144231a7451603b4b99169bae25709b2d4f604857e8a896ff"
+  },
+  {
+   "path": "pilot_gate/pilot_main_A/evaluations/rrvt3h-300m-w0-anchor_unc-A-muon-lr1e-3/step0070/COMPLETE.json",
+   "bytes": 45383,
+   "sha256": "8274cabe02252069e0caf316786533421d05f32dc723e86075fc5d823ce63c46"
+  },
+  {
+   "path": "pilot_gate/pilot_main_A/evaluations/rrvt3h-300m-w0-anchor_unc-A-muon-lr1e-3/step0100/COMPLETE.json",
+   "bytes": 45642,
+   "sha256": "ab1b0f2c666884f8d17d59cdbe117faef4231aec92a27738580d99400f254e99"
+  },
+  {
+   "path": "pilot_gate/pilot_main_A/evaluations/rrvt3h-300m-w0-anchor_unc-A-muon-lr1e-3/step0150/COMPLETE.json",
+   "bytes": 46228,
+   "sha256": "803deea301b58d74354b39a832d5c2b39a4d82598569b92815923cb9b13e2e43"
+  },
+  {
+   "path": "pilot_gate/pilot_main_A/evaluations/rrvt3h-300m-w0-anchor_unc-A-muon-lr1e-3/step0220/COMPLETE.json",
+   "bytes": 46289,
+   "sha256": "febe5269ae0bed8edc4b17ba312de9afb087cfee60132ce95e7380ed909e4738"
+  },
+  {
+   "path": "pilot_gate/pilot_main_A/evaluations/rrvt3h-300m-w0-anchor_unc-A-muon-lr1e-3/step0320/COMPLETE.json",
+   "bytes": 46319,
+   "sha256": "04baa300cc0e44e9ae646dc2a72ce48b61ad4b559bf6bcce9c67b187504690fb"
+  },
+  {
+   "path": "pilot_gate/pilot_main_A/evaluations/rrvt3h-300m-w0-anchor_unc-A-muon-lr1e-3/step0460/COMPLETE.json",
+   "bytes": 46232,
+   "sha256": "8a3f820b95995e3d489198190c9e36d2f6b8112014551499c1933fbd395a11b4"
+  },
+  {
+   "path": "pilot_gate/pilot_main_A/evaluations/rrvt3h-300m-w0-anchor_unc-A-muon-lr1e-3/step0682/COMPLETE.json",
+   "bytes": 53821,
+   "sha256": "85d42b09bd95a06e4f103136323a247dd1a80f3d717fd60e5b42f737c5aada62"
+  },
+  {
+   "path": "pilot_gate/pilot_main_M/CAMPAIGN.json",
+   "bytes": 14249,
+   "sha256": "d956947f6c2d4cedcaf53b3a783c8e9bed273ed31ccc9047661ba3bccafc28a1"
+  },
+  {
+   "path": "pilot_gate/pilot_main_M/EXECUTION_GATE.json",
+   "bytes": 828,
+   "sha256": "d34b47ed0d1922f215104dd9f30adbf9b886a4b222786a7ec873025ca139f98d"
+  },
+  {
+   "path": "pilot_gate/pilot_main_M/evaluations/rrvt3h-300m-w0-anchor_unc-M-adamw-lr1e-5/step0020/COMPLETE.json",
+   "bytes": 45336,
+   "sha256": "8d076674c6963c5cb43c162d317f442d738455d63b145f6dc5ac1f787332a4bb"
+  },
+  {
+   "path": "pilot_gate/pilot_main_M/evaluations/rrvt3h-300m-w0-anchor_unc-M-adamw-lr1e-5/step0030/COMPLETE.json",
+   "bytes": 45250,
+   "sha256": "6eb657d4abb999720b8d46768c4f6856d8d45ab7b2a1c7e35a617da537bb1e80"
+  },
+  {
+   "path": "pilot_gate/pilot_main_M/evaluations/rrvt3h-300m-w0-anchor_unc-M-adamw-lr1e-5/step0045/COMPLETE.json",
+   "bytes": 45181,
+   "sha256": "fd36f241c6435a27ae4018ec1ce0d06e4632710e6edfe76dea2f5e55d1526b27"
+  },
+  {
+   "path": "pilot_gate/pilot_main_M/evaluations/rrvt3h-300m-w0-anchor_unc-M-adamw-lr1e-5/step0070/COMPLETE.json",
+   "bytes": 45693,
+   "sha256": "b0f5c8a5a509a6a6c8eb4e760ae60bd4d6ddedac05cc65e3bde52e1dbe3505c4"
+  },
+  {
+   "path": "pilot_gate/pilot_main_M/evaluations/rrvt3h-300m-w0-anchor_unc-M-adamw-lr1e-5/step0100/COMPLETE.json",
+   "bytes": 45992,
+   "sha256": "4930d8f934123b45b5c2ee149f5526134dc8e577bb515e50e6e6bf8174ab2510"
+  },
+  {
+   "path": "pilot_gate/pilot_main_M/evaluations/rrvt3h-300m-w0-anchor_unc-M-adamw-lr1e-5/step0150/COMPLETE.json",
+   "bytes": 46171,
+   "sha256": "7d1f556ded2f736085771624a01eb87b60300f87833a330f634bf4b18020f14f"
+  },
+  {
+   "path": "pilot_gate/pilot_main_M/evaluations/rrvt3h-300m-w0-anchor_unc-M-adamw-lr1e-5/step0220/COMPLETE.json",
+   "bytes": 46285,
+   "sha256": "3c13c3921b8af51d143bf3ed42fe4bef09c97f33e352f00c7e076016ae3850d5"
+  },
+  {
+   "path": "pilot_gate/pilot_main_M/evaluations/rrvt3h-300m-w0-anchor_unc-M-adamw-lr1e-5/step0320/COMPLETE.json",
+   "bytes": 46275,
+   "sha256": "471d98f2fd51209fc2aa41bed88c95dc1a2aa943eb3b507790ba2aa753e3e9d6"
+  },
+  {
+   "path": "pilot_gate/pilot_main_M/evaluations/rrvt3h-300m-w0-anchor_unc-M-adamw-lr1e-5/step0460/COMPLETE.json",
+   "bytes": 46217,
+   "sha256": "4544e7730001bc3dc6510f00ff618598da66c04c30121e6eab22b26f97c8e534"
+  },
+  {
+   "path": "pilot_gate/pilot_main_M/evaluations/rrvt3h-300m-w0-anchor_unc-M-adamw-lr1e-5/step0682/COMPLETE.json",
+   "bytes": 53816,
+   "sha256": "852707520852ab3d7fecb9d811718d0b0bc4dcbf6796d8d86743186a8bf7455a"
+  },
+  {
+   "path": "pilot_gate/pilot_main_M/evaluations/rrvt3h-300m-w0-anchor_unc-M-muon-lr3e-4/step0020/COMPLETE.json",
+   "bytes": 45321,
+   "sha256": "185380375a010ff20c168b3296c96bde0e8ec5407343be497275ad2fc99fd5bd"
+  },
+  {
+   "path": "pilot_gate/pilot_main_M/evaluations/rrvt3h-300m-w0-anchor_unc-M-muon-lr3e-4/step0030/COMPLETE.json",
+   "bytes": 44631,
+   "sha256": "1707f68bc1c4930668997dab366ece07e9eeadc533974ee97f918cf282e26cf9"
+  },
+  {
+   "path": "pilot_gate/pilot_main_M/evaluations/rrvt3h-300m-w0-anchor_unc-M-muon-lr3e-4/step0045/COMPLETE.json",
+   "bytes": 45345,
+   "sha256": "b3658b49e99b53dc053235621f9caf2edd92428aa5fdc67ac4a2e70cbfd57603"
+  },
+  {
+   "path": "pilot_gate/pilot_main_M/evaluations/rrvt3h-300m-w0-anchor_unc-M-muon-lr3e-4/step0070/COMPLETE.json",
+   "bytes": 45659,
+   "sha256": "61a67420bdbfda3d6f31b9d21981df3c30fa1c99340511ae7404033a171abde6"
+  },
+  {
+   "path": "pilot_gate/pilot_main_M/evaluations/rrvt3h-300m-w0-anchor_unc-M-muon-lr3e-4/step0100/COMPLETE.json",
+   "bytes": 46069,
+   "sha256": "439b5660faead67eda92651579b8a41fbdba73c18a2a8891d669d84f0d031c22"
+  },
+  {
+   "path": "pilot_gate/pilot_main_M/evaluations/rrvt3h-300m-w0-anchor_unc-M-muon-lr3e-4/step0150/COMPLETE.json",
+   "bytes": 46192,
+   "sha256": "c8d0c3cd12c94a7fc6585be7a77a99f870fe7ed2bc315246bd5c4564fecf55b0"
+  },
+  {
+   "path": "pilot_gate/pilot_main_M/evaluations/rrvt3h-300m-w0-anchor_unc-M-muon-lr3e-4/step0220/COMPLETE.json",
+   "bytes": 46306,
+   "sha256": "89d28a2b800b6ad5c4830c7f47c8d753dc35b148b48d5bb1bf96b735d99ce366"
+  },
+  {
+   "path": "pilot_gate/pilot_main_M/evaluations/rrvt3h-300m-w0-anchor_unc-M-muon-lr3e-4/step0320/COMPLETE.json",
+   "bytes": 46219,
+   "sha256": "e0f44c2a4c651361800f2b9efc74144024cb3c0c30c96064cfceb8628828e2f3"
+  },
+  {
+   "path": "pilot_gate/pilot_main_M/evaluations/rrvt3h-300m-w0-anchor_unc-M-muon-lr3e-4/step0460/COMPLETE.json",
+   "bytes": 46187,
+   "sha256": "d02107a2be71cb601309824f2767c0ca058ddd2cff6c80c5f64891218750cfb5"
+  },
+  {
+   "path": "pilot_gate/pilot_main_M/evaluations/rrvt3h-300m-w0-anchor_unc-M-muon-lr3e-4/step0682/COMPLETE.json",
+   "bytes": 53954,
+   "sha256": "6b44f5b0a4c4e8ab335e57ee8d367709d57a2a4e2101a0b1ef42d5f5d681fbe7"
+  }
+ ]
+}

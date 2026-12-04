@@ -1,0 +1,359 @@
+{
+  "schema": "rr-vartrace-v2-campaign",
+  "phase": "PILOT",
+  "size": "300m",
+  "task": "vartrace",
+  "study": "RR-vartrace-v3-harder-depth6_9",
+  "status": "frozen_pending_gate",
+  "created_utc": "2026-12-02T19:29:18.153066+00:00",
+  "root": "/home/wenbin/Muon_reasoning",
+  "report_root": "/home/wenbin/Muon_reasoning/reports/RR_VT3H_20261203/pilot_main_M",
+  "eval_root": "/home/wenbin/Muon_reasoning/reports/RR_VT3H_20261203/pilot_main_M/evaluations",
+  "run_root": "/home/wenbin/Muon_reasoning/runs/rr_vt3h/300m",
+  "data_root": "/home/wenbin/Muon_reasoning/data/rr_vartrace_v3_harder_d69",
+  "evaluator": "vt2_eval.py",
+  "source_manifest_path": "/home/wenbin/Muon_reasoning/reports/RR_VARTRACE_V1_20261024/EXPECTED_SOURCES_300m.json",
+  "trainer_protocol": "RR-surface-v5-SCALE",
+  "lrs": {
+    "adamw": 1e-05,
+    "muon": 0.0003
+  },
+  "hosts": {
+    "a100": {
+      "hostname": "alibaba-10",
+      "gpus": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "min_free_to_claim": 1,
+      "microbatch": 16,
+      "python": "/home/wenbin/Muon_reasoning/venv/bin/python"
+    }
+  },
+  "wandb_mode": "offline",
+  "wandb_entity": "wenbinwang248-nanyang-technological-university-singapore",
+  "wandb_project": "Muon Tail-end Reasoning",
+  "wandb_group": "rrvt3h-300m-pilot",
+  "gate_path": "/home/wenbin/Muon_reasoning/reports/RR_VT3H_20261203/pilot_main_M/EXECUTION_GATE.json",
+  "units": [
+    {
+      "id": "w0-anchor_unc",
+      "launch_order": 0,
+      "cells": [
+        "rrvt3h-300m-w0-anchor_unc-M-adamw-lr1e-5",
+        "rrvt3h-300m-w0-anchor_unc-M-muon-lr3e-4"
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "id": "rrvt3h-300m-w0-anchor_unc-M-adamw-lr1e-5",
+      "unit": "w0-anchor_unc",
+      "source": "M",
+      "source_path": "/home/wenbin/Muon_reasoning/models/muon_300m_4",
+      "size": "300m",
+      "optimizer": "adamw",
+      "main_lr": 1e-05,
+      "aux_lr": 3e-05,
+      "rotation": 0,
+      "order_seed": 20261022,
+      "data_root": "/home/wenbin/Muon_reasoning/data/rr_vartrace_v3_harder_d69/w0/anchor_unc",
+      "train_path": "/home/wenbin/Muon_reasoning/data/rr_vartrace_v3_harder_d69/w0/anchor_unc/train.jsonl",
+      "dev_path": "/home/wenbin/Muon_reasoning/data/rr_vartrace_v3_harder_d69/w0/anchor_unc/dev_monitor.jsonl",
+      "probes": {
+        "M": {
+          "path": "/home/wenbin/Muon_reasoning/data/rr_vartrace_v3_harder_d69/w0/anchor_unc/probe_M.jsonl",
+          "sha256": "99b488f2d84fd07583c9ab101d724944e172695849b67d2172b0e9de7e7dac5c",
+          "rows": 256
+        },
+        "G1": {
+          "path": "/home/wenbin/Muon_reasoning/data/rr_vartrace_v3_harder_d69/w0/anchor_unc/probe_G1.jsonl",
+          "sha256": "53265665283aeb55bf887e1fa1181e0ad3209573942535c067efdcaaa35b76b0",
+          "rows": 256
+        },
+        "G2": {
+          "path": "/home/wenbin/Muon_reasoning/data/rr_vartrace_v3_harder_d69/w0/anchor_unc/probe_G2.jsonl",
+          "sha256": "52967db791f1a9e01b1e857f2627fe81026218a1b7e0cdbf8cb9e8bbad10afa3",
+          "rows": 768
+        },
+        "SW": {
+          "path": "/home/wenbin/Muon_reasoning/data/rr_vartrace_v3_harder_d69/w0/anchor_unc/probe_SW.jsonl",
+          "sha256": "843d28466f91a6d50ab9f30e3727f6ddb1068e71a7cafb54d32f632d063cf70d",
+          "rows": 768
+        },
+        "CF": {
+          "path": "/home/wenbin/Muon_reasoning/data/rr_vartrace_v3_harder_d69/w0/anchor_unc/probe_CF.jsonl",
+          "sha256": "d40bf51d1a119353ff5c30b70dc85a48b2ab76df1f8fe8b95b24fd0413126b38",
+          "rows": 256
+        },
+        "S": {
+          "path": "/home/wenbin/Muon_reasoning/data/rr_vartrace_v3_harder_d69/w0/anchor_unc/probe_S.jsonl",
+          "sha256": "98c081e6390f29696134257e053b46b615771868869fa0ccea5d45beea3bb795",
+          "rows": 512
+        }
+      },
+      "schedule": "schedules/schedule_k0_s20261022.jsonl",
+      "schedule_sha256": "b49781f1f9cdb00ad4b6428b0d05b59c04a4bddeb3b7810c3eea1782c4003dc3",
+      "steps": 682,
+      "schedule_total_steps": 682,
+      "eval_steps": [
+        20,
+        30,
+        45,
+        70,
+        100,
+        150,
+        220,
+        320,
+        460,
+        682
+      ],
+      "worker_eval_steps": [
+        20,
+        30,
+        45,
+        70,
+        100,
+        150,
+        220,
+        320,
+        460,
+        682
+      ],
+      "matmul_precision": "tf32",
+      "run_dir": "/home/wenbin/Muon_reasoning/runs/rr_vt3h/300m/rrvt3h-300m-w0-anchor_unc-M-adamw-lr1e-5",
+      "world": 0,
+      "regime": "anchor_unc",
+      "role_predictability": 0.7899014510540999,
+      "lr_role": "main"
+    },
+    {
+      "id": "rrvt3h-300m-w0-anchor_unc-M-muon-lr3e-4",
+      "unit": "w0-anchor_unc",
+      "source": "M",
+      "source_path": "/home/wenbin/Muon_reasoning/models/muon_300m_4",
+      "size": "300m",
+      "optimizer": "muon",
+      "main_lr": 0.0003,
+      "aux_lr": 3e-05,
+      "rotation": 0,
+      "order_seed": 20261022,
+      "data_root": "/home/wenbin/Muon_reasoning/data/rr_vartrace_v3_harder_d69/w0/anchor_unc",
+      "train_path": "/home/wenbin/Muon_reasoning/data/rr_vartrace_v3_harder_d69/w0/anchor_unc/train.jsonl",
+      "dev_path": "/home/wenbin/Muon_reasoning/data/rr_vartrace_v3_harder_d69/w0/anchor_unc/dev_monitor.jsonl",
+      "probes": {
+        "M": {
+          "path": "/home/wenbin/Muon_reasoning/data/rr_vartrace_v3_harder_d69/w0/anchor_unc/probe_M.jsonl",
+          "sha256": "99b488f2d84fd07583c9ab101d724944e172695849b67d2172b0e9de7e7dac5c",
+          "rows": 256
+        },
+        "G1": {
+          "path": "/home/wenbin/Muon_reasoning/data/rr_vartrace_v3_harder_d69/w0/anchor_unc/probe_G1.jsonl",
+          "sha256": "53265665283aeb55bf887e1fa1181e0ad3209573942535c067efdcaaa35b76b0",
+          "rows": 256
+        },
+        "G2": {
+          "path": "/home/wenbin/Muon_reasoning/data/rr_vartrace_v3_harder_d69/w0/anchor_unc/probe_G2.jsonl",
+          "sha256": "52967db791f1a9e01b1e857f2627fe81026218a1b7e0cdbf8cb9e8bbad10afa3",
+          "rows": 768
+        },
+        "SW": {
+          "path": "/home/wenbin/Muon_reasoning/data/rr_vartrace_v3_harder_d69/w0/anchor_unc/probe_SW.jsonl",
+          "sha256": "843d28466f91a6d50ab9f30e3727f6ddb1068e71a7cafb54d32f632d063cf70d",
+          "rows": 768
+        },
+        "CF": {
+          "path": "/home/wenbin/Muon_reasoning/data/rr_vartrace_v3_harder_d69/w0/anchor_unc/probe_CF.jsonl",
+          "sha256": "d40bf51d1a119353ff5c30b70dc85a48b2ab76df1f8fe8b95b24fd0413126b38",
+          "rows": 256
+        },
+        "S": {
+          "path": "/home/wenbin/Muon_reasoning/data/rr_vartrace_v3_harder_d69/w0/anchor_unc/probe_S.jsonl",
+          "sha256": "98c081e6390f29696134257e053b46b615771868869fa0ccea5d45beea3bb795",
+          "rows": 512
+        }
+      },
+      "schedule": "schedules/schedule_k0_s20261022.jsonl",
+      "schedule_sha256": "b49781f1f9cdb00ad4b6428b0d05b59c04a4bddeb3b7810c3eea1782c4003dc3",
+      "steps": 682,
+      "schedule_total_steps": 682,
+      "eval_steps": [
+        20,
+        30,
+        45,
+        70,
+        100,
+        150,
+        220,
+        320,
+        460,
+        682
+      ],
+      "worker_eval_steps": [
+        20,
+        30,
+        45,
+        70,
+        100,
+        150,
+        220,
+        320,
+        460,
+        682
+      ],
+      "matmul_precision": "tf32",
+      "run_dir": "/home/wenbin/Muon_reasoning/runs/rr_vt3h/300m/rrvt3h-300m-w0-anchor_unc-M-muon-lr3e-4",
+      "world": 0,
+      "regime": "anchor_unc",
+      "role_predictability": 0.7899014510540999,
+      "lr_role": "main"
+    }
+  ],
+  "code_files": [
+    {
+      "path": "/home/wenbin/Muon_reasoning/scripts/rr_vartrace_v3_harder_20261203/train_surface.py",
+      "sha256": "42fbc14b2a1f5308f38f551c2c4fc3d2008f7e02bdf665aef7c39e0c8989b8ed"
+    },
+    {
+      "path": "/home/wenbin/Muon_reasoning/scripts/rr_vartrace_v3_harder_20261203/surface_contract.py",
+      "sha256": "32d2f8a88d79faedb4c40cede45a5f0b80d3be45541ff7591978b62ae791e765"
+    },
+    {
+      "path": "/home/wenbin/Muon_reasoning/scripts/rr_vartrace_v3_harder_20261203/TRAINER_CODE_SHA256.json",
+      "sha256": "d76bd0152df1262eb13acf102a7d062e69e84c40d8739f8adc9b2628f25179c7"
+    },
+    {
+      "path": "/home/wenbin/Muon_reasoning/scripts/rr_vartrace_v3_harder_20261203/vt_task.py",
+      "sha256": "3c8c7367093f1a2d841fbeedef7622331629d6b2ac4b49d32aecf23103567de8"
+    },
+    {
+      "path": "/home/wenbin/Muon_reasoning/scripts/rr_vartrace_v3_harder_20261203/vt_generate.py",
+      "sha256": "b470b5b335fbaed5110f86f75585d9ff2ecbf7059e5c1206f53d9dff1617de45"
+    },
+    {
+      "path": "/home/wenbin/Muon_reasoning/scripts/rr_vartrace_v3_harder_20261203/vt2_generate.py",
+      "sha256": "69c0b1c16f4133081022d21793eb328c8297e16fb18b1798b535fe97880e62cd"
+    },
+    {
+      "path": "/home/wenbin/Muon_reasoning/scripts/rr_vartrace_v3_harder_20261203/vt3_generate.py",
+      "sha256": "a07d9296da8e4043e71c6d16be5a2a1fdd4891997c8c90129d7b14d3898f1a9f"
+    },
+    {
+      "path": "/home/wenbin/Muon_reasoning/scripts/rr_vartrace_v3_harder_20261203/vt3_audit.py",
+      "sha256": "810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641"
+    },
+    {
+      "path": "/home/wenbin/Muon_reasoning/scripts/rr_vartrace_v3_harder_20261203/vt2_eval.py",
+      "sha256": "a0dff24f0ce495f4b56867cdfd99ef8b2432191f67ad0bf397bf31d4ed0aa588"
+    },
+    {
+      "path": "/home/wenbin/Muon_reasoning/scripts/rr_vartrace_v3_harder_20261203/worker_vt2.py",
+      "sha256": "a4e6e6d5497dfb3905caf3f6622f9ff94382c61d1adfcc2647140c83076ec428"
+    },
+    {
+      "path": "/home/wenbin/Muon_reasoning/scripts/rr_vartrace_v3_harder_20261203/run_vt2.py",
+      "sha256": "32506a57aaf8f5f251811889715a9449a6bb8ea2185a55e0539cfcc6191caaa9"
+    },
+    {
+      "path": "/home/wenbin/Muon_reasoning/scripts/rr_vartrace_v3_harder_20261203/gate_vt2.py",
+      "sha256": "87bd532d88da9ddfa4ce6545d4f6beee7442ac0809c9207827b60e427e3220cc"
+    },
+    {
+      "path": "/home/wenbin/Muon_reasoning/scripts/rr_vartrace_v3_harder_20261203/smoke_summary_vt.py",
+      "sha256": "b6c54d9c75f060fe5531093c14e8ae608a97a3fa11c40d5002a7567891b046ac"
+    },
+    {
+      "path": "/home/wenbin/Muon_reasoning/scripts/rr_vartrace_v3_harder_20261203/reuse/optim.py",
+      "sha256": "16f1647d395440648c403b5dd4ee99c9f18a0b839bbc10bb9f6dd53b31be615b"
+    },
+    {
+      "path": "/home/wenbin/Muon_reasoning/scripts/rr_vartrace_v3_harder_20261203/reuse/optim_e4c.py",
+      "sha256": "a144ebaeeac6256eb05c87c11846509c15a128279ba00f672c606eae9f120fdd"
+    },
+    {
+      "path": "/home/wenbin/Muon_reasoning/scripts/rr_vartrace_v3_harder_20261203/reuse/fantastic_loader.py",
+      "sha256": "12b1f2b23331c8565f6cf737a9a4c10335a0cbce712e96bfc778a5a5f0e11246"
+    },
+    {
+      "path": "/home/wenbin/Muon_reasoning/scripts/rr_vartrace_v3_harder_20261203/reuse/protocol.py",
+      "sha256": "ecaf273b27c74c42cfb654c836bdad0828a856249d22c478a22a972e5203d64d"
+    },
+    {
+      "path": "/home/wenbin/Muon_reasoning/scripts/rr_vartrace_v3_harder_20261203/prepare_vt3h_campaign.py",
+      "sha256": "ee44ade93f69587535e018195ecddc75677481d40603eedf60a606314a9585bc"
+    }
+  ],
+  "data_files": [
+    {
+      "path": "/home/wenbin/Muon_reasoning/data/rr_vartrace_v3_harder_d69/w0/anchor_unc/DATA_AUDIT.json",
+      "sha256": "bda121713253372a289fcd3380168064d34cde61c46bceaf6204cf9fcad4b13b"
+    },
+    {
+      "path": "/home/wenbin/Muon_reasoning/data/rr_vartrace_v3_harder_d69/w0/anchor_unc/dev_monitor.jsonl",
+      "sha256": "d7157794de55edc7328c1410004a59024ac7ae2c66941c4fa44b8e18730a05bb"
+    },
+    {
+      "path": "/home/wenbin/Muon_reasoning/data/rr_vartrace_v3_harder_d69/w0/anchor_unc/eval_plan.json",
+      "sha256": "7464c50b3c4ac49af0961f7ce4312b14d8eadfd41c12486389847a6894715956"
+    },
+    {
+      "path": "/home/wenbin/Muon_reasoning/data/rr_vartrace_v3_harder_d69/w0/anchor_unc/manifest.json",
+      "sha256": "6c9fb5f8f6da416ccd7e88ba644f61ff9ac62f386af65aeccfc9095909e99aef"
+    },
+    {
+      "path": "/home/wenbin/Muon_reasoning/data/rr_vartrace_v3_harder_d69/w0/anchor_unc/probe_CF.jsonl",
+      "sha256": "d40bf51d1a119353ff5c30b70dc85a48b2ab76df1f8fe8b95b24fd0413126b38"
+    },
+    {
+      "path": "/home/wenbin/Muon_reasoning/data/rr_vartrace_v3_harder_d69/w0/anchor_unc/probe_G1.jsonl",
+      "sha256": "53265665283aeb55bf887e1fa1181e0ad3209573942535c067efdcaaa35b76b0"
+    },
+    {
+      "path": "/home/wenbin/Muon_reasoning/data/rr_vartrace_v3_harder_d69/w0/anchor_unc/probe_G2.jsonl",
+      "sha256": "52967db791f1a9e01b1e857f2627fe81026218a1b7e0cdbf8cb9e8bbad10afa3"
+    },
+    {
+      "path": "/home/wenbin/Muon_reasoning/data/rr_vartrace_v3_harder_d69/w0/anchor_unc/probe_M.jsonl",
+      "sha256": "99b488f2d84fd07583c9ab101d724944e172695849b67d2172b0e9de7e7dac5c"
+    },
+    {
+      "path": "/home/wenbin/Muon_reasoning/data/rr_vartrace_v3_harder_d69/w0/anchor_unc/probe_S.jsonl",
+      "sha256": "98c081e6390f29696134257e053b46b615771868869fa0ccea5d45beea3bb795"
+    },
+    {
+      "path": "/home/wenbin/Muon_reasoning/data/rr_vartrace_v3_harder_d69/w0/anchor_unc/probe_SW.jsonl",
+      "sha256": "843d28466f91a6d50ab9f30e3727f6ddb1068e71a7cafb54d32f632d063cf70d"
+    },
+    {
+      "path": "/home/wenbin/Muon_reasoning/data/rr_vartrace_v3_harder_d69/w0/anchor_unc/schedules/schedule_k0_s20261022.jsonl",
+      "sha256": "b49781f1f9cdb00ad4b6428b0d05b59c04a4bddeb3b7810c3eea1782c4003dc3"
+    },
+    {
+      "path": "/home/wenbin/Muon_reasoning/data/rr_vartrace_v3_harder_d69/w0/anchor_unc/train.jsonl",
+      "sha256": "6d124372bf46f877928e26d699aa43d27d5896d4fee2a7aaec39faad14d32bf5"
+    },
+    {
+      "path": "/home/wenbin/Muon_reasoning/reports/RR_VARTRACE_V1_20261024/EXPECTED_SOURCES_300m.json",
+      "sha256": "2d1663204cbd251d886f3ba6c28e7cc35a9a3b1bc07bf415db9e32ea6691151d"
+    },
+    {
+      "path": "/home/wenbin/Muon_reasoning/reports/RR_VT3H_20261203/DESIGN_VT3H_20261203.json",
+      "sha256": "bb149bcb9b6207c3024143fcc5c5d777492baccb303eaf3cae5202369f8a2115"
+    }
+  ],
+  "b2": {
+    "experiment": "VT3",
+    "task": "vt3",
+    "size": "300m",
+    "stage": "PILOT",
+    "sources": [
+      "M"
+    ],
+    "design": {
+      "path": "/home/wenbin/Muon_reasoning/reports/RR_VT3H_20261203/DESIGN_VT3H_20261203.json",
+      "sha256": "bb149bcb9b6207c3024143fcc5c5d777492baccb303eaf3cae5202369f8a2115"
+    }
+  }
+}

@@ -1,8 +1,8 @@
-# VarTrace v3 coverage, six worlds at 130M: source A is read, source M is still running
+# VarTrace v3 coverage, six worlds at 130M: source A and source M are both read (M added 2026-12-04, see PROGRESS_20261204.md)
 
 The 130M coverage top-up doubles the number of blocks from three worlds to six. Source **A** is
 complete on both halves and read below with the registered estimator. Source **M** is at 16 of 24
-and running; its reading is not in this document.
+and running when this section was written; its reading is in todo/PROGRESS_20261204.md.
 
 ## 1. Source A, six worlds — the registered reading
 

@@ -1,0 +1,12 @@
+Calibration statistic: Rebind accuracy, mean over both optimizers. Target band [30, 70] percent.
+No other per-optimizer number is computed by this tool, by design.
+
+pilot setting                                   rebind%  verdict
+------------------------------------------------------------------------
+pilot_main_A                                       50.5  ACCEPT
+pilot_main_M                                       53.3  ACCEPT
+
+GATE: accept
+
+Register the accepted setting (design file + dated amendment) BEFORE compiling or
+running the full variant. Do not re-open the knob after seeing any optimizer gap.

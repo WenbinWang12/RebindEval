@@ -1,0 +1,176 @@
+{
+ "date": "2026-12-03",
+ "derived_from": "rr_vartrace_v3_coverage_20261026",
+ "derived_runtime": "rr_vartrace_v3_harder_20261203",
+ "files": {
+  "DESIGN.md": {
+   "derived_sha256": "a9a6828c316c3832ec38800c0799bf07e761e1be3e7aad4938ac1a047e80ca03",
+   "identical": true,
+   "source_sha256": "a9a6828c316c3832ec38800c0799bf07e761e1be3e7aad4938ac1a047e80ca03"
+  },
+  "TRAINER_CODE_SHA256.json": {
+   "derived_sha256": "d76bd0152df1262eb13acf102a7d062e69e84c40d8739f8adc9b2628f25179c7",
+   "identical": true,
+   "source_sha256": "d76bd0152df1262eb13acf102a7d062e69e84c40d8739f8adc9b2628f25179c7"
+  },
+  "gate_vt.py": {
+   "derived_sha256": "a76a3fc8ddc2964edff6c5ce8815a56545888c0076951d31f4ebde49c5813d05",
+   "identical": true,
+   "source_sha256": "a76a3fc8ddc2964edff6c5ce8815a56545888c0076951d31f4ebde49c5813d05"
+  },
+  "gate_vt2.py": {
+   "derived_sha256": "87bd532d88da9ddfa4ce6545d4f6beee7442ac0809c9207827b60e427e3220cc",
+   "identical": true,
+   "source_sha256": "87bd532d88da9ddfa4ce6545d4f6beee7442ac0809c9207827b60e427e3220cc"
+  },
+  "prepare_vt2_campaign.py": {
+   "derived_sha256": "e2ffb891cc3bc343575454a7d099c1ca027581d0677c5278b068bd72288d9545",
+   "identical": true,
+   "source_sha256": "e2ffb891cc3bc343575454a7d099c1ca027581d0677c5278b068bd72288d9545"
+  },
+  "prepare_vt3_campaign.py": {
+   "derived_sha256": "bd6753b32ffcdb4b93a5d5ada9411c33008c4030e0c5d9325c6adc7f1d398288",
+   "identical": true,
+   "source_sha256": "bd6753b32ffcdb4b93a5d5ada9411c33008c4030e0c5d9325c6adc7f1d398288"
+  },
+  "reuse/fantastic_loader.py": {
+   "derived_sha256": "12b1f2b23331c8565f6cf737a9a4c10335a0cbce712e96bfc778a5a5f0e11246",
+   "identical": true,
+   "source_sha256": "12b1f2b23331c8565f6cf737a9a4c10335a0cbce712e96bfc778a5a5f0e11246"
+  },
+  "reuse/optim.py": {
+   "derived_sha256": "16f1647d395440648c403b5dd4ee99c9f18a0b839bbc10bb9f6dd53b31be615b",
+   "identical": true,
+   "source_sha256": "16f1647d395440648c403b5dd4ee99c9f18a0b839bbc10bb9f6dd53b31be615b"
+  },
+  "reuse/optim_e4c.py": {
+   "derived_sha256": "a144ebaeeac6256eb05c87c11846509c15a128279ba00f672c606eae9f120fdd",
+   "identical": true,
+   "source_sha256": "a144ebaeeac6256eb05c87c11846509c15a128279ba00f672c606eae9f120fdd"
+  },
+  "reuse/protocol.py": {
+   "derived_sha256": "ecaf273b27c74c42cfb654c836bdad0828a856249d22c478a22a972e5203d64d",
+   "identical": true,
+   "source_sha256": "ecaf273b27c74c42cfb654c836bdad0828a856249d22c478a22a972e5203d64d"
+  },
+  "run_e1.py": {
+   "derived_sha256": "992b385dab747d963089111434941e033f37a1d977d5d8d11eb7219931046588",
+   "identical": true,
+   "source_sha256": "992b385dab747d963089111434941e033f37a1d977d5d8d11eb7219931046588"
+  },
+  "run_vt2.py": {
+   "derived_sha256": "32506a57aaf8f5f251811889715a9449a6bb8ea2185a55e0539cfcc6191caaa9",
+   "identical": true,
+   "source_sha256": "32506a57aaf8f5f251811889715a9449a6bb8ea2185a55e0539cfcc6191caaa9"
+  },
+  "run_vt2_chain.sh": {
+   "derived_sha256": "3a3480d464df692c7b082f7ba668f46ec10db4b1807440d62465770f0264bed0",
+   "identical": true,
+   "source_sha256": "3a3480d464df692c7b082f7ba668f46ec10db4b1807440d62465770f0264bed0"
+  },
+  "run_vt3_chain.sh": {
+   "derived_sha256": "04fbf169faf3b0f0d1ebc2e5eb1d91403fba17d8b4ed731fc336586771d88e76",
+   "identical": true,
+   "source_sha256": "04fbf169faf3b0f0d1ebc2e5eb1d91403fba17d8b4ed731fc336586771d88e76"
+  },
+  "select_lr_scale.py": {
+   "derived_sha256": "061991ed4c9485a03c425302ac078fcac52158b84f7a6d09d69ce42333f16e04",
+   "identical": true,
+   "source_sha256": "061991ed4c9485a03c425302ac078fcac52158b84f7a6d09d69ce42333f16e04"
+  },
+  "select_lr_vt.py": {
+   "derived_sha256": "532deb99f8a7856b73083129bf58d707168a903f13defa50fce9d3f726638203",
+   "identical": true,
+   "source_sha256": "532deb99f8a7856b73083129bf58d707168a903f13defa50fce9d3f726638203"
+  },
+  "smoke_summary_vt.py": {
+   "derived_sha256": "b6c54d9c75f060fe5531093c14e8ae608a97a3fa11c40d5002a7567891b046ac",
+   "identical": true,
+   "source_sha256": "b6c54d9c75f060fe5531093c14e8ae608a97a3fa11c40d5002a7567891b046ac"
+  },
+  "surface_contract.py": {
+   "derived_sha256": "32d2f8a88d79faedb4c40cede45a5f0b80d3be45541ff7591978b62ae791e765",
+   "identical": true,
+   "source_sha256": "32d2f8a88d79faedb4c40cede45a5f0b80d3be45541ff7591978b62ae791e765"
+  },
+  "train_surface.py": {
+   "derived_sha256": "42fbc14b2a1f5308f38f551c2c4fc3d2008f7e02bdf665aef7c39e0c8989b8ed",
+   "identical": true,
+   "source_sha256": "42fbc14b2a1f5308f38f551c2c4fc3d2008f7e02bdf665aef7c39e0c8989b8ed"
+  },
+  "vt2_analyze.py": {
+   "derived_sha256": "ad8bdf6b384663a9e1b71f6f588420f025caaab853f34474f2601209ac6f1b68",
+   "identical": true,
+   "source_sha256": "ad8bdf6b384663a9e1b71f6f588420f025caaab853f34474f2601209ac6f1b68"
+  },
+  "vt2_audit.py": {
+   "derived_sha256": "b3ca065cfac9af246d4068b00b13809f4b32325783bad966323724b6d24ea965",
+   "identical": true,
+   "source_sha256": "b3ca065cfac9af246d4068b00b13809f4b32325783bad966323724b6d24ea965"
+  },
+  "vt2_eval.py": {
+   "derived_sha256": "a0dff24f0ce495f4b56867cdfd99ef8b2432191f67ad0bf397bf31d4ed0aa588",
+   "identical": true,
+   "source_sha256": "a0dff24f0ce495f4b56867cdfd99ef8b2432191f67ad0bf397bf31d4ed0aa588"
+  },
+  "vt2_explore.py": {
+   "derived_sha256": "65a112e4c182f10f363321d8d392cdec4a389f507e881001c181e71237985c59",
+   "identical": true,
+   "source_sha256": "65a112e4c182f10f363321d8d392cdec4a389f507e881001c181e71237985c59"
+  },
+  "vt2_generate.py": {
+   "derived_sha256": "69c0b1c16f4133081022d21793eb328c8297e16fb18b1798b535fe97880e62cd",
+   "identical": true,
+   "source_sha256": "69c0b1c16f4133081022d21793eb328c8297e16fb18b1798b535fe97880e62cd"
+  },
+  "vt3_analyze.py": {
+   "derived_sha256": "caa92e51dc36fb9b749611c8008368fc84ce473c25d2a9908edaf10d56d28389",
+   "identical": true,
+   "source_sha256": "caa92e51dc36fb9b749611c8008368fc84ce473c25d2a9908edaf10d56d28389"
+  },
+  "vt3_audit.py": {
+   "derived_sha256": "810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641",
+   "identical": true,
+   "source_sha256": "810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641"
+  },
+  "vt3_generate.py": {
+   "derived_sha256": "a07d9296da8e4043e71c6d16be5a2a1fdd4891997c8c90129d7b14d3898f1a9f",
+   "identical": true,
+   "source_sha256": "a07d9296da8e4043e71c6d16be5a2a1fdd4891997c8c90129d7b14d3898f1a9f"
+  },
+  "vt3h_generate.py": {
+   "derived_sha256": "dd897aa3992c00e872d2831323741d4671e9a1afbe70734fad9121488ed3ada3",
+   "identical": false,
+   "source": null
+  },
+  "vt_eval.py": {
+   "derived_sha256": "e2139f2ce42325dcedcc71a26fdc5801aa8f15cdd702273055430b8689b4f21b",
+   "identical": true,
+   "source_sha256": "e2139f2ce42325dcedcc71a26fdc5801aa8f15cdd702273055430b8689b4f21b"
+  },
+  "vt_generate.py": {
+   "derived_sha256": "b470b5b335fbaed5110f86f75585d9ff2ecbf7059e5c1206f53d9dff1617de45",
+   "identical": true,
+   "source_sha256": "b470b5b335fbaed5110f86f75585d9ff2ecbf7059e5c1206f53d9dff1617de45"
+  },
+  "vt_task.py": {
+   "derived_sha256": "3c8c7367093f1a2d841fbeedef7622331629d6b2ac4b49d32aecf23103567de8",
+   "identical": true,
+   "source_sha256": "3c8c7367093f1a2d841fbeedef7622331629d6b2ac4b49d32aecf23103567de8"
+  },
+  "worker_e1.py": {
+   "derived_sha256": "d82dc2d20a5b4dd7187d72c7e318dff24d0fcf1ad371a572dc6b13a5e6720e63",
+   "identical": true,
+   "source_sha256": "d82dc2d20a5b4dd7187d72c7e318dff24d0fcf1ad371a572dc6b13a5e6720e63"
+  },
+  "worker_vt2.py": {
+   "derived_sha256": "a4e6e6d5497dfb3905caf3f6622f9ff94382c61d1adfcc2647140c83076ec428",
+   "identical": true,
+   "source_sha256": "a4e6e6d5497dfb3905caf3f6622f9ff94382c61d1adfcc2647140c83076ec428"
+  }
+ },
+ "offset0_identity_check": "vt3h_generate.py --family-offset 0 --world 0 --rotation 0 --seed 20261022 reproduces data/rr_vartrace_v3_cov/w0: 40 of 40 data files byte-identical; the 4 manifests differ only in compiler_sha256, the output path, and the new family_offset field. Verified on OSU h100 2026-12-03.",
+ "only_new_file": "vt3h_generate.py",
+ "trainer_evaluator_unchanged": true,
+ "why": "The v3 coverage variant is near ceiling from 300M up (Rebind 76-97% at step 682), so no optimizer difference has room to appear. vt3h_generate.py adds one knob, --family-offset K, shifting the family index set from range(16) to range(K, K+16). make_template derives difficulty from that index alone (depth = 2 + family//4), so K=16 gives query depth 6-9 against the registered 2-5. K=0 takes the original code path verbatim."
+}

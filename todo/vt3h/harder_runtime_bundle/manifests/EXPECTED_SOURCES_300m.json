@@ -1,0 +1,48 @@
+{
+  "schema": "rr-surface-v1-expected-source-manifest",
+  "status": "pass",
+  "created_utc": "2026-10-28T14:03:45.671098+00:00",
+  "verification": "snapshot manifest and raw weight SHA recomputed before freeze",
+  "sources": {
+    "A": {
+      "path": "/home/wenbin/Muon_reasoning/models/adamw_300m_4",
+      "file_manifest": {
+        "weights_sha256": "dc0bd02a1be6863489859b972a84e3144d12e2a6bb8ccbc97447c363d4235702",
+        "config_sha256": "56768cc44c857f573cafed239586fd8e6132c37b313671816c13bf4aa2e38683",
+        "tokenizer_sha256": "da19164cf5fab960d93ff0e7a2c98f03b674bf3908d8977e006be379dfcc59fb",
+        "weights_files": [
+          "model.safetensors"
+        ],
+        "tokenizer_files": [
+          "special_tokens_map.json",
+          "tokenizer.json",
+          "tokenizer_config.json"
+        ],
+        "file_count": 5
+      },
+      "repo": "OptimizerStudy/adamw_300m_4",
+      "revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+      "weight_file_sha256": "2771bc9ee637770da3f262af28ce7540adfd0f6e14507b05a96798b0543d9233"
+    },
+    "M": {
+      "path": "/home/wenbin/Muon_reasoning/models/muon_300m_4",
+      "file_manifest": {
+        "weights_sha256": "738c860a0d6b747241cc84b10f26f4baf0e51b8342639940da2d2e6dc516ea63",
+        "config_sha256": "86d9b5f5271cb550e427665cc451c90750447eb0b4b1aa5137154213de7a2cc4",
+        "tokenizer_sha256": "da19164cf5fab960d93ff0e7a2c98f03b674bf3908d8977e006be379dfcc59fb",
+        "weights_files": [
+          "model.safetensors"
+        ],
+        "tokenizer_files": [
+          "special_tokens_map.json",
+          "tokenizer.json",
+          "tokenizer_config.json"
+        ],
+        "file_count": 5
+      },
+      "repo": "OptimizerStudy/muon_300m_4",
+      "revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
+      "weight_file_sha256": "84d88b7df06b193530050fe1108eadf2ba25e1f0573a8acd1ac28d703a90aa65"
+    }
+  }
+}

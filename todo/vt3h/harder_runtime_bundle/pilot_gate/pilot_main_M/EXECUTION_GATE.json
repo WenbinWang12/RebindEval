@@ -1,0 +1,23 @@
+{
+  "status": "pass",
+  "campaign_sha256": "d956947f6c2d4cedcaf53b3a783c8e9bed273ed31ccc9047661ba3bccafc28a1",
+  "phase": "PILOT",
+  "time": 1796239760.145768,
+  "smoke_passed_host_classes": [
+    "a100"
+  ],
+  "evidence": [
+    {
+      "path": "/home/wenbin/Muon_reasoning/data/rr_vartrace_v3_harder_d69/w0/anchor_unc/DATA_AUDIT.json",
+      "sha256": "bda121713253372a289fcd3380168064d34cde61c46bceaf6204cf9fcad4b13b"
+    },
+    {
+      "path": "/home/wenbin/Muon_reasoning/reports/RR_VARTRACE_V1_20261024/EXPECTED_SOURCES_300m.json",
+      "sha256": "2d1663204cbd251d886f3ba6c28e7cc35a9a3b1bc07bf415db9e32ea6691151d"
+    },
+    {
+      "path": "/home/wenbin/Muon_reasoning/reports/RR_VT3H_20261203/smoke_a100/SMOKE_SUMMARY.json",
+      "sha256": "03e622d6e986e33dd4096d790752fa5a1041074c3936c53f83de2b50a375605c"
+    }
+  ]
+}

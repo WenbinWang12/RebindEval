@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-04T20:16:49.823955+00:00",
+  "status": "PASS",
+  "cells": 292,
+  "roots": {
+    "project": 72,
+    "igsm130m-h100x-20261129": 144,
+    "vartrace1p2b-h100x-20261130": 76
+  },
+  "method": "registered_campaign_and_trainer_manifest_binding_to_per_cell_archive_receipts"
+}

@@ -1,0 +1,58 @@
+{
+  "source_manifest": {
+    "schema": "rr-surface-v1-expected-source-manifest",
+    "status": "pass",
+    "created_utc": "2026-10-23T22:04:02.141021+00:00",
+    "verification": "snapshot manifest and raw weight SHA recomputed before freeze",
+    "sources": {
+      "A": {
+        "path": "/gemini/user/private/RebindEval-frozen/project/models/adamw_130m_4",
+        "file_manifest": {
+          "weights_sha256": "280fba8d5c93ce06a1a56f933cef6ad6d48854f7522cd6efc2d6b957e1e71313",
+          "config_sha256": "5620cd9d424b5b51294c324dbc3204b205f1c888bdfe54189ab8009c092b5d08",
+          "tokenizer_sha256": "15fd40efda20b7e0d490cd8016c62307af28a6cc94ecebb113dbac3f324ad9a8",
+          "weights_files": [
+            "model.safetensors"
+          ],
+          "tokenizer_files": [
+            "special_tokens_map.json",
+            "tokenizer.json",
+            "tokenizer_config.json"
+          ],
+          "file_count": 5
+        },
+        "repo": "OptimizerStudy/adamw_130m_4",
+        "revision": "e904726c24e1d2e753a223822bd1a2d1e6c2b8a3",
+        "weight_file_sha256": "feb7ebb606d7fb96d3bee40bf30ce2b2b03136514bf68d46e9322b96b821dea0"
+      },
+      "M": {
+        "path": "/gemini/user/private/RebindEval-frozen/project/models/muon_130m_4",
+        "file_manifest": {
+          "weights_sha256": "0b0ab38744ba5a61d94488526aa930df2e8516a92ef23404a4e23cf7f9cebde4",
+          "config_sha256": "7ab29fbc274a737a9450089c9b1ce1c325204668f33f0aec834918907139d52c",
+          "tokenizer_sha256": "b43a7ffe6f990715b2dfb7323007f8047aa527dafb24c24e252bb9629fb8c1d0",
+          "weights_files": [
+            "model.safetensors"
+          ],
+          "tokenizer_files": [
+            "special_tokens_map.json",
+            "tokenizer.json",
+            "tokenizer_config.json"
+          ],
+          "file_count": 5
+        },
+        "repo": "OptimizerStudy/muon_130m_4",
+        "revision": "f28cd92dd492ebcba508f6ddbbd84c8314b8ed28",
+        "weight_file_sha256": "105824d544a3dd137e1adcbc462ccad79292675516118ce4379156ce4e8fc51f"
+      }
+    },
+    "relocation": {
+      "source_manifest_sha256": "82358cf8287f9e60d858862701f3fe2403fb8d56e8202604780477acd305a6d2",
+      "change": "paths only; both complete file manifests verified byte-identical"
+    }
+  },
+  "registrar_sha256": "8cc7ae61c277360be0e08c4d5ac203b2930a4ad4c21884822fb7b1f0ea0cf847",
+  "derived_by": "todo/vt3h/make_vt3w_registrar.py",
+  "formal_campaigns_registered": 0,
+  "handoff_status": "Awaiting current OSU cell status and de-queue confirmation; local smoke qualification running."
+}

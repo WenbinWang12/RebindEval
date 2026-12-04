@@ -1,0 +1,11 @@
+{
+  "repo": "WUrbane/rebindeval-h100x-results-20261128",
+  "repo_type": "dataset",
+  "private": false,
+  "visibility": "public",
+  "revision": "7eafeba686e150fc3cf8c53b9aecd9226574794a",
+  "file": "E4F_VARTRACE_1P2B_SPECTRAL_FINAL_20261205_spectra_h100x.zip",
+  "bytes": 52655082,
+  "sha256": "add164d02cfa39d163e3521a1c716b37f9e710ee15c627c2e7cbdaf19cf01537",
+  "readback_verified": true
+}

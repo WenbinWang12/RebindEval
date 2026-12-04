@@ -1,0 +1,46 @@
+{
+ "site": "h100x",
+ "cells": 40,
+ "evaluation_steps": 400,
+ "item_rows": 634880,
+ "units_not_reproduced": 0,
+ "scoring_conflicts": 0,
+ "campaigns": {
+  "vartrace/1.2b/spectral/k0-o21": {
+   "cells": 6,
+   "packaged": 6,
+   "earlier_package": 0,
+   "not_complete": []
+  },
+  "vartrace/1.2b/spectral/k0-o22": {
+   "cells": 2,
+   "packaged": 2,
+   "earlier_package": 0,
+   "not_complete": []
+  },
+  "vartrace/1.2b/spectral/k2-o21": {
+   "cells": 6,
+   "packaged": 6,
+   "earlier_package": 0,
+   "not_complete": []
+  },
+  "vartrace/1.2b/spectral/k2-o22": {
+   "cells": 6,
+   "packaged": 6,
+   "earlier_package": 0,
+   "not_complete": []
+  },
+  "vartrace/1.2b/spectral_lr/k0-o22": {
+   "cells": 16,
+   "packaged": 16,
+   "earlier_package": 0,
+   "not_complete": []
+  },
+  "vartrace/1.2b/spectral_lr_x1/k0-o22": {
+   "cells": 4,
+   "packaged": 4,
+   "earlier_package": 0,
+   "not_complete": []
+  }
+ }
+}

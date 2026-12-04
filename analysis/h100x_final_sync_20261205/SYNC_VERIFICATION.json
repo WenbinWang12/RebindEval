@@ -1,0 +1,81 @@
+{
+  "utc": "2026-12-04T20:17:33.531119+00:00",
+  "status": "PASS",
+  "cells": 40,
+  "evaluations": 400,
+  "spectra": 40,
+  "checkpoints_verified": 40,
+  "checks": {
+    "site": "h100x",
+    "cells": 40,
+    "evaluation_steps": 400,
+    "item_rows": 634880,
+    "units_not_reproduced": 0,
+    "scoring_conflicts": 0,
+    "campaigns": {
+      "vartrace/1.2b/spectral/k0-o21": {
+        "cells": 6,
+        "packaged": 6,
+        "earlier_package": 0,
+        "not_complete": []
+      },
+      "vartrace/1.2b/spectral/k0-o22": {
+        "cells": 2,
+        "packaged": 2,
+        "earlier_package": 0,
+        "not_complete": []
+      },
+      "vartrace/1.2b/spectral/k2-o21": {
+        "cells": 6,
+        "packaged": 6,
+        "earlier_package": 0,
+        "not_complete": []
+      },
+      "vartrace/1.2b/spectral/k2-o22": {
+        "cells": 6,
+        "packaged": 6,
+        "earlier_package": 0,
+        "not_complete": []
+      },
+      "vartrace/1.2b/spectral_lr/k0-o22": {
+        "cells": 16,
+        "packaged": 16,
+        "earlier_package": 0,
+        "not_complete": []
+      },
+      "vartrace/1.2b/spectral_lr_x1/k0-o22": {
+        "cells": 4,
+        "packaged": 4,
+        "earlier_package": 0,
+        "not_complete": []
+      }
+    }
+  },
+  "final_rescore_cells": 40,
+  "final_rescore_conflicts": 0,
+  "receipts": {
+    "OFFHOST_RECEIPT.json": {
+      "repo": "WUrbane/rebindeval-h100x-results-20261128",
+      "repo_type": "dataset",
+      "private": false,
+      "visibility": "public",
+      "revision": "6cf650c35424243241d60f24b7d57410d10eb317",
+      "file": "E4F_VARTRACE_1P2B_SPECTRAL_FINAL_20261205_h100x.zip",
+      "bytes": 8170311,
+      "sha256": "d7ad1a54ad408b50da53524d0dad8629c859a9e00ba871358387bd575ac02a56",
+      "readback_verified": true
+    },
+    "SPECTRA_OFFHOST_RECEIPT.json": {
+      "repo": "WUrbane/rebindeval-h100x-results-20261128",
+      "repo_type": "dataset",
+      "private": false,
+      "visibility": "public",
+      "revision": "7eafeba686e150fc3cf8c53b9aecd9226574794a",
+      "file": "E4F_VARTRACE_1P2B_SPECTRAL_FINAL_20261205_spectra_h100x.zip",
+      "bytes": 52655082,
+      "sha256": "add164d02cfa39d163e3521a1c716b37f9e710ee15c627c2e7cbdaf19cf01537",
+      "readback_verified": true
+    }
+  },
+  "scope": "All 40 spectral cells including extensions and three follow-up blocks."
+}

@@ -1,21 +1,31 @@
 {
-  "utc": "2026-12-04T20:27:23.452745+00:00",
+  "utc": "2026-12-04T20:30:45.424817+00:00",
   "smoke": "PASS",
   "formal_gates": "PASS",
+  "registered": 48,
+  "running": 8,
+  "waiting": 40,
+  "failed": 0,
   "campaigns": [
     {
       "source": "A",
       "registered": 24,
       "states": {
-        "running": 1
+        "running": 2
       },
-      "not_started": 23,
+      "not_started": 22,
       "active": [
         {
           "cell": "rrvt3-130m-w3-anchor_cov-A-adamw-lr1e-4",
           "gpu": 0,
           "stage": "train",
           "pid": 2397
+        },
+        {
+          "cell": "rrvt3-130m-w3-anchor_cov-A-muon-lr1e-3",
+          "gpu": 5,
+          "stage": "train",
+          "pid": 3037
         }
       ]
     },
@@ -23,24 +33,54 @@
       "source": "M",
       "registered": 24,
       "states": {
-        "running": 1
+        "running": 6
       },
-      "not_started": 23,
+      "not_started": 18,
       "active": [
+        {
+          "cell": "rrvt3-130m-w3-anchor_cov-M-adamw-lr3e-5",
+          "gpu": 2,
+          "stage": "train",
+          "pid": 2663
+        },
         {
           "cell": "rrvt3-130m-w3-anchor_cov-M-muon-lr3e-4",
           "gpu": 1,
           "stage": "train",
           "pid": 2419
+        },
+        {
+          "cell": "rrvt3-130m-w3-perm_cov-M-adamw-lr3e-5",
+          "gpu": 3,
+          "stage": "train",
+          "pid": 2801
+        },
+        {
+          "cell": "rrvt3-130m-w3-perm_cov-M-muon-lr3e-4",
+          "gpu": 4,
+          "stage": "train",
+          "pid": 2819
+        },
+        {
+          "cell": "rrvt3-130m-w4-anchor_cov-M-adamw-lr3e-5",
+          "gpu": 6,
+          "stage": "train",
+          "pid": 3060
+        },
+        {
+          "cell": "rrvt3-130m-w4-anchor_cov-M-muon-lr3e-4",
+          "gpu": 7,
+          "stage": "train",
+          "pid": 3191
         }
       ]
     }
   ],
   "controller": {
-    "utc": "2026-12-04T20:27:17.110270+00:00",
+    "utc": "2026-12-04T20:30:32.256615+00:00",
     "status": "RUNNING",
     "complete": 0,
-    "running": 2,
+    "running": 8,
     "registered": 48
   },
   "archive": {
@@ -48,6 +88,6 @@
     "archived_cells_this_scan": 0,
     "upload_workers": 4,
     "unique_checkpoint_bytes_this_scan": 0,
-    "checked_utc": "2026-12-04T20:26:44.008887+00:00"
+    "checked_utc": "2026-12-04T20:30:44.043115+00:00"
   }
 }

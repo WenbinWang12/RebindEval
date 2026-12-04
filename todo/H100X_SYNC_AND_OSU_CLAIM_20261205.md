@@ -55,3 +55,5 @@ Launch/gate/smoke evidence is published in the handoff analysis directory.
 Do not read zero archived new cells at launch as a failure: the separate uploader
 discovers completed trainer manifests, and none of the new 48 cells had finished
 when the first launch snapshot was recorded. All prior 292 cells remain verified.
+
+Confirmed at 2026-12-04 20:30 UTC: **8 formal workers training on GPUs 0–7, 40 cells waiting, 0 failed**. Archive and supervisor process identities also rechecked live.

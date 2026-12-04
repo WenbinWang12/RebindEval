@@ -1,0 +1,26 @@
+{
+  "bundle_manifest_sha256": "557cec62702187a0bdbf485e468db17bcf76eb5f82edfb576d248c44842b296b",
+  "runtime": "Unmodified coverage_runtime bundle",
+  "registrar_sha256": "8cc7ae61c277360be0e08c4d5ac203b2930a4ad4c21884822fb7b1f0ea0cf847",
+  "source_manifest_sha256": "8703a51016a54475203b7fc3779e1067096c3c582c3dc6d6e2e43f1baf2050f6",
+  "source_manifest_change": "paths only; original snapshot manifests match both local models",
+  "archive": {
+    "source": "archive_h100x_checkpoints.py",
+    "source_sha256": "2b74582b3e84291720c9c7183a8812cc4514cfaf84989394b29d46d35566361f",
+    "derived": "archive_coverage_h100x_20261205.py",
+    "derived_sha256": "841028ea1e58ed53381cf228447671c3184c78b65dbc403bcfe8fe0011c4b5bf",
+    "changes": [
+      "coverage MAIN campaign discovery only",
+      "distinct archive schema",
+      "bind study/task/size and world/regime/source/optimizer",
+      "disable irrelevant E4F aggregate emission"
+    ],
+    "unchanged": [
+      "part hashing and upload",
+      "pinned remote verification",
+      "full checkpoint preservation",
+      "manifest/receipt readback",
+      "retry policy"
+    ]
+  }
+}

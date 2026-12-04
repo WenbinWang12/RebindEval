@@ -1,0 +1,6 @@
+{
+  "utc": "2026-12-04T20:19:48.349057+00:00",
+  "cause": "Driver disk_usage run root missing",
+  "scientific_cells_started": 0,
+  "action": "Create empty persistent run root; rerun same gated campaign; preserve original logs and run-state."
+}

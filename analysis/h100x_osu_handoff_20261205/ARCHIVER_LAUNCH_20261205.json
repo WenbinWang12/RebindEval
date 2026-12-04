@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-04T20:24:43.531136+00:00",
+  "pid": 2298,
+  "start_ticks": "1698276533",
+  "command": [
+    "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+    "-I",
+    "-B",
+    "/gemini/user/private/RebindEval/todo/runtime/archive_coverage_h100x_20261205.py",
+    "--root",
+    "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203",
+    "--work",
+    "/gemini/user/private/RebindEval-results/coverage130m_20261203/checkpoints",
+    "--repo",
+    "WUrbane/rebindeval-h100x-results-20261128",
+    "--visibility",
+    "public",
+    "--upload-workers",
+    "4",
+    "--watch"
+  ]
+}

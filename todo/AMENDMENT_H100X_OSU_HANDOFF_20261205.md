@@ -25,3 +25,20 @@ All frozen trainer/evaluator code remains byte-identical. Do not install into th
 frozen venv. Preserve source-specific LRs and paired host-class units. Full
 checkpoint preservation and result/remote verification are required for transferred
 formal cells, with a coverage-specific archive discovery adapter before launch.
+
+## Operator clarification before formal registration
+
+The operator explicitly states “OSU尚未启动任何实验” in this session and directs
+H100X to take the work. This current allocation instruction supersedes the stale
+repository handoff premise for launch purposes. Register all 48 130M coverage cells,
+worlds 3–5, sources A and M, on H100X. Historical GitHub claims of OSU completions
+remain preserved and contradictory; H100X cannot independently verify them over SSH.
+Do not merge any subsequently received duplicate OSU cells with these as extra
+blocks: choose one authoritative execution per world/source/optimizer/regime and
+record that choice. This discrepancy is disclosed, not erased.
+
+Use two fresh source campaigns on the eight idle GPUs; both drivers share exclusive
+GPU locks. Smoke must pass before formal gates. Full checkpoints are retained;
+coverage-specific archive discovery and provenance binding are derived from the
+existing H100X uploader. Archive to the existing authorized public H100X result
+dataset with a new campaign-hash namespace, excluding smoke. No local deletion.

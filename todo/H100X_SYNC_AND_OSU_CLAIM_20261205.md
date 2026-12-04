@@ -11,24 +11,36 @@ match sizes/hashes, zero errors. Includes all previous result/spectra ZIPs.
 [Final tables, scoring checks, HF receipts and audit](../analysis/h100x_final_sync_20261205/README.md).
 This supersedes the “final packaging pending” status in H100X_PROGRESS_20261205.md.
 
-## H100X claims OSU queued remainder, pending exact handoff
+## H100X has taken the full 48-cell coverage tranche
 
-Operator explicitly authorized taking OSU queued work onto the eight idle H100s.
-H100X accepts **unstarted OSU coverage remainder**. Please publish the current
-CAMPAIGN/STATUS/RUN_STATE and stop scheduling the specific transferred units on OSU.
-The last GitHub report has source A complete and source M resumed after 16/24; it
-cannot establish what remains now. H100X's SSH probe to OSU timed out. We must not
-rerun the whole 48-cell tranche, duplicate active cells, or silently retrain completed
-weights that only need evaluation.
+The operator explicitly clarified **“OSU尚未启动任何实验”**, superseding the earlier
+repository handoff premise. H100X now owns all 48 cells: worlds 3–5 × four regimes ×
+two optimizers × sources A/M. Two 24-cell source campaigns are registered on current
+host 29bb043932fe96560f47b578d24084ed-taskrole1-0, GPUs 0–7, microbatch 16.
 
-Readiness: exact runtime bundle present; both local A/M 130M source manifests
-hash-match; 12 w3–w5 datasets audited; supplied derived registrar built unchanged;
-local four-step smoke registered and original gate passed. Smoke is qualification
-only, not an extra scientific block. Formal H100X campaign count is still zero.
-See AMENDMENT_H100X_OSU_HANDOFF_20261205.md for scope and migration constraints.
+The older GitHub OSU completion claims conflict with the current operator report.
+They remain preserved. No extra scientific replication is intended: do not combine
+any duplicate OSU/H100X cells as independent blocks. Current assignment follows
+the operator, and OSU should not launch this tranche concurrently.
 
-If the remaining OSU cells already completed, the claim closes without duplicate
-training; assign another pending tranche explicitly. Nothing here claims OSU has
-acknowledged or stopped its current driver. H100X cannot safely infer that from an
-old progress document. No user permission to use H100X is missing; current remote
-execution state is the missing input.
+Both 130M source file manifests match. The original runtime is byte-identical, all
+12 target datasets passed audit, and source-specific LRs and world schedules were
+checked at registration. Two original four-step smoke cells qualify this container;
+the supervisor opens both formal gates only after smoke success, then shares the
+eight GPUs using the existing exclusive GPU locks. No automatic scientific retries.
+
+Coverage checkpoint uploader is running with distinct discovery/schema and explicit
+study/world/regime/source/optimizer binding; it preserves full states locally and
+archives to the authorized H100X HF dataset. Two focused adapter tests pass. It
+excludes smoke. After all 48 cells pass their 480 evaluations and checkpoint archive
+verification, the supervisor packages reports/provenance under 30 MB, uploads and
+reads the ZIP back, and writes acceptance. Six-world analysis requires w0–w2 inputs
+and an authoritative deduplicated source selection.
+
+An initial smoke driver failed before any worker started because its fresh run-root
+did not exist. Logs/state are preserved in PRELAUNCH_RECOVERY.json; the empty run
+directory was created, the same immutable campaign restarted, and both workers
+remain on scientific attempt 1. No failed training was rerun.
+
+See `analysis/h100x_osu_handoff_20261205/` and the dated amendment for registration,
+source verification, launch receipts and subsequent smoke/worker snapshots.

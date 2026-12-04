@@ -1,0 +1,19 @@
+{
+  "source": "archive_h100x_checkpoints.py",
+  "source_sha256": "2b74582b3e84291720c9c7183a8812cc4514cfaf84989394b29d46d35566361f",
+  "derived": "archive_coverage_h100x_20261205.py",
+  "derived_sha256": "841028ea1e58ed53381cf228447671c3184c78b65dbc403bcfe8fe0011c4b5bf",
+  "changes": [
+    "coverage MAIN campaign discovery only",
+    "distinct archive schema",
+    "bind study/task/size and world/regime/source/optimizer",
+    "disable irrelevant E4F aggregate emission"
+  ],
+  "unchanged": [
+    "part hashing and upload",
+    "pinned remote verification",
+    "full checkpoint preservation",
+    "manifest/receipt readback",
+    "retry policy"
+  ]
+}

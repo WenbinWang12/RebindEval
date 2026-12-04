@@ -1,0 +1,26 @@
+{
+  "campaigns": [
+    {
+      "source": "A",
+      "campaign": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/RR_VT3W_H100X_20261205/main_130m_A/CAMPAIGN.json",
+      "sha256": "7ecab5c11abc3b3e208fd748819a3b03acac4a45e745354749bc25211a76e8fa",
+      "cells": 24,
+      "lrs": {
+        "adamw": 0.0001,
+        "muon": 0.001
+      }
+    },
+    {
+      "source": "M",
+      "campaign": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/RR_VT3W_H100X_20261205/main_130m_M/CAMPAIGN.json",
+      "sha256": "1e9e1d6c7a393e2f3297b65d523b5e2c7a48e38faa798c7b4df0c4fa161b4e4a",
+      "cells": 24,
+      "lrs": {
+        "adamw": 3e-05,
+        "muon": 0.0003
+      }
+    }
+  ],
+  "total": 48,
+  "authorization": "Operator explicitly confirmed OSU has not started and assigned full tranche to H100X."
+}

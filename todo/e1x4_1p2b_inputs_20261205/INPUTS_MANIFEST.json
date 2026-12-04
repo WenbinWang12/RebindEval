@@ -1,0 +1,485 @@
+{
+ "data_tarball": {
+  "bytes": 16345635,
+  "extract_at": "the project root; it creates data/rr_surface_v4_E1long and data/rr_surface_v4_E1x4",
+  "file": "data_rr_surface_v4_E1long_E1x4.tar.gz",
+  "members": [
+   {
+    "bytes": 1252098,
+    "in_campaign_closure": true,
+    "path": "data/rr_surface_v4_E1long/eval_plan.json",
+    "sha256": "fe1121687f90885e9723a4d9442f2945cdad4fb94be5bba635f21af0b9ee8560"
+   },
+   {
+    "bytes": 7183,
+    "in_campaign_closure": true,
+    "path": "data/rr_surface_v4_E1long/manifest.json",
+    "sha256": "cf7620ce3f69a2cd6cbf9a4c1336b2df4fa102f10af2ea24d4b83575a14ca1e3"
+   },
+   {
+    "bytes": 2245570,
+    "in_campaign_closure": true,
+    "path": "data/rr_surface_v4_E1long/probe_G1.jsonl",
+    "sha256": "e63d9e5fb77253537fe3b622af2b8a49e5f4ac603ebe60644cd81663e1c4108d"
+   },
+   {
+    "bytes": 5151092,
+    "in_campaign_closure": true,
+    "path": "data/rr_surface_v4_E1long/probe_G2.jsonl",
+    "sha256": "4759fec91b0af0076ca859e331c639768bcfb842a23ccc842889e15da9a2bddd"
+   },
+   {
+    "bytes": 2245199,
+    "in_campaign_closure": true,
+    "path": "data/rr_surface_v4_E1long/probe_M.jsonl",
+    "sha256": "3b1e95278127e6dbce6430010e3a3a3386eebc087d3ccbce6c8b3ca8dd4378be"
+   },
+   {
+    "bytes": 39860634,
+    "in_campaign_closure": true,
+    "path": "data/rr_surface_v4_E1long/schedules/schedule_k0_s20261022.jsonl",
+    "sha256": "1f18e9c9fbe3c14d9a308ccd3a397a33eccfd226b7af32fe50e35d638cb0c77f"
+   },
+   {
+    "bytes": 39860634,
+    "in_campaign_closure": true,
+    "path": "data/rr_surface_v4_E1long/schedules/schedule_k2_s20261022.jsonl",
+    "sha256": "39da028166fe1814644e74e73b0a706eaf5cc2d0b8cdecab16f5b8d86ceae7e1"
+   },
+   {
+    "bytes": 1252098,
+    "in_campaign_closure": true,
+    "path": "data/rr_surface_v4_E1x4/eval_plan.json",
+    "sha256": "fe1121687f90885e9723a4d9442f2945cdad4fb94be5bba635f21af0b9ee8560"
+   },
+   {
+    "bytes": 7196,
+    "in_campaign_closure": true,
+    "path": "data/rr_surface_v4_E1x4/manifest.json",
+    "sha256": "6e8d6529e7495c746137aa0d5f157881e0cee75dcaeea2d256789291360484ef"
+   },
+   {
+    "bytes": 2245570,
+    "in_campaign_closure": true,
+    "path": "data/rr_surface_v4_E1x4/probe_G1.jsonl",
+    "sha256": "e63d9e5fb77253537fe3b622af2b8a49e5f4ac603ebe60644cd81663e1c4108d"
+   },
+   {
+    "bytes": 5151092,
+    "in_campaign_closure": true,
+    "path": "data/rr_surface_v4_E1x4/probe_G2.jsonl",
+    "sha256": "4759fec91b0af0076ca859e331c639768bcfb842a23ccc842889e15da9a2bddd"
+   },
+   {
+    "bytes": 2245199,
+    "in_campaign_closure": true,
+    "path": "data/rr_surface_v4_E1x4/probe_M.jsonl",
+    "sha256": "3b1e95278127e6dbce6430010e3a3a3386eebc087d3ccbce6c8b3ca8dd4378be"
+   },
+   {
+    "bytes": 79879162,
+    "in_campaign_closure": true,
+    "path": "data/rr_surface_v4_E1x4/schedules/schedule_k0_s20261022.jsonl",
+    "sha256": "13aae84ac5e92386eb561e8719eccc14680d8884215b9afbef419a555252f687"
+   },
+   {
+    "bytes": 79879162,
+    "in_campaign_closure": true,
+    "path": "data/rr_surface_v4_E1x4/schedules/schedule_k2_s20261022.jsonl",
+    "sha256": "3032407d09068cefd154456baeb5aaf667f0b1251f8b3986df4ea14947025322"
+   }
+  ],
+  "sha256": "5453d94f361f1da0a8179b45b503274f81f803f5576ebbd7c38588648edff5ae"
+ },
+ "files": [
+  {
+   "bytes": 1650,
+   "file": "scripts/rr_e1x4_4scale_20261205_e1long/TRAINER_CODE_SHA256.json",
+   "in_campaign_closure": true,
+   "registered_path": "scripts/rr_e1x4_4scale_20261205_e1long/TRAINER_CODE_SHA256.json",
+   "sha256": "010bd85bc5b6d30d61cb3bfff7f6fe67e367f2f7bf020121a4f5c75701f63975"
+  },
+  {
+   "bytes": 3361,
+   "file": "scripts/rr_e1x4_4scale_20261205_e1long/gate_e1x4_4scale.py",
+   "in_campaign_closure": true,
+   "registered_path": "scripts/rr_e1x4_4scale_20261205_e1long/gate_e1x4_4scale.py",
+   "sha256": "4329bbc062cb9575fdf085b1abae3dfaf6471866b7f8d44fdb48cb333b266c85"
+  },
+  {
+   "bytes": 8102,
+   "file": "scripts/rr_e1x4_4scale_20261205_e1long/prepare_e1x4_4scale.py",
+   "in_campaign_closure": true,
+   "registered_path": "scripts/rr_e1x4_4scale_20261205_e1long/prepare_e1x4_4scale.py",
+   "sha256": "c91f1a07b7ac8f7e8c1c60b89a12c919e4428221261f7502ab92e998d095e607"
+  },
+  {
+   "bytes": 7143,
+   "file": "scripts/rr_e1x4_4scale_20261205_e1long/run_e1.py",
+   "in_campaign_closure": true,
+   "registered_path": "scripts/rr_e1x4_4scale_20261205_e1long/run_e1.py",
+   "sha256": "992b385dab747d963089111434941e033f37a1d977d5d8d11eb7219931046588"
+  },
+  {
+   "bytes": 2735,
+   "file": "scripts/rr_e1x4_4scale_20261205_e1long/smoke_summary_e1.py",
+   "in_campaign_closure": true,
+   "registered_path": "scripts/rr_e1x4_4scale_20261205_e1long/smoke_summary_e1.py",
+   "sha256": "9e03bcefd3f0a350605d281beb7ef94a4373f03e56280cb384e16916567ffae8"
+  },
+  {
+   "bytes": 10662,
+   "file": "scripts/rr_e1x4_4scale_20261205_e1long/surface_contract.py",
+   "in_campaign_closure": true,
+   "registered_path": "scripts/rr_e1x4_4scale_20261205_e1long/surface_contract.py",
+   "sha256": "c3e78d2eb04034f8d3b84f66c8c007315d631582349f002a05dcf1a3aac40f94"
+  },
+  {
+   "bytes": 22580,
+   "file": "scripts/rr_e1x4_4scale_20261205_e1long/surface_eval_scale_opfix.py",
+   "in_campaign_closure": true,
+   "registered_path": "scripts/rr_e1x4_4scale_20261205_e1long/surface_eval_scale_opfix.py",
+   "sha256": "b2c9f67bc24d7484e38dbacec7948c8d238d605b510e69cd199855e643aa2dd7"
+  },
+  {
+   "bytes": 4777,
+   "file": "scripts/rr_e1x4_4scale_20261205_e1long/surface_symbols.py",
+   "in_campaign_closure": true,
+   "registered_path": "scripts/rr_e1x4_4scale_20261205_e1long/surface_symbols.py",
+   "sha256": "d44159860f75dccd99982bf86571e5be2549aaadaf889dc815dbf13736670d24"
+  },
+  {
+   "bytes": 69826,
+   "file": "scripts/rr_e1x4_4scale_20261205_e1long/train_surface.py",
+   "in_campaign_closure": true,
+   "registered_path": "scripts/rr_e1x4_4scale_20261205_e1long/train_surface.py",
+   "sha256": "2a7b5081fc7ec1dc54108973dc595a8417bfeeba5833791497383003e9f8bd1f"
+  },
+  {
+   "bytes": 9873,
+   "file": "scripts/rr_e1x4_4scale_20261205_e1long/worker_e1.py",
+   "in_campaign_closure": true,
+   "registered_path": "scripts/rr_e1x4_4scale_20261205_e1long/worker_e1.py",
+   "sha256": "d82dc2d20a5b4dd7187d72c7e318dff24d0fcf1ad371a572dc6b13a5e6720e63"
+  },
+  {
+   "bytes": 22702,
+   "file": "scripts/rr_e1x4_4scale_20261205_e1long/reuse/fantastic_loader.py",
+   "in_campaign_closure": true,
+   "registered_path": "scripts/rr_e1x4_4scale_20261205_e1long/reuse/fantastic_loader.py",
+   "sha256": "12b1f2b23331c8565f6cf737a9a4c10335a0cbce712e96bfc778a5a5f0e11246"
+  },
+  {
+   "bytes": 3635,
+   "file": "scripts/rr_e1x4_4scale_20261205_e1long/reuse/optim.py",
+   "in_campaign_closure": true,
+   "registered_path": "scripts/rr_e1x4_4scale_20261205_e1long/reuse/optim.py",
+   "sha256": "16f1647d395440648c403b5dd4ee99c9f18a0b839bbc10bb9f6dd53b31be615b"
+  },
+  {
+   "bytes": 5924,
+   "file": "scripts/rr_e1x4_4scale_20261205_e1long/reuse/optim_e4c.py",
+   "in_campaign_closure": true,
+   "registered_path": "scripts/rr_e1x4_4scale_20261205_e1long/reuse/optim_e4c.py",
+   "sha256": "a144ebaeeac6256eb05c87c11846509c15a128279ba00f672c606eae9f120fdd"
+  },
+  {
+   "bytes": 376,
+   "file": "scripts/rr_e1x4_4scale_20261205_e1long/reuse/protocol.py",
+   "in_campaign_closure": true,
+   "registered_path": "scripts/rr_e1x4_4scale_20261205_e1long/reuse/protocol.py",
+   "sha256": "ecaf273b27c74c42cfb654c836bdad0828a856249d22c478a22a972e5203d64d"
+  },
+  {
+   "bytes": 1646,
+   "file": "scripts/rr_e1x4_4scale_20261205_e1x4/TRAINER_CODE_SHA256.json",
+   "in_campaign_closure": true,
+   "registered_path": "scripts/rr_e1x4_4scale_20261205_e1x4/TRAINER_CODE_SHA256.json",
+   "sha256": "91cc01627c5e7a0af8412e123f0dd12626742e5f3992a909b004c1a855c9896f"
+  },
+  {
+   "bytes": 3361,
+   "file": "scripts/rr_e1x4_4scale_20261205_e1x4/gate_e1x4_4scale.py",
+   "in_campaign_closure": true,
+   "registered_path": "scripts/rr_e1x4_4scale_20261205_e1x4/gate_e1x4_4scale.py",
+   "sha256": "4329bbc062cb9575fdf085b1abae3dfaf6471866b7f8d44fdb48cb333b266c85"
+  },
+  {
+   "bytes": 8102,
+   "file": "scripts/rr_e1x4_4scale_20261205_e1x4/prepare_e1x4_4scale.py",
+   "in_campaign_closure": true,
+   "registered_path": "scripts/rr_e1x4_4scale_20261205_e1x4/prepare_e1x4_4scale.py",
+   "sha256": "c91f1a07b7ac8f7e8c1c60b89a12c919e4428221261f7502ab92e998d095e607"
+  },
+  {
+   "bytes": 7143,
+   "file": "scripts/rr_e1x4_4scale_20261205_e1x4/run_e1.py",
+   "in_campaign_closure": true,
+   "registered_path": "scripts/rr_e1x4_4scale_20261205_e1x4/run_e1.py",
+   "sha256": "992b385dab747d963089111434941e033f37a1d977d5d8d11eb7219931046588"
+  },
+  {
+   "bytes": 2735,
+   "file": "scripts/rr_e1x4_4scale_20261205_e1x4/smoke_summary_e1.py",
+   "in_campaign_closure": true,
+   "registered_path": "scripts/rr_e1x4_4scale_20261205_e1x4/smoke_summary_e1.py",
+   "sha256": "9e03bcefd3f0a350605d281beb7ef94a4373f03e56280cb384e16916567ffae8"
+  },
+  {
+   "bytes": 10710,
+   "file": "scripts/rr_e1x4_4scale_20261205_e1x4/surface_contract.py",
+   "in_campaign_closure": true,
+   "registered_path": "scripts/rr_e1x4_4scale_20261205_e1x4/surface_contract.py",
+   "sha256": "d42bd9be323466107eac54aa5406b758da693d406ca12d8ca788e648466ac588"
+  },
+  {
+   "bytes": 22580,
+   "file": "scripts/rr_e1x4_4scale_20261205_e1x4/surface_eval_scale_opfix.py",
+   "in_campaign_closure": true,
+   "registered_path": "scripts/rr_e1x4_4scale_20261205_e1x4/surface_eval_scale_opfix.py",
+   "sha256": "b2c9f67bc24d7484e38dbacec7948c8d238d605b510e69cd199855e643aa2dd7"
+  },
+  {
+   "bytes": 4777,
+   "file": "scripts/rr_e1x4_4scale_20261205_e1x4/surface_symbols.py",
+   "in_campaign_closure": true,
+   "registered_path": "scripts/rr_e1x4_4scale_20261205_e1x4/surface_symbols.py",
+   "sha256": "d44159860f75dccd99982bf86571e5be2549aaadaf889dc815dbf13736670d24"
+  },
+  {
+   "bytes": 69826,
+   "file": "scripts/rr_e1x4_4scale_20261205_e1x4/train_surface.py",
+   "in_campaign_closure": true,
+   "registered_path": "scripts/rr_e1x4_4scale_20261205_e1x4/train_surface.py",
+   "sha256": "2a7b5081fc7ec1dc54108973dc595a8417bfeeba5833791497383003e9f8bd1f"
+  },
+  {
+   "bytes": 9873,
+   "file": "scripts/rr_e1x4_4scale_20261205_e1x4/worker_e1.py",
+   "in_campaign_closure": true,
+   "registered_path": "scripts/rr_e1x4_4scale_20261205_e1x4/worker_e1.py",
+   "sha256": "d82dc2d20a5b4dd7187d72c7e318dff24d0fcf1ad371a572dc6b13a5e6720e63"
+  },
+  {
+   "bytes": 22702,
+   "file": "scripts/rr_e1x4_4scale_20261205_e1x4/reuse/fantastic_loader.py",
+   "in_campaign_closure": true,
+   "registered_path": "scripts/rr_e1x4_4scale_20261205_e1x4/reuse/fantastic_loader.py",
+   "sha256": "12b1f2b23331c8565f6cf737a9a4c10335a0cbce712e96bfc778a5a5f0e11246"
+  },
+  {
+   "bytes": 3635,
+   "file": "scripts/rr_e1x4_4scale_20261205_e1x4/reuse/optim.py",
+   "in_campaign_closure": true,
+   "registered_path": "scripts/rr_e1x4_4scale_20261205_e1x4/reuse/optim.py",
+   "sha256": "16f1647d395440648c403b5dd4ee99c9f18a0b839bbc10bb9f6dd53b31be615b"
+  },
+  {
+   "bytes": 5924,
+   "file": "scripts/rr_e1x4_4scale_20261205_e1x4/reuse/optim_e4c.py",
+   "in_campaign_closure": true,
+   "registered_path": "scripts/rr_e1x4_4scale_20261205_e1x4/reuse/optim_e4c.py",
+   "sha256": "a144ebaeeac6256eb05c87c11846509c15a128279ba00f672c606eae9f120fdd"
+  },
+  {
+   "bytes": 376,
+   "file": "scripts/rr_e1x4_4scale_20261205_e1x4/reuse/protocol.py",
+   "in_campaign_closure": true,
+   "registered_path": "scripts/rr_e1x4_4scale_20261205_e1x4/reuse/protocol.py",
+   "sha256": "ecaf273b27c74c42cfb654c836bdad0828a856249d22c478a22a972e5203d64d"
+  },
+  {
+   "bytes": 1292,
+   "file": "evidence/reports/RR_SURFACE_V4_E1LONG_20261023/DATA_AUDIT.json",
+   "in_campaign_closure": false,
+   "registered_path": "reports/RR_SURFACE_V4_E1LONG_20261023/DATA_AUDIT.json",
+   "sha256": "9900c0711db334f13c63a237eb5327e05bfacff0af28ddd661fed7b6d5b72fc1"
+  },
+  {
+   "bytes": 406,
+   "file": "evidence/reports/RR_SURFACE_V4_E1LONG_20261023/E1LONG_CPU_TEST_LOG.txt",
+   "in_campaign_closure": false,
+   "registered_path": "reports/RR_SURFACE_V4_E1LONG_20261023/E1LONG_CPU_TEST_LOG.txt",
+   "sha256": "ef7b2ed3e22932971b2d2234fde0b96c9d461392c70010893d5ad503fe5bd58e"
+  },
+  {
+   "bytes": 1276,
+   "file": "evidence/reports/RR_SURFACE_V4_E1X4_20261027/DATA_AUDIT.json",
+   "in_campaign_closure": false,
+   "registered_path": "reports/RR_SURFACE_V4_E1X4_20261027/DATA_AUDIT.json",
+   "sha256": "0c29c6e20248743e6934d70784f0e0056165bde4d6f4c4a14e68488c0be12493"
+  },
+  {
+   "bytes": 466,
+   "file": "evidence/reports/RR_SURFACE_V4_E1X4_20261027/E1X4_CPU_TEST_LOG.txt",
+   "in_campaign_closure": false,
+   "registered_path": "reports/RR_SURFACE_V4_E1X4_20261027/E1X4_CPU_TEST_LOG.txt",
+   "sha256": "71517d9290efbd1cbb8797b449de8b76eb81650c08b8a36429608607c6bc7289"
+  },
+  {
+   "bytes": 1938,
+   "file": "evidence/reports/RR_VARTRACE_V1_20261024/EXPECTED_SOURCES_1.2b.json",
+   "in_campaign_closure": true,
+   "registered_path": "reports/RR_VARTRACE_V1_20261024/EXPECTED_SOURCES_1.2b.json",
+   "sha256": "6e1515a78c663bbc18705298e649e0e4d809d0e36a7b81061de253c304c23828"
+  },
+  {
+   "bytes": 4085,
+   "file": "evidence/reports/RR_E1X4_4SCALE_20261205/300m/e1long/smoke_h200_r3/SMOKE_SUMMARY.json",
+   "in_campaign_closure": false,
+   "registered_path": "reports/RR_E1X4_4SCALE_20261205/300m/e1long/smoke_h200_r3/SMOKE_SUMMARY.json",
+   "sha256": "3e48544a462fe533e3f15472ab837f43b3a60f55198db39b36c3d999a462e901"
+  },
+  {
+   "bytes": 477,
+   "file": "evidence/reports/RR_SURFACE_V4_E1S_20261021/STOP_EQUIV_adamw_c680.json",
+   "in_campaign_closure": false,
+   "registered_path": "reports/RR_SURFACE_V4_E1S_20261021/STOP_EQUIV_adamw_c680.json",
+   "sha256": "d0368bb3a751d42cd1823c4d3195973e0aa8f14246497c677edabd48773db5cf"
+  },
+  {
+   "bytes": 413,
+   "file": "evidence/reports/RR_SURFACE_V4_E1S_20261021/STOP_EQUIV_muon_k2_w030.json",
+   "in_campaign_closure": false,
+   "registered_path": "reports/RR_SURFACE_V4_E1S_20261021/STOP_EQUIV_muon_k2_w030.json",
+   "sha256": "2e57ff75acc31315672fc24d8ec108cc0ee3f47d767138dad073c36109169aac"
+  },
+  {
+   "bytes": 428,
+   "file": "evidence/reports/RR_SURFACE_V4_E1S_20261021/STOP_EQUIV_muon_w045.json",
+   "in_campaign_closure": false,
+   "registered_path": "reports/RR_SURFACE_V4_E1S_20261021/STOP_EQUIV_muon_w045.json",
+   "sha256": "1395f688693947922367a4df8e2095995ef91965498e705682bad3440cc2ed70"
+  },
+  {
+   "bytes": 472,
+   "file": "evidence/reports/RR_SURFACE_V4_E1S_20261021/STOP_EQUIV_muon_w100.json",
+   "in_campaign_closure": false,
+   "registered_path": "reports/RR_SURFACE_V4_E1S_20261021/STOP_EQUIV_muon_w100.json",
+   "sha256": "22f1162c1ef5f04266197a8223e0b0053a0de43d1578276fb05a3e6d6a9127ad"
+  },
+  {
+   "bytes": 18379,
+   "file": "campaigns_registered_h200/1.2b_e1long_main_h200_CAMPAIGN.json",
+   "in_campaign_closure": false,
+   "registered_path": "reports/RR_E1X4_4SCALE_20261205/1.2b/e1long/main_h200/CAMPAIGN.json",
+   "sha256": "464e77565a62d835189655637f08cc0e42b42d5575330a7b3759a15961eaa871"
+  },
+  {
+   "bytes": 10380,
+   "file": "campaigns_registered_h200/1.2b_e1long_smoke_h200_CAMPAIGN.json",
+   "in_campaign_closure": false,
+   "registered_path": "reports/RR_E1X4_4SCALE_20261205/1.2b/e1long/smoke_h200/CAMPAIGN.json",
+   "sha256": "94c49224542826d5a4a866514eff178a3798f27579ab5124655a9c01ad971bf3"
+  },
+  {
+   "bytes": 18701,
+   "file": "campaigns_registered_h200/1.2b_e1x4_main_h200_CAMPAIGN.json",
+   "in_campaign_closure": false,
+   "registered_path": "reports/RR_E1X4_4SCALE_20261205/1.2b/e1x4/main_h200/CAMPAIGN.json",
+   "sha256": "135a43b1e676005cdefc5824c07b1500ad79fa1eca585d9a51ec8de85db8d532"
+  },
+  {
+   "bytes": 10304,
+   "file": "campaigns_registered_h200/1.2b_e1x4_smoke_h200_CAMPAIGN.json",
+   "in_campaign_closure": false,
+   "registered_path": "reports/RR_E1X4_4SCALE_20261205/1.2b/e1x4/smoke_h200/CAMPAIGN.json",
+   "sha256": "524aa2f72acbaba6ab402bae526100358e4235ebcf1a3520e46316db37d40ed4"
+  }
+ ],
+ "not_shipped_already_on_h100x": [
+  {
+   "bytes": 1117642,
+   "registered_path": "data/rr_surface_v3_SC_o20261022/dev_seen.jsonl",
+   "sha256": "1cbcb5b5c8946e4ae7c49e3e666d6455e7b676ef83559b067accfb435c178367",
+   "verified_on_osu": true
+  },
+  {
+   "bytes": 143079020,
+   "registered_path": "data/rr_surface_v3_SC_o20261022/train.jsonl",
+   "sha256": "a6b7b0a99b2b68a8482da8e8ce839dfbcaed9e314423e0db6f1b8a9c7db3f06a",
+   "verified_on_osu": true
+  },
+  {
+   "bytes": 734,
+   "registered_path": "data/rr_surface_v4_E1s_selection/manifest.json",
+   "sha256": "0fa00af43e3c9445fe1c80c804b397848dc3ca25a317ee4d5446584e04eeda2b",
+   "verified_on_osu": true
+  },
+  {
+   "bytes": 20750392,
+   "registered_path": "data/rr_surface_v4_E1s_selection/probe_S.jsonl",
+   "sha256": "496a6cbc57c47051dabf549357634ae9d5e5b0eca88070bc0c5c86bd3cee6048",
+   "verified_on_osu": true
+  }
+ ],
+ "purpose": "inputs for E1X4 4-scale at 1.2B on h100x (tasks H4 and H6)",
+ "refused": [],
+ "registered_campaigns_withdrawn_unlaunched": [
+  {
+   "budget": "e1long",
+   "cells": 8,
+   "file": "campaigns_registered_h200/1.2b_e1long_main_h200_CAMPAIGN.json",
+   "lr_table": {
+    "A": {
+     "adamw": 3e-05,
+     "muon": 0.001
+    },
+    "M": {
+     "adamw": 1e-05,
+     "muon": 0.0001
+    }
+   },
+   "sha256": "464e77565a62d835189655637f08cc0e42b42d5575330a7b3759a15961eaa871"
+  },
+  {
+   "budget": "e1long",
+   "cells": 2,
+   "file": "campaigns_registered_h200/1.2b_e1long_smoke_h200_CAMPAIGN.json",
+   "lr_table": {
+    "A": {
+     "adamw": 3e-05,
+     "muon": 0.001
+    },
+    "M": {
+     "adamw": 1e-05,
+     "muon": 0.0001
+    }
+   },
+   "sha256": "94c49224542826d5a4a866514eff178a3798f27579ab5124655a9c01ad971bf3"
+  },
+  {
+   "budget": "e1x4",
+   "cells": 8,
+   "file": "campaigns_registered_h200/1.2b_e1x4_main_h200_CAMPAIGN.json",
+   "lr_table": {
+    "A": {
+     "adamw": 3e-05,
+     "muon": 0.001
+    },
+    "M": {
+     "adamw": 1e-05,
+     "muon": 0.0001
+    }
+   },
+   "sha256": "135a43b1e676005cdefc5824c07b1500ad79fa1eca585d9a51ec8de85db8d532"
+  },
+  {
+   "budget": "e1x4",
+   "cells": 2,
+   "file": "campaigns_registered_h200/1.2b_e1x4_smoke_h200_CAMPAIGN.json",
+   "lr_table": {
+    "A": {
+     "adamw": 3e-05,
+     "muon": 0.001
+    },
+    "M": {
+     "adamw": 1e-05,
+     "muon": 0.0001
+    }
+   },
+   "sha256": "524aa2f72acbaba6ab402bae526100358e4235ebcf1a3520e46316db37d40ed4"
+  }
+ ],
+ "source": "OSU shared volume, read 2026-12-05"
+}

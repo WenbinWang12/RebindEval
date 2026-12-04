@@ -1,0 +1,10 @@
+test_accepts_registered_schedules (__main__.ContractTest) ... ok
+test_accepts_smoke_length (__main__.ContractTest) ... ok
+test_rejects_e1_manifest (__main__.ContractTest) ... ok
+test_rejects_repeated_variant_in_pass_two (__main__.ContractTest) ... ok
+test_rejects_single_pass (__main__.ContractTest) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 12.134s
+
+OK

@@ -4,9 +4,10 @@ Built from: Claude session `6bf53978` (2026-12-04 17:57 to 12-05 04:23 CST, ende
 before it could answer this request); `origin/main` through `72942ee`; the A100 read live at
 04:29–04:45 CST on 12-05; the progress and design files in this repository.
 
-**Not re-measured:** both OSU hosts. Port 22 has timed out since about 03:46 CST on 12-05, which on
-past evidence is the operator-side VPN. Every OSU row below is the state at last contact and says so.
-H100X is seen only through its commits and its public dataset.
+**Revision 2, 12-05 05:30 CST.** OSU came back and both hosts were read at 16:06–16:25 EST on
+12-04 (05:06–05:25 CST on 12-05). §2 and §4 below are rewritten from that reading; §4 is now a
+complete allocation in which every owed cell has one owner. H100X is seen only through its commits
+and its public dataset; it had not committed since 04:30 CST.
 
 Supersedes the host assignments in `ALLOCATION_20261129.md` and `OUTSTANDING_20261129.md`.
 
@@ -48,10 +49,11 @@ extension round.
 
 | where | what | state |
 |---|---|---|
-| A100, GPUs 4–7 | VT3H 300M source M, 24 cells | 4 running, 0 complete, 20 waiting at 04:45 CST; about 13 h |
-| A100 | VT3H 520M (48) and 1.2B (48) wait chains | armed; 520M starts when 300M source M completes |
+| A100, GPUs 4–7 | VT3H 300M source M, 24 cells | 2 complete, 4 running, 18 waiting at 05:21 CST |
+| A100 | VT3H 520M wait chain (48 cells) | armed; starts when 300M source M completes. The 1.2B chain was stopped at 05:21 CST: that stage is H100X's |
 | A100 | checkpoint archiver | **dead since 12-04 23:40 CST**, HTTP 403 on a private-repository commit. 16 cells archived and pruned; the prune loop is alive and has nothing new it may delete |
-| OSU H200, GPUs 4–7 | E1X4 4-scale: 300M-2× main driver, serial queue of ten more campaigns | at last contact: waiting for a free card, no main cell started |
+| OSU H200, GPUs 4–7 | E1X4 300M at 2×, 8 cells | 1 complete, 3 running on GPUs 4, 6, 7; GPU 5 is another user's. The 300M-4× smoke and main are queued behind it |
+| OSU H100, GPUs 0–3 | E1X4 520M at 2× and 4×, 16 cells | registered on `h100` and queued at 16:16 EST. **Not started: all four cards were taken by another chain of the same account within the minute**, so the smoke driver is waiting for an idle card |
 | H100X, 8 GPUs | 48 coverage cells, 130M, worlds 3–5 | launched 04:26 CST. **A duplicate of the OSU tranche above** — see `H100X_ASSIGNMENT_20261205.md` §0 |
 
 ---
@@ -68,7 +70,7 @@ Cells are counts of formal runs. "Design" is the file that specifies them.
 | 4 | iGSM spectral, 300M | 36–48 | `DESIGN_E4F.json` | the 12-01 grid scored no S panel and its weights are gone, so the grid is re-run with S |
 | 5 | iGSM spectral, 520M | 36–48 | same | no grid yet |
 | 6 | iGSM spectral, 1.2B | 36–48 | same | no grid yet |
-| 7 | E1X4 AdamW/Muon at 2× and 4×, 300M/520M/1.2B | 48 | `DESIGN_E1X4_4SCALE.json` | registered on OSU, no free card |
+| 7 | E1X4 AdamW/Muon at 2× and 4×, 300M/520M/1.2B | 48 | `DESIGN_E1X4_4SCALE.json` | 300M running on OSU (1 of 48 cells complete); 520M queued; 1.2B handed to H100X |
 | 8 | E1X4 spectral at 4× | 24 | same | needs 4–6 per scale |
 | 9 | Role-wise iGSM above 130M | 48 | `DESIGN_ROLEWISE_4SCALE.json` | 16 cells at each of 300M, 520M and 1.2B, rates fixed by the design (no grid). The role-wise data is not compiled or audited at these scales; and the 130M reading hit a floor, so whether larger scales can identify the estimand is open |
 
@@ -91,64 +93,72 @@ generator), iGSM multi-pass at 8× above 130M (no design file).
 
 ---
 
-## 4. Allocation
+## 4. Allocation (revision 2: complete, one owner per cell)
 
-The operator's order of 2026-12-05: H100X first, then the A100 and OSU.
+The operator's instructions of 2026-12-05: H100X first, then the A100 and OSU; and, once OSU was
+reachable, one complete allocation by GPU count with nothing run twice. OSU's usable cards are the
+H200's GPUs 4–7 and the H100.
 
-### H100X — 8 × H100. Full text in `H100X_ASSIGNMENT_20261205.md`.
+| host | cards | work, in order | cells | rough GPU-h |
+|---|---|---|---:|---:|
+| H100X | 8 × H100, dedicated | H1 iGSM spectral 300M · H2 VT3H 1.2B · H3 iGSM spectral 1.2B · H4 E1X4 1.2B at 2× and 4× · H5 iGSM spectral 520M · H6 E1X4 spectral 4× at 1.2B | 180–216 | 400 |
+| A100 | GPUs 4–7 | VT3H 300M source M · VT3H 520M | 72 | 210 |
+| OSU H200 | GPUs 4–7, three free | E1X4 300M at 2× and 4× · role-wise 300M · E1X4 spectral 4× at 300M | 40 | 50 |
+| OSU H100 | GPUs 0–3 | E1X4 520M at 2× and 4× · role-wise 520M and 1.2B · E1X4 spectral 4× at 520M | 56 | 120 |
+| | | | **348–384** | |
 
-| order | item | cells | inputs |
-|---|---|---:|---|
-| H1 | iGSM spectral 300M (item 4) | 36–48 | on the host |
-| H2 | VT3H 1.2B (item 3) | 48 | `todo/vt3h/harder_runtime_bundle/` |
-| H3 | iGSM spectral 1.2B (item 6) | 36–48 | on the host |
-| H4 | E1X4 2× and 4× (item 7) | up to 48 | on OSU — not delivered |
-| H5 | iGSM spectral 520M (item 5) | 36–48 | `todo/igsm520m_delta_20261205/`, delivered 12-05 |
-| H6 | E1X4 spectral 4× (item 8) | 24 | after H4 and each decision |
+The GPU-hour column is scaled from three measurements (1.86 h a cell for a 1.2B E4F cell on H100X;
+13 h for 24 VT3H 300M cells on four A100 cards; 66 min for a 300M E1X4 cell at 2× on an H200) and
+is soft everywhere else.
 
-H1 and H2 can start on the next pull. H3 follows H1's first pass through the runner. About 460
-GPU-hours, a little under two and a half days of eight cards if no input is late.
+How the split was chosen:
 
-### A100 — GPUs 4–7 only
+- **Inputs decide first.** VT3H runs where its runtime is (A100) except the scale that does not fit
+  the A100's disk. iGSM spectral runs where the S-panel runner exists (H100X). E1X4 and role-wise
+  data are on OSU.
+- **One host class per scale** for E1X4, so every AdamW/Muon pair and every spectral contrast at 4×
+  sits on one class: 300M `h200`, 520M `h100`, 1.2B `h100x`.
+- **Disk decides 1.2B.** OSU's run roots share a volume with 835 GB free; sixteen 1.2B E1X4 cells
+  keep about 320 GB and hold about 400 GB more in flight. H100X archives and prunes.
+- **H100X carries the most**, as instructed: it is the only host with dedicated cards.
 
-1. VT3H 300M source M, then 520M (items 1 and 2). Already driving and armed; nothing to do but watch.
-2. The 1.2B wait chain stays armed as the fallback and is killed when H100X publishes its two 1.2B
-   campaign hashes.
-3. Restart the archiver against a public repository. Until then every finished cell keeps its
-   checkpoints. Measured at 04:45 CST: the run root holds 128 GB, the data disk has 1.1 TB free
-   (89% used, shared with other projects), and a finished 300M cell keeps 5–6 GB (its three
-   checkpoint names are hard links to one 4.8 GB file). Scaled by model size, 300M source M adds
-   about 140 GB and 520M about 410 GB, so **both fit without the archiver**; 1.2B, at about 18 GB a
-   cell and 860 GB in all, would not fit behind them. That is one of the two reasons 1.2B goes to
-   H100X. The 520M and 1.2B figures are scaled, not measured. The driver refuses a cell below
-   60 GiB free, so a squeeze stops the chain visibly rather than truncating a run.
+What was done to make it true, all on 12-05:
 
-GPUs 0–3 are not ours to use: 2 and 3 carry the account's other project today, and the standing
-rule keeps the block as a whole off limits.
+- OSU: the old serial E1X4 queue, which had launched nothing, was stopped; eight frozen `h200`
+  campaigns for 520M and 1.2B were marked withdrawn before launch (no claim, no worker); two queues
+  replaced it. `AMENDMENT_E1X4_4SCALE_HOSTSPLIT_20261205.md`.
+- A100: the 1.2B wait chain was stopped before it registered anything.
+- H100X: `H100X_ASSIGNMENT_20261205.md` revision 2, with the E1X4 1.2B inputs in
+  `todo/e1x4_1p2b_inputs_20261205/` and the iGSM 520M inputs in `todo/igsm520m_delta_20261205/`.
 
-### OSU — H200 GPUs 4–7, H100 GPUs 0–3
+### Not launchable yet, and why
 
-Keeps the E1X4 queue as registered until it can be read. Then, at campaign granularity: a campaign
-with any claimed unit stays on OSU, the rest goes to H100X with the expensive scales first, and the
-OSU queue is rebuilt from what remains. OSU has had no free permitted card since the queue was
-armed, which is why it is last.
+| work | owner | waits on |
+|---|---|---|
+| E1X4 520M (16) | OSU H100 | an idle card: all four are held by another chain of the same account since 16:17 EST |
+| Role-wise 300M, 520M, 1.2B (48) | OSU | **the registration does not exist.** The 130M role-wise stack is the fp32 one-pass stack; the larger scales need the scale-study stack with the role-wise contract and an evaluator for the two extra probes, then a smoke per size. Role-wise 1.2B also needs its checkpoints deleted after scoring, or it does not fit the volume |
+| E1X4 spectral 4× at 300M and 520M (16) | OSU | the iGSM decisions from H1 and H5, and a registrar for the spectral arms, which `prepare_e1x4_4scale.py` does not have |
+| H3, H6 | H100X | H1's grid having run through the runner once; H3's decision |
 
-### This side (CPU and coordination)
+### A100 notes
 
-In order: export the E1X4 inputs from OSU and write the H4 handoff note (blocked on the VPN);
-restart the A100 archiver to a public repository (needs a Hugging Face token, which neither this
-machine nor the A100 holds); the four analysis items of §3. The iGSM 520M inputs for H5 were
-exported from the A100 on 12-05 and are in `todo/igsm520m_delta_20261205/`.
+The archiver is still dead. 300M source M and 520M fit without it: at 04:45 CST the run root held
+128 GB, the data disk had 1.1 TB free (89% used, shared), and a finished 300M cell keeps 5–6 GB.
+Scaled by model size, 300M source M adds about 140 GB and 520M about 410 GB. A restart needs a
+public repository and a Hugging Face token, and neither this machine, the A100 nor OSU holds one.
+GPUs 0 and 1 were idle at 05:21 CST but belong to the other project's block and are not used.
 
 ---
 
 ## 5. Open points for the operator
 
-1. **OSU is unreachable from this machine.** H4 cannot be handed over and the OSU queue cannot be
-   checked until the VPN is back.
-2. **"OSU尚未启动任何实验" was read by H100X as "the coverage cells never ran".** They did, and are
-   read. H100X is now re-running all 48. The assignment tells it to finish them and file them as a
-   cross-host replication, with OSU's execution authoritative. If the sentence meant something
-   else, the assignment needs correcting.
-3. **Role-wise above 130M** (item 9) is in a design file and therefore owed, but its 130M reading
-   says the measurement may not be identifiable. It is not assigned to any host here.
+1. **The OSU H100 is not free.** The same account's other chain took all four cards one minute
+   after the 520M queue was armed there. The queue waits and starts by itself when a card is idle;
+   whether that other chain should give way is the operator's decision.
+2. **Role-wise above 130M** has an owner but no registration, and its 130M reading hit a floor
+   (held-out accuracy exactly 0% in most families), so it may not be measurable at any scale. It is
+   the one item here whose value is in doubt; building its stack is a few hours of work.
+3. **H100X is re-running the 48 coverage cells** that OSU finished on 12-03. The assignment tells
+   it to finish them and file them as a cross-host replication, with OSU's execution authoritative.
+4. **No Hugging Face token** is available on any host this side can reach, so the A100 archiver
+   stays down and inputs travel through the repository.

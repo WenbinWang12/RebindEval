@@ -1,0 +1,122 @@
+{
+  "status": "pass",
+  "host_class": "h200",
+  "campaign_sha256": "c5396acf4392884ba74f5906ccf453cc6dace8bc274567f1e1d370519f736d4f",
+  "trainer_sha256": "2a7b5081fc7ec1dc54108973dc595a8417bfeeba5833791497383003e9f8bd1f",
+  "cells": [
+    {
+      "cell": "rrsurf-e1long-300m-smoke-M-adamw-lr3e-6-k0-o22",
+      "ok": true,
+      "host": "ece-drf95318s.coeit.osu.edu",
+      "gpu": 6,
+      "microbatch": 16,
+      "stages": [
+        {
+          "stage": "train",
+          "returncode": 0,
+          "seconds": 185.1038634777069,
+          "log": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/reports/RR_E1X4_4SCALE_20261205/300m/e1long/smoke_h200_r3/workers/rrsurf-e1long-300m-smoke-M-adamw-lr3e-6-k0-o22/train.attempt1.log",
+          "log_sha256": "51528be652aa3774ed4315cba482e5cf258822b7d38d526d4c92a0b4c8531874"
+        },
+        {
+          "stage": "evaluate",
+          "returncode": 0,
+          "seconds": 402.0581691265106,
+          "log": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/reports/RR_E1X4_4SCALE_20261205/300m/e1long/smoke_h200_r3/workers/rrsurf-e1long-300m-smoke-M-adamw-lr3e-6-k0-o22/evaluate.attempt1.log",
+          "log_sha256": "f92cea0ac8a7bf4bf86097e4fba6088f830444db95134523b2f4f8e078f5a24f"
+        }
+      ],
+      "steps": [
+        {
+          "step": 2,
+          "complete": true,
+          "weights_deleted": true,
+          "batch_checks": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "eval_seconds": 306.5284233093262,
+          "peak_gb": 5.887698944
+        },
+        {
+          "step": 4,
+          "complete": true,
+          "weights_deleted": true,
+          "batch_checks": [],
+          "eval_seconds": 53.82241415977478,
+          "peak_gb": 5.887698944
+        }
+      ],
+      "train_metrics_tail": {
+        "step": 4,
+        "train_loss": 1.4066821336746216,
+        "grad_norm": 15.550434112548828,
+        "clip_applied": true,
+        "target_tokens": 8068,
+        "lr": 3.125e-07,
+        "time": 1796410847.7427406,
+        "actual_events": 256,
+        "actual_supervised_tokens": 32249,
+        "dev_loss": 1.4004725068807602
+      }
+    },
+    {
+      "cell": "rrsurf-e1long-300m-smoke-M-muon-lr3e-5-k0-o22",
+      "ok": true,
+      "host": "ece-drf95318s.coeit.osu.edu",
+      "gpu": 7,
+      "microbatch": 16,
+      "stages": [
+        {
+          "stage": "train",
+          "returncode": 0,
+          "seconds": 170.52663159370422,
+          "log": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/reports/RR_E1X4_4SCALE_20261205/300m/e1long/smoke_h200_r3/workers/rrsurf-e1long-300m-smoke-M-muon-lr3e-5-k0-o22/train.attempt1.log",
+          "log_sha256": "91e52ac4f4f0d61fc605d4e2c64266006915064a5f38ab437f2237450aac9892"
+        },
+        {
+          "stage": "evaluate",
+          "returncode": 0,
+          "seconds": 381.32944917678833,
+          "log": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/reports/RR_E1X4_4SCALE_20261205/300m/e1long/smoke_h200_r3/workers/rrsurf-e1long-300m-smoke-M-muon-lr3e-5-k0-o22/evaluate.attempt1.log",
+          "log_sha256": "c4e37daa39999ba82b8298c3583a5e4d1428c6337d4fbc6a031ffe26bff06bdd"
+        }
+      ],
+      "steps": [
+        {
+          "step": 2,
+          "complete": true,
+          "weights_deleted": true,
+          "batch_checks": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "eval_seconds": 300.2152590751648,
+          "peak_gb": 5.887698944
+        },
+        {
+          "step": 4,
+          "complete": true,
+          "weights_deleted": true,
+          "batch_checks": [],
+          "eval_seconds": 55.19048476219177,
+          "peak_gb": 5.887698944
+        }
+      ],
+      "train_metrics_tail": {
+        "step": 4,
+        "train_loss": 1.4472455084323883,
+        "grad_norm": 16.711380004882812,
+        "clip_applied": true,
+        "target_tokens": 8068,
+        "lr": 3.125e-06,
+        "time": 1796410868.9815772,
+        "actual_events": 256,
+        "actual_supervised_tokens": 32249,
+        "dev_loss": 1.460847020149231
+      }
+    }
+  ]
+}

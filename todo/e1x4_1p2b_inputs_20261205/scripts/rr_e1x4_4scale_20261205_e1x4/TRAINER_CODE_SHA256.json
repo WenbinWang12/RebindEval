@@ -1,0 +1,17 @@
+{
+  "protocol": "RR-surface-v5-SCALE",
+  "base": "E4F (2026-11-21): the trainer of rr_surface_v5_scale_20261024 (train_surface.py sha256 42fbc14b2a1f5308f38f551c2c4fc3d2008f7e02bdf665aef7c39e0c8989b8ed) with one change: --muon-components also accepts q, k, v, o, attn, gate, up, down, attn_down, gate_up, ffn_every3, even_layers. Every other listed file is byte-identical to that directory. Base manifest sha256 0735cd4633e84302d61aa0a340cf4fee0d9c4efc0952c69fdc8b58760e65c95a. Budget variant: surface_contract.py replaced (d9d5b871830c69ee... -> d42bd9be32346610...) by the registered /research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_surface_v4_e1x4_20261027/surface_contract.py, byte-identical; every other file unchanged.",
+  "files": {
+    "train_surface.py": "2a7b5081fc7ec1dc54108973dc595a8417bfeeba5833791497383003e9f8bd1f",
+    "surface_contract.py": "d42bd9be323466107eac54aa5406b758da693d406ca12d8ca788e648466ac588",
+    "surface_symbols.py": "d44159860f75dccd99982bf86571e5be2549aaadaf889dc815dbf13736670d24",
+    "reuse/optim.py": "16f1647d395440648c403b5dd4ee99c9f18a0b839bbc10bb9f6dd53b31be615b",
+    "reuse/optim_e4c.py": "a144ebaeeac6256eb05c87c11846509c15a128279ba00f672c606eae9f120fdd",
+    "reuse/fantastic_loader.py": "12b1f2b23331c8565f6cf737a9a4c10335a0cbce712e96bfc778a5a5f0e11246",
+    "reuse/protocol.py": "ecaf273b27c74c42cfb654c836bdad0828a856249d22c478a22a972e5203d64d"
+  },
+  "budget_contract": {
+    "source": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_surface_v4_e1x4_20261027/surface_contract.py",
+    "sha256": "d42bd9be323466107eac54aa5406b758da693d406ca12d8ca788e648466ac588"
+  }
+}

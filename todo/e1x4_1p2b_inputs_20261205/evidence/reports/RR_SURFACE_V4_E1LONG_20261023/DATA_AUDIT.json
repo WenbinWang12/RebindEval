@@ -1,0 +1,50 @@
+{
+  "status": "pass",
+  "manifest_sha256": "cf7620ce3f69a2cd6cbf9a4c1336b2df4fa102f10af2ea24d4b83575a14ca1e3",
+  "checks": {
+    "manifest_fields": true,
+    "probes_and_plan_identical": true,
+    "train_sha": true
+  },
+  "schedules": {
+    "schedule_k0_s20261022": {
+      "length": true,
+      "file_sha": true,
+      "e1_sha": true,
+      "positions": true,
+      "pass1_equals_e1": true,
+      "pass2_parent_order": true,
+      "variant_rotation": true,
+      "rows_match_training_file": true,
+      "parent_counts_doubled": true,
+      "family_counts_doubled": true,
+      "trainer_contract_accepts": true,
+      "levels": {
+        "20480": 4,
+        "1024": 4,
+        "256": 4,
+        "64": 4
+      }
+    },
+    "schedule_k2_s20261022": {
+      "length": true,
+      "file_sha": true,
+      "e1_sha": true,
+      "positions": true,
+      "pass1_equals_e1": true,
+      "pass2_parent_order": true,
+      "variant_rotation": true,
+      "rows_match_training_file": true,
+      "parent_counts_doubled": true,
+      "family_counts_doubled": true,
+      "trainer_contract_accepts": true,
+      "levels": {
+        "20480": 4,
+        "1024": 4,
+        "256": 4,
+        "64": 4
+      }
+    }
+  },
+  "auditor_sha256": "044a6bb4b3beb64ab3ad0b72ab96a9b6a3a485c9dbea1f77c5a08c7c4c090f2a"
+}

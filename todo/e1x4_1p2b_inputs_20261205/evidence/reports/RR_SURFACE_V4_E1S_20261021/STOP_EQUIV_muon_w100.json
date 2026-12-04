@@ -1,0 +1,14 @@
+{
+  "status": "pass",
+  "rows": 128,
+  "identical_records": true,
+  "mismatched_rows": [],
+  "seconds_full": 8.651247024536133,
+  "seconds_incremental": 6.063823938369751,
+  "stop_reasons": {
+    "eos": 128
+  },
+  "linebreak_token_ids": 2257,
+  "weights": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_surface_v4_e1/rrsurf-v4e1-M-muon-k0-o22/weights-0100.pt",
+  "probe": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_surface_v4_E1/probe_M.jsonl"
+}

@@ -1,0 +1,20 @@
+{
+  "status": "pass",
+  "data": "/home/wenbin/Muon_reasoning/data/rr_surface_v4_E1s",
+  "manifest_sha256": "9302212ba8b54a65413434de4a1e371b59a957f949b7f309eed54df1c62fef96",
+  "checks": {
+    "every_family_visits_every_level_across_rotations": true,
+    "schedules_validated": 12,
+    "M_identical_to_first_trained_variant_and_in_every_subset": true,
+    "G1_parents_new_and_unused": true,
+    "G2_report_maps_unseen_unselected_and_paired_with_G1": true,
+    "all_probe_rows_rebuilt_and_gold_official_verified": true,
+    "G2_units": 72,
+    "probe_rows": {
+      "M": 256,
+      "G1": 256,
+      "G2": 576
+    }
+  },
+  "auditor_sha256": "3180eba0efefe9834a72b90a37c96e315e0dcab976279d8f13d81d3e3c3845c3"
+}

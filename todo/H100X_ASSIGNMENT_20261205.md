@@ -6,6 +6,38 @@ every progress file in this folder. The OSU hosts did not answer on port 22 whil
 (VPN down on the operator's side), so every statement about OSU below is from the record of the
 last contact, about 03:45 CST the same day, and is marked as such.
 
+## Revision 2 (2026-12-05, after OSU became reachable) — read this first
+
+The operator asked for one complete allocation by GPU count with no experiment run twice:
+
+> OSU现在可以连上了，你可以根据GPU资源数进行完整重新分配了，这样可以不跑重复的实验。这一次性把所有需要跑的都安排分配完吧
+
+OSU was read at 16:06–16:20 EST on 12-04. What changed in this file:
+
+| | revision 1 | revision 2 |
+|---|---|---|
+| H4 | E1X4 2×/4× at three scales, "do not start", inputs on OSU | **E1X4 2×/4× at 1.2B only, 16 cells. Inputs delivered: `todo/e1x4_1p2b_inputs_20261205/`** |
+| H6 | E1X4 spectral 4× at three scales | **1.2B only, 8 cells** |
+| VT3H 1.2B (H2) | the A100 kept an armed fallback chain | **the A100 chain is stopped. H2 is H100X's alone** |
+| E1X4 at 300M and 520M | undecided | stay on OSU (300M on `h200`, running; 520M on `h100`, queued) |
+
+H1, H2, H3 and H5 are unchanged. Every cell still owed now has exactly one owner; the table at the
+end of this file lists the other hosts. If H100X cannot take a task, say so in a status file: no
+other host will start it on its own.
+
+**Answers to `H100X_ASSIGNMENT_ACCEPTANCE_20261205.md` (commit `75a709d`).**
+
+- *H1 gate evidence.* The A100 originals of `DATA_AUDIT.json` and the four `STOP_EQUIV_*.json` are
+  in `todo/igsm_e1s_gate_evidence_a100_20261205/` with their sha256. The audit's `manifest_sha256`
+  is `9302212b…`, the value your preflight requires. H1 is unblocked.
+- *"Do not disarm the A100 fallback based on the smoke SHA."* It was stopped anyway, on the
+  operator's instruction that nothing be run twice, not on your smoke. The fallback could not have
+  fired for at least two days (it waits for the A100's 520M stage), so stopping it costs nothing
+  now, while leaving it armed would have started 48 duplicate cells if nobody were there to stop
+  it. If the H2 smoke fails at microbatch 16 or the stage cannot run on H100X for another reason,
+  write that in a status file and the chain is re-armed.
+- *H4.* The handoff you were waiting for is the inputs folder named above, for 1.2B only.
+
 **Authority.** The operator (registrant) gave two instructions on 2026-12-05:
 
 > 现在H100X有八张H100可以使用，可以尽可能把任务都安排下去尽快跑出所有需要的实验结果
@@ -68,17 +100,18 @@ What to do with the 48 cells now running on H100X:
 | H1 | iGSM spectral arms, 300M | 36–48 | on H100X (300M closure of 11-28) | **start now** |
 | H2 | VarTrace harder variant (VT3H), 1.2B | 48 | `todo/vt3h/harder_runtime_bundle/`, this commit | **start now** |
 | H3 | iGSM spectral arms, 1.2B | 36–48 | on H100X (its own 1.2B campaigns) | after H1's grid has exercised the runner |
-| H4 | E1X4 4-scale, AdamW/Muon at 2× and 4× | up to 48 | **not delivered yet** — on OSU | wait for the handoff note |
+| H4 | E1X4 4-scale at 1.2B, AdamW/Muon at 2× and 4× | 16 | `todo/e1x4_1p2b_inputs_20261205/` (delivered 12-05) | ready; after H2 unless cards are free |
 | H5 | iGSM spectral arms, 520M | 36–48 | `todo/igsm520m_delta_20261205/` (delivered 12-05, a delta against the 300M closure) | after H1's grid, in the order shown |
-| H6 | E1X4 spectral arms at 4× | 24 | follows H4 and each scale's decision | last |
+| H6 | E1X4 spectral arms at 4×, 1.2B | 8 | follows H4 and H3's decision | last |
 
 H1 and H2 are independent and can share the eight cards through the existing per-GPU locks. H1 goes
 first because it is short and its decision file gates two later tranches; H2 is the largest block of
 work that is ready today. How the two interleave is your call.
 
 Rough cost, from the measured 1.86 h/cell at 1.2B on this host and scaled by parameter count below
-that (soft figures): H1 ≈ 25 GPU-h, H2 ≈ 90, H3 ≈ 80, H4 ≈ 135, H5 ≈ 40, H6 ≈ 90. About 460 GPU-h,
-a little under two and a half days of eight cards if nothing waits on an input.
+that (soft figures): H1 ≈ 25 GPU-h, H2 ≈ 90, H3 ≈ 80, H4 ≈ 100, H5 ≈ 40, H6 ≈ 60. About 400 GPU-h,
+a little over two days of eight cards if nothing waits on a decision. H4's figure is scaled from the
+one E1X4 cell measured so far (300M at 2× on an H200: 47 min training, 19 min evaluation).
 
 ---
 
@@ -183,10 +216,11 @@ you register; if 16 does not fit, say so in the amendment rather than changing i
 **Do not read an optimizer gap until both sources of the stage are complete.** The analysis is the
 unmodified `vt3_analyze.py` at the final step, one campaign per source.
 
-**Duplicate control.** The A100 holds an armed wait chain for 1.2B (`_vt3h_wait_1p2b.sh`), which
-fires only after its 520M stage completes, at least two days out. **Publish the two 1.2B campaign
-sha256 values in this folder as soon as the MAIN campaigns are registered**; the chain is disarmed
-from this side on that evidence. If H100X cannot take the stage, say so and the chain stays.
+**Duplicate control (revision 2).** The A100's wait chain for 1.2B (`_vt3h_wait_1p2b.sh`) was
+stopped at 05:21 CST on 12-05, before it had registered or launched anything; its log says so. No
+other host will run this stage. Publish the two 1.2B campaign sha256 values in this folder when the
+MAIN campaigns are registered, as the record. **If H100X cannot take the stage, say so in a status
+file**; the chain is re-armed from this side only on that evidence.
 
 **Checkpoints.** One 1.2B cell keeps about 18 GB. Archive to the public dataset under a new
 campaign-hash namespace, as for coverage. The design keeps final-step weights "until world 0 is
@@ -212,30 +246,32 @@ the cheap scale. Start H3's grid as soon as H1's grid, S lanes and first selecti
 
 ---
 
-## H4 — E1X4 4-scale, AdamW and Muon at 2× and 4×. Do not start yet.
+## H4 — E1X4 4-scale at 1.2B, AdamW and Muon at 2× and 4×
 
 `designs_4scale/DESIGN_E1X4_4SCALE.json`: per scale and budget, 8 cells = sources A/M ×
-{AdamW, Muon} × blocks k0-o22/k2-o22, at 300M, 520M and 1.2B, budgets 2× (1364 steps,
-`RR-surface-v4-E1long`) and 4× (2728 steps, `RR-surface-v4-E1x4`). 48 cells. Learning rates are the
+{AdamW, Muon} × blocks k0-o22/k2-o22, budgets 2× (1364 steps, `RR-surface-v4-E1long`) and 4×
+(2728 steps, `RR-surface-v4-E1x4`). **H100X runs the 1.2B scale: 16 cells.** Learning rates are the
 682-step selections in the design, not retuned. The 1× cells are never re-run.
 
-State at last contact with OSU: twelve campaigns frozen with `host: h200`; the 300M-2× smoke passed;
-the 300M-2× main driver and a serial queue were waiting for cards 4–7, all held by other jobs. See
-`AMENDMENT_E1X4_4SCALE_20261205.md`, which also records the failure that matters to anyone
-registering this elsewhere: the stack copied from the v5 scale study carries the **1-pass** E1
-contract, and each budget needs its own registered `surface_contract.py` (2×: sha256 `c3e78d2e…`,
-4×: `d42bd9be…`) plus an evaluator that imports the stack's own `PROTOCOL`.
+**Inputs: `todo/e1x4_1p2b_inputs_20261205/`** — both per-budget stacks, the two data directories as
+one 16 MB tarball, the gate evidence, and the four 1.2B campaigns as they were frozen on OSU. Its
+`README.md` lists what must be reproduced and which four large members are not shipped because
+H100X already holds them byte for byte.
 
-Why you cannot start: the compiled budget data (`data/rr_surface_v4_E1long`,
-`data/rr_surface_v4_E1x4`), their audits and the two per-budget stacks exist only on the OSU volume,
-and the OSU queue still names all twelve campaigns. Moving them needs OSU to be read first, for the
-inputs and so that nothing is run twice. The handoff will be at campaign granularity: a campaign
-with any claimed unit on OSU stays on OSU; the rest moves, the expensive scales first. A dated note
-in this folder will name the scope and carry the inputs. **Until it exists, do not register E1X4.**
+Two amendments explain how it got here:
 
-Useful now: fetch the 300M and 520M base models at the revisions in
-`todo/vt3h/harder_runtime_bundle/manifests/EXPECTED_SOURCES_{300m,520m}.json`. H1, H4 and H5 all
-need them.
+- `AMENDMENT_E1X4_4SCALE_20261205.md`: the stack copied from the v5 scale study carries the
+  **1-pass** E1 contract, so each budget has its own registered `surface_contract.py` (2×: sha256
+  `c3e78d2e…`, 4×: `d42bd9be…`) and an evaluator that imports the stack's own `PROTOCOL`.
+- `AMENDMENT_E1X4_4SCALE_HOSTSPLIT_20261205.md`: one host class per scale. 300M stays on `h200`
+  (running), 520M runs on `h100`, 1.2B comes here. The eight frozen `h200` campaigns for 520M and
+  1.2B were withdrawn before launch, with no claim and no worker; the four 1.2B ones are in the
+  inputs folder as reference, not as campaigns to run.
+
+Why 1.2B comes here: the OSU run roots are on a shared volume with 835 GB free, and sixteen 1.2B
+cells with their in-flight weights do not fit next to the rest. H100X archives and prunes.
+
+Register fresh on `h100x` with a smoke per budget. **Do not register E1X4 at 300M or 520M.**
 
 ---
 
@@ -254,10 +290,13 @@ the 520M learning rates and what remains open. The 3.2 GB base models are fetche
 As in H3, extending `igsm_spectral_h100x.py` past 300M is authorised after H1's grid has run through
 it once.
 
-## H6 — E1X4 spectral arms at 4×
+## H6 — E1X4 spectral arms at 4×, 1.2B
 
-24 cells, 8 per scale (`spectral_4x` in the design), registered per scale once that scale's iGSM
-decision from H1, H3 or H5 exists and its H4 campaigns are placed.
+8 cells (`spectral_4x` in the design, at 1.2B), registered once H3's iGSM 1.2B decision exists and
+H4's 4× campaign is registered. A scale's spectral cells run on the host class of its 4× cells, so
+the 300M and 520M spectral cells (8 each) run on OSU and wait for the decisions of H1 and H5.
+**Publish each `E4F_SPECTRAL_LR_DECISION.json` for iGSM as soon as it is final**: two OSU tranches
+are gated on those files.
 
 ---
 
@@ -272,9 +311,12 @@ What the other hosts are doing, so that nothing is duplicated:
 
 | host | work |
 |---|---|
-| A100, GPUs 4–7 | VT3H 300M source M (running), then VT3H 520M (armed). GPUs 0–3 are another project's. |
-| OSU H200 4–7, H100 0–3 | the E1X4 queue as registered, until the H4 handoff note says otherwise |
-| H100X | this file |
+| A100, GPUs 4–7 | VT3H 300M source M (running), then VT3H 520M (armed). 72 cells. GPUs 0–3 are another project's. |
+| OSU H200, GPUs 4–7 | E1X4 300M at 2× (running) and 4×; then role-wise 300M; then E1X4 spectral 4× at 300M. 40 cells. |
+| OSU H100, GPUs 0–3 | E1X4 520M at 2× and 4× (queued); then role-wise 520M and 1.2B; then E1X4 spectral 4× at 520M. 56 cells. |
+| H100X | this file: H1, H2, H3, H4, H5, H6. 180 to 216 cells. |
+
+That is every cell owed: 348 to 384, the range being the spectral extension rounds.
 
 The full inventory of what is finished and what is owed is in
 `SUMMARY_AND_ALLOCATION_20261205.md`.

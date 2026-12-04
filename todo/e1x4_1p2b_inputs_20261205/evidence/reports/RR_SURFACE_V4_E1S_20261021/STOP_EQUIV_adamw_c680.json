@@ -1,0 +1,14 @@
+{
+  "status": "pass",
+  "rows": 128,
+  "identical_records": true,
+  "mismatched_rows": [],
+  "seconds_full": 8.471689701080322,
+  "seconds_incremental": 5.353718996047974,
+  "stop_reasons": {
+    "eos": 128
+  },
+  "linebreak_token_ids": 2257,
+  "weights": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_surface_v4_e1/rrsurf-v4e1-M-adamw-k0-o22/checkpoint-0680.pt",
+  "probe": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_surface_v4_E1/probe_G2.jsonl"
+}

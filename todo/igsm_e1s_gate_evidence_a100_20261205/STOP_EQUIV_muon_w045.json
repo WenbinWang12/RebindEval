@@ -1,0 +1,15 @@
+{
+  "status": "pass",
+  "rows": 128,
+  "identical_records": true,
+  "mismatched_rows": [],
+  "seconds_full": 35.298853635787964,
+  "seconds_incremental": 29.73266625404358,
+  "stop_reasons": {
+    "eos": 126,
+    "token_cap": 2
+  },
+  "linebreak_token_ids": 2257,
+  "weights": "/local/scratch2/wang.21020/equiv_muon_w0045.pt",
+  "probe": "/home/wenbin/Muon_reasoning/data/rr_surface_v4_E1/probe_G1.jsonl"
+}

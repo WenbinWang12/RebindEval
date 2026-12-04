@@ -54,6 +54,6 @@
   "registrar_sha256": "8cc7ae61c277360be0e08c4d5ac203b2930a4ad4c21884822fb7b1f0ea0cf847",
   "derived_by": "todo/vt3h/make_vt3w_registrar.py",
   "formal_campaigns_registered": 2,
-  "handoff_status": "Operator explicitly confirms OSU has not started any experiment; H100X takes all 48. Auto-launch waits for original smoke pass.",
+  "handoff_status": "Full 48-cell tranche accepted per operator clarification. Smoke and both MAIN gates passed; both formal drivers started.",
   "formal_cells_registered": 48
 }

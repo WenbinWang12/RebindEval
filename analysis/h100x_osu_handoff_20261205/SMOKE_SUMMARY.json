@@ -1,0 +1,126 @@
+{
+  "status": "pass",
+  "host_class": "h100x",
+  "campaign_sha256": "086742afa26d1af4f228cbe4bfc37a304e09e66c1847198077871d5cfae81879",
+  "trainer_sha256": "42fbc14b2a1f5308f38f551c2c4fc3d2008f7e02bdf665aef7c39e0c8989b8ed",
+  "cells": [
+    {
+      "cell": "rrvt3-130m-smokeh100x_20261205-w0-perm_cov-M-adamw-lr3e-5",
+      "ok": true,
+      "host": "29bb043932fe96560f47b578d24084ed-taskrole1-0",
+      "gpu": 0,
+      "microbatch": 16,
+      "stages": [
+        {
+          "stage": "train",
+          "returncode": 0,
+          "seconds": 50.49293231964111,
+          "log": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/RR_VT3W_H100X_20261205/smoke_h100x/workers/rrvt3-130m-smokeh100x_20261205-w0-perm_cov-M-adamw-lr3e-5/train.attempt1.log",
+          "log_sha256": "afaa8b13674fde53fcf3e112991decae2788d1d2506c6e4e7d05f57a20fa79d1"
+        },
+        {
+          "stage": "evaluate",
+          "returncode": 0,
+          "seconds": 337.8911077976227,
+          "log": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/RR_VT3W_H100X_20261205/smoke_h100x/workers/rrvt3-130m-smokeh100x_20261205-w0-perm_cov-M-adamw-lr3e-5/evaluate.attempt1.log",
+          "log_sha256": "3c26f4d7d8ea98df51496665e6aab170d6b4002b0ab3c6e44537279899dd127a"
+        }
+      ],
+      "steps": [
+        {
+          "step": 2,
+          "complete": true,
+          "weights_deleted": true,
+          "batch_checks": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "eval_seconds": 251.57670831680298,
+          "peak_gb": 2.220467712
+        },
+        {
+          "step": 4,
+          "complete": true,
+          "weights_deleted": true,
+          "batch_checks": [],
+          "eval_seconds": 62.82784867286682,
+          "peak_gb": 2.282030592
+        }
+      ],
+      "train_metrics_tail": {
+        "step": 4,
+        "train_loss": 1.6300568580627441,
+        "grad_norm": 9.188558578491211,
+        "clip_applied": true,
+        "target_tokens": 4508,
+        "lr": 3.125e-06,
+        "time": 1796415625.6493797,
+        "actual_events": 256,
+        "actual_supervised_tokens": 17446,
+        "dev_loss": 1.58600914478302
+      }
+    },
+    {
+      "cell": "rrvt3-130m-smokeh100x_20261205-w0-perm_cov-M-muon-lr3e-4",
+      "ok": true,
+      "host": "29bb043932fe96560f47b578d24084ed-taskrole1-0",
+      "gpu": 1,
+      "microbatch": 16,
+      "stages": [
+        {
+          "stage": "train",
+          "returncode": 0,
+          "seconds": 46.1043336391449,
+          "log": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/RR_VT3W_H100X_20261205/smoke_h100x/workers/rrvt3-130m-smokeh100x_20261205-w0-perm_cov-M-muon-lr3e-4/train.attempt1.log",
+          "log_sha256": "3a9283129d37f9c65da33e4af9634f56bbd89ec7004f7c21bf65b1a461fb5452"
+        },
+        {
+          "stage": "evaluate",
+          "returncode": 0,
+          "seconds": 339.70925116539,
+          "log": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/RR_VT3W_H100X_20261205/smoke_h100x/workers/rrvt3-130m-smokeh100x_20261205-w0-perm_cov-M-muon-lr3e-4/evaluate.attempt1.log",
+          "log_sha256": "ecfe7d21023ae0ad7b07c31bbeda0e461e11e580cf3d6d7f47054fb89f91be1b"
+        }
+      ],
+      "steps": [
+        {
+          "step": 2,
+          "complete": true,
+          "weights_deleted": true,
+          "batch_checks": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "eval_seconds": 254.16154384613037,
+          "peak_gb": 2.220467712
+        },
+        {
+          "step": 4,
+          "complete": true,
+          "weights_deleted": true,
+          "batch_checks": [],
+          "eval_seconds": 63.485013246536255,
+          "peak_gb": 2.282030592
+        }
+      ],
+      "train_metrics_tail": {
+        "step": 4,
+        "train_loss": 1.8002393543720245,
+        "grad_norm": 10.956921577453613,
+        "clip_applied": true,
+        "target_tokens": 4508,
+        "lr": 3.125e-05,
+        "time": 1796415643.9855485,
+        "actual_events": 256,
+        "actual_supervised_tokens": 17446,
+        "dev_loss": 1.8270018994808197
+      }
+    }
+  ]
+}

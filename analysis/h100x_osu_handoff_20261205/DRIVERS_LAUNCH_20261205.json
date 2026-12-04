@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-04T20:26:47.080615+00:00",
+  "pids": [
+    2391,
+    2392
+  ],
+  "campaigns": [
+    "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/RR_VT3W_H100X_20261205/main_130m_A/CAMPAIGN.json",
+    "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/RR_VT3W_H100X_20261205/main_130m_M/CAMPAIGN.json"
+  ]
+}

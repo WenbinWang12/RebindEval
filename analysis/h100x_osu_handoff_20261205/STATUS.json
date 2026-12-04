@@ -1,0 +1,53 @@
+{
+  "utc": "2026-12-04T20:27:23.452745+00:00",
+  "smoke": "PASS",
+  "formal_gates": "PASS",
+  "campaigns": [
+    {
+      "source": "A",
+      "registered": 24,
+      "states": {
+        "running": 1
+      },
+      "not_started": 23,
+      "active": [
+        {
+          "cell": "rrvt3-130m-w3-anchor_cov-A-adamw-lr1e-4",
+          "gpu": 0,
+          "stage": "train",
+          "pid": 2397
+        }
+      ]
+    },
+    {
+      "source": "M",
+      "registered": 24,
+      "states": {
+        "running": 1
+      },
+      "not_started": 23,
+      "active": [
+        {
+          "cell": "rrvt3-130m-w3-anchor_cov-M-muon-lr3e-4",
+          "gpu": 1,
+          "stage": "train",
+          "pid": 2419
+        }
+      ]
+    }
+  ],
+  "controller": {
+    "utc": "2026-12-04T20:27:17.110270+00:00",
+    "status": "RUNNING",
+    "complete": 0,
+    "running": 2,
+    "registered": 48
+  },
+  "archive": {
+    "status": "WAITING",
+    "archived_cells_this_scan": 0,
+    "upload_workers": 4,
+    "unique_checkpoint_bytes_this_scan": 0,
+    "checked_utc": "2026-12-04T20:26:44.008887+00:00"
+  }
+}

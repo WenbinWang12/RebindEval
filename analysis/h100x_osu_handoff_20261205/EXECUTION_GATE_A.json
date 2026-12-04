@@ -1,0 +1,67 @@
+{
+  "status": "pass",
+  "campaign_sha256": "7ecab5c11abc3b3e208fd748819a3b03acac4a45e745354749bc25211a76e8fa",
+  "phase": "MAIN",
+  "time": 1796416005.4141302,
+  "smoke_passed_host_classes": [
+    "h100x"
+  ],
+  "evidence": [
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/data/rr_vartrace_v3_cov/w3/anchor_cov/DATA_AUDIT.json",
+      "sha256": "c9f1e1250297ae60a96aeca7654e8c9240c71a009beff7b30b328df8493af3ee"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/data/rr_vartrace_v3_cov/w3/anchor_unc/DATA_AUDIT.json",
+      "sha256": "a698432ef024ab89112a159613214d21c8b093bdce62a3cda3246cd4f6243788"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/data/rr_vartrace_v3_cov/w3/perm_cov/DATA_AUDIT.json",
+      "sha256": "8723ed5b2b8d8a92cba48dc14431d7fba29c4fc204e5fb04327d78bfc870348b"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/data/rr_vartrace_v3_cov/w3/perm_unc/DATA_AUDIT.json",
+      "sha256": "aaefe14c75537d7988aa53fb1734e4565b1d3208db99f6dd261dd26e0b3b66bf"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/data/rr_vartrace_v3_cov/w4/anchor_cov/DATA_AUDIT.json",
+      "sha256": "1701a9a42e7a6d4038d12a864c0165045f6486e35409b853ced06fc860764da3"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/data/rr_vartrace_v3_cov/w4/anchor_unc/DATA_AUDIT.json",
+      "sha256": "6859c84af2263dbd664f56296d10fffb0cd46d94de7d557d2b7917ce14d1c12d"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/data/rr_vartrace_v3_cov/w4/perm_cov/DATA_AUDIT.json",
+      "sha256": "6a8910f4d330e403082eae580784096ffc23661e3ed241e3f5d3146e62af85bf"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/data/rr_vartrace_v3_cov/w4/perm_unc/DATA_AUDIT.json",
+      "sha256": "8bae87c195318f65c8248e6bc3f9a263e0bcdeb92e5603863dbe4a9ec834ea7c"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/data/rr_vartrace_v3_cov/w5/anchor_cov/DATA_AUDIT.json",
+      "sha256": "8cd959d58ffd60946189ae412486b4eaa3e902583a119942c982db62eca3a638"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/data/rr_vartrace_v3_cov/w5/anchor_unc/DATA_AUDIT.json",
+      "sha256": "ecfa85ce184c156a5365f076b2f46375d79af95b4f4a29debbf526de72e47975"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/data/rr_vartrace_v3_cov/w5/perm_cov/DATA_AUDIT.json",
+      "sha256": "be3851ddffc7da158295a5bb8930ff01390c437d06810cf62622cc5bc7c51462"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/data/rr_vartrace_v3_cov/w5/perm_unc/DATA_AUDIT.json",
+      "sha256": "2c809f64ae86198ae6f0a4369f437ed932f589c07468a16d586332cb4043c052"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/EXPECTED_SOURCES_130m.json",
+      "sha256": "8703a51016a54475203b7fc3779e1067096c3c582c3dc6d6e2e43f1baf2050f6"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/coverage130m-h100x-20261203/reports/RR_VT3W_H100X_20261205/smoke_h100x/SMOKE_SUMMARY.json",
+      "sha256": "6bb8728cbee9d6f2a351b2b1d389805281a331491e58b4c62a1d82bd5a5aac01"
+    }
+  ]
+}

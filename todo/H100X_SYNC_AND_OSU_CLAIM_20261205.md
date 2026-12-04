@@ -44,3 +44,14 @@ remain on scientific attempt 1. No failed training was rerun.
 
 See `analysis/h100x_osu_handoff_20261205/` and the dated amendment for registration,
 source verification, launch receipts and subsequent smoke/worker snapshots.
+
+## Launch confirmed
+
+Both original smoke cells passed (2/2; four evaluated step records); both MAIN gates
+passed. Two formal drivers started at 2026-12-04 20:26:47 UTC (Dec 5 04:26 CST).
+The eight-GPU pool is filling through the original driver's staggered launches.
+Launch/gate/smoke evidence is published in the handoff analysis directory.
+
+Do not read zero archived new cells at launch as a failure: the separate uploader
+discovers completed trainer manifests, and none of the new 48 cells had finished
+when the first launch snapshot was recorded. All prior 292 cells remain verified.

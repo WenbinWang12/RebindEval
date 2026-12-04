@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "campaign_sha256": "4c2ea63543a4ce251cffe81bc628720bfa65abb14dab4827cd071467f83bd346",
+  "phase": "SMOKE",
+  "time": 1796418281.7407362,
+  "smoke_passed_host_classes": [],
+  "evidence": [
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/data/rr_vartrace_v3_harder_d69/w0/perm_cov/DATA_AUDIT.json",
+      "sha256": "3fb683c45d2e0b74d7426ccf9f0ab714ef8d0a264ed12efc55dd12de7865c943"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/reports/EXPECTED_SOURCES_1.2b_H100X.json",
+      "sha256": "7f76dbd1fe50cd218882d00d2bb8fc48c4b83af870a3af2371862ca448d052a2"
+    }
+  ]
+}

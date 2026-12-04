@@ -1,0 +1,329 @@
+{
+  "schema": "rr-vartrace-v2-campaign",
+  "phase": "SMOKE",
+  "size": "1.2b",
+  "task": "vartrace",
+  "study": "RR-vartrace-v3-harder-depth6_9",
+  "status": "frozen_pending_gate",
+  "created_utc": "2026-12-04T21:04:36.121513+00:00",
+  "root": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205",
+  "report_root": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/reports/RR_VT3H_H100X_20261205/smoke_h100x",
+  "eval_root": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/reports/RR_VT3H_H100X_20261205/smoke_h100x/evaluations",
+  "run_root": "/gemini/user/private/RebindEval-runs/vt3h1p2b_h100x_20261205",
+  "data_root": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/data/rr_vartrace_v3_harder_d69",
+  "evaluator": "vt2_eval.py",
+  "source_manifest_path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/reports/EXPECTED_SOURCES_1.2b_H100X.json",
+  "trainer_protocol": "RR-surface-v5-SCALE",
+  "lrs": {
+    "adamw": 3e-05,
+    "muon": 0.0003
+  },
+  "hosts": {
+    "h100x": {
+      "hostname": "29bb043932fe96560f47b578d24084ed-taskrole1-0",
+      "gpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "min_free_to_claim": 1,
+      "microbatch": 16,
+      "python": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python"
+    }
+  },
+  "wandb_mode": "offline",
+  "wandb_entity": "wenbinwang248-nanyang-technological-university-singapore",
+  "wandb_project": "Muon Tail-end Reasoning",
+  "wandb_group": "rrvt3h-1p2b-smoke",
+  "gate_path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/reports/RR_VT3H_H100X_20261205/smoke_h100x/EXECUTION_GATE.json",
+  "units": [
+    {
+      "id": "smoke",
+      "launch_order": 0,
+      "cells": [
+        "rrvt3h-1p2b-smoke-w0-perm_cov-A-adamw-lr3e-5",
+        "rrvt3h-1p2b-smoke-w0-perm_cov-A-muon-lr3e-4"
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "id": "rrvt3h-1p2b-smoke-w0-perm_cov-A-adamw-lr3e-5",
+      "unit": "smoke",
+      "source": "A",
+      "source_path": "/gemini/user/private/RebindEval-frozen/project/models/adamw_1.2b_4",
+      "size": "1.2b",
+      "optimizer": "adamw",
+      "main_lr": 3e-05,
+      "aux_lr": 3e-05,
+      "rotation": 0,
+      "order_seed": 20261022,
+      "data_root": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/data/rr_vartrace_v3_harder_d69/w0/perm_cov",
+      "train_path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/data/rr_vartrace_v3_harder_d69/w0/perm_cov/train.jsonl",
+      "dev_path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/data/rr_vartrace_v3_harder_d69/w0/perm_cov/dev_monitor.jsonl",
+      "probes": {
+        "M": {
+          "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/data/rr_vartrace_v3_harder_d69/w0/perm_cov/probe_M.jsonl",
+          "sha256": "5c9aa9555daaf83b9a9907a046726bf1db9066b3546c35e0a6de83e2ad276ae5",
+          "rows": 256
+        },
+        "G1": {
+          "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/data/rr_vartrace_v3_harder_d69/w0/perm_cov/probe_G1.jsonl",
+          "sha256": "53265665283aeb55bf887e1fa1181e0ad3209573942535c067efdcaaa35b76b0",
+          "rows": 256
+        },
+        "G2": {
+          "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/data/rr_vartrace_v3_harder_d69/w0/perm_cov/probe_G2.jsonl",
+          "sha256": "52967db791f1a9e01b1e857f2627fe81026218a1b7e0cdbf8cb9e8bbad10afa3",
+          "rows": 768
+        },
+        "SW": {
+          "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/data/rr_vartrace_v3_harder_d69/w0/perm_cov/probe_SW.jsonl",
+          "sha256": "843d28466f91a6d50ab9f30e3727f6ddb1068e71a7cafb54d32f632d063cf70d",
+          "rows": 768
+        },
+        "CF": {
+          "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/data/rr_vartrace_v3_harder_d69/w0/perm_cov/probe_CF.jsonl",
+          "sha256": "e5ad2643abf6ef84a0e534039d79fc2646909b6a6f8c0f820731262033a735bb",
+          "rows": 256
+        },
+        "S": {
+          "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/data/rr_vartrace_v3_harder_d69/w0/perm_cov/probe_S.jsonl",
+          "sha256": "98c081e6390f29696134257e053b46b615771868869fa0ccea5d45beea3bb795",
+          "rows": 512
+        }
+      },
+      "schedule": "schedules/schedule_k0_s20261022.jsonl",
+      "schedule_sha256": "5a8a55746328bd1bac0d3899572b45818b7f9f7c537ba5bed75492b8322a0a8d",
+      "steps": 4,
+      "schedule_total_steps": 682,
+      "eval_steps": [
+        2,
+        4
+      ],
+      "worker_eval_steps": [
+        2,
+        4
+      ],
+      "matmul_precision": "tf32",
+      "run_dir": "/gemini/user/private/RebindEval-runs/vt3h1p2b_h100x_20261205/rrvt3h-1p2b-smoke-w0-perm_cov-A-adamw-lr3e-5",
+      "world": 0,
+      "regime": "perm_cov",
+      "role_predictability": 0.13332407101633176
+    },
+    {
+      "id": "rrvt3h-1p2b-smoke-w0-perm_cov-A-muon-lr3e-4",
+      "unit": "smoke",
+      "source": "A",
+      "source_path": "/gemini/user/private/RebindEval-frozen/project/models/adamw_1.2b_4",
+      "size": "1.2b",
+      "optimizer": "muon",
+      "main_lr": 0.0003,
+      "aux_lr": 3e-05,
+      "rotation": 0,
+      "order_seed": 20261022,
+      "data_root": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/data/rr_vartrace_v3_harder_d69/w0/perm_cov",
+      "train_path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/data/rr_vartrace_v3_harder_d69/w0/perm_cov/train.jsonl",
+      "dev_path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/data/rr_vartrace_v3_harder_d69/w0/perm_cov/dev_monitor.jsonl",
+      "probes": {
+        "M": {
+          "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/data/rr_vartrace_v3_harder_d69/w0/perm_cov/probe_M.jsonl",
+          "sha256": "5c9aa9555daaf83b9a9907a046726bf1db9066b3546c35e0a6de83e2ad276ae5",
+          "rows": 256
+        },
+        "G1": {
+          "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/data/rr_vartrace_v3_harder_d69/w0/perm_cov/probe_G1.jsonl",
+          "sha256": "53265665283aeb55bf887e1fa1181e0ad3209573942535c067efdcaaa35b76b0",
+          "rows": 256
+        },
+        "G2": {
+          "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/data/rr_vartrace_v3_harder_d69/w0/perm_cov/probe_G2.jsonl",
+          "sha256": "52967db791f1a9e01b1e857f2627fe81026218a1b7e0cdbf8cb9e8bbad10afa3",
+          "rows": 768
+        },
+        "SW": {
+          "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/data/rr_vartrace_v3_harder_d69/w0/perm_cov/probe_SW.jsonl",
+          "sha256": "843d28466f91a6d50ab9f30e3727f6ddb1068e71a7cafb54d32f632d063cf70d",
+          "rows": 768
+        },
+        "CF": {
+          "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/data/rr_vartrace_v3_harder_d69/w0/perm_cov/probe_CF.jsonl",
+          "sha256": "e5ad2643abf6ef84a0e534039d79fc2646909b6a6f8c0f820731262033a735bb",
+          "rows": 256
+        },
+        "S": {
+          "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/data/rr_vartrace_v3_harder_d69/w0/perm_cov/probe_S.jsonl",
+          "sha256": "98c081e6390f29696134257e053b46b615771868869fa0ccea5d45beea3bb795",
+          "rows": 512
+        }
+      },
+      "schedule": "schedules/schedule_k0_s20261022.jsonl",
+      "schedule_sha256": "5a8a55746328bd1bac0d3899572b45818b7f9f7c537ba5bed75492b8322a0a8d",
+      "steps": 4,
+      "schedule_total_steps": 682,
+      "eval_steps": [
+        2,
+        4
+      ],
+      "worker_eval_steps": [
+        2,
+        4
+      ],
+      "matmul_precision": "tf32",
+      "run_dir": "/gemini/user/private/RebindEval-runs/vt3h1p2b_h100x_20261205/rrvt3h-1p2b-smoke-w0-perm_cov-A-muon-lr3e-4",
+      "world": 0,
+      "regime": "perm_cov",
+      "role_predictability": 0.13332407101633176
+    }
+  ],
+  "code_files": [
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/scripts/rr_vartrace_v3_harder_20261203/train_surface.py",
+      "sha256": "42fbc14b2a1f5308f38f551c2c4fc3d2008f7e02bdf665aef7c39e0c8989b8ed"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/scripts/rr_vartrace_v3_harder_20261203/surface_contract.py",
+      "sha256": "32d2f8a88d79faedb4c40cede45a5f0b80d3be45541ff7591978b62ae791e765"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/scripts/rr_vartrace_v3_harder_20261203/TRAINER_CODE_SHA256.json",
+      "sha256": "d76bd0152df1262eb13acf102a7d062e69e84c40d8739f8adc9b2628f25179c7"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/scripts/rr_vartrace_v3_harder_20261203/vt_task.py",
+      "sha256": "3c8c7367093f1a2d841fbeedef7622331629d6b2ac4b49d32aecf23103567de8"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/scripts/rr_vartrace_v3_harder_20261203/vt_generate.py",
+      "sha256": "b470b5b335fbaed5110f86f75585d9ff2ecbf7059e5c1206f53d9dff1617de45"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/scripts/rr_vartrace_v3_harder_20261203/vt2_generate.py",
+      "sha256": "69c0b1c16f4133081022d21793eb328c8297e16fb18b1798b535fe97880e62cd"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/scripts/rr_vartrace_v3_harder_20261203/vt3_generate.py",
+      "sha256": "a07d9296da8e4043e71c6d16be5a2a1fdd4891997c8c90129d7b14d3898f1a9f"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/scripts/rr_vartrace_v3_harder_20261203/vt3_audit.py",
+      "sha256": "810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/scripts/rr_vartrace_v3_harder_20261203/vt2_eval.py",
+      "sha256": "a0dff24f0ce495f4b56867cdfd99ef8b2432191f67ad0bf397bf31d4ed0aa588"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/scripts/rr_vartrace_v3_harder_20261203/worker_vt2.py",
+      "sha256": "a4e6e6d5497dfb3905caf3f6622f9ff94382c61d1adfcc2647140c83076ec428"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/scripts/rr_vartrace_v3_harder_20261203/run_vt2.py",
+      "sha256": "32506a57aaf8f5f251811889715a9449a6bb8ea2185a55e0539cfcc6191caaa9"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/scripts/rr_vartrace_v3_harder_20261203/gate_vt2.py",
+      "sha256": "87bd532d88da9ddfa4ce6545d4f6beee7442ac0809c9207827b60e427e3220cc"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/scripts/rr_vartrace_v3_harder_20261203/smoke_summary_vt.py",
+      "sha256": "b6c54d9c75f060fe5531093c14e8ae608a97a3fa11c40d5002a7567891b046ac"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/scripts/rr_vartrace_v3_harder_20261203/reuse/optim.py",
+      "sha256": "16f1647d395440648c403b5dd4ee99c9f18a0b839bbc10bb9f6dd53b31be615b"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/scripts/rr_vartrace_v3_harder_20261203/reuse/optim_e4c.py",
+      "sha256": "a144ebaeeac6256eb05c87c11846509c15a128279ba00f672c606eae9f120fdd"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/scripts/rr_vartrace_v3_harder_20261203/reuse/fantastic_loader.py",
+      "sha256": "12b1f2b23331c8565f6cf737a9a4c10335a0cbce712e96bfc778a5a5f0e11246"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/scripts/rr_vartrace_v3_harder_20261203/reuse/protocol.py",
+      "sha256": "ecaf273b27c74c42cfb654c836bdad0828a856249d22c478a22a972e5203d64d"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/scripts/rr_vartrace_v3_harder_20261203/prepare_vt3h_campaign.py",
+      "sha256": "ee44ade93f69587535e018195ecddc75677481d40603eedf60a606314a9585bc"
+    }
+  ],
+  "data_files": [
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/data/rr_vartrace_v3_harder_d69/w0/perm_cov/DATA_AUDIT.json",
+      "sha256": "3fb683c45d2e0b74d7426ccf9f0ab714ef8d0a264ed12efc55dd12de7865c943"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/data/rr_vartrace_v3_harder_d69/w0/perm_cov/dev_monitor.jsonl",
+      "sha256": "88de4ac7a9217d07a3e50eaf010c329258988a42d1c7b99b9abe0bb1399c8dff"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/data/rr_vartrace_v3_harder_d69/w0/perm_cov/eval_plan.json",
+      "sha256": "8fe2fff7840c0f64cab590c2310c93d32ec7d36352919fd0c10eee988ec1cd63"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/data/rr_vartrace_v3_harder_d69/w0/perm_cov/manifest.json",
+      "sha256": "18ae7af87ee43d61231c49b127e0a33d076b9dc94e1a74399ae1598947c5f03e"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/data/rr_vartrace_v3_harder_d69/w0/perm_cov/probe_CF.jsonl",
+      "sha256": "e5ad2643abf6ef84a0e534039d79fc2646909b6a6f8c0f820731262033a735bb"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/data/rr_vartrace_v3_harder_d69/w0/perm_cov/probe_G1.jsonl",
+      "sha256": "53265665283aeb55bf887e1fa1181e0ad3209573942535c067efdcaaa35b76b0"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/data/rr_vartrace_v3_harder_d69/w0/perm_cov/probe_G2.jsonl",
+      "sha256": "52967db791f1a9e01b1e857f2627fe81026218a1b7e0cdbf8cb9e8bbad10afa3"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/data/rr_vartrace_v3_harder_d69/w0/perm_cov/probe_M.jsonl",
+      "sha256": "5c9aa9555daaf83b9a9907a046726bf1db9066b3546c35e0a6de83e2ad276ae5"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/data/rr_vartrace_v3_harder_d69/w0/perm_cov/probe_S.jsonl",
+      "sha256": "98c081e6390f29696134257e053b46b615771868869fa0ccea5d45beea3bb795"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/data/rr_vartrace_v3_harder_d69/w0/perm_cov/probe_SW.jsonl",
+      "sha256": "843d28466f91a6d50ab9f30e3727f6ddb1068e71a7cafb54d32f632d063cf70d"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/data/rr_vartrace_v3_harder_d69/w0/perm_cov/schedules/schedule_k0_s20261022.jsonl",
+      "sha256": "5a8a55746328bd1bac0d3899572b45818b7f9f7c537ba5bed75492b8322a0a8d"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/data/rr_vartrace_v3_harder_d69/w0/perm_cov/train.jsonl",
+      "sha256": "45df4642c72ea3dceefe53ea56854173bf2480452623f6cbfa8ca9894df39b7f"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/reports/EXPECTED_SOURCES_1.2b_H100X.json",
+      "sha256": "7f76dbd1fe50cd218882d00d2bb8fc48c4b83af870a3af2371862ca448d052a2"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/reports/DESIGN_VT3H_20261203.json",
+      "sha256": "bb149bcb9b6207c3024143fcc5c5d777492baccb303eaf3cae5202369f8a2115"
+    }
+  ],
+  "b2": {
+    "experiment": "VT3",
+    "task": "vt3",
+    "size": "1.2b",
+    "stage": "SMOKE",
+    "sources": [
+      "A"
+    ],
+    "design": {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/reports/DESIGN_VT3H_20261203.json",
+      "sha256": "bb149bcb9b6207c3024143fcc5c5d777492baccb303eaf3cae5202369f8a2115"
+    }
+  }
+}

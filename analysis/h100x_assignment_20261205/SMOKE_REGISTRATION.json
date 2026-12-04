@@ -1,0 +1,1 @@
+{"campaign": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/reports/RR_VT3H_H100X_20261205/smoke_h100x/CAMPAIGN.json", "sha256": "4c2ea63543a4ce251cffe81bc628720bfa65abb14dab4827cd071467f83bd346", "units": 1, "cells": [["rrvt3h-1p2b-smoke-w0-perm_cov-A-adamw-lr3e-5", 3e-05], ["rrvt3h-1p2b-smoke-w0-perm_cov-A-muon-lr3e-4", 0.0003]]}

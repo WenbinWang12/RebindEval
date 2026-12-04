@@ -1,0 +1,22 @@
+{
+  "status": "EXECUTION_GATE_INPUTS_MISSING",
+  "refusal": null,
+  "template": "/gemini/user/private/RebindEval-frozen/a100-project/reports/RR_SURFACE_V5_SCALE_20261024/300m/e1/CAMPAIGN.json",
+  "template_sha256": "0f0cbf4aa51bfd81e7591c8fff6bbdc1c24ac16e95f2b94bb4bc903331c0d348",
+  "selection_panel_in_template": {
+    "path": "/home/wenbin/Muon_reasoning/data/rr_surface_v4_E1s_selection/probe_S.jsonl",
+    "sha256": "496a6cbc57c47051dabf549357634ae9d5e5b0eca88070bc0c5c86bd3cee6048"
+  },
+  "panel_present": true,
+  "panel_expected_sha256": "496a6cbc57c47051dabf549357634ae9d5e5b0eca88070bc0c5c86bd3cee6048",
+  "panel_actual_sha256": "496a6cbc57c47051dabf549357634ae9d5e5b0eca88070bc0c5c86bd3cee6048",
+  "missing_frozen_entries": [],
+  "local_required_evidence": {
+    "/gemini/user/private/RebindEval-frozen/a100-project/reports/RR_SURFACE_V4_E1S_20261021/DATA_AUDIT.json": false,
+    "/gemini/user/private/RebindEval-frozen/a100-project/reports/RR_SURFACE_V4_E1S_20261021/STOP_EQUIV_*.json": false
+  },
+  "s_evaluator_sha256": "601d277adae4d63753976e16b8a6bd4654a4b927181138e961e0a1644f824ea0",
+  "runner_preflight_status": "PASS",
+  "evidence_expected_sha256": "Not supplied by upstream; request original artifacts and hashes",
+  "audit_required_manifest_sha256": "9302212ba8b54a65413434de4a1e371b59a957f949b7f309eed54df1c62fef96"
+}

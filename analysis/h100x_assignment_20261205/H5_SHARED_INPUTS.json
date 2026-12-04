@@ -1,0 +1,535 @@
+{
+  "status": "PASS_BYTES_AVAILABLE_WITH_PATH_RELOCATION",
+  "members": [
+    {
+      "kind": "code_files",
+      "registered_path": "Muon_Rare_Composition_Pilot_v1/rrpilot/__init__.py",
+      "sha256": "81c7dfd64b0d65340bd132f53bb3a39d8a3914e77dc163be2c93f0f5eca7ed1b",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/Muon_Rare_Composition_Pilot_v1/rrpilot/__init__.py",
+      "actual_sha256": "81c7dfd64b0d65340bd132f53bb3a39d8a3914e77dc163be2c93f0f5eca7ed1b",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "Muon_Rare_Composition_Pilot_v1/rrpilot/export_fixed_dag.py",
+      "sha256": "f214b3ebea892e226d8b50fdf69124c17013e9d2baae3835caf3b6e48e8239ba",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/Muon_Rare_Composition_Pilot_v1/rrpilot/export_fixed_dag.py",
+      "actual_sha256": "f214b3ebea892e226d8b50fdf69124c17013e9d2baae3835caf3b6e48e8239ba",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "Muon_Rare_Composition_Pilot_v1/rrpilot/export_igsm.py",
+      "sha256": "0e74126ef1dd47063ed56953fdaec54b182343f1ec8eedd8a4d583f724acf90f",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/Muon_Rare_Composition_Pilot_v1/rrpilot/export_igsm.py",
+      "actual_sha256": "0e74126ef1dd47063ed56953fdaec54b182343f1ec8eedd8a4d583f724acf90f",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "Muon_Rare_Composition_Pilot_v1/rrpilot/fixed_dag.py",
+      "sha256": "dca86feb5a0c8335d14ad5c54537b5949052c9d23065e2de48d7692c3f5a42ef",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/Muon_Rare_Composition_Pilot_v1/rrpilot/fixed_dag.py",
+      "actual_sha256": "dca86feb5a0c8335d14ad5c54537b5949052c9d23065e2de48d7692c3f5a42ef",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "Muon_Rare_Composition_Pilot_v1/rrpilot/hard_contract.py",
+      "sha256": "28eb3bbbcdbe2b1d424fd398bd4cf3220ea2c41664d5ad2ea8ec7c7cb0d7bafd",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/Muon_Rare_Composition_Pilot_v1/rrpilot/hard_contract.py",
+      "actual_sha256": "28eb3bbbcdbe2b1d424fd398bd4cf3220ea2c41664d5ad2ea8ec7c7cb0d7bafd",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "Muon_Rare_Composition_Pilot_v1/rrpilot/loss.py",
+      "sha256": "1bb2e6a71937bdd8bdd2bd5ba97ce610b4dccc7442ffb9680fa7b8acccdc9964",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/Muon_Rare_Composition_Pilot_v1/rrpilot/loss.py",
+      "actual_sha256": "1bb2e6a71937bdd8bdd2bd5ba97ce610b4dccc7442ffb9680fa7b8acccdc9964",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "Muon_Rare_Composition_Pilot_v1/rrpilot/prepare.py",
+      "sha256": "11de94acd8439fa89b2280274900c79792a40539d1a2ea09f4013efaeafb59c8",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/Muon_Rare_Composition_Pilot_v1/rrpilot/prepare.py",
+      "actual_sha256": "11de94acd8439fa89b2280274900c79792a40539d1a2ea09f4013efaeafb59c8",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "Muon_Rare_Composition_Pilot_v1/rrpilot/program.py",
+      "sha256": "ee46927531824c1ac59c1266d131458a4514fd0f0e8a0e26263e00cf34c248fb",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/Muon_Rare_Composition_Pilot_v1/rrpilot/program.py",
+      "actual_sha256": "ee46927531824c1ac59c1266d131458a4514fd0f0e8a0e26263e00cf34c248fb",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "Muon_Rare_Composition_Pilot_v1/rrpilot/score.py",
+      "sha256": "49b2f7c99b26ea4820f7d27ae7afa955a390d2721f99b655c9abc5defdcca886",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/Muon_Rare_Composition_Pilot_v1/rrpilot/score.py",
+      "actual_sha256": "49b2f7c99b26ea4820f7d27ae7afa955a390d2721f99b655c9abc5defdcca886",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "Muon_Rare_Composition_Pilot_v1/rrpilot/score_r2.py",
+      "sha256": "8ace7e191e08d5779cbb9a926286fd7f73c533301c24c3ee59c518523f3c008c",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/Muon_Rare_Composition_Pilot_v1/rrpilot/score_r2.py",
+      "actual_sha256": "8ace7e191e08d5779cbb9a926286fd7f73c533301c24c3ee59c518523f3c008c",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "Muon_Rare_Composition_Pilot_v1/rrpilot/train_fantastic.pre_hard_registration_20261020.py",
+      "sha256": "d6d3ee3ee6de32aafc3ff1d16b1570a907fc440d819d9438a337a2ee572e54b5",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/Muon_Rare_Composition_Pilot_v1/rrpilot/train_fantastic.pre_hard_registration_20261020.py",
+      "actual_sha256": "d6d3ee3ee6de32aafc3ff1d16b1570a907fc440d819d9438a337a2ee572e54b5",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "Muon_Rare_Composition_Pilot_v1/rrpilot/train_fantastic.py",
+      "sha256": "5d1c8af6990c74c94d4d772a64b47985927fcd80f1a671484e1f33dc2504afd1",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/Muon_Rare_Composition_Pilot_v1/rrpilot/train_fantastic.py",
+      "actual_sha256": "5d1c8af6990c74c94d4d772a64b47985927fcd80f1a671484e1f33dc2504afd1",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "Muon_Rare_Composition_Pilot_v1/rrpilot/verify_fixed.py",
+      "sha256": "ea5607e18825d7e59cefeafd4fb9c1238f3055d0712f3daad5067c491b477d73",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/Muon_Rare_Composition_Pilot_v1/rrpilot/verify_fixed.py",
+      "actual_sha256": "ea5607e18825d7e59cefeafd4fb9c1238f3055d0712f3daad5067c491b477d73",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "Muon_Rare_Composition_Pilot_v1/rrpilot/verify_official.py",
+      "sha256": "d016362cf5acbc61f09b72278a4a90fc7009fdd6a6a1ada3f8d17006ee9e09c1",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/Muon_Rare_Composition_Pilot_v1/rrpilot/verify_official.py",
+      "actual_sha256": "d016362cf5acbc61f09b72278a4a90fc7009fdd6a6a1ada3f8d17006ee9e09c1",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "iGSM_legacy_a1ed1d0/const/params.py",
+      "sha256": "1e0e473ac4ec89fea87f641204ec655c88876455e71b5ec7583e200fad49bd16",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/iGSM_legacy_a1ed1d0/const/params.py",
+      "actual_sha256": "1e0e473ac4ec89fea87f641204ec655c88876455e71b5ec7583e200fad49bd16",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "iGSM_legacy_a1ed1d0/data_gen/categ.py",
+      "sha256": "c35d3e4a9d78a0474d4d8b2979d26e4eff83f7130d6ae3598eccb87f6ae361bd",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/iGSM_legacy_a1ed1d0/data_gen/categ.py",
+      "actual_sha256": "c35d3e4a9d78a0474d4d8b2979d26e4eff83f7130d6ae3598eccb87f6ae361bd",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "iGSM_legacy_a1ed1d0/data_gen/pretrain/id_gen.py",
+      "sha256": "66d0a0a41ef8830520c433f96830033942d13b3536c494fdc930111af506e2aa",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/iGSM_legacy_a1ed1d0/data_gen/pretrain/id_gen.py",
+      "actual_sha256": "66d0a0a41ef8830520c433f96830033942d13b3536c494fdc930111af506e2aa",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "iGSM_legacy_a1ed1d0/data_gen/pretrain/id_retry_gen.py",
+      "sha256": "37e6ddefd69cdc36f0e4fccd60b36104cc07268d4da8879107709ea05abe1feb",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/iGSM_legacy_a1ed1d0/data_gen/pretrain/id_retry_gen.py",
+      "actual_sha256": "37e6ddefd69cdc36f0e4fccd60b36104cc07268d4da8879107709ea05abe1feb",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "iGSM_legacy_a1ed1d0/data_gen/pretrain/id_retry_weak_gen.py",
+      "sha256": "008f5423829ade4e77a6fc33492e84739906eda06eec68b0d9a2db8c4da1d91b",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/iGSM_legacy_a1ed1d0/data_gen/pretrain/id_retry_weak_gen.py",
+      "actual_sha256": "008f5423829ade4e77a6fc33492e84739906eda06eec68b0d9a2db8c4da1d91b",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "iGSM_legacy_a1ed1d0/data_gen/prototype/id_gen.py",
+      "sha256": "eb683598fa764d626fa9da02737ec532b653d258d9d398d9f1ce6793dfcdaeba",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/iGSM_legacy_a1ed1d0/data_gen/prototype/id_gen.py",
+      "actual_sha256": "eb683598fa764d626fa9da02737ec532b653d258d9d398d9f1ce6793dfcdaeba",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "iGSM_legacy_a1ed1d0/math_gen/graph_gen.py",
+      "sha256": "10f1515f31c43b676cea720f21c1d9433c378a5e7b011ac38d60bc87a9ff7503",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/iGSM_legacy_a1ed1d0/math_gen/graph_gen.py",
+      "actual_sha256": "10f1515f31c43b676cea720f21c1d9433c378a5e7b011ac38d60bc87a9ff7503",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "iGSM_legacy_a1ed1d0/math_gen/problem_gen.py",
+      "sha256": "c773fb10b660708fd94d9782a0d3110b1d12354a46fccd451b880344087e7ac7",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/iGSM_legacy_a1ed1d0/math_gen/problem_gen.py",
+      "actual_sha256": "c773fb10b660708fd94d9782a0d3110b1d12354a46fccd451b880344087e7ac7",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "iGSM_legacy_a1ed1d0/tools/sol_parser.py",
+      "sha256": "8765c884ecb80249d7c508489134c5ad634e06d22910fe596352609ea7a0fdc4",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/iGSM_legacy_a1ed1d0/tools/sol_parser.py",
+      "actual_sha256": "8765c884ecb80249d7c508489134c5ad634e06d22910fe596352609ea7a0fdc4",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "iGSM_legacy_a1ed1d0/tools/tools.py",
+      "sha256": "af932160d520bfe1f5439385d97d08f8f4b0c3fc34d40927744420101b66b1f7",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/iGSM_legacy_a1ed1d0/tools/tools.py",
+      "actual_sha256": "af932160d520bfe1f5439385d97d08f8f4b0c3fc34d40927744420101b66b1f7",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "iGSM_legacy_a1ed1d0/tools/tools_test.py",
+      "sha256": "f8c80197a3d8b3ffc2737ae703cb4b4293158b835facadb0138482ece56c0b84",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/iGSM_legacy_a1ed1d0/tools/tools_test.py",
+      "actual_sha256": "f8c80197a3d8b3ffc2737ae703cb4b4293158b835facadb0138482ece56c0b84",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "scripts/reeval_v2_20261020/reeval_runner.py",
+      "sha256": "66607567701998b8c20f5f74bbc81be365f56e1b2067ead1adfa803332f7f391",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/reeval_v2_20261020/reeval_runner.py",
+      "actual_sha256": "66607567701998b8c20f5f74bbc81be365f56e1b2067ead1adfa803332f7f391",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "scripts/review_eval_20261020/surface_panels.py",
+      "sha256": "ab56ecc9cfff58044fe8e4ba314e0e20c99ee218b79957b344945e53c29a2d39",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/review_eval_20261020/surface_panels.py",
+      "actual_sha256": "ab56ecc9cfff58044fe8e4ba314e0e20c99ee218b79957b344945e53c29a2d39",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "scripts/rr_e4f_igsm_20261121/TRAINER_CODE_SHA256.json",
+      "sha256": "9f6cf029d5354d7c76225d0dccd58415028c6589acda3767d4256bcb8bebbfb7",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_e4f_igsm_20261121/TRAINER_CODE_SHA256.json",
+      "actual_sha256": "9f6cf029d5354d7c76225d0dccd58415028c6589acda3767d4256bcb8bebbfb7",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "scripts/rr_e4f_igsm_20261121/eval_s_panel.py",
+      "sha256": "ad4f2fb6dca67a1d9558fe66d71fd5e81a0166e452e4bb2a212e281ee6367a61",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_e4f_igsm_20261121/eval_s_panel.py",
+      "actual_sha256": "efb0213265b3bf2af7565597d178d6e90d3587b56f417978bdbe9f2a3571be4d",
+      "status": "MISMATCH",
+      "matching_alternate_copies": [
+        "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_surface_v5_scale_20261024/eval_s_panel.py",
+        "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_e4f_igsm_h100x_300m_20261128/eval_s_panel.py"
+      ]
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "scripts/rr_e4f_igsm_20261121/eval_s_panel_opfix.py",
+      "sha256": "601d277adae4d63753976e16b8a6bd4654a4b927181138e961e0a1644f824ea0",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_e4f_igsm_20261121/eval_s_panel_opfix.py",
+      "actual_sha256": null,
+      "status": "MISSING",
+      "matching_alternate_copies": [
+        "/gemini/user/private/RebindEval-frozen/project/scripts/rr_surface_v5_scale_20261024/eval_s_panel_opfix.py",
+        "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_surface_v5_scale_20261024/eval_s_panel_opfix.py",
+        "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_e4f_igsm_h100x_300m_20261128/eval_s_panel_opfix.py"
+      ]
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "scripts/rr_e4f_igsm_20261121/gate_scale.py",
+      "sha256": "f6ad9bb1c48ab8f96d66802d65dc4c028610652bb811ccc219fba57d5c5efedc",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_e4f_igsm_20261121/gate_scale.py",
+      "actual_sha256": "041ffbe864c499772a6164c7c604627d7ac3aba2d7843748f7c20b5e847fee12",
+      "status": "MISMATCH",
+      "matching_alternate_copies": [
+        "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_surface_v5_scale_20261024/gate_scale.py",
+        "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_e4f_igsm_h100x_300m_20261128/gate_scale.py"
+      ]
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "scripts/rr_e4f_igsm_20261121/prepare_scale_campaign.py",
+      "sha256": "89e8dc00b420f0cfb318b931f5b792804220d218b6440a84dcb88d611e6cbac3",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_e4f_igsm_20261121/prepare_scale_campaign.py",
+      "actual_sha256": "49679f0cbf762d4412cb27050ecb386601840d14af13d1825dd046d844536dae",
+      "status": "MISMATCH",
+      "matching_alternate_copies": [
+        "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_surface_v5_scale_20261024/prepare_scale_campaign.py",
+        "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_e4f_igsm_h100x_300m_20261128/prepare_scale_campaign.py"
+      ]
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "scripts/rr_e4f_igsm_20261121/reuse/fantastic_loader.py",
+      "sha256": "12b1f2b23331c8565f6cf737a9a4c10335a0cbce712e96bfc778a5a5f0e11246",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_e4f_igsm_20261121/reuse/fantastic_loader.py",
+      "actual_sha256": "12b1f2b23331c8565f6cf737a9a4c10335a0cbce712e96bfc778a5a5f0e11246",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "scripts/rr_e4f_igsm_20261121/reuse/optim.py",
+      "sha256": "16f1647d395440648c403b5dd4ee99c9f18a0b839bbc10bb9f6dd53b31be615b",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_e4f_igsm_20261121/reuse/optim.py",
+      "actual_sha256": "16f1647d395440648c403b5dd4ee99c9f18a0b839bbc10bb9f6dd53b31be615b",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "scripts/rr_e4f_igsm_20261121/reuse/optim_e4c.py",
+      "sha256": "a144ebaeeac6256eb05c87c11846509c15a128279ba00f672c606eae9f120fdd",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_e4f_igsm_20261121/reuse/optim_e4c.py",
+      "actual_sha256": "a144ebaeeac6256eb05c87c11846509c15a128279ba00f672c606eae9f120fdd",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "scripts/rr_e4f_igsm_20261121/reuse/protocol.py",
+      "sha256": "ecaf273b27c74c42cfb654c836bdad0828a856249d22c478a22a972e5203d64d",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_e4f_igsm_20261121/reuse/protocol.py",
+      "actual_sha256": "ecaf273b27c74c42cfb654c836bdad0828a856249d22c478a22a972e5203d64d",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "scripts/rr_e4f_igsm_20261121/run_e1.py",
+      "sha256": "992b385dab747d963089111434941e033f37a1d977d5d8d11eb7219931046588",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_e4f_igsm_20261121/run_e1.py",
+      "actual_sha256": "992b385dab747d963089111434941e033f37a1d977d5d8d11eb7219931046588",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "scripts/rr_e4f_igsm_20261121/select_lr_scale.py",
+      "sha256": "061991ed4c9485a03c425302ac078fcac52158b84f7a6d09d69ce42333f16e04",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_e4f_igsm_20261121/select_lr_scale.py",
+      "actual_sha256": "061991ed4c9485a03c425302ac078fcac52158b84f7a6d09d69ce42333f16e04",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "scripts/rr_e4f_igsm_20261121/surface_contract.py",
+      "sha256": "d9d5b871830c69ee0e2308f4f526db6a3b45d0e45a9db2354e0691c047b5bdd4",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_e4f_igsm_20261121/surface_contract.py",
+      "actual_sha256": "d9d5b871830c69ee0e2308f4f526db6a3b45d0e45a9db2354e0691c047b5bdd4",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "scripts/rr_e4f_igsm_20261121/surface_eval_scale.py",
+      "sha256": "2f2c33f8a3625cbcf0c317a3c5efaeb184e6dd91296fe7a65dcabf84f437af43",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_e4f_igsm_20261121/surface_eval_scale.py",
+      "actual_sha256": "2f2c33f8a3625cbcf0c317a3c5efaeb184e6dd91296fe7a65dcabf84f437af43",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "scripts/rr_e4f_igsm_20261121/surface_eval_scale_opfix.py",
+      "sha256": "1060674ff544ec15947674cbed094daa35af523d3494211ea401b04a3b73b988",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_e4f_igsm_20261121/surface_eval_scale_opfix.py",
+      "actual_sha256": "1060674ff544ec15947674cbed094daa35af523d3494211ea401b04a3b73b988",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "scripts/rr_e4f_igsm_20261121/surface_symbols.py",
+      "sha256": "d44159860f75dccd99982bf86571e5be2549aaadaf889dc815dbf13736670d24",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_e4f_igsm_20261121/surface_symbols.py",
+      "actual_sha256": "d44159860f75dccd99982bf86571e5be2549aaadaf889dc815dbf13736670d24",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "scripts/rr_e4f_igsm_20261121/train_surface.py",
+      "sha256": "2a7b5081fc7ec1dc54108973dc595a8417bfeeba5833791497383003e9f8bd1f",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_e4f_igsm_20261121/train_surface.py",
+      "actual_sha256": "2a7b5081fc7ec1dc54108973dc595a8417bfeeba5833791497383003e9f8bd1f",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "scripts/rr_e4f_igsm_20261121/worker_e1.py",
+      "sha256": "d82dc2d20a5b4dd7187d72c7e318dff24d0fcf1ad371a572dc6b13a5e6720e63",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_e4f_igsm_20261121/worker_e1.py",
+      "actual_sha256": "d82dc2d20a5b4dd7187d72c7e318dff24d0fcf1ad371a572dc6b13a5e6720e63",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "scripts/rr_e4f_stage_tools_20261121/prepare_e4f_campaign.py",
+      "sha256": "25844fc6cd433e011088c440184ebdfaddaf1457f6515548133a1b9ba7120c14",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_e4f_stage_tools_20261121/prepare_e4f_campaign.py",
+      "actual_sha256": "25844fc6cd433e011088c440184ebdfaddaf1457f6515548133a1b9ba7120c14",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "scripts/rr_surface_v1_20261020/surface_compile.py",
+      "sha256": "1ec822a3f7b6f7d3640637fe397ffb848b9472e5fb0dc87ea54bedfbb714fa09",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_surface_v1_20261020/surface_compile.py",
+      "actual_sha256": "1ec822a3f7b6f7d3640637fe397ffb848b9472e5fb0dc87ea54bedfbb714fa09",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "scripts/rr_surface_v3_20261021/surface_compile_v3.py",
+      "sha256": "e606d79202cccc79521f59c01fd553ff90d6da842df2399967cd493d53b53571",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_surface_v3_20261021/surface_compile_v3.py",
+      "actual_sha256": "e606d79202cccc79521f59c01fd553ff90d6da842df2399967cd493d53b53571",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "scripts/rr_surface_v3_20261021/surface_symbols.py",
+      "sha256": "d44159860f75dccd99982bf86571e5be2549aaadaf889dc815dbf13736670d24",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_surface_v3_20261021/surface_symbols.py",
+      "actual_sha256": "d44159860f75dccd99982bf86571e5be2549aaadaf889dc815dbf13736670d24",
+      "status": "PASS"
+    },
+    {
+      "kind": "code_files",
+      "registered_path": "scripts/rr_surface_v4_e1s_20261021/compile_e1.py",
+      "sha256": "0ce796bbc7741dc7054ca79ab7fcc740f761789aefdecc1193e6db14c971c1da",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/scripts/rr_surface_v4_e1s_20261021/compile_e1.py",
+      "actual_sha256": "0ce796bbc7741dc7054ca79ab7fcc740f761789aefdecc1193e6db14c971c1da",
+      "status": "PASS"
+    },
+    {
+      "kind": "data_files",
+      "registered_path": "data/rr_surface_v3_SC_o20261022/dev_seen.jsonl",
+      "sha256": "1cbcb5b5c8946e4ae7c49e3e666d6455e7b676ef83559b067accfb435c178367",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/data/rr_surface_v3_SC_o20261022/dev_seen.jsonl",
+      "actual_sha256": "1cbcb5b5c8946e4ae7c49e3e666d6455e7b676ef83559b067accfb435c178367",
+      "status": "PASS"
+    },
+    {
+      "kind": "data_files",
+      "registered_path": "data/rr_surface_v3_SC_o20261022/train.jsonl",
+      "sha256": "a6b7b0a99b2b68a8482da8e8ce839dfbcaed9e314423e0db6f1b8a9c7db3f06a",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/data/rr_surface_v3_SC_o20261022/train.jsonl",
+      "actual_sha256": "a6b7b0a99b2b68a8482da8e8ce839dfbcaed9e314423e0db6f1b8a9c7db3f06a",
+      "status": "PASS"
+    },
+    {
+      "kind": "data_files",
+      "registered_path": "data/rr_surface_v4_E1s/eval_plan.json",
+      "sha256": "fe1121687f90885e9723a4d9442f2945cdad4fb94be5bba635f21af0b9ee8560",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/data/rr_surface_v4_E1s/eval_plan.json",
+      "actual_sha256": "fe1121687f90885e9723a4d9442f2945cdad4fb94be5bba635f21af0b9ee8560",
+      "status": "PASS"
+    },
+    {
+      "kind": "data_files",
+      "registered_path": "data/rr_surface_v4_E1s/manifest.json",
+      "sha256": "9302212ba8b54a65413434de4a1e371b59a957f949b7f309eed54df1c62fef96",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/data/rr_surface_v4_E1s/manifest.json",
+      "actual_sha256": "9302212ba8b54a65413434de4a1e371b59a957f949b7f309eed54df1c62fef96",
+      "status": "PASS"
+    },
+    {
+      "kind": "data_files",
+      "registered_path": "data/rr_surface_v4_E1s/probe_G1.jsonl",
+      "sha256": "e63d9e5fb77253537fe3b622af2b8a49e5f4ac603ebe60644cd81663e1c4108d",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/data/rr_surface_v4_E1s/probe_G1.jsonl",
+      "actual_sha256": "e63d9e5fb77253537fe3b622af2b8a49e5f4ac603ebe60644cd81663e1c4108d",
+      "status": "PASS"
+    },
+    {
+      "kind": "data_files",
+      "registered_path": "data/rr_surface_v4_E1s/probe_G2.jsonl",
+      "sha256": "4759fec91b0af0076ca859e331c639768bcfb842a23ccc842889e15da9a2bddd",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/data/rr_surface_v4_E1s/probe_G2.jsonl",
+      "actual_sha256": "4759fec91b0af0076ca859e331c639768bcfb842a23ccc842889e15da9a2bddd",
+      "status": "PASS"
+    },
+    {
+      "kind": "data_files",
+      "registered_path": "data/rr_surface_v4_E1s/probe_M.jsonl",
+      "sha256": "3b1e95278127e6dbce6430010e3a3a3386eebc087d3ccbce6c8b3ca8dd4378be",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/data/rr_surface_v4_E1s/probe_M.jsonl",
+      "actual_sha256": "3b1e95278127e6dbce6430010e3a3a3386eebc087d3ccbce6c8b3ca8dd4378be",
+      "status": "PASS"
+    },
+    {
+      "kind": "data_files",
+      "registered_path": "data/rr_surface_v4_E1s/schedules/schedule_k0_s20261021.jsonl",
+      "sha256": "65022d1e168c19e39ceba168f0a0fc2e7dc2b54ee8fc5bddced7e30a7a23a2e5",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/data/rr_surface_v4_E1s/schedules/schedule_k0_s20261021.jsonl",
+      "actual_sha256": "65022d1e168c19e39ceba168f0a0fc2e7dc2b54ee8fc5bddced7e30a7a23a2e5",
+      "status": "PASS"
+    },
+    {
+      "kind": "data_files",
+      "registered_path": "data/rr_surface_v4_E1s/schedules/schedule_k0_s20261022.jsonl",
+      "sha256": "85f66b73835f15200b08d78d099a784705f1011c01fc4ddee76f72b1cedc2922",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/data/rr_surface_v4_E1s/schedules/schedule_k0_s20261022.jsonl",
+      "actual_sha256": "85f66b73835f15200b08d78d099a784705f1011c01fc4ddee76f72b1cedc2922",
+      "status": "PASS"
+    },
+    {
+      "kind": "data_files",
+      "registered_path": "data/rr_surface_v4_E1s/schedules/schedule_k2_s20261021.jsonl",
+      "sha256": "48d4aa7ae2c57d459a43b76c81cebcf58ddbba0af16c63321d009927a560af94",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/data/rr_surface_v4_E1s/schedules/schedule_k2_s20261021.jsonl",
+      "actual_sha256": "48d4aa7ae2c57d459a43b76c81cebcf58ddbba0af16c63321d009927a560af94",
+      "status": "PASS"
+    },
+    {
+      "kind": "data_files",
+      "registered_path": "data/rr_surface_v4_E1s/schedules/schedule_k2_s20261022.jsonl",
+      "sha256": "063f644d03b3c286e9f5c68a8dff4ef45f9c11b51b80ad5e56a2de0d74d67c97",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/data/rr_surface_v4_E1s/schedules/schedule_k2_s20261022.jsonl",
+      "actual_sha256": "063f644d03b3c286e9f5c68a8dff4ef45f9c11b51b80ad5e56a2de0d74d67c97",
+      "status": "PASS"
+    },
+    {
+      "kind": "data_files",
+      "registered_path": "data/rr_surface_v4_E1s_selection/manifest.json",
+      "sha256": "0fa00af43e3c9445fe1c80c804b397848dc3ca25a317ee4d5446584e04eeda2b",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/data/rr_surface_v4_E1s_selection/manifest.json",
+      "actual_sha256": "0fa00af43e3c9445fe1c80c804b397848dc3ca25a317ee4d5446584e04eeda2b",
+      "status": "PASS"
+    },
+    {
+      "kind": "data_files",
+      "registered_path": "data/rr_surface_v4_E1s_selection/probe_S.jsonl",
+      "sha256": "496a6cbc57c47051dabf549357634ae9d5e5b0eca88070bc0c5c86bd3cee6048",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/data/rr_surface_v4_E1s_selection/probe_S.jsonl",
+      "actual_sha256": "496a6cbc57c47051dabf549357634ae9d5e5b0eca88070bc0c5c86bd3cee6048",
+      "status": "PASS"
+    },
+    {
+      "kind": "data_files",
+      "registered_path": "reports/RR_E4F_20261121/DESIGN_E4F.json",
+      "sha256": "e069630bc545041ac5ebad775acdc11916c0153d0ab45ecbf6f9289e76e7b025",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/reports/RR_E4F_20261121/DESIGN_E4F.json",
+      "actual_sha256": "e069630bc545041ac5ebad775acdc11916c0153d0ab45ecbf6f9289e76e7b025",
+      "status": "PASS"
+    },
+    {
+      "kind": "data_files",
+      "registered_path": "reports/RR_SURFACE_V4_E1S_20261021/e1lr/S/E1_SETTING_LRS.json",
+      "sha256": "713a53de7c7877382871addd53e69be75ec2cb40d2d0c287ca75d7a1f102149c",
+      "local_path": "/gemini/user/private/RebindEval-frozen/a100-project/reports/RR_SURFACE_V4_E1S_20261021/e1lr/S/E1_SETTING_LRS.json",
+      "actual_sha256": "713a53de7c7877382871addd53e69be75ec2cb40d2d0c287ca75d7a1f102149c",
+      "status": "PASS"
+    }
+  ],
+  "note": "60 original relative paths match; four exact-hash artifacts exist at alternate closure paths. Existing frozen files not overwritten. Relocate in future isolated H5 registration."
+}

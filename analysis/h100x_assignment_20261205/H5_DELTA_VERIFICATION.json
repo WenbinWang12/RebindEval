@@ -1,0 +1,136 @@
+{
+  "status": "PASS",
+  "files": [
+    {
+      "bytes": 1125,
+      "file": "closure/reports/RR_SURFACE_V5_SCALE_20261024/520m/decision/LR_DECISION.json",
+      "kind": "data_files",
+      "registered_path": "reports/RR_SURFACE_V5_SCALE_20261024/520m/decision/LR_DECISION.json",
+      "sha256": "4b0d569a55bed0c3cef014e70a8d9bda10b0f4343820d5ce09c621166e35c763",
+      "actual_sha256": "4b0d569a55bed0c3cef014e70a8d9bda10b0f4343820d5ce09c621166e35c763",
+      "pass": true
+    },
+    {
+      "bytes": 26799,
+      "file": "closure/reports/RR_SURFACE_V5_SCALE_20261024/520m/e1/CAMPAIGN.json",
+      "kind": "data_files",
+      "registered_path": "reports/RR_SURFACE_V5_SCALE_20261024/520m/e1/CAMPAIGN.json",
+      "sha256": "b974607c4b9b8d7452b737109283e428ef523bc5eccaccb8f91b0ea32282e7c9",
+      "actual_sha256": "b974607c4b9b8d7452b737109283e428ef523bc5eccaccb8f91b0ea32282e7c9",
+      "pass": true
+    },
+    {
+      "bytes": 1896,
+      "file": "closure/reports/RR_SURFACE_V5_SCALE_20261024/EXPECTED_SOURCES_520m.json",
+      "kind": "data_files",
+      "registered_path": "reports/RR_SURFACE_V5_SCALE_20261024/EXPECTED_SOURCES_520m.json",
+      "sha256": "4ba12ed11461ba06ee2b6d943ab1e22be215458f90ea43adeb242d4e8f5df85d",
+      "actual_sha256": "4ba12ed11461ba06ee2b6d943ab1e22be215458f90ea43adeb242d4e8f5df85d",
+      "pass": true
+    },
+    {
+      "bytes": 41,
+      "file": "models/adamw_520m_4/REVISION",
+      "registered_path": "models/adamw_520m_4/REVISION",
+      "sha256": "289d3971f6c1a57426ecfdc2431a7480e1db4510f0201d102724ec3b98be134b",
+      "actual_sha256": "289d3971f6c1a57426ecfdc2431a7480e1db4510f0201d102724ec3b98be134b",
+      "pass": true
+    },
+    {
+      "bytes": 84,
+      "file": "models/adamw_520m_4/SHA256SUMS",
+      "registered_path": "models/adamw_520m_4/SHA256SUMS",
+      "sha256": "f5e71f9df94fe15ee2b2542e82f6b67f0d8dcba4530c46ddc00463a7cd7ecb86",
+      "actual_sha256": "f5e71f9df94fe15ee2b2542e82f6b67f0d8dcba4530c46ddc00463a7cd7ecb86",
+      "pass": true
+    },
+    {
+      "bytes": 1938,
+      "file": "models/adamw_520m_4/config.json",
+      "registered_path": "models/adamw_520m_4/config.json",
+      "sha256": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+      "actual_sha256": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+      "pass": true
+    },
+    {
+      "bytes": 447,
+      "file": "models/adamw_520m_4/README.md",
+      "registered_path": "models/adamw_520m_4/README.md",
+      "sha256": "88885e1f27f8ff80d39883d1e75deaa8ff005d1f3b70b3e4e9fc2dbfa4f5044c",
+      "actual_sha256": "88885e1f27f8ff80d39883d1e75deaa8ff005d1f3b70b3e4e9fc2dbfa4f5044c",
+      "pass": true
+    },
+    {
+      "bytes": 50526,
+      "file": "models/adamw_520m_4/tokenizer_config.json",
+      "registered_path": "models/adamw_520m_4/tokenizer_config.json",
+      "sha256": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+      "actual_sha256": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+      "pass": true
+    },
+    {
+      "bytes": 301,
+      "file": "models/adamw_520m_4/special_tokens_map.json",
+      "registered_path": "models/adamw_520m_4/special_tokens_map.json",
+      "sha256": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+      "actual_sha256": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+      "pass": true
+    },
+    {
+      "bytes": 41,
+      "file": "models/muon_520m_4/REVISION",
+      "registered_path": "models/muon_520m_4/REVISION",
+      "sha256": "0587036e093deadc028f1c87effd64b1b314030507913b371004b6da9abd8c93",
+      "actual_sha256": "0587036e093deadc028f1c87effd64b1b314030507913b371004b6da9abd8c93",
+      "pass": true
+    },
+    {
+      "bytes": 84,
+      "file": "models/muon_520m_4/SHA256SUMS",
+      "registered_path": "models/muon_520m_4/SHA256SUMS",
+      "sha256": "d93df5526823ceb7a2ddd627aed9e7d5ca4c8c1c6bd4e13b8189394aee6ac822",
+      "actual_sha256": "d93df5526823ceb7a2ddd627aed9e7d5ca4c8c1c6bd4e13b8189394aee6ac822",
+      "pass": true
+    },
+    {
+      "bytes": 1938,
+      "file": "models/muon_520m_4/config.json",
+      "registered_path": "models/muon_520m_4/config.json",
+      "sha256": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+      "actual_sha256": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+      "pass": true
+    },
+    {
+      "bytes": 540,
+      "file": "models/muon_520m_4/README.md",
+      "registered_path": "models/muon_520m_4/README.md",
+      "sha256": "49a6f4074af6c155ecd07094bb46d0c79c8342b3884e2947884ab5b1ade6b53c",
+      "actual_sha256": "49a6f4074af6c155ecd07094bb46d0c79c8342b3884e2947884ab5b1ade6b53c",
+      "pass": true
+    },
+    {
+      "bytes": 50526,
+      "file": "models/muon_520m_4/tokenizer_config.json",
+      "registered_path": "models/muon_520m_4/tokenizer_config.json",
+      "sha256": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+      "actual_sha256": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+      "pass": true
+    },
+    {
+      "bytes": 301,
+      "file": "models/muon_520m_4/special_tokens_map.json",
+      "registered_path": "models/muon_520m_4/special_tokens_map.json",
+      "sha256": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+      "actual_sha256": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+      "pass": true
+    },
+    {
+      "bytes": 60717,
+      "file": "template/CAMPAIGN_igsm_520m_components_k0-o22.json",
+      "registered_path": "reports/RR_E4F_20261121/igsm/520m/components/k0-o22/CAMPAIGN.json",
+      "sha256": "ee83594ab29a3a005e58ba889b92f786937a97c65e8856f00db6178fe1356797",
+      "actual_sha256": "ee83594ab29a3a005e58ba889b92f786937a97c65e8856f00db6178fe1356797",
+      "pass": true
+    }
+  ]
+}

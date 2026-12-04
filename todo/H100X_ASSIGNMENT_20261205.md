@@ -69,7 +69,7 @@ What to do with the 48 cells now running on H100X:
 | H2 | VarTrace harder variant (VT3H), 1.2B | 48 | `todo/vt3h/harder_runtime_bundle/`, this commit | **start now** |
 | H3 | iGSM spectral arms, 1.2B | 36–48 | on H100X (its own 1.2B campaigns) | after H1's grid has exercised the runner |
 | H4 | E1X4 4-scale, AdamW/Muon at 2× and 4× | up to 48 | **not delivered yet** — on OSU | wait for the handoff note |
-| H5 | iGSM spectral arms, 520M | 36–48 | **not delivered yet** — on the A100 | wait for the closure |
+| H5 | iGSM spectral arms, 520M | 36–48 | `todo/igsm520m_delta_20261205/` (delivered 12-05, a delta against the 300M closure) | after H1's grid, in the order shown |
 | H6 | E1X4 spectral arms at 4× | 24 | follows H4 and each scale's decision | last |
 
 H1 and H2 are independent and can share the eight cards through the existing per-GPU locks. H1 goes
@@ -239,12 +239,20 @@ need them.
 
 ---
 
-## H5 — iGSM spectral arms at 520M. Inputs to follow.
+## H5 — iGSM spectral arms at 520M
 
 Same design and rule as H1. The 520M component blocks ran on the A100 (k0-o21, k0-o22, k2-o21) and
 the A800 (k2-o22), so every 520M spectral cell on `h100x` crosses host classes, waived and disclosed.
-The 520M template campaign and its closure will be exported from the A100 in the same form as
-`igsm300m_20261128`, to a public location, and announced here. Not started on this side yet.
+
+**Inputs: `todo/igsm520m_delta_20261205/`** (added 2026-12-05, after the first version of this
+file). The registered 520M campaign shares 49 of 49 code files and 15 of 18 data files with the 300M
+one, byte for byte; the folder carries the three per-scale files, the 520M campaign as registered,
+the model identity files, and a manifest that lists the 64 shared members by path and sha256 so they
+can be checked against the 300M inputs already on H100X. Its `README.md` gives the model revisions,
+the 520M learning rates and what remains open. The 3.2 GB base models are fetched by revision.
+
+As in H3, extending `igsm_spectral_h100x.py` past 300M is authorised after H1's grid has run through
+it once.
 
 ## H6 — E1X4 spectral arms at 4×
 

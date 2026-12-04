@@ -1,0 +1,59 @@
+{
+  "decision": {
+    "A/adamw": {
+      "tested": [
+        1e-05,
+        3e-05,
+        0.0001,
+        0.0003,
+        0.001
+      ],
+      "best_lr": 3e-05,
+      "best_cell": "rrsurf-v5520m-lr-A-adamw-lr3e-5-k0-o22",
+      "extend": null,
+      "extend_lr": null,
+      "final": true
+    },
+    "A/muon": {
+      "tested": [
+        0.0003,
+        0.001,
+        0.003,
+        0.01
+      ],
+      "best_lr": 0.001,
+      "best_cell": "rrsurf-v5520m-lr-A-muon-lr1e-3-k0-o22",
+      "extend": null,
+      "extend_lr": null,
+      "final": true
+    },
+    "M/adamw": {
+      "tested": [
+        3e-06,
+        1e-05,
+        3e-05,
+        0.0001
+      ],
+      "best_lr": 1e-05,
+      "best_cell": "rrsurf-v5520m-lr-M-adamw-lr1e-5-k0-o22",
+      "extend": null,
+      "extend_lr": null,
+      "final": true
+    },
+    "M/muon": {
+      "tested": [
+        3e-05,
+        0.0001,
+        0.0003,
+        0.001
+      ],
+      "best_lr": 0.0003,
+      "best_cell": "rrsurf-v5520m-lr-M-muon-lr3e-4-k0-o22",
+      "extend": null,
+      "extend_lr": null,
+      "final": true
+    }
+  },
+  "missing": [],
+  "complete": true
+}

@@ -1,0 +1,514 @@
+{
+ "created_for": "H5 iGSM spectral arms at 520M on h100x",
+ "delta_members": [
+  {
+   "bytes": 1125,
+   "file": "closure/reports/RR_SURFACE_V5_SCALE_20261024/520m/decision/LR_DECISION.json",
+   "kind": "data_files",
+   "registered_path": "reports/RR_SURFACE_V5_SCALE_20261024/520m/decision/LR_DECISION.json",
+   "sha256": "4b0d569a55bed0c3cef014e70a8d9bda10b0f4343820d5ce09c621166e35c763"
+  },
+  {
+   "bytes": 26799,
+   "file": "closure/reports/RR_SURFACE_V5_SCALE_20261024/520m/e1/CAMPAIGN.json",
+   "kind": "data_files",
+   "registered_path": "reports/RR_SURFACE_V5_SCALE_20261024/520m/e1/CAMPAIGN.json",
+   "sha256": "b974607c4b9b8d7452b737109283e428ef523bc5eccaccb8f91b0ea32282e7c9"
+  },
+  {
+   "bytes": 1896,
+   "file": "closure/reports/RR_SURFACE_V5_SCALE_20261024/EXPECTED_SOURCES_520m.json",
+   "kind": "data_files",
+   "registered_path": "reports/RR_SURFACE_V5_SCALE_20261024/EXPECTED_SOURCES_520m.json",
+   "sha256": "4ba12ed11461ba06ee2b6d943ab1e22be215458f90ea43adeb242d4e8f5df85d"
+  }
+ ],
+ "model_dir_listing": {
+  "adamw_520m_4": [
+   [
+    ".gitattributes",
+    1570
+   ],
+   [
+    "README.md",
+    447
+   ],
+   [
+    "REVISION",
+    41
+   ],
+   [
+    "SHA256SUMS",
+    84
+   ],
+   [
+    "config.json",
+    1938
+   ],
+   [
+    "model.safetensors",
+    3198456520
+   ],
+   [
+    "special_tokens_map.json",
+    301
+   ],
+   [
+    "tokenizer.json",
+    17209920
+   ],
+   [
+    "tokenizer_config.json",
+    50526
+   ]
+  ],
+  "muon_520m_4": [
+   [
+    ".gitattributes",
+    1570
+   ],
+   [
+    "README.md",
+    540
+   ],
+   [
+    "REVISION",
+    41
+   ],
+   [
+    "SHA256SUMS",
+    84
+   ],
+   [
+    "config.json",
+    1938
+   ],
+   [
+    "model.safetensors",
+    3198456520
+   ],
+   [
+    "special_tokens_map.json",
+    301
+   ],
+   [
+    "tokenizer.json",
+    17209920
+   ],
+   [
+    "tokenizer_config.json",
+    50526
+   ]
+  ]
+ },
+ "model_identity": [
+  {
+   "bytes": 41,
+   "file": "models/adamw_520m_4/REVISION",
+   "registered_path": "models/adamw_520m_4/REVISION",
+   "sha256": "289d3971f6c1a57426ecfdc2431a7480e1db4510f0201d102724ec3b98be134b"
+  },
+  {
+   "bytes": 84,
+   "file": "models/adamw_520m_4/SHA256SUMS",
+   "registered_path": "models/adamw_520m_4/SHA256SUMS",
+   "sha256": "f5e71f9df94fe15ee2b2542e82f6b67f0d8dcba4530c46ddc00463a7cd7ecb86"
+  },
+  {
+   "bytes": 1938,
+   "file": "models/adamw_520m_4/config.json",
+   "registered_path": "models/adamw_520m_4/config.json",
+   "sha256": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76"
+  },
+  {
+   "bytes": 447,
+   "file": "models/adamw_520m_4/README.md",
+   "registered_path": "models/adamw_520m_4/README.md",
+   "sha256": "88885e1f27f8ff80d39883d1e75deaa8ff005d1f3b70b3e4e9fc2dbfa4f5044c"
+  },
+  {
+   "bytes": 50526,
+   "file": "models/adamw_520m_4/tokenizer_config.json",
+   "registered_path": "models/adamw_520m_4/tokenizer_config.json",
+   "sha256": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+  },
+  {
+   "bytes": 301,
+   "file": "models/adamw_520m_4/special_tokens_map.json",
+   "registered_path": "models/adamw_520m_4/special_tokens_map.json",
+   "sha256": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535"
+  },
+  {
+   "bytes": 41,
+   "file": "models/muon_520m_4/REVISION",
+   "registered_path": "models/muon_520m_4/REVISION",
+   "sha256": "0587036e093deadc028f1c87effd64b1b314030507913b371004b6da9abd8c93"
+  },
+  {
+   "bytes": 84,
+   "file": "models/muon_520m_4/SHA256SUMS",
+   "registered_path": "models/muon_520m_4/SHA256SUMS",
+   "sha256": "d93df5526823ceb7a2ddd627aed9e7d5ca4c8c1c6bd4e13b8189394aee6ac822"
+  },
+  {
+   "bytes": 1938,
+   "file": "models/muon_520m_4/config.json",
+   "registered_path": "models/muon_520m_4/config.json",
+   "sha256": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76"
+  },
+  {
+   "bytes": 540,
+   "file": "models/muon_520m_4/README.md",
+   "registered_path": "models/muon_520m_4/README.md",
+   "sha256": "49a6f4074af6c155ecd07094bb46d0c79c8342b3884e2947884ab5b1ade6b53c"
+  },
+  {
+   "bytes": 50526,
+   "file": "models/muon_520m_4/tokenizer_config.json",
+   "registered_path": "models/muon_520m_4/tokenizer_config.json",
+   "sha256": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+  },
+  {
+   "bytes": 301,
+   "file": "models/muon_520m_4/special_tokens_map.json",
+   "registered_path": "models/muon_520m_4/special_tokens_map.json",
+   "sha256": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535"
+  }
+ ],
+ "refused": [],
+ "shared_members": [
+  {
+   "kind": "code_files",
+   "registered_path": "Muon_Rare_Composition_Pilot_v1/rrpilot/__init__.py",
+   "sha256": "81c7dfd64b0d65340bd132f53bb3a39d8a3914e77dc163be2c93f0f5eca7ed1b"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "Muon_Rare_Composition_Pilot_v1/rrpilot/export_fixed_dag.py",
+   "sha256": "f214b3ebea892e226d8b50fdf69124c17013e9d2baae3835caf3b6e48e8239ba"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "Muon_Rare_Composition_Pilot_v1/rrpilot/export_igsm.py",
+   "sha256": "0e74126ef1dd47063ed56953fdaec54b182343f1ec8eedd8a4d583f724acf90f"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "Muon_Rare_Composition_Pilot_v1/rrpilot/fixed_dag.py",
+   "sha256": "dca86feb5a0c8335d14ad5c54537b5949052c9d23065e2de48d7692c3f5a42ef"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "Muon_Rare_Composition_Pilot_v1/rrpilot/hard_contract.py",
+   "sha256": "28eb3bbbcdbe2b1d424fd398bd4cf3220ea2c41664d5ad2ea8ec7c7cb0d7bafd"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "Muon_Rare_Composition_Pilot_v1/rrpilot/loss.py",
+   "sha256": "1bb2e6a71937bdd8bdd2bd5ba97ce610b4dccc7442ffb9680fa7b8acccdc9964"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "Muon_Rare_Composition_Pilot_v1/rrpilot/prepare.py",
+   "sha256": "11de94acd8439fa89b2280274900c79792a40539d1a2ea09f4013efaeafb59c8"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "Muon_Rare_Composition_Pilot_v1/rrpilot/program.py",
+   "sha256": "ee46927531824c1ac59c1266d131458a4514fd0f0e8a0e26263e00cf34c248fb"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "Muon_Rare_Composition_Pilot_v1/rrpilot/score.py",
+   "sha256": "49b2f7c99b26ea4820f7d27ae7afa955a390d2721f99b655c9abc5defdcca886"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "Muon_Rare_Composition_Pilot_v1/rrpilot/score_r2.py",
+   "sha256": "8ace7e191e08d5779cbb9a926286fd7f73c533301c24c3ee59c518523f3c008c"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "Muon_Rare_Composition_Pilot_v1/rrpilot/train_fantastic.pre_hard_registration_20261020.py",
+   "sha256": "d6d3ee3ee6de32aafc3ff1d16b1570a907fc440d819d9438a337a2ee572e54b5"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "Muon_Rare_Composition_Pilot_v1/rrpilot/train_fantastic.py",
+   "sha256": "5d1c8af6990c74c94d4d772a64b47985927fcd80f1a671484e1f33dc2504afd1"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "Muon_Rare_Composition_Pilot_v1/rrpilot/verify_fixed.py",
+   "sha256": "ea5607e18825d7e59cefeafd4fb9c1238f3055d0712f3daad5067c491b477d73"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "Muon_Rare_Composition_Pilot_v1/rrpilot/verify_official.py",
+   "sha256": "d016362cf5acbc61f09b72278a4a90fc7009fdd6a6a1ada3f8d17006ee9e09c1"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "iGSM_legacy_a1ed1d0/const/params.py",
+   "sha256": "1e0e473ac4ec89fea87f641204ec655c88876455e71b5ec7583e200fad49bd16"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "iGSM_legacy_a1ed1d0/data_gen/categ.py",
+   "sha256": "c35d3e4a9d78a0474d4d8b2979d26e4eff83f7130d6ae3598eccb87f6ae361bd"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "iGSM_legacy_a1ed1d0/data_gen/pretrain/id_gen.py",
+   "sha256": "66d0a0a41ef8830520c433f96830033942d13b3536c494fdc930111af506e2aa"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "iGSM_legacy_a1ed1d0/data_gen/pretrain/id_retry_gen.py",
+   "sha256": "37e6ddefd69cdc36f0e4fccd60b36104cc07268d4da8879107709ea05abe1feb"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "iGSM_legacy_a1ed1d0/data_gen/pretrain/id_retry_weak_gen.py",
+   "sha256": "008f5423829ade4e77a6fc33492e84739906eda06eec68b0d9a2db8c4da1d91b"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "iGSM_legacy_a1ed1d0/data_gen/prototype/id_gen.py",
+   "sha256": "eb683598fa764d626fa9da02737ec532b653d258d9d398d9f1ce6793dfcdaeba"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "iGSM_legacy_a1ed1d0/math_gen/graph_gen.py",
+   "sha256": "10f1515f31c43b676cea720f21c1d9433c378a5e7b011ac38d60bc87a9ff7503"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "iGSM_legacy_a1ed1d0/math_gen/problem_gen.py",
+   "sha256": "c773fb10b660708fd94d9782a0d3110b1d12354a46fccd451b880344087e7ac7"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "iGSM_legacy_a1ed1d0/tools/sol_parser.py",
+   "sha256": "8765c884ecb80249d7c508489134c5ad634e06d22910fe596352609ea7a0fdc4"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "iGSM_legacy_a1ed1d0/tools/tools.py",
+   "sha256": "af932160d520bfe1f5439385d97d08f8f4b0c3fc34d40927744420101b66b1f7"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "iGSM_legacy_a1ed1d0/tools/tools_test.py",
+   "sha256": "f8c80197a3d8b3ffc2737ae703cb4b4293158b835facadb0138482ece56c0b84"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "scripts/reeval_v2_20261020/reeval_runner.py",
+   "sha256": "66607567701998b8c20f5f74bbc81be365f56e1b2067ead1adfa803332f7f391"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "scripts/review_eval_20261020/surface_panels.py",
+   "sha256": "ab56ecc9cfff58044fe8e4ba314e0e20c99ee218b79957b344945e53c29a2d39"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "scripts/rr_e4f_igsm_20261121/TRAINER_CODE_SHA256.json",
+   "sha256": "9f6cf029d5354d7c76225d0dccd58415028c6589acda3767d4256bcb8bebbfb7"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "scripts/rr_e4f_igsm_20261121/eval_s_panel.py",
+   "sha256": "ad4f2fb6dca67a1d9558fe66d71fd5e81a0166e452e4bb2a212e281ee6367a61"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "scripts/rr_e4f_igsm_20261121/eval_s_panel_opfix.py",
+   "sha256": "601d277adae4d63753976e16b8a6bd4654a4b927181138e961e0a1644f824ea0"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "scripts/rr_e4f_igsm_20261121/gate_scale.py",
+   "sha256": "f6ad9bb1c48ab8f96d66802d65dc4c028610652bb811ccc219fba57d5c5efedc"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "scripts/rr_e4f_igsm_20261121/prepare_scale_campaign.py",
+   "sha256": "89e8dc00b420f0cfb318b931f5b792804220d218b6440a84dcb88d611e6cbac3"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "scripts/rr_e4f_igsm_20261121/reuse/fantastic_loader.py",
+   "sha256": "12b1f2b23331c8565f6cf737a9a4c10335a0cbce712e96bfc778a5a5f0e11246"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "scripts/rr_e4f_igsm_20261121/reuse/optim.py",
+   "sha256": "16f1647d395440648c403b5dd4ee99c9f18a0b839bbc10bb9f6dd53b31be615b"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "scripts/rr_e4f_igsm_20261121/reuse/optim_e4c.py",
+   "sha256": "a144ebaeeac6256eb05c87c11846509c15a128279ba00f672c606eae9f120fdd"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "scripts/rr_e4f_igsm_20261121/reuse/protocol.py",
+   "sha256": "ecaf273b27c74c42cfb654c836bdad0828a856249d22c478a22a972e5203d64d"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "scripts/rr_e4f_igsm_20261121/run_e1.py",
+   "sha256": "992b385dab747d963089111434941e033f37a1d977d5d8d11eb7219931046588"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "scripts/rr_e4f_igsm_20261121/select_lr_scale.py",
+   "sha256": "061991ed4c9485a03c425302ac078fcac52158b84f7a6d09d69ce42333f16e04"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "scripts/rr_e4f_igsm_20261121/surface_contract.py",
+   "sha256": "d9d5b871830c69ee0e2308f4f526db6a3b45d0e45a9db2354e0691c047b5bdd4"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "scripts/rr_e4f_igsm_20261121/surface_eval_scale.py",
+   "sha256": "2f2c33f8a3625cbcf0c317a3c5efaeb184e6dd91296fe7a65dcabf84f437af43"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "scripts/rr_e4f_igsm_20261121/surface_eval_scale_opfix.py",
+   "sha256": "1060674ff544ec15947674cbed094daa35af523d3494211ea401b04a3b73b988"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "scripts/rr_e4f_igsm_20261121/surface_symbols.py",
+   "sha256": "d44159860f75dccd99982bf86571e5be2549aaadaf889dc815dbf13736670d24"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "scripts/rr_e4f_igsm_20261121/train_surface.py",
+   "sha256": "2a7b5081fc7ec1dc54108973dc595a8417bfeeba5833791497383003e9f8bd1f"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "scripts/rr_e4f_igsm_20261121/worker_e1.py",
+   "sha256": "d82dc2d20a5b4dd7187d72c7e318dff24d0fcf1ad371a572dc6b13a5e6720e63"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "scripts/rr_e4f_stage_tools_20261121/prepare_e4f_campaign.py",
+   "sha256": "25844fc6cd433e011088c440184ebdfaddaf1457f6515548133a1b9ba7120c14"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "scripts/rr_surface_v1_20261020/surface_compile.py",
+   "sha256": "1ec822a3f7b6f7d3640637fe397ffb848b9472e5fb0dc87ea54bedfbb714fa09"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "scripts/rr_surface_v3_20261021/surface_compile_v3.py",
+   "sha256": "e606d79202cccc79521f59c01fd553ff90d6da842df2399967cd493d53b53571"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "scripts/rr_surface_v3_20261021/surface_symbols.py",
+   "sha256": "d44159860f75dccd99982bf86571e5be2549aaadaf889dc815dbf13736670d24"
+  },
+  {
+   "kind": "code_files",
+   "registered_path": "scripts/rr_surface_v4_e1s_20261021/compile_e1.py",
+   "sha256": "0ce796bbc7741dc7054ca79ab7fcc740f761789aefdecc1193e6db14c971c1da"
+  },
+  {
+   "kind": "data_files",
+   "registered_path": "data/rr_surface_v3_SC_o20261022/dev_seen.jsonl",
+   "sha256": "1cbcb5b5c8946e4ae7c49e3e666d6455e7b676ef83559b067accfb435c178367"
+  },
+  {
+   "kind": "data_files",
+   "registered_path": "data/rr_surface_v3_SC_o20261022/train.jsonl",
+   "sha256": "a6b7b0a99b2b68a8482da8e8ce839dfbcaed9e314423e0db6f1b8a9c7db3f06a"
+  },
+  {
+   "kind": "data_files",
+   "registered_path": "data/rr_surface_v4_E1s/eval_plan.json",
+   "sha256": "fe1121687f90885e9723a4d9442f2945cdad4fb94be5bba635f21af0b9ee8560"
+  },
+  {
+   "kind": "data_files",
+   "registered_path": "data/rr_surface_v4_E1s/manifest.json",
+   "sha256": "9302212ba8b54a65413434de4a1e371b59a957f949b7f309eed54df1c62fef96"
+  },
+  {
+   "kind": "data_files",
+   "registered_path": "data/rr_surface_v4_E1s/probe_G1.jsonl",
+   "sha256": "e63d9e5fb77253537fe3b622af2b8a49e5f4ac603ebe60644cd81663e1c4108d"
+  },
+  {
+   "kind": "data_files",
+   "registered_path": "data/rr_surface_v4_E1s/probe_G2.jsonl",
+   "sha256": "4759fec91b0af0076ca859e331c639768bcfb842a23ccc842889e15da9a2bddd"
+  },
+  {
+   "kind": "data_files",
+   "registered_path": "data/rr_surface_v4_E1s/probe_M.jsonl",
+   "sha256": "3b1e95278127e6dbce6430010e3a3a3386eebc087d3ccbce6c8b3ca8dd4378be"
+  },
+  {
+   "kind": "data_files",
+   "registered_path": "data/rr_surface_v4_E1s/schedules/schedule_k0_s20261021.jsonl",
+   "sha256": "65022d1e168c19e39ceba168f0a0fc2e7dc2b54ee8fc5bddced7e30a7a23a2e5"
+  },
+  {
+   "kind": "data_files",
+   "registered_path": "data/rr_surface_v4_E1s/schedules/schedule_k0_s20261022.jsonl",
+   "sha256": "85f66b73835f15200b08d78d099a784705f1011c01fc4ddee76f72b1cedc2922"
+  },
+  {
+   "kind": "data_files",
+   "registered_path": "data/rr_surface_v4_E1s/schedules/schedule_k2_s20261021.jsonl",
+   "sha256": "48d4aa7ae2c57d459a43b76c81cebcf58ddbba0af16c63321d009927a560af94"
+  },
+  {
+   "kind": "data_files",
+   "registered_path": "data/rr_surface_v4_E1s/schedules/schedule_k2_s20261022.jsonl",
+   "sha256": "063f644d03b3c286e9f5c68a8dff4ef45f9c11b51b80ad5e56a2de0d74d67c97"
+  },
+  {
+   "kind": "data_files",
+   "registered_path": "data/rr_surface_v4_E1s_selection/manifest.json",
+   "sha256": "0fa00af43e3c9445fe1c80c804b397848dc3ca25a317ee4d5446584e04eeda2b"
+  },
+  {
+   "kind": "data_files",
+   "registered_path": "data/rr_surface_v4_E1s_selection/probe_S.jsonl",
+   "sha256": "496a6cbc57c47051dabf549357634ae9d5e5b0eca88070bc0c5c86bd3cee6048"
+  },
+  {
+   "kind": "data_files",
+   "registered_path": "reports/RR_E4F_20261121/DESIGN_E4F.json",
+   "sha256": "e069630bc545041ac5ebad775acdc11916c0153d0ab45ecbf6f9289e76e7b025"
+  },
+  {
+   "kind": "data_files",
+   "registered_path": "reports/RR_SURFACE_V4_E1S_20261021/e1lr/S/E1_SETTING_LRS.json",
+   "sha256": "713a53de7c7877382871addd53e69be75ec2cb40d2d0c287ca75d7a1f102149c"
+  }
+ ],
+ "source_host": "a100",
+ "template_300m_sha256": "ec3e45167a4819c815965a988dd0d541573406045efed9f537504493adf9de23",
+ "template_520m": {
+  "bytes": 60717,
+  "file": "template/CAMPAIGN_igsm_520m_components_k0-o22.json",
+  "registered_path": "reports/RR_E4F_20261121/igsm/520m/components/k0-o22/CAMPAIGN.json",
+  "sha256": "ee83594ab29a3a005e58ba889b92f786937a97c65e8856f00db6178fe1356797"
+ },
+ "template_520m_fields": {
+  "evaluator": "surface_eval_scale_opfix.py",
+  "size": "520m",
+  "trainer_protocol": "RR-surface-v5-SCALE"
+ }
+}

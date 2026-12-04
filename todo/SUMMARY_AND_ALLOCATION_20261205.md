@@ -100,7 +100,7 @@ The operator's order of 2026-12-05: H100X first, then the A100 and OSU.
 | H2 | VT3H 1.2B (item 3) | 48 | `todo/vt3h/harder_runtime_bundle/` |
 | H3 | iGSM spectral 1.2B (item 6) | 36–48 | on the host |
 | H4 | E1X4 2× and 4× (item 7) | up to 48 | on OSU — not delivered |
-| H5 | iGSM spectral 520M (item 5) | 36–48 | on the A100 — not delivered |
+| H5 | iGSM spectral 520M (item 5) | 36–48 | `todo/igsm520m_delta_20261205/`, delivered 12-05 |
 | H6 | E1X4 spectral 4× (item 8) | 24 | after H4 and each decision |
 
 H1 and H2 can start on the next pull. H3 follows H1's first pass through the runner. About 460
@@ -132,9 +132,10 @@ armed, which is why it is last.
 
 ### This side (CPU and coordination)
 
-In order: export the E1X4 inputs from OSU and write the H4 handoff note; export the iGSM 520M
-closure from the A100 for H5; restart the A100 archiver to a public repository; the four analysis
-items of §3.
+In order: export the E1X4 inputs from OSU and write the H4 handoff note (blocked on the VPN);
+restart the A100 archiver to a public repository (needs a Hugging Face token, which neither this
+machine nor the A100 holds); the four analysis items of §3. The iGSM 520M inputs for H5 were
+exported from the A100 on 12-05 and are in `todo/igsm520m_delta_20261205/`.
 
 ---
 

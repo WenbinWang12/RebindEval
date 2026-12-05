@@ -1,0 +1,22 @@
+{
+  "upstream": "ecd5972",
+  "changes": "Original runtime unchanged; specified offset32 registrar; orchestration and archive discovery derived for H7.",
+  "files": [
+    {
+      "path": "/gemini/user/private/RebindEval/todo/runtime/run_h7_vt3h32_20261206.py",
+      "sha256": "86bdc1b8fd4620acce388d5090836559bf4e8213d8e31340e9842f983830d6d7"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval/todo/runtime/archive_vt3h32_h100x_20261206.py",
+      "sha256": "8b9a3790f9c225749e5c35033abc2000fb63db3ad668fb481cc8fa695086127a"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/scripts/rr_vartrace_v3_harder_20261203/prepare_vt3h32_campaign.py",
+      "sha256": "d912abaab77e1bf47dab5db8d7f145c2cd75c25d8ca0006c9a93d1d8cadc3f7c"
+    },
+    {
+      "path": "/gemini/user/private/RebindEval/todo/vt3h/pilot_calibrate.py",
+      "sha256": "71e22cf164e3868584c3805589dc04f0b72789fd1f7539f275ce62dab33e8485"
+    }
+  ]
+}

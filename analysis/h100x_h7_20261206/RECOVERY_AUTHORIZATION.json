@@ -1,0 +1,6 @@
+{
+  "utc": "2026-12-05T20:43:00.738084+00:00",
+  "reason": "Driver exited before claims/workers because fresh run_root was not created. Create directory and resume same unchanged gated smoke; no scientific cell has run.",
+  "campaign_sha256": "e3c4a5498a933606bb95246ee3536c2fc077ba4f2bae46826c87aabb4e7a2f6c",
+  "previous_evidence": "/gemini/user/private/RebindEval-results/vt3h32_1p2b_20261206/preworker_missing_runroot"
+}

@@ -1,0 +1,36 @@
+{
+  "checked_utc": "2026-12-05T20:48:35.667243+00:00",
+  "controller": {
+    "utc": "2026-12-05T20:48:32.424353+00:00",
+    "status": "SMOKE",
+    "complete": 0,
+    "running": 2
+  },
+  "workers": [
+    {
+      "cell": "rrvt3h32-1p2b-smokeh7-w0-perm_cov-A-adamw-lr3e-5",
+      "status": "running",
+      "active_stage": "evaluate",
+      "pid": 1355,
+      "gpu": 0,
+      "attempt": 1
+    },
+    {
+      "cell": "rrvt3h32-1p2b-smokeh7-w0-perm_cov-A-muon-lr3e-4",
+      "status": "running",
+      "active_stage": "evaluate",
+      "pid": 1376,
+      "gpu": 1,
+      "attempt": 1
+    }
+  ],
+  "archiver": {
+    "status": "WAITING",
+    "archived_cells_this_scan": 0,
+    "upload_workers": 2,
+    "unique_checkpoint_bytes_this_scan": 0,
+    "checked_utc": "2026-12-05T20:47:55.812222+00:00"
+  },
+  "pipeline": "SMOKE -> PILOT (4) -> blind mean gate -> MAIN (48) only if accept/too_easy",
+  "all_checkpoints_and_per_item_outputs_retained": true
+}

@@ -1,0 +1,126 @@
+{
+  "id": "VT3H_1P2B_DEPTH1013",
+  "title": "Harder VarTrace coverage variant at 1.2B with query depth 10-13 (family offset 32), both sources: an added setting at 1.2B",
+  "status": "registered 2026-12-06, before any model was trained on this data and before this side had read any Muon - AdamW contrast of the harder variant at any scale",
+  "parent_design": {
+    "file": "DESIGN_VT3H_20261203.json",
+    "sha256": "bb149bcb9b6207c3024143fcc5c5d777492baccb303eaf3cae5202369f8a2115",
+    "relation": "This file adds one setting at one scale. The parent is not edited and its 144-cell grid at offset 16 stands as registered. Everything not restated here is the parent's."
+  },
+
+  "operator_rulings_20261206": {
+    "words": "更难变体为主，给1.2B加更难的设置",
+    "ruling_1": "The harder variant is the primary reading. This fixes relationship_to_the_matched_step_reading.which_is_primary of the parent, which was left 'to be fixed when the pilot result is known, and before either is read for an optimizer difference'. Primary: the harder variant, read at the final step by the unmodified vt3_analyze.py. Secondary: the matched-step reading of the registered v3 data.",
+    "ruling_2": "1.2B gets a harder setting. Recorded here as family offset 32 (query depth 10-13), the parent's registered next setting above offset 16.",
+    "what_the_operator_was_told_when_ruling": "That the 1.2B grid at offset 16 reads 84.1% (source A) and 82.8% (source M), 'above the 30-70 band'. Those are grid-wide means. The band was registered on the pilot statistic, which is a different number; see evidence.correction."
+  },
+
+  "evidence": {
+    "tool": "pilot_calibrate.py --read mean, unmodified (sha256 71e22cf164e3868584c3805589dc04f0b72789fd1f7539f275ce62dab33e8485). One number per report directory: Rebind (G2) official accuracy at step 682, mean over both optimizers. It has no code path that reports an optimizer separately. Subsets were made by filtering the campaign's cell list by world and regime and copying each kept cell's final-step receipt unchanged.",
+    "readings_percent": {
+      "300m_A": {"grid_24_cells": 70.4, "pilot_statistic_w0_anchor_unc": 50.5, "anchor_cov": 64.9, "anchor_unc": 61.1, "perm_cov": 78.8, "perm_unc": 76.6},
+      "1.2b_A": {"grid_24_cells": 84.1, "pilot_statistic_w0_anchor_unc": 68.3, "anchor_cov": 77.8, "anchor_unc": 78.6, "perm_cov": 90.0, "perm_unc": 90.0},
+      "1.2b_M": {"grid_24_cells": 82.8, "pilot_statistic_w0_anchor_unc": 66.5, "anchor_cov": 78.3, "anchor_unc": 75.6, "perm_cov": 88.2, "perm_unc": 89.1},
+      "pilot_300m": {"A": 50.5, "M": 53.3}
+    },
+    "correction": "By the registered gate's own statistic (world 0, anchor_unc), offset 16 at 1.2B reads 68.3 and 66.5: inside the band. The registered above-band rule therefore did not fire at 1.2B, and this file is not an application of it. It records a decision by the operator, taken on the grid-wide reading. That reading does show limited room at 1.2B: every regime is at 76-90% and the two perm regimes at 88-90%.",
+    "gate_statistic_versus_grid": "The pilot statistic reads 16 to 20 points below the grid-wide mean in all three campaigns measured (50.5 against 70.4; 68.3 against 84.1; 66.5 against 82.8). World 0's anchor_unc cells are among the hardest of the grid."
+  },
+
+  "knob": {
+    "parameter": "--family-offset 32 in vt3h_generate.py (sha256 dd897aa3992c00e872d2831323741d4671e9a1afbe70734fad9121488ed3ada3, unmodified)",
+    "mechanism": "As in the parent: depth = 2 + family // 4, shape = family % 4. The index set range(32, 48) gives query depth 10-13 over the same four shapes.",
+    "data": {
+      "compiled": "2026-12-06 on the A100, worlds 0-2, world w on rotation w, order seed 20261022, into data/rr_vartrace_v3_harder_d1013",
+      "audit": "vt3_audit.py unmodified (sha256 810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641): 12 of 12 regime-worlds status pass, every bad count 0",
+      "sha256_list": "data_sha256/rr_vartrace_v3_harder_d1013.sha256 (156 files, 108 of them .jsonl)",
+      "manifest_study_string": "RR-vartrace-v3-coverage-depth10_13"
+    },
+    "invariants_measured": {
+      "rows": "16,384 train; probes M 256 / CF 256 / G1 256 / G2 768 / SW 768 / S 512; 682 steps -- identical to offset 16",
+      "minor_maps": "256 distinct per family in every regime-world",
+      "G2_unseen_names": "0.0 in every regime-world; G2 slot-name pairs seen in training 0.0 in both unc regimes",
+      "role_predictability": "anchor 0.779-0.781, perm 0.099-0.101 (offset 16: 0.787-0.790 and 0.131-0.136). The contrast the 2x2 measures is 0.68 here against 0.66 at offset 16.",
+      "names_exposed_per_family_mean": "69.6-70.4 (offset 16: 56.9-59.3): deeper templates have more slots"
+    },
+    "cost": "Train prompts grow from a median of 244 characters to 312 (max 307 to 381), measured on the three anchor_unc train files of each setting. Same step budget."
+  },
+
+  "evaluator_limit": {
+    "fact": "vt2_eval.py generates at most 256 new tokens per item. A derivation that does not finish inside 256 tokens cannot be scored correct.",
+    "measured": "Source-model tokenizer (A and M share one vocabulary), all 231,168 rows of the 12 regime-worlds: the longest gold target is 243 tokens at offset 32 (180 at offset 16), the longest prompt 159 (130), the longest prompt plus target 398 (306). Trainer limits are 1,024 prompt, 768 target, 2,048 context.",
+    "consequence": "Offset 32 fits: 243 tokens against a cap of 256. Offset 48 (depth 14-17) does not: in world 0 / anchor_unc, 344 of 768 G2 targets (44.8%) and 43-45% of every other probe exceed 256 tokens. Offset 32 is therefore the hardest setting registered for the frozen evaluator. Offsets 36, 40 and 44 were not measured and are not registered.",
+    "offset_24": "depth 8-11; world 0 / anchor_unc compiled in scratch only: longest gold target 206 tokens. It fits."
+  },
+
+  "pilot": {
+    "purpose": "A floor guard: decide whether depth 10-13 leaves 1.2B models able to solve the task, before 48 cells are spent on it.",
+    "shape": "1.2B, world 0, regime anchor_unc, both sources (A, M), both optimizers = 4 cells. The parent's pilot shape at the scale in question.",
+    "reading": "pilot_calibrate.py --read mean <pilot report A> <pilot report M>, unmodified. The decision is the tool's GATE line.",
+    "band": "30-70%, as in the parent and as hard-coded in the tool",
+    "blinding_rule": "The parent's. No per-optimizer number of the pilot is computed or looked at.",
+    "decision_rule_fixed_in_advance": {
+      "accept": "At least one source in the band (the tool's rule, as for the parent's gate): run the 48-cell grid at offset 32.",
+      "too_hard": "Both sources below 30: fall back to offset 24. Compile, audit, publish the sha256 list, record the setting in a dated amendment, run one more pilot of the same shape and read it the same way. accept or too_easy there: run the grid at offset 24. too_hard there: stop and report; no further setting is registered.",
+      "too_easy": "Both sources above 70: there is no harder registered setting, so the grid is run at offset 32 and the miss is reported. Not expected, since the same statistic reads 68.3 and 66.5 at offset 16.",
+      "split": "One source above the band and one below: stop; operator decision, as in the parent's launcher.",
+      "unreadable": "Wait for the pilot to finish.",
+      "no_reopening": "The setting is what this rule returns. It is not revisited once any optimizer contrast of the harder variant at 1.2B has been read."
+    },
+    "what_accept_does_not_promise": "Because the gate statistic reads 16-20 points below the grid-wide mean, a pilot reading in the upper half of the band predicts a grid-wide mean above 70. The rule is kept as the parent registered it so that both settings at 1.2B pass the same gate. The grid-wide blinded reading is reported with the result."
+  },
+
+  "grid_after_the_pilot": {
+    "cells": "1.2B x 2 sources (A, M) x 2 optimizers x 4 regimes x 3 worlds = 48 runs",
+    "worlds": "w0, w1, w2; world w uses schedule rotation w, order seed 20261022",
+    "launch_order": "the cov block (worlds 0-2) before the unc block",
+    "pilot_cells_are_not_reused": "The grid trains all 48 of its cells. The pilot uses its own run root and report directory, and none of its evaluations enters the grid. Reason: at 300M the grid stopped twice, once per source, because pilot and grid shared a run root and the pilot had deleted the weights the grid's evaluator then looked for. Cost: 4 cells."
+  },
+
+  "protocol_identical_to_the_parent": {
+    "training": "682 steps x 64, frozen trainer, auxiliary AdamW learning rate 3e-5, weight decay 0, gradient clipping 1.0, tf32",
+    "evaluation": "steps 20, 30, 45, 70, 100, 150, 220, 320, 460, 682; probes M, G1, G2, SW, CF at every step, S at the final step; valid-derivation scoring",
+    "analysis": "vt3_analyze.py unmodified (sha256 caa92e51dc36fb9b749611c8008368fc84ce473c25d2a9908edaf10d56d28389) with vt_rescore.py (sha256 7019dec413f847b267fad2824c5b766b84f847567f8dbfc65a80b7acd01bc43d), equivalence margin 0.29, one campaign per source"
+  },
+
+  "learning_rates": {
+    "rule": "the parent's 1.2B values, which are the VarTrace main-experiment rates of that scale and source. Not re-selected.",
+    "values": {
+      "1.2b": {"A": {"adamw": 3e-5, "muon": 3e-4}, "M": {"adamw": 3e-6, "muon": 1e-4}}
+    }
+  },
+
+  "primary_quantities": {
+    "note": "identical to the parent",
+    "outcome": "G2 valid-derivation accuracy at the final step",
+    "scale_of_analysis": "per world, G2 items pooled over the 16 families; Delta_r,w = logit(Muon) - logit(AdamW) with +0.5; Delta_r = mean over worlds",
+    "contrasts": {
+      "I_P": "1/2 [(Delta_anchor_cov - Delta_perm_cov) + (Delta_anchor_unc - Delta_perm_unc)]",
+      "I_C": "1/2 [(Delta_anchor_unc - Delta_anchor_cov) + (Delta_perm_unc - Delta_perm_cov)]",
+      "PxC": "the interaction of the two"
+    },
+    "intervals": "2000 draws (seed 20261026) resampling families within each world; the hierarchical bootstrap reported as ci95_hier",
+    "reading": "predictability effect if I_P < 0, the interval excludes 0 and I_P < 0 in each world; no predictability effect if the interval of I_P lies inside (-0.29, +0.29); otherwise inconclusive."
+  },
+
+  "two_settings_at_1.2b": {
+    "status": "proposed by the registrant, not stated by the operator; the operator may reverse it before any 1.2B contrast is read",
+    "rule": "Offset 16 remains the primary harder-variant reading at 300M, 520M and 1.2B: it is the registered design, its gate statistic is inside the band at 1.2B, and one setting at every scale keeps the comparison across scales clean. Offset 32 is an added registered reading at 1.2B that answers the grid-wide ceiling there.",
+    "reporting": "Both 1.2B readings are reported in full whatever they show, each with its grid-wide blinded Rebind level. Neither is dropped and neither replaces the other after the fact.",
+    "order_of_reading": "No optimizer contrast of the 1.2B offset-16 grid is read until the pilot gate of this file has returned its setting."
+  },
+
+  "blinding_status_at_registration": {
+    "this_side": "For the harder variant this side has read only the pilot_calibrate.py --read mean outputs listed under evidence. No per-optimizer accuracy and no Muon - AdamW difference, at any scale.",
+    "h100x": "H100X trained and scored the 1.2B offset-16 grid, and its package carries per-cell accuracies. This side has not tabulated them by optimizer. H100X is asked to state in its next note whether it has computed or looked at a per-optimizer comparison of that grid."
+  },
+
+  "execution": {
+    "host": "H100X, host class h100x, as for the 1.2B offset-16 grid. A pair of AdamW and Muon cells always runs on one host class.",
+    "registrar": "prepare_vt3h32_campaign.py, derived from prepare_vt3h_campaign.py by make_vt3h_offset_registrar.py (two identity strings: study RR-vartrace-v3-harder-depth10_13, cell prefix rrvt3h32). Expected sha256 d912abaab77e1bf47dab5db8d7f145c2cd75c25d8ca0006c9a93d1d8cadc3f7c. Without it the offset-32 cells would carry the same ids as the offset-16 cells of the scale.",
+    "smoke": "a fresh SMOKE campaign on the offset-32 data before the pilot: the sequences are a third longer than any this trainer has run at 1.2B",
+    "microbatch": "16, as H100X registered for offset 16. If it does not fit the longer sequences, say so in a note; do not change it silently. The global batch is 64 either way.",
+    "weights": "final-step weights of world 0 kept until exported, as in the parent",
+    "per_item_files": "kept on the host that scored them: the registered analysis reads them"
+  }
+}

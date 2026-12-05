@@ -1,0 +1,79 @@
+{
+ "folder": "todo/vt3h/d1013_1p2b_20261206",
+ "purpose": "Inputs and evidence for the harder VarTrace variant at 1.2B with family offset 32 (query depth 10-13): DESIGN_VT3H_1P2B_D1013_20261206.json, registered 2026-12-06. See todo/AMENDMENT_VT3H_PRIMARY_AND_1P2B_D1013_20261206.md and todo/H100X_ASSIGNMENT_H7_20261206.md.",
+ "runtime": "The trainer, evaluator, generator, auditor, analyzer and gate are those of todo/vt3h/harder_runtime_bundle/, unchanged. This folder adds no runtime file except the registrar derivation script.",
+ "derived_registrar_expected_sha256": "d912abaab77e1bf47dab5db8d7f145c2cd75c25d8ca0006c9a93d1d8cadc3f7c",
+ "files": [
+  {
+   "path": ".gitattributes",
+   "bytes": 152,
+   "sha256": "3b452d04c43050e9e5b9355020c6acad01e748968f0c619b135fbb69490b5860"
+  },
+  {
+   "path": "compile/compile_d1013.sh",
+   "bytes": 898,
+   "sha256": "3e5f7463665076049507e52e6db48b6248e68a53cd26a6bce9b856bd6dd27811"
+  },
+  {
+   "path": "compile/gen_d1013_w0.json",
+   "bytes": 797,
+   "sha256": "78a3787751f38399c6fe6474adf6a30e3ccc2e71c215a8f16e23b5f9391afc9d"
+  },
+  {
+   "path": "compile/gen_d1013_w1.json",
+   "bytes": 797,
+   "sha256": "b621ca75e35fe14e2c7a78d0adb69f3b4e3ae7531afc20b96c4e9c056df38427"
+  },
+  {
+   "path": "compile/gen_d1013_w2.json",
+   "bytes": 799,
+   "sha256": "2c8c6e4930a0bb8220c9213a0cfe9c81f3cd5e3f32f0f38a8c36a45657b3bec3"
+  },
+  {
+   "path": "DATA_AUDIT_SUMMARY.json",
+   "bytes": 21792,
+   "sha256": "c37e50a57e8a113911129eb436bbf1919c586fa6b37c85509ca053fa49ff8e16"
+  },
+  {
+   "path": "data_sha256/rr_vartrace_v3_harder_d1013.sha256",
+   "bytes": 14964,
+   "sha256": "dcdeffd87137553dcf11003bee67ae77daa4f00a9199785a2be60ca63dcfbc1e"
+  },
+  {
+   "path": "DESIGN_VT3H_1P2B_D1013_20261206.json",
+   "bytes": 12698,
+   "sha256": "2f201460b4598579e4f5ddbbed427060d97c911dfa0685c23a6c8bcdb5e1edd9"
+  },
+  {
+   "path": "evidence/BLINDED_READINGS_1P2B_20261206.txt",
+   "bytes": 1559,
+   "sha256": "d175340508367add2f44317cf187b59725b9b4e32ae9532bd299fc497ec85d88"
+  },
+  {
+   "path": "evidence/BLINDED_READINGS_300M_A_20261206.txt",
+   "bytes": 1148,
+   "sha256": "597326e8d7e08d496311d5b107afbe6c920daf2d994c549e04faf335d8934ef5"
+  },
+  {
+   "path": "evidence/TOKEN_LENGTHS_20261206.txt",
+   "bytes": 2505,
+   "sha256": "46bb87ed2f16609ba6702465fd968ce67594366e88f62810ed87b14becc2f6d8"
+  },
+  {
+   "path": "make_vt3h_offset_registrar.py",
+   "bytes": 3659,
+   "sha256": "b37fd9cf0f441aedd1ff80252a00c124c556c556746f819d3e740f7c1d6e9340"
+  },
+  {
+   "path": "tools/token_lengths.py",
+   "bytes": 2317,
+   "sha256": "64584e68d94cae2df72b64efeebc82b571b8151b9bcf69da54179c92a1f79f74"
+  },
+  {
+   "path": "tools/vt3h_blind_subsets.py",
+   "bytes": 1717,
+   "sha256": "09ceb4e2e32057b235cc7eddcaa0bfd25105d607f461bc3bb3c2aad851d7bac0"
+  }
+ ],
+ "note_on_compile": "compile/gen_d1013_w*.json are the generator's stdout for each world (one JSON line), saved on the A100 as gen_d1013_w*.log."
+}

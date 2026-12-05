@@ -26,6 +26,14 @@ The A100 grid had stopped for 19 hours on source M's pilot pair and was repaired
 waiting for cards. E1X4 at 300M and 520M is read; no VT3H optimizer contrast is read, because the
 design's choice of primary reading is not on record (§5, point 5). Lines changed are marked "r4".
 
+**Revision 5, 12-06 04:40 CST.** The operator ruled on both open VT3H points: the harder variant
+is the primary reading, and 1.2B gets a harder setting. Recorded in
+`AMENDMENT_VT3H_PRIMARY_AND_1P2B_D1013_20261206.md` before any optimizer contrast was read. The new
+setting is family offset 32 (depth 10–13) at 1.2B: 4 pilot cells and 48 grid cells, assigned to
+H100X as H7 (`H100X_ASSIGNMENT_H7_20261206.md`). One statement of revision 4 is corrected: 1.2B is
+above the band by its grid-wide mean, but inside it by the statistic the gate was registered on
+(§5, point 6). Lines changed are marked "r5".
+
 Supersedes the host assignments in `ALLOCATION_20261129.md` and `OUTSTANDING_20261129.md`.
 
 ---
@@ -57,8 +65,8 @@ extension round.
 | Coverage variant, 130M, six worlds, source M | 24/24, read 12-03 (OSU) | I_P −0.09 [−0.21, +0.02]: no predictability effect. Optimizer gap mixed; speed gap negative in all four regimes |
 | Role-wise iGSM, 130M | 24/24, read 12-03 (OSU) | all four intervals cover zero, but held-out accuracy is exactly 0% for both optimizers in 8 of 10 (A) and 7 of 10 (M) families, so the estimand is not identified: "not measurable here", not "no effect" |
 | Harder variant (VT3H), pilot gate | accepted 12-03 | Rebind 50.5% (A), 53.3% (M), band [30, 70]; family-offset 16, knob closed |
-| Harder variant, 300M source A | **24/24 complete on the A100, 12-05** | r4: Rebind 70.4%, mean over both optimizers and the whole grid (blinded). No optimizer contrast read; see §5, point 5 |
-| Harder variant, 1.2B, both sources | r4: **48/48 complete on H100X, 12-05** | Rebind 84.1% (A) and 82.8% (M) by the same blinded reading: above the 30–70 band. No optimizer contrast read |
+| Harder variant, 300M source A | **24/24 complete on the A100, 12-05** | r4: Rebind 70.4%, mean over both optimizers and the whole grid (blinded). r5: the primary reading is ruled; the optimizer contrast is read after the registration of 12-06 is pushed |
+| Harder variant, 1.2B, both sources | r4: **48/48 complete on H100X, 12-05** | Rebind 84.1% (A) and 82.8% (M) by the same blinded reading over the whole grid. r5: the statistic the gate was registered on (world 0, `anchor_unc`) reads 68.3 and 66.5, inside the band. No optimizer contrast read; it waits for the offset-32 pilot gate |
 | E1X4 at 300M and 520M, 2× and 4× | r4: **32/32 complete on OSU, read 12-06** | Muon − AdamW on Rebind at 4×: 300M −3.5 [−24.1, +19.8] (A, "closed") and −5.5 [−25.0, +8.0] (M, inconclusive, still moving); 520M −9.0 [−29.5, +10.9] (A, inconclusive) and −23.8 [−35.4, −12.5] (M, gap persists, still moving). Two blocks each; `analysis/e1x4_4scale_reading_20261206/` |
 | External benchmarks, panels 1 and 2 | complete (panel 2 36/36) | within a scale panel 2 is more redundant than panel 1 (mean \|r\| 0.55 against 0.42) |
 
@@ -91,12 +99,13 @@ Cells are counts of formal runs. "Design" is the file that specifies them.
 | 6 | iGSM spectral, 1.2B | 36–48 | same | no grid yet |
 | 7 | E1X4 AdamW/Muon at 2× and 4×, 300M/520M/1.2B | 48 | `DESIGN_E1X4_4SCALE.json` | 300M running on OSU (1 of 48 cells complete); 520M queued; 1.2B handed to H100X |
 | 8 | E1X4 spectral at 4× | 24 | same | needs 4–6 per scale |
+| 10 | r5: VT3H at 1.2B, family offset 32 (depth 10–13) | 52 | `DESIGN_VT3H_1P2B_D1013_20261206.json` | 4 pilot cells, then 48 grid cells at the setting the pilot gate returns. Ruled by the operator on 12-06; data compiled and audited on the A100; nothing registered on a host yet |
 | 9 | Role-wise iGSM above 130M | 48 | `DESIGN_ROLEWISE_4SCALE.json` | 16 cells at each of 300M, 520M and 1.2B, rates fixed by the design (no grid). The 130M reading hit a floor, so whether larger scales can identify the estimand is open. r3: the operator ruled on 12-05 that all 48 run. The data is the 130M campaign's audited compilation (its rows do not depend on the model), not a new one as this line said before |
 
 Per scale, item 4–6 is 16 grid cells, up to 12 extension cells, and 20 main cells.
 
-348 to 384 cells in all: 300 to 336 in items 1–8, which are assigned, and 48 in item 9, which is
-not. The range is the spectral extension rounds. Items 1–8 are roughly 600 GPU-hours on H100-class
+348 to 384 cells in all (r5: 400 to 436 with item 10): 300 to 336 in items 1–8, which are assigned,
+and 48 in item 9, which was not at the time (r3: assigned to OSU). The range is the spectral extension rounds. Items 1–8 are roughly 600 GPU-hours on H100-class
 cards. (Corrected 12-05: an earlier version of this file gave item 9 as "12 + rate grid" and the
 total as 370 to 400; the design file says 16 cells a scale with fixed rates.)
 
@@ -120,11 +129,11 @@ H200's GPUs 4–7 and the H100.
 
 | host | cards | work, in order | cells | rough GPU-h |
 |---|---|---|---:|---:|
-| H100X | 8 × H100, dedicated | H1 iGSM spectral 300M · H2 VT3H 1.2B · H3 iGSM spectral 1.2B · H4 E1X4 1.2B at 2× and 4× · H5 iGSM spectral 520M · H6 E1X4 spectral 4× at 1.2B | 180–216 | 400 |
+| H100X | 8 × H100, dedicated | H1 iGSM spectral 300M · H2 VT3H 1.2B · H3 iGSM spectral 1.2B · H4 E1X4 1.2B at 2× and 4× · H5 iGSM spectral 520M · H6 E1X4 spectral 4× at 1.2B · r5: H7 VT3H 1.2B at offset 32, pilot now and grid ahead of H3–H6 | 232–268 | 500–530 |
 | A100 | GPUs 4–7 | VT3H 300M source M · VT3H 520M | 72 | 210 |
 | OSU H200 | GPUs 4–7, three free | E1X4 300M at 2× and 4× · role-wise 300M · E1X4 spectral 4× at 300M | 40 | 50 |
 | OSU H100 | GPUs 0–3 | E1X4 520M at 2× and 4× · role-wise 520M and 1.2B · E1X4 spectral 4× at 520M | 56 | 120 |
-| | | | **348–384** | |
+| | | | **400–436** | |
 
 The GPU-hour column is scaled from three measurements (1.86 h a cell for a 1.2B E4F cell on H100X;
 13 h for 24 VT3H 300M cells on four A100 cards; 66 min for a 300M E1X4 cell at 2× on an H200) and
@@ -189,8 +198,17 @@ GPUs 0 and 1 were idle at 05:21 CST but belong to the other project's block and 
    harder variant and the matched-step reading "to be fixed when the pilot result is known, and
    before either is read for an optimizer difference", and no record of that choice was found. No
    optimizer contrast is read at any scale until it is on record.
+   **Ruled 12-06 (r5): the harder variant is primary; the matched-step reading is secondary.**
 6. **r4: the harder variant is above its band at 1.2B** (84.1% and 82.8%, blinded reading) and at
    the band's top edge at 300M (70.4%). Whether 1.2B needs a harder setting has to be decided
    before any optimizer gap is seen.
+   **Ruled 12-06 (r5): 1.2B gets a harder setting**, registered as family offset 32.
+   **Correction (r5):** 84.1 and 82.8 are grid-wide means. The band was registered on the pilot
+   statistic (world 0, `anchor_unc`), which reads 68.3 and 66.5 at 1.2B: inside the band. The
+   registered above-band rule did not fire; the new setting rests on the operator's decision and
+   on the grid-wide reading (every regime 76–90%). The operator ruled before seeing this.
+8. **r5: two settings at 1.2B.** The registration keeps offset 16 as the primary 1.2B reading and
+   adds offset 32 beside it. That choice is the registrant's and can be reversed before any 1.2B
+   contrast is read.
 7. **r4: the OSU volume has 609 GB free.** The role-wise queue checks free space before each size
    and stops before 1.2B if fewer than 350 GB are free.

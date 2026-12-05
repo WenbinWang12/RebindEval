@@ -1,0 +1,24 @@
+# Local, 2026-12-06. pilot_calibrate.py --read mean (unmodified) on subsets of the two 1.2B offset-16
+# campaigns of the H100X package VT3H_1P2B_H100X_20261205.zip, built by tools/vt3h_blind_subsets.py.
+Calibration statistic: Rebind accuracy, mean over both optimizers. Target band [30, 70] percent.
+No other per-optimizer number is computed by this tool, by design.
+
+pilot setting                                   rebind%  verdict
+------------------------------------------------------------------------
+1p2b_A__all__n24                                   84.1  too easy
+1p2b_A__block_cov__n12                             83.9  too easy
+1p2b_A__block_unc__n12                             84.3  too easy
+1p2b_A__pilotshape_w0_anchor_unc__n2               68.3  ACCEPT
+1p2b_A__regime_anchor_cov__n6                      77.8  too easy
+1p2b_A__regime_anchor_unc__n6                      78.6  too easy
+1p2b_A__regime_perm_cov__n6                        90.0  too easy
+1p2b_A__regime_perm_unc__n6                        90.0  too easy
+1p2b_M__all__n24                                   82.8  too easy
+1p2b_M__block_cov__n12                             83.2  too easy
+1p2b_M__block_unc__n12                             82.3  too easy
+1p2b_M__pilotshape_w0_anchor_unc__n2               66.5  ACCEPT
+1p2b_M__regime_anchor_cov__n6                      78.3  too easy
+1p2b_M__regime_anchor_unc__n6                      75.6  too easy
+1p2b_M__regime_perm_cov__n6                        88.2  too easy
+1p2b_M__regime_perm_unc__n6                        89.1  too easy
+

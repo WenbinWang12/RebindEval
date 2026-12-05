@@ -1,0 +1,20 @@
+# A100, 2026-12-06. pilot_calibrate.py --read mean (unmodified) on subsets of main_300m_A built by
+# tools/vt3h_blind_subsets.py, and on the two registered pilot report directories.
+Calibration statistic: Rebind accuracy, mean over both optimizers. Target band [30, 70] percent.
+No other per-optimizer number is computed by this tool, by design.
+
+pilot setting                                   rebind%  verdict
+------------------------------------------------------------------------
+300m_A__all__n24                                   70.4  too easy
+300m_A__block_cov__n12                             71.9  too easy
+300m_A__block_unc__n12                             68.9  ACCEPT
+300m_A__pilotshape_w0_anchor_unc__n2               50.5  ACCEPT
+300m_A__regime_anchor_cov__n6                      64.9  ACCEPT
+300m_A__regime_anchor_unc__n6                      61.1  ACCEPT
+300m_A__regime_perm_cov__n6                        78.8  too easy
+300m_A__regime_perm_unc__n6                        76.6  too easy
+pilot_main_A                                       50.5  ACCEPT
+pilot_main_M                                       53.3  ACCEPT
+
+GATE: accept
+

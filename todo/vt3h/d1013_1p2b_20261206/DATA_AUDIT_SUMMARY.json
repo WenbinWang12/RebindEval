@@ -1,0 +1,893 @@
+{
+ "note": "Selected fields of manifest.json and DATA_AUDIT.json of every regime-world, offset 32 (d1013) and, for comparison, offset 16 (d69). Read on the A100 on 2026-12-06 after vt3_audit.py (sha256 810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641, unmodified) had passed all twelve.",
+ "regime_worlds": {
+  "d1013/w0/anchor_cov": {
+   "status": "pass",
+   "auditor_sha256": "810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641",
+   "manifest_sha256": "88ae458a472e02d369ed3df34b8ddaa1c730280006fc75691b0164ad4ec803b4",
+   "compiler_sha256": "dd897aa3992c00e872d2831323741d4671e9a1afbe70734fad9121488ed3ada3",
+   "study": "RR-vartrace-v3-coverage-depth10_13",
+   "family_offset": 32,
+   "query_depths": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "families": [
+    "vt32",
+    "vt47"
+   ],
+   "rows": {
+    "train": 16384,
+    "dev": 64,
+    "M": 256,
+    "CF": 256,
+    "G1": 256,
+    "G2": 768,
+    "SW": 768,
+    "S": 512
+   },
+   "minor_rows_min": 256,
+   "minor_rows_max": 256,
+   "role_predictability": 0.779,
+   "G2_unseen_names": 0.0,
+   "G2_seen_slot_name_pairs": 0.9688610322390314,
+   "bad_counts_total": 0,
+   "steps": 682,
+   "names_exposed_mean": 69.75,
+   "template_redraws": null
+  },
+  "d1013/w0/perm_cov": {
+   "status": "pass",
+   "auditor_sha256": "810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641",
+   "manifest_sha256": "a2ee8632cdee401b2aaf57433e9e03887d986439c78745796ccd22791e7d98b7",
+   "compiler_sha256": "dd897aa3992c00e872d2831323741d4671e9a1afbe70734fad9121488ed3ada3",
+   "study": "RR-vartrace-v3-coverage-depth10_13",
+   "family_offset": 32,
+   "query_depths": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "families": [
+    "vt32",
+    "vt47"
+   ],
+   "rows": {
+    "train": 16384,
+    "dev": 64,
+    "M": 256,
+    "CF": 256,
+    "G1": 256,
+    "G2": 768,
+    "SW": 768,
+    "S": 512
+   },
+   "minor_rows_min": 256,
+   "minor_rows_max": 256,
+   "role_predictability": 0.0986,
+   "G2_unseen_names": 0.0,
+   "G2_seen_slot_name_pairs": 0.9688610322390314,
+   "bad_counts_total": 0,
+   "steps": 682,
+   "names_exposed_mean": 69.75,
+   "template_redraws": null
+  },
+  "d1013/w0/anchor_unc": {
+   "status": "pass",
+   "auditor_sha256": "810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641",
+   "manifest_sha256": "e1391a413c88e13422ed4c7431e9a6e354bc61b067f1e9ad2a12ec7d9eada37a",
+   "compiler_sha256": "dd897aa3992c00e872d2831323741d4671e9a1afbe70734fad9121488ed3ada3",
+   "study": "RR-vartrace-v3-coverage-depth10_13",
+   "family_offset": 32,
+   "query_depths": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "families": [
+    "vt32",
+    "vt47"
+   ],
+   "rows": {
+    "train": 16384,
+    "dev": 64,
+    "M": 256,
+    "CF": 256,
+    "G1": 256,
+    "G2": 768,
+    "SW": 768,
+    "S": 512
+   },
+   "minor_rows_min": 256,
+   "minor_rows_max": 256,
+   "role_predictability": 0.7807,
+   "G2_unseen_names": 0.0,
+   "G2_seen_slot_name_pairs": 0.0,
+   "bad_counts_total": 0,
+   "steps": 682,
+   "names_exposed_mean": 69.56,
+   "template_redraws": null
+  },
+  "d1013/w0/perm_unc": {
+   "status": "pass",
+   "auditor_sha256": "810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641",
+   "manifest_sha256": "85f9e4ef9462e3d249312813cc67dd5a635e0c657bddfe89aa5ca458fdeb5b6d",
+   "compiler_sha256": "dd897aa3992c00e872d2831323741d4671e9a1afbe70734fad9121488ed3ada3",
+   "study": "RR-vartrace-v3-coverage-depth10_13",
+   "family_offset": 32,
+   "query_depths": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "families": [
+    "vt32",
+    "vt47"
+   ],
+   "rows": {
+    "train": 16384,
+    "dev": 64,
+    "M": 256,
+    "CF": 256,
+    "G1": 256,
+    "G2": 768,
+    "SW": 768,
+    "S": 512
+   },
+   "minor_rows_min": 256,
+   "minor_rows_max": 256,
+   "role_predictability": 0.1001,
+   "G2_unseen_names": 0.0,
+   "G2_seen_slot_name_pairs": 0.0,
+   "bad_counts_total": 0,
+   "steps": 682,
+   "names_exposed_mean": 69.56,
+   "template_redraws": null
+  },
+  "d1013/w1/anchor_cov": {
+   "status": "pass",
+   "auditor_sha256": "810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641",
+   "manifest_sha256": "86cd41a72e7a5eca1d14a946c1392eaee3b20ebf9fd623acaa4bba9799de6694",
+   "compiler_sha256": "dd897aa3992c00e872d2831323741d4671e9a1afbe70734fad9121488ed3ada3",
+   "study": "RR-vartrace-v3-coverage-depth10_13",
+   "family_offset": 32,
+   "query_depths": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "families": [
+    "vt32",
+    "vt47"
+   ],
+   "rows": {
+    "train": 16384,
+    "dev": 64,
+    "M": 256,
+    "CF": 256,
+    "G1": 256,
+    "G2": 768,
+    "SW": 768,
+    "S": 512
+   },
+   "minor_rows_min": 256,
+   "minor_rows_max": 256,
+   "role_predictability": 0.7793,
+   "G2_unseen_names": 0.0,
+   "G2_seen_slot_name_pairs": 0.9644630248635666,
+   "bad_counts_total": 0,
+   "steps": 682,
+   "names_exposed_mean": 70.38,
+   "template_redraws": null
+  },
+  "d1013/w1/perm_cov": {
+   "status": "pass",
+   "auditor_sha256": "810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641",
+   "manifest_sha256": "310142ef48166db4d00245d1edf69a7fabb98db8e49ba64ffa6d7a76cdf6a311",
+   "compiler_sha256": "dd897aa3992c00e872d2831323741d4671e9a1afbe70734fad9121488ed3ada3",
+   "study": "RR-vartrace-v3-coverage-depth10_13",
+   "family_offset": 32,
+   "query_depths": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "families": [
+    "vt32",
+    "vt47"
+   ],
+   "rows": {
+    "train": 16384,
+    "dev": 64,
+    "M": 256,
+    "CF": 256,
+    "G1": 256,
+    "G2": 768,
+    "SW": 768,
+    "S": 512
+   },
+   "minor_rows_min": 256,
+   "minor_rows_max": 256,
+   "role_predictability": 0.0988,
+   "G2_unseen_names": 0.0,
+   "G2_seen_slot_name_pairs": 0.9644630248635666,
+   "bad_counts_total": 0,
+   "steps": 682,
+   "names_exposed_mean": 70.38,
+   "template_redraws": null
+  },
+  "d1013/w1/anchor_unc": {
+   "status": "pass",
+   "auditor_sha256": "810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641",
+   "manifest_sha256": "76cb8685213453d624756ab96ca1423a2cceb68e18ad3c58b1400539253ecdd7",
+   "compiler_sha256": "dd897aa3992c00e872d2831323741d4671e9a1afbe70734fad9121488ed3ada3",
+   "study": "RR-vartrace-v3-coverage-depth10_13",
+   "family_offset": 32,
+   "query_depths": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "families": [
+    "vt32",
+    "vt47"
+   ],
+   "rows": {
+    "train": 16384,
+    "dev": 64,
+    "M": 256,
+    "CF": 256,
+    "G1": 256,
+    "G2": 768,
+    "SW": 768,
+    "S": 512
+   },
+   "minor_rows_min": 256,
+   "minor_rows_max": 256,
+   "role_predictability": 0.7811,
+   "G2_unseen_names": 0.0,
+   "G2_seen_slot_name_pairs": 0.0,
+   "bad_counts_total": 0,
+   "steps": 682,
+   "names_exposed_mean": 70.19,
+   "template_redraws": null
+  },
+  "d1013/w1/perm_unc": {
+   "status": "pass",
+   "auditor_sha256": "810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641",
+   "manifest_sha256": "e73b0859ad4d80cf3bb253ccf09019cdc4e4253582b5dfc12ebe4fe05b003d86",
+   "compiler_sha256": "dd897aa3992c00e872d2831323741d4671e9a1afbe70734fad9121488ed3ada3",
+   "study": "RR-vartrace-v3-coverage-depth10_13",
+   "family_offset": 32,
+   "query_depths": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "families": [
+    "vt32",
+    "vt47"
+   ],
+   "rows": {
+    "train": 16384,
+    "dev": 64,
+    "M": 256,
+    "CF": 256,
+    "G1": 256,
+    "G2": 768,
+    "SW": 768,
+    "S": 512
+   },
+   "minor_rows_min": 256,
+   "minor_rows_max": 256,
+   "role_predictability": 0.1005,
+   "G2_unseen_names": 0.0,
+   "G2_seen_slot_name_pairs": 0.0,
+   "bad_counts_total": 0,
+   "steps": 682,
+   "names_exposed_mean": 70.19,
+   "template_redraws": null
+  },
+  "d1013/w2/anchor_cov": {
+   "status": "pass",
+   "auditor_sha256": "810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641",
+   "manifest_sha256": "3f266f51624cf8ccd266c01d5b205cd6593ff51e2bac594b12130f0b31bbf9fa",
+   "compiler_sha256": "dd897aa3992c00e872d2831323741d4671e9a1afbe70734fad9121488ed3ada3",
+   "study": "RR-vartrace-v3-coverage-depth10_13",
+   "family_offset": 32,
+   "query_depths": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "families": [
+    "vt32",
+    "vt47"
+   ],
+   "rows": {
+    "train": 16384,
+    "dev": 64,
+    "M": 256,
+    "CF": 256,
+    "G1": 256,
+    "G2": 768,
+    "SW": 768,
+    "S": 512
+   },
+   "minor_rows_min": 256,
+   "minor_rows_max": 256,
+   "role_predictability": 0.7793,
+   "G2_unseen_names": 0.0,
+   "G2_seen_slot_name_pairs": 0.9780633563310613,
+   "bad_counts_total": 0,
+   "steps": 682,
+   "names_exposed_mean": 70.12,
+   "template_redraws": null
+  },
+  "d1013/w2/perm_cov": {
+   "status": "pass",
+   "auditor_sha256": "810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641",
+   "manifest_sha256": "a4d7a789008a77bd7221fb8da1e9aa84709c8ef04186981b63aefd57d182c391",
+   "compiler_sha256": "dd897aa3992c00e872d2831323741d4671e9a1afbe70734fad9121488ed3ada3",
+   "study": "RR-vartrace-v3-coverage-depth10_13",
+   "family_offset": 32,
+   "query_depths": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "families": [
+    "vt32",
+    "vt47"
+   ],
+   "rows": {
+    "train": 16384,
+    "dev": 64,
+    "M": 256,
+    "CF": 256,
+    "G1": 256,
+    "G2": 768,
+    "SW": 768,
+    "S": 512
+   },
+   "minor_rows_min": 256,
+   "minor_rows_max": 256,
+   "role_predictability": 0.0993,
+   "G2_unseen_names": 0.0,
+   "G2_seen_slot_name_pairs": 0.9780633563310613,
+   "bad_counts_total": 0,
+   "steps": 682,
+   "names_exposed_mean": 70.12,
+   "template_redraws": null
+  },
+  "d1013/w2/anchor_unc": {
+   "status": "pass",
+   "auditor_sha256": "810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641",
+   "manifest_sha256": "f3170ba4354919b599b32993d76b910a7424e91a2f3316faa8274d2f1f9288b4",
+   "compiler_sha256": "dd897aa3992c00e872d2831323741d4671e9a1afbe70734fad9121488ed3ada3",
+   "study": "RR-vartrace-v3-coverage-depth10_13",
+   "family_offset": 32,
+   "query_depths": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "families": [
+    "vt32",
+    "vt47"
+   ],
+   "rows": {
+    "train": 16384,
+    "dev": 64,
+    "M": 256,
+    "CF": 256,
+    "G1": 256,
+    "G2": 768,
+    "SW": 768,
+    "S": 512
+   },
+   "minor_rows_min": 256,
+   "minor_rows_max": 256,
+   "role_predictability": 0.781,
+   "G2_unseen_names": 0.0,
+   "G2_seen_slot_name_pairs": 0.0,
+   "bad_counts_total": 0,
+   "steps": 682,
+   "names_exposed_mean": 69.94,
+   "template_redraws": null
+  },
+  "d1013/w2/perm_unc": {
+   "status": "pass",
+   "auditor_sha256": "810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641",
+   "manifest_sha256": "406546e9adaed9c2d7e1d48ffd7d15f59c893ce27117da63d9a6352763ff6405",
+   "compiler_sha256": "dd897aa3992c00e872d2831323741d4671e9a1afbe70734fad9121488ed3ada3",
+   "study": "RR-vartrace-v3-coverage-depth10_13",
+   "family_offset": 32,
+   "query_depths": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "families": [
+    "vt32",
+    "vt47"
+   ],
+   "rows": {
+    "train": 16384,
+    "dev": 64,
+    "M": 256,
+    "CF": 256,
+    "G1": 256,
+    "G2": 768,
+    "SW": 768,
+    "S": 512
+   },
+   "minor_rows_min": 256,
+   "minor_rows_max": 256,
+   "role_predictability": 0.1011,
+   "G2_unseen_names": 0.0,
+   "G2_seen_slot_name_pairs": 0.0,
+   "bad_counts_total": 0,
+   "steps": 682,
+   "names_exposed_mean": 69.94,
+   "template_redraws": null
+  },
+  "d69/w0/anchor_cov": {
+   "status": "pass",
+   "auditor_sha256": "810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641",
+   "manifest_sha256": "bb485ce270eac25180c800e46f0874b38d13c350ceb6dad7baac628ae359d282",
+   "compiler_sha256": "dd897aa3992c00e872d2831323741d4671e9a1afbe70734fad9121488ed3ada3",
+   "study": "RR-vartrace-v3-coverage-depth6_9",
+   "family_offset": 16,
+   "query_depths": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "families": [
+    "vt16",
+    "vt31"
+   ],
+   "rows": {
+    "train": 16384,
+    "dev": 64,
+    "M": 256,
+    "CF": 256,
+    "G1": 256,
+    "G2": 768,
+    "SW": 768,
+    "S": 512
+   },
+   "minor_rows_min": 256,
+   "minor_rows_max": 256,
+   "role_predictability": 0.7872,
+   "G2_unseen_names": 0.0,
+   "G2_seen_slot_name_pairs": 0.9861745314870315,
+   "bad_counts_total": 0,
+   "steps": 682,
+   "names_exposed_mean": 58.12,
+   "template_redraws": null
+  },
+  "d69/w0/perm_cov": {
+   "status": "pass",
+   "auditor_sha256": "810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641",
+   "manifest_sha256": "d8ee4ed3624beea56bf814f385a5a28feccbe3c787687b35590af81371f19306",
+   "compiler_sha256": "dd897aa3992c00e872d2831323741d4671e9a1afbe70734fad9121488ed3ada3",
+   "study": "RR-vartrace-v3-coverage-depth6_9",
+   "family_offset": 16,
+   "query_depths": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "families": [
+    "vt16",
+    "vt31"
+   ],
+   "rows": {
+    "train": 16384,
+    "dev": 64,
+    "M": 256,
+    "CF": 256,
+    "G1": 256,
+    "G2": 768,
+    "SW": 768,
+    "S": 512
+   },
+   "minor_rows_min": 256,
+   "minor_rows_max": 256,
+   "role_predictability": 0.1333,
+   "G2_unseen_names": 0.0,
+   "G2_seen_slot_name_pairs": 0.9861745314870315,
+   "bad_counts_total": 0,
+   "steps": 682,
+   "names_exposed_mean": 58.12,
+   "template_redraws": null
+  },
+  "d69/w0/anchor_unc": {
+   "status": "pass",
+   "auditor_sha256": "810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641",
+   "manifest_sha256": "6c9fb5f8f6da416ccd7e88ba644f61ff9ac62f386af65aeccfc9095909e99aef",
+   "compiler_sha256": "dd897aa3992c00e872d2831323741d4671e9a1afbe70734fad9121488ed3ada3",
+   "study": "RR-vartrace-v3-coverage-depth6_9",
+   "family_offset": 16,
+   "query_depths": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "families": [
+    "vt16",
+    "vt31"
+   ],
+   "rows": {
+    "train": 16384,
+    "dev": 64,
+    "M": 256,
+    "CF": 256,
+    "G1": 256,
+    "G2": 768,
+    "SW": 768,
+    "S": 512
+   },
+   "minor_rows_min": 256,
+   "minor_rows_max": 256,
+   "role_predictability": 0.7899,
+   "G2_unseen_names": 0.0,
+   "G2_seen_slot_name_pairs": 0.0,
+   "bad_counts_total": 0,
+   "steps": 682,
+   "names_exposed_mean": 57.69,
+   "template_redraws": null
+  },
+  "d69/w0/perm_unc": {
+   "status": "pass",
+   "auditor_sha256": "810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641",
+   "manifest_sha256": "e126e637c423f79956748ae95f5ddd7a5a32208f06287088621c764e61b2a27f",
+   "compiler_sha256": "dd897aa3992c00e872d2831323741d4671e9a1afbe70734fad9121488ed3ada3",
+   "study": "RR-vartrace-v3-coverage-depth6_9",
+   "family_offset": 16,
+   "query_depths": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "families": [
+    "vt16",
+    "vt31"
+   ],
+   "rows": {
+    "train": 16384,
+    "dev": 64,
+    "M": 256,
+    "CF": 256,
+    "G1": 256,
+    "G2": 768,
+    "SW": 768,
+    "S": 512
+   },
+   "minor_rows_min": 256,
+   "minor_rows_max": 256,
+   "role_predictability": 0.1359,
+   "G2_unseen_names": 0.0,
+   "G2_seen_slot_name_pairs": 0.0,
+   "bad_counts_total": 0,
+   "steps": 682,
+   "names_exposed_mean": 57.69,
+   "template_redraws": null
+  },
+  "d69/w1/anchor_cov": {
+   "status": "pass",
+   "auditor_sha256": "810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641",
+   "manifest_sha256": "1e3548e27e5ef8de8faf8766f12ab122893041d2611fb4d08ca72064a35b2882",
+   "compiler_sha256": "dd897aa3992c00e872d2831323741d4671e9a1afbe70734fad9121488ed3ada3",
+   "study": "RR-vartrace-v3-coverage-depth6_9",
+   "family_offset": 16,
+   "query_depths": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "families": [
+    "vt16",
+    "vt31"
+   ],
+   "rows": {
+    "train": 16384,
+    "dev": 64,
+    "M": 256,
+    "CF": 256,
+    "G1": 256,
+    "G2": 768,
+    "SW": 768,
+    "S": 512
+   },
+   "minor_rows_min": 256,
+   "minor_rows_max": 256,
+   "role_predictability": 0.7875,
+   "G2_unseen_names": 0.0,
+   "G2_seen_slot_name_pairs": 0.9874177327302327,
+   "bad_counts_total": 0,
+   "steps": 682,
+   "names_exposed_mean": 58.94,
+   "template_redraws": null
+  },
+  "d69/w1/perm_cov": {
+   "status": "pass",
+   "auditor_sha256": "810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641",
+   "manifest_sha256": "ca8deb072d3fa2b8fc5a91352b8ce5b0b0edb936b960c2a71a5a009bf0fd7fd5",
+   "compiler_sha256": "dd897aa3992c00e872d2831323741d4671e9a1afbe70734fad9121488ed3ada3",
+   "study": "RR-vartrace-v3-coverage-depth6_9",
+   "family_offset": 16,
+   "query_depths": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "families": [
+    "vt16",
+    "vt31"
+   ],
+   "rows": {
+    "train": 16384,
+    "dev": 64,
+    "M": 256,
+    "CF": 256,
+    "G1": 256,
+    "G2": 768,
+    "SW": 768,
+    "S": 512
+   },
+   "minor_rows_min": 256,
+   "minor_rows_max": 256,
+   "role_predictability": 0.1308,
+   "G2_unseen_names": 0.0,
+   "G2_seen_slot_name_pairs": 0.9874177327302327,
+   "bad_counts_total": 0,
+   "steps": 682,
+   "names_exposed_mean": 58.94,
+   "template_redraws": null
+  },
+  "d69/w1/anchor_unc": {
+   "status": "pass",
+   "auditor_sha256": "810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641",
+   "manifest_sha256": "58ef3b2be75dc85b08a0c0dd89186716766995efd5d0ddef4a13a553106761fe",
+   "compiler_sha256": "dd897aa3992c00e872d2831323741d4671e9a1afbe70734fad9121488ed3ada3",
+   "study": "RR-vartrace-v3-coverage-depth6_9",
+   "family_offset": 16,
+   "query_depths": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "families": [
+    "vt16",
+    "vt31"
+   ],
+   "rows": {
+    "train": 16384,
+    "dev": 64,
+    "M": 256,
+    "CF": 256,
+    "G1": 256,
+    "G2": 768,
+    "SW": 768,
+    "S": 512
+   },
+   "minor_rows_min": 256,
+   "minor_rows_max": 256,
+   "role_predictability": 0.7902,
+   "G2_unseen_names": 0.0,
+   "G2_seen_slot_name_pairs": 0.0,
+   "bad_counts_total": 0,
+   "steps": 682,
+   "names_exposed_mean": 59.25,
+   "template_redraws": null
+  },
+  "d69/w1/perm_unc": {
+   "status": "pass",
+   "auditor_sha256": "810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641",
+   "manifest_sha256": "7e26aee239c096e7f171dbd1b908ded7b046d2e680506960b0acb504f4fc801c",
+   "compiler_sha256": "dd897aa3992c00e872d2831323741d4671e9a1afbe70734fad9121488ed3ada3",
+   "study": "RR-vartrace-v3-coverage-depth6_9",
+   "family_offset": 16,
+   "query_depths": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "families": [
+    "vt16",
+    "vt31"
+   ],
+   "rows": {
+    "train": 16384,
+    "dev": 64,
+    "M": 256,
+    "CF": 256,
+    "G1": 256,
+    "G2": 768,
+    "SW": 768,
+    "S": 512
+   },
+   "minor_rows_min": 256,
+   "minor_rows_max": 256,
+   "role_predictability": 0.134,
+   "G2_unseen_names": 0.0,
+   "G2_seen_slot_name_pairs": 0.0,
+   "bad_counts_total": 0,
+   "steps": 682,
+   "names_exposed_mean": 59.25,
+   "template_redraws": null
+  },
+  "d69/w2/anchor_cov": {
+   "status": "pass",
+   "auditor_sha256": "810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641",
+   "manifest_sha256": "0efb924c830079d47349d0e2946e37f86c387c225a9f814f5d2f27741a10903d",
+   "compiler_sha256": "dd897aa3992c00e872d2831323741d4671e9a1afbe70734fad9121488ed3ada3",
+   "study": "RR-vartrace-v3-coverage-depth6_9",
+   "family_offset": 16,
+   "query_depths": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "families": [
+    "vt16",
+    "vt31"
+   ],
+   "rows": {
+    "train": 16384,
+    "dev": 64,
+    "M": 256,
+    "CF": 256,
+    "G1": 256,
+    "G2": 768,
+    "SW": 768,
+    "S": 512
+   },
+   "minor_rows_min": 256,
+   "minor_rows_max": 256,
+   "role_predictability": 0.7868,
+   "G2_unseen_names": 0.0,
+   "G2_seen_slot_name_pairs": 0.989916564916565,
+   "bad_counts_total": 0,
+   "steps": 682,
+   "names_exposed_mean": 56.94,
+   "template_redraws": null
+  },
+  "d69/w2/perm_cov": {
+   "status": "pass",
+   "auditor_sha256": "810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641",
+   "manifest_sha256": "e7b21cb7a026ac98266e0a04a7610a1d1f8e25dda99844297cb629027e1ae755",
+   "compiler_sha256": "dd897aa3992c00e872d2831323741d4671e9a1afbe70734fad9121488ed3ada3",
+   "study": "RR-vartrace-v3-coverage-depth6_9",
+   "family_offset": 16,
+   "query_depths": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "families": [
+    "vt16",
+    "vt31"
+   ],
+   "rows": {
+    "train": 16384,
+    "dev": 64,
+    "M": 256,
+    "CF": 256,
+    "G1": 256,
+    "G2": 768,
+    "SW": 768,
+    "S": 512
+   },
+   "minor_rows_min": 256,
+   "minor_rows_max": 256,
+   "role_predictability": 0.1331,
+   "G2_unseen_names": 0.0,
+   "G2_seen_slot_name_pairs": 0.989916564916565,
+   "bad_counts_total": 0,
+   "steps": 682,
+   "names_exposed_mean": 56.94,
+   "template_redraws": null
+  },
+  "d69/w2/anchor_unc": {
+   "status": "pass",
+   "auditor_sha256": "810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641",
+   "manifest_sha256": "834f72ce7800ebf2b6d9dc1b8074344dfec536b2dff593a32ec2c71a6f71ede3",
+   "compiler_sha256": "dd897aa3992c00e872d2831323741d4671e9a1afbe70734fad9121488ed3ada3",
+   "study": "RR-vartrace-v3-coverage-depth6_9",
+   "family_offset": 16,
+   "query_depths": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "families": [
+    "vt16",
+    "vt31"
+   ],
+   "rows": {
+    "train": 16384,
+    "dev": 64,
+    "M": 256,
+    "CF": 256,
+    "G1": 256,
+    "G2": 768,
+    "SW": 768,
+    "S": 512
+   },
+   "minor_rows_min": 256,
+   "minor_rows_max": 256,
+   "role_predictability": 0.7894,
+   "G2_unseen_names": 0.0,
+   "G2_seen_slot_name_pairs": 0.0,
+   "bad_counts_total": 0,
+   "steps": 682,
+   "names_exposed_mean": 56.94,
+   "template_redraws": null
+  },
+  "d69/w2/perm_unc": {
+   "status": "pass",
+   "auditor_sha256": "810e749e3f4226d75b887e086bf18a0147a3aef6f5fa5d84da533b454029e641",
+   "manifest_sha256": "e0c49e7f1e7463d8f9ba5ba0caea83231e9d76a3efad6013fda8f0d24bbe8b42",
+   "compiler_sha256": "dd897aa3992c00e872d2831323741d4671e9a1afbe70734fad9121488ed3ada3",
+   "study": "RR-vartrace-v3-coverage-depth6_9",
+   "family_offset": 16,
+   "query_depths": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "families": [
+    "vt16",
+    "vt31"
+   ],
+   "rows": {
+    "train": 16384,
+    "dev": 64,
+    "M": 256,
+    "CF": 256,
+    "G1": 256,
+    "G2": 768,
+    "SW": 768,
+    "S": 512
+   },
+   "minor_rows_min": 256,
+   "minor_rows_max": 256,
+   "role_predictability": 0.1359,
+   "G2_unseen_names": 0.0,
+   "G2_seen_slot_name_pairs": 0.0,
+   "bad_counts_total": 0,
+   "steps": 682,
+   "names_exposed_mean": 56.94,
+   "template_redraws": null
+  }
+ }
+}

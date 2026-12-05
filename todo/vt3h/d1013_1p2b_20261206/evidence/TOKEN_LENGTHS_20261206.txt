@@ -1,0 +1,23 @@
+host A100, 2026-12-06 03:58:30 CST; python 3.12.3; script sha256 64584e68d94cae2df72b64efeebc82b571b8151b9bcf69da54179c92a1f79f74
+tokenizers of source A and source M share one vocabulary: True
+cap on generated tokens: 256
+data/rr_vartrace_v3_harder_d69: 12 regime dirs, 231168 rows, longest target 180, longest prompt 130, longest prompt+target 306, targets over cap 0
+data/rr_vartrace_v3_harder_d1013: 12 regime dirs, 231168 rows, longest target 243, longest prompt 159, longest prompt+target 398, targets over cap 0
+  train        n=16384 depths=[8, 9, 10, 11] target median=156 max=206 over cap=0 (0.0%) prompt max=143
+  dev_monitor  n=   64 depths=[8, 9, 10, 11] target median=157 max=197 over cap=0 (0.0%) prompt max=134
+  probe_M      n=  256 depths=[8, 9, 10, 11] target median=156 max=197 over cap=0 (0.0%) prompt max=134
+  probe_CF     n=  256 depths=[8, 9, 10, 11] target median=156 max=197 over cap=0 (0.0%) prompt max=134
+  probe_G1     n=  256 depths=[8, 9, 10, 11] target median=163 max=197 over cap=0 (0.0%) prompt max=134
+  probe_G2     n=  768 depths=[8, 9, 10, 11] target median=158 max=198 over cap=0 (0.0%) prompt max=135
+  probe_SW     n=  768 depths=[8, 9, 10, 11] target median=161 max=197 over cap=0 (0.0%) prompt max=137
+  probe_S      n=  512 depths=[8, 9, 10, 11] target median=159 max=198 over cap=0 (0.0%) prompt max=128
+scratch/k24/w0/anchor_unc: 1 regime dirs, 19264 rows, longest target 206, longest prompt 143, longest prompt+target 349, targets over cap 0
+  train        n=16384 depths=[14, 15, 16, 17] target median=252 max=302 over cap=7170 (43.8%) prompt max=184
+  dev_monitor  n=   64 depths=[14, 15, 16, 17] target median=252 max=288 over cap=29 (45.3%) prompt max=170
+  probe_M      n=  256 depths=[14, 15, 16, 17] target median=252 max=292 over cap=111 (43.4%) prompt max=184
+  probe_CF     n=  256 depths=[14, 15, 16, 17] target median=252 max=292 over cap=111 (43.4%) prompt max=184
+  probe_G1     n=  256 depths=[14, 15, 16, 17] target median=252 max=287 over cap=112 (43.8%) prompt max=170
+  probe_G2     n=  768 depths=[14, 15, 16, 17] target median=254 max=294 over cap=344 (44.8%) prompt max=175
+  probe_SW     n=  768 depths=[14, 15, 16, 17] target median=254 max=291 over cap=336 (43.8%) prompt max=178
+  probe_S      n=  512 depths=[14, 15, 16, 17] target median=253 max=295 over cap=224 (43.8%) prompt max=173
+scratch/k48/w0/anchor_unc: 1 regime dirs, 19264 rows, longest target 302, longest prompt 184, longest prompt+target 482, targets over cap 8437

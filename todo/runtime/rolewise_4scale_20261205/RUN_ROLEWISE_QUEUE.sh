@@ -86,7 +86,19 @@ say "role-wise queue $HOST ($SIZES) started pid $$; waiting for $E1X4Q to end"
 while pgrep -u "$(id -un)" -f "$E1X4Q" > /dev/null; do sleep 300; done   # by script name, however it was launched
 say "$E1X4Q is no longer running; its last log line: $(tail -1 "$R/reports/RR_E1X4_4SCALE_20261205/$( [ "$HOST" = h100 ] && echo queue_h100.log || echo queue.log )" | cut -c1-160)"
 
+# Free space the volume must have before a size starts (GB): four cells in flight plus the driver's own 60 GiB
+# floor. In flight a cell holds its ten per-step weight files and one checkpoint: about 18 GB at 300M, 30 GB at
+# 520M, 72 GB at 1.2B. The volume is shared, so a size that does not fit stops the queue instead of filling it.
+# Added 2026-12-06, when the volume had 609 GB free against the 850 GB the amendment was written with.
+need_gb() { case $1 in 300m) echo 150 ;; 520m) echo 200 ;; 1.2b) echo 350 ;; *) echo 350 ;; esac; }
+free_gb() { df -BG --output=avail "$R" | tail -1 | tr -dc 0-9; }
+
 for size in $SIZES; do
+  free=$(free_gb); need=$(need_gb "$size")
+  if [ -z "$free" ] || [ "$free" -lt "$need" ]; then
+    say "STOP before $size: ${free:-unknown} GB free on the volume, $need GB required"; exit 1
+  fi
+  say "space check $size: $free GB free, $need GB required"
   run_one "$size" SMOKE || { say "STOP at SMOKE $size"; exit 1; }
   run_one "$size" E1    || { say "STOP at E1 $size"; exit 1; }
   say "done $size"

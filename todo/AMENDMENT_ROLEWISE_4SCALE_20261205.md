@@ -121,3 +121,37 @@ strike it before the first main campaign is read.
   not floored, computed only if at least three remain.
 
 No other subset will be introduced after the fact.
+
+## Executed on the OSU volume, 2026-12-06 (03:13-03:25 CST; 14:13-14:25 EST on 12-05)
+
+Recorded after the fact. This file as written above (sha256 `016f0ffe…`) was placed in
+`reports/RR_ROLEWISE_4SCALE_20261205/` before anything else was done there.
+
+* **Nothing had landed from the 12-05 attempt**: no role-wise 4-scale directory under `scripts/` or
+  `reports/`, nothing in the memory-disk scratch.
+* **Stack built** by `build_rolewise_4scale_stack.py --tools scripts/rr_rolewise_4scale_20261205_tools`:
+  17 files, contract `a6fc24b3…`, evaluator `b2c9f67b…`, trainer `2a7b5081…`. Every entry of
+  `TRAINER_CODE_SHA256.json` matches its file; `surface_contract.py` is byte-identical to the 130M
+  role-wise contract and `train_surface.py` to the scale-study trainer (`cmp`).
+* **Registration dry-run in memory-disk scratch against the real manifest**, all six campaigns:
+  smoke 2 cells and main 16 cells at each scale, four blocks, the rates of the table above,
+  microbatch 16 at 300M and 520M and 4 at 1.2B. The smoke gate passes at each scale and the main
+  gate refuses without a smoke, as intended. The scratch tree was removed.
+* **One change to the queue script after the rehearsal**: before each size it now requires free
+  space on the volume (150 GB at 300M, 200 GB at 520M, 350 GB at 1.2B) and stops the queue if there
+  is less. The volume had 609 GB free at launch, not the 850 GB this file was written with, and four
+  1.2B cells hold an estimated 290 GB in flight. The check is 12 lines in the outer loop; it was
+  syntax-checked and its first two evaluations are in the queue logs, but it did not go through the
+  41-check rehearsal. Installed script sha256 `14d9f73d…`; the rehearsed one (`00dd1a43…`) is kept
+  beside it as `RUN_ROLEWISE_QUEUE.rehearsed_20261205.sh`. The estimate of space in flight is the
+  writer's, scaled from the 300M figure; it was not measured at 1.2B.
+* **Queues started** with `nohup setsid`, logs `queue_h200.log` and `queue_h100.log`:
+
+  | host | sizes | started (EST, 12-05) | smoke campaign sha256 | state at start |
+  |---|---|---|---|---|
+  | h200 | 300m | 14:21:23 | `edbbef2e…` | registered, gate `pass`, driver waiting for a card |
+  | h100 | 520m, then 1.2b | 14:24:02 | `a2b41659…` | registered, gate `pass`, driver waiting for a card |
+
+  Both E1X4 queues had already ended (`queue v2 complete` 01:38 EST, `queue h100 complete` 04:30
+  EST). All four permitted cards on each host were held by the account's other chain, which is not
+  asked to give way, so no role-wise cell has trained yet.

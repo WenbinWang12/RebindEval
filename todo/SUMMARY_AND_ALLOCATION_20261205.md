@@ -18,6 +18,14 @@ not to connect for now. The E1X4 queues already started there run detached and d
 connection; their state below is still the 05:25 CST reading. H100X committed `5c9e3e9` at 05:35
 CST. The lines changed by this revision are marked "r3".
 
+**Revision 4, 12-06 03:30 CST.** State only; the allocation of §4 is unchanged. All three sides were
+read again (`PROGRESS_20261206.md`). Finished since revision 3: VT3H 1.2B on H100X (48), E1X4 300M
+and 520M at 2× and 4× on OSU (32), and 14 of 24 cells of VT3H 300M source M. 254 to 290 cells remain.
+The A100 grid had stopped for 19 hours on source M's pilot pair and was repaired and relaunched
+(`AMENDMENT_VT3H_PILOT_EVAL_REUSE_M_20261206.md`). The role-wise queues are on the OSU volume and
+waiting for cards. E1X4 at 300M and 520M is read; no VT3H optimizer contrast is read, because the
+design's choice of primary reading is not on record (§5, point 5). Lines changed are marked "r4".
+
 Supersedes the host assignments in `ALLOCATION_20261129.md` and `OUTSTANDING_20261129.md`.
 
 ---
@@ -49,7 +57,9 @@ extension round.
 | Coverage variant, 130M, six worlds, source M | 24/24, read 12-03 (OSU) | I_P −0.09 [−0.21, +0.02]: no predictability effect. Optimizer gap mixed; speed gap negative in all four regimes |
 | Role-wise iGSM, 130M | 24/24, read 12-03 (OSU) | all four intervals cover zero, but held-out accuracy is exactly 0% for both optimizers in 8 of 10 (A) and 7 of 10 (M) families, so the estimand is not identified: "not measurable here", not "no effect" |
 | Harder variant (VT3H), pilot gate | accepted 12-03 | Rebind 50.5% (A), 53.3% (M), band [30, 70]; family-offset 16, knob closed |
-| Harder variant, 300M source A | **24/24 complete on the A100, 12-05; not read yet** | — |
+| Harder variant, 300M source A | **24/24 complete on the A100, 12-05** | r4: Rebind 70.4%, mean over both optimizers and the whole grid (blinded). No optimizer contrast read; see §5, point 5 |
+| Harder variant, 1.2B, both sources | r4: **48/48 complete on H100X, 12-05** | Rebind 84.1% (A) and 82.8% (M) by the same blinded reading: above the 30–70 band. No optimizer contrast read |
+| E1X4 at 300M and 520M, 2× and 4× | r4: **32/32 complete on OSU, read 12-06** | Muon − AdamW on Rebind at 4×: 300M −3.5 [−24.1, +19.8] (A, "closed") and −5.5 [−25.0, +8.0] (M, inconclusive, still moving); 520M −9.0 [−29.5, +10.9] (A, inconclusive) and −23.8 [−35.4, −12.5] (M, gap persists, still moving). Two blocks each; `analysis/e1x4_4scale_reading_20261206/` |
 | External benchmarks, panels 1 and 2 | complete (panel 2 36/36) | within a scale panel 2 is more redundant than panel 1 (mean \|r\| 0.55 against 0.42) |
 
 ---
@@ -58,12 +68,12 @@ extension round.
 
 | where | what | state |
 |---|---|---|
-| A100, GPUs 4–7 | VT3H 300M source M, 24 cells | r3: 4 complete, 4 running, 16 waiting at 06:35 CST |
-| A100 | VT3H 520M wait chain (48 cells) | armed; starts when 300M source M completes. The 1.2B chain was stopped at 05:21 CST: that stage is H100X's |
+| A100, GPUs 4–7 | VT3H 300M source M, 24 cells | r4: stopped 12-05 08:26 CST at 12/24 on the pilot pair, relaunched 12-06 03:10 CST; 14 complete, 4 running, 6 waiting at 03:28 CST |
+| A100 | VT3H 520M wait chain (48 cells) | r4: refused on 12-05 08:33 CST when source M read `failed`; armed again 12-06 03:11 CST. The 1.2B chain was stopped at 05:21 CST on 12-05: that stage was H100X's and is complete |
 | A100 | checkpoint archiver | **dead since 12-04 23:40 CST**, HTTP 403 on a private-repository commit. 16 cells archived and pruned; the prune loop is alive and has nothing new it may delete |
-| OSU H200, GPUs 4–7 | E1X4 300M at 2×, 8 cells | 1 complete, 3 running on GPUs 4, 6, 7; GPU 5 is another user's. The 300M-4× smoke and main are queued behind it |
-| OSU H100, GPUs 0–3 | E1X4 520M at 2× and 4×, 16 cells | registered on `h100` and queued at 16:16 EST. **Not started: all four cards were taken by another chain of the same account within the minute**, so the smoke driver is waiting for an idle card |
-| H100X, 8 GPUs | H1 iGSM spectral 300M · H2 VT3H 1.2B | r3, from `H100X_REVISION2_PROGRESS_20261205.md` (05:35 CST): the duplicate coverage tranche was cancelled at 4 of 48 cells on the operator's direct instruction; the H1 smoke and the H2 source-A smoke are running, and the H2 main registers by itself once its smoke passes |
+| OSU H200, GPUs 4–7 | r4: role-wise 300M, 16 cells | E1X4 300M at 2× and 4× is complete (16/16, 12-05 14:38 CST). The role-wise queue was started 12-06 03:21 CST; its smoke is registered and gated and waits for a card. All four permitted cards are held by another chain of the same account |
+| OSU H100, GPUs 0–3 | r4: role-wise 520M, then 1.2B, 32 cells | E1X4 520M at 2× and 4× is complete (16/16, 12-05 17:30 CST). The role-wise queue was started 12-06 03:24 CST; its 520M smoke is registered and gated and waits for a card, for the same reason |
+| H100X, 8 GPUs | r4: H1 iGSM spectral 300M, then H3–H6 | H2 (VT3H 1.2B) is complete, 48/48, published 12-05 23:03 CST. No commit since 12-05 05:35 CST; 17 iGSM 300M cells are in its checkpoint archive, which is all this side knows of H1 |
 
 ---
 
@@ -175,3 +185,12 @@ GPUs 0 and 1 were idle at 05:21 CST but belong to the other project's block and 
    **Closed (r3): H100X cancelled them at 4 of 48 on the operator's direct instruction.**
 4. **No Hugging Face token** is available on any host this side can reach, so the A100 archiver
    stays down and inputs travel through the repository.
+5. **r4: which VT3H reading is primary.** `DESIGN_VT3H_20261203.json` leaves the choice between the
+   harder variant and the matched-step reading "to be fixed when the pilot result is known, and
+   before either is read for an optimizer difference", and no record of that choice was found. No
+   optimizer contrast is read at any scale until it is on record.
+6. **r4: the harder variant is above its band at 1.2B** (84.1% and 82.8%, blinded reading) and at
+   the band's top edge at 300M (70.4%). Whether 1.2B needs a harder setting has to be decided
+   before any optimizer gap is seen.
+7. **r4: the OSU volume has 609 GB free.** The role-wise queue checks free space before each size
+   and stops before 1.2B if fewer than 350 GB are free.

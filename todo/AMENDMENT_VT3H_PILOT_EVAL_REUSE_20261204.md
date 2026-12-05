@@ -57,3 +57,9 @@ unaffected cells run normally, and source M's 24 cells follow.
 
 The linked `stepNNNN/COMPLETE.json` files carry the pilot campaign's sha256 (`33cae9c3…`), not
 main's. That is recorded here and in `REUSED_FROM_PILOT.json`; nothing rewrites them.
+
+## Addendum, 2026-12-06
+
+The same decision was extended to source M's pilot pair (`main_300m_M`, campaign sha256
+`a1b7870a…`) in `AMENDMENT_VT3H_PILOT_EVAL_REUSE_M_20261206.md`. The tool's receipts name this
+file for both sources; for source M the 12-06 file is the record.

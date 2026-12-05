@@ -1,0 +1,89 @@
+{
+ "written": "2026-12-06",
+ "analyzer": {
+  "path": "todo/runtime/e1x4_4scale_20261205/e1x4_4scale_analyze.py",
+  "sha256": "4597a6b5e66bb1fe0ed2a0380231838bcd326ebd903b0b0ed6328dc90389d405",
+  "derived_from": "scripts/rr_surface_v4_e1x4_20261027/e1x4_analyze.py (sha256 b80a738725a84bcc...), the 130M analysis"
+ },
+ "curve_extractor": "analyze_e1.py, unmodified, sha256 df61a2d34c4d372c... (same bytes on both hosts)",
+ "campaigns": {
+  "300m": {
+   "x1": {
+    "host_class": "a100",
+    "lr_grid_campaign_sha256": "86cb1a83b6b486b3...",
+    "e1_campaign_sha256": "0f0cbf4aa51bfd81...",
+    "cells": "k0-o22 from the learning-rate grid at the selected rate, k2-o22 from E1"
+   },
+   "x2": {
+    "host_class": "h200",
+    "campaign_sha256": "c496b72f3494b856..."
+   },
+   "x4": {
+    "host_class": "h200",
+    "campaign_sha256": "234f5731a5b0988c..."
+   }
+  },
+  "520m": {
+   "x1": {
+    "host_class": "a100",
+    "lr_grid_campaign_sha256": "355b3a5ffa328d9c...",
+    "e1_campaign_sha256": "b974607c4b9b8d74...",
+    "cells": "k0-o22 from the learning-rate grid at the selected rate, k2-o22 from E1"
+   },
+   "x2": {
+    "host_class": "h100",
+    "campaign_sha256": "3d4e900b798f32fc..."
+   },
+   "x4": {
+    "host_class": "h100",
+    "campaign_sha256": "b3c6cb5921577f5b..."
+   }
+  }
+ },
+ "curve_files": {
+  "300m_x1_selected_curves_long.csv": {
+   "sha256": "e2fe172267d3be1a9468bf8bdb8b94df8822a5ae11c02987f6c5aef077577b69",
+   "bytes": 868164,
+   "stored_as": "curves/300m_x1_selected_curves_long.csv.gz"
+  },
+  "300m_e1long_curves_long.csv": {
+   "sha256": "c12e52fbd816c4d260ca238c7760d0e41fc257412f1bba0a22dca46ec292532f",
+   "bytes": 1081162,
+   "stored_as": "curves/300m_e1long_curves_long.csv.gz"
+  },
+  "300m_e1x4_curves_long.csv": {
+   "sha256": "c411150457bb38fd5f4316f84d9b72d58ca3994bf82db1b765dbf052b40ea8c8",
+   "bytes": 1241968,
+   "stored_as": "curves/300m_e1x4_curves_long.csv.gz"
+  },
+  "520m_x1_selected_curves_long.csv": {
+   "sha256": "43ad1740fb976a0a2287e74aeb1d237b9b105833bfb89e16e760a8e0df9613e9",
+   "bytes": 870622,
+   "stored_as": "curves/520m_x1_selected_curves_long.csv.gz"
+  },
+  "520m_e1long_curves_long.csv": {
+   "sha256": "84dc01296b888ca656ed2656006b2a27679aa014e56ba8925a7741dd85b9743f",
+   "bytes": 1083939,
+   "stored_as": "curves/520m_e1long_curves_long.csv.gz"
+  },
+  "520m_e1x4_curves_long.csv": {
+   "sha256": "cdde0707026193ca8e96e678e47dee74339234ecbfb33071ec8fd2c518c158a6",
+   "bytes": 1244481,
+   "stored_as": "curves/520m_e1x4_curves_long.csv.gz"
+  },
+  "300m_x1_selected_cells.json": {
+   "sha256": "5f8daa0fe5b0a306e7e8ce648362f8750600971af5b910da7caef5f0449fb4b8",
+   "bytes": 1130,
+   "stored_as": "curves/300m_x1_selected_cells.json"
+  },
+  "520m_x1_selected_cells.json": {
+   "sha256": "9f7d6630d9ba037949963ae24511e976a69bbf58d06574ad276104c8fe976ba6",
+   "bytes": 1128,
+   "stored_as": "curves/520m_x1_selected_cells.json"
+  }
+ },
+ "results": {
+  "E1X4_4SCALE_RESULTS.md": "384f67f584c363dc90498e38c787f6c15cad1837bc65f6d7356eb8d1ec60987f",
+  "E1X4_4SCALE_RESULTS.json": "a494fc8b94294ec5a28f70c9f9fd8b92eadc9db75747cfd3c40e45c19461163e"
+ }
+}

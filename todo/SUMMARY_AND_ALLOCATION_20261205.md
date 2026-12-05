@@ -65,7 +65,7 @@ extension round.
 | Coverage variant, 130M, six worlds, source M | 24/24, read 12-03 (OSU) | I_P −0.09 [−0.21, +0.02]: no predictability effect. Optimizer gap mixed; speed gap negative in all four regimes |
 | Role-wise iGSM, 130M | 24/24, read 12-03 (OSU) | all four intervals cover zero, but held-out accuracy is exactly 0% for both optimizers in 8 of 10 (A) and 7 of 10 (M) families, so the estimand is not identified: "not measurable here", not "no effect" |
 | Harder variant (VT3H), pilot gate | accepted 12-03 | Rebind 50.5% (A), 53.3% (M), band [30, 70]; family-offset 16, knob closed |
-| Harder variant, 300M source A | **24/24 complete on the A100, 12-05** | r4: Rebind 70.4%, mean over both optimizers and the whole grid (blinded). r5: the primary reading is ruled; the optimizer contrast is read after the registration of 12-06 is pushed |
+| Harder variant, 300M source A | **24/24 complete on the A100, 12-05** | r4: Rebind 70.4%, mean over both optimizers and the whole grid (blinded). r5, read 12-06: **I_P −0.21 [−0.37, −0.05], registered verdict "predictability effect"**; the hierarchical interval [−0.50, +0.05] includes zero and world 1 carries most of it. No overall optimizer gap at the final step. `VT3H_300M_A_READING_20261206.md` |
 | Harder variant, 1.2B, both sources | r4: **48/48 complete on H100X, 12-05** | Rebind 84.1% (A) and 82.8% (M) by the same blinded reading over the whole grid. r5: the statistic the gate was registered on (world 0, `anchor_unc`) reads 68.3 and 66.5, inside the band. No optimizer contrast read; it waits for the offset-32 pilot gate |
 | E1X4 at 300M and 520M, 2× and 4× | r4: **32/32 complete on OSU, read 12-06** | Muon − AdamW on Rebind at 4×: 300M −3.5 [−24.1, +19.8] (A, "closed") and −5.5 [−25.0, +8.0] (M, inconclusive, still moving); 520M −9.0 [−29.5, +10.9] (A, inconclusive) and −23.8 [−35.4, −12.5] (M, gap persists, still moving). Two blocks each; `analysis/e1x4_4scale_reading_20261206/` |
 | External benchmarks, panels 1 and 2 | complete (panel 2 36/36) | within a scale panel 2 is more redundant than panel 1 (mean \|r\| 0.55 against 0.42) |
@@ -116,7 +116,7 @@ generator), iGSM multi-pass at 8× above 130M (no design file).
 
 - merge iGSM 1.2B block k2-o21 (36/36 on OSU since 11-27) into `tab:igsmcomp` as the fourth block;
 - bring H100X's 40 VarTrace 1.2B spectral cells into `tab:vtspec`;
-- read VT3H 300M source A with the unmodified `vt3_analyze.py`;
+- read VT3H 300M source A with the unmodified `vt3_analyze.py` (r5: done 12-06); source M when its 24 cells are complete;
 - 130M one-epoch dW spectra for `tab:dwmetrics` (8 dashes), if the weights still exist.
 
 ---

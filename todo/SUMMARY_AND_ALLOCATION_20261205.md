@@ -34,6 +34,11 @@ H100X as H7 (`H100X_ASSIGNMENT_H7_20261206.md`). One statement of revision 4 is 
 above the band by its grid-wide mean, but inside it by the statistic the gate was registered on
 (§5, point 6). Lines changed are marked "r5".
 
+**Revision 6, 12-06 04:15 CST.** The operator saw the correction and ruled again: offset 32 runs,
+and neither 1.2B setting is primary in advance; both are measured and the choice is made at the
+end by the paper's main line (`AMENDMENT_VT3H_1P2B_TWO_SETTINGS_20261206.md`). VT3H 300M source A
+was read (§1). Lines changed are marked "r6".
+
 Supersedes the host assignments in `ALLOCATION_20261129.md` and `OUTSTANDING_20261129.md`.
 
 ---
@@ -207,8 +212,12 @@ GPUs 0 and 1 were idle at 05:21 CST but belong to the other project's block and 
    statistic (world 0, `anchor_unc`), which reads 68.3 and 66.5 at 1.2B: inside the band. The
    registered above-band rule did not fire; the new setting rests on the operator's decision and
    on the grid-wide reading (every regime 76–90%). The operator ruled before seeing this.
+   **Confirmed 12-06 (r6), with the correction in view: offset 32 runs.**
 8. **r5: two settings at 1.2B.** The registration keeps offset 16 as the primary 1.2B reading and
    adds offset 32 beside it. That choice is the registrant's and can be reversed before any 1.2B
    contrast is read.
+   **Ruled 12-06 (r6): neither is primary in advance. Both are measured, and which one leads is
+   decided at the end by the paper's main line.** Both are reported in full either way. The choice
+   is then made after the results are known, and the amendment records that now.
 7. **r4: the OSU volume has 609 GB free.** The role-wise queue checks free space before each size
    and stops before 1.2B if fewer than 350 GB are free.

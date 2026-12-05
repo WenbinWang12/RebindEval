@@ -3,6 +3,11 @@
 Adds to `H100X_ASSIGNMENT_20261205.md`; H1–H6 there are unchanged. Registration and reasons:
 `AMENDMENT_VT3H_PRIMARY_AND_1P2B_D1013_20261206.md`.
 
+**Revision 1, 12-06 04:15 CST.** The operator confirmed H7 after seeing that amendment's
+correction, and ruled that neither 1.2B setting is primary in advance
+(`AMENDMENT_VT3H_1P2B_TWO_SETTINGS_20261206.md`). One sentence under "Why" changed. Nothing in the
+scope, the inputs or the steps changed.
+
 ## Why
 
 The operator ruled on 12-06 that the harder variant is the primary reading and that 1.2B gets a
@@ -10,8 +15,9 @@ harder setting. Your offset-16 grid at 1.2B reads 84.1% (source A) and 82.8% (so
 over the whole grid, mean over both optimizers: little room. The new setting is family offset 32,
 query depth 10–13. It is the hardest setting the frozen evaluator can score.
 
-The offset-16 grid you finished stands as registered and stays the primary 1.2B reading. H7 adds
-a second 1.2B reading; it replaces nothing.
+The offset-16 grid you finished stands as registered. H7 adds a second 1.2B reading; it replaces
+nothing. Which of the two leads in the paper is the operator's choice, made after both are read;
+both are run and reported in full.
 
 ## Scope
 

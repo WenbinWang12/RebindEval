@@ -1,0 +1,15 @@
+{
+ "reading": "iGSM component arms (E4F), 1.2B, block k2-o21, 36 cells: final-step readings for tab:igsmcomp",
+ "host": "OSU H100",
+ "run": "2026-12-06, about 22:25 CST",
+ "command": "python -I extract2_portable.py <project root>, then the keys beginning 1.2b/k2-o21/ were kept",
+ "campaign": "reports/RR_E4F_20261121/igsm/1.2b/components/k2-o21/CAMPAIGN.json",
+ "sha256": {
+  "CAMPAIGN.json": "afe4fca3db0af0fe550b4204a119071d2146505eb2b6111725f54d0aeecbd732",
+  "extract2_portable.py": "39f0a4d91cea391ac9db699104c884d41a7fbde5f5c886f37d9f260f4a42205e",
+  "READINGS_1p2b_k2o21.json": "959c581a218052739506c96ee04f59711a89618f1ba0c7ad4ab1198b36464392"
+ },
+ "state": "36 of 36 cells complete, ten evaluation steps each, every step-682 evaluation pass, RUN_STATE_h100 complete",
+ "estimator": "official solution check, step 682, per probe the mean over the families of the most frequent tier (level 0)",
+ "note": "30 of the 36 cells were already on file since 2026-11-29 and are identical here; the six added are source A: all, attn_down, ffn, ffn_every3, gate_up, vo_ffn. stderr of the extraction was empty."
+}

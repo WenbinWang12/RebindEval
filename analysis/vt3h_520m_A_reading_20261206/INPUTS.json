@@ -1,0 +1,18 @@
+{
+ "reading": "VT3H (harder VarTrace coverage variant, family offset 16, depth 6-9), 520M, source A, 24 cells",
+ "host": "A100",
+ "run_started": "2026-12-06 21:32:43 CST",
+ "precondition": "Run after commit 75f92b3 (AMENDMENT_VT3H_PRIMARY_AND_1P2B_D1013_20261206.md) was pushed.",
+ "command": "python -I vt3_analyze.py --campaign reports/RR_VT3H_20261203/main_520m_A/CAMPAIGN.json --rescore scripts/rr_vartrace_rescore_20261025/vt_rescore.py --out reports/RR_VT3H_20261203/READING_520m_A_20261206",
+ "sha256": {
+  "vt3_analyze.py": "caa92e51dc36fb9b749611c8008368fc84ce473c25d2a9908edaf10d56d28389",
+  "vt_rescore.py": "7019dec413f847b267fad2824c5b766b84f847567f8dbfc65a80b7acd01bc43d",
+  "main_520m_A/CAMPAIGN.json": "63978b5fb764f7fd5a2d469173c425dad226708fdaa5dda3cbef70b4ad6b6f0d",
+  "DESIGN_VT3H_20261203.json": "bb149bcb9b6207c3024143fcc5c5d777492baccb303eaf3cae5202369f8a2115",
+  "VT3_RESULTS.md": "5fa69facd8af08bc919094ce29a039af40a4d796926ce428bcf70f6270ff7549",
+  "VT3_RESULTS.json": "d1223941cceae0b481a8a04e41900013c13a89cf369692037079e73e6568d9a6"
+ },
+ "complete_pairs": 12,
+ "missing_evaluation_steps": 0,
+ "note": "No pilot ran at 520M, so no cell carries reused evaluations. stderr of the run was empty."
+}

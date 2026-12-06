@@ -1,0 +1,44 @@
+{
+ "reading": "VarTrace E4F: per-evaluation-step curves with valid-derivation scoring, for the matched-loss reading of tab:vtspec",
+ "why": "The 11-30 and 12-01 exporters wrote exact-match accuracy in a column named G2_valid; see todo/CORRECTION_VT_SPECTRAL_CURVES_20261206.md",
+ "run": "2026-12-06, 22:40-22:45 CST, read-only, nice -n 19, no GPU",
+ "tool": "todo/runtime/vt_curves_rescore.py",
+ "tool_sha256": "0cc4c43756b8e90134d998401fad5d586a9aa75bd92cb6d50bc1c28a99ee4658",
+ "runs": [
+  {
+   "file": "curves_300m.csv",
+   "host": "A100",
+   "command": "python -I vt_curves_rescore.py <root> 300m --stages spectral,components",
+   "cells": 36,
+   "steps": 360,
+   "steps_without_item_files": 0,
+   "scoring_conflicts": 0,
+   "sha256": "cf3fddbc2723821f81b7afb1018f24395b20a4b50836c05c9c3d0fa2c60b0945"
+  },
+  {
+   "file": "curves_520m.csv",
+   "host": "OSU H200",
+   "command": "python -I vt_curves_rescore.py <root> 520m --stages spectral,components",
+   "cells": 36,
+   "steps": 360,
+   "steps_without_item_files": 0,
+   "scoring_conflicts": 0,
+   "sha256": "88e84127e5fca9f1d854a1ee303ab53e261d34628d4199d4945002c8ace2b4f3"
+  },
+  {
+   "file": "curves_1p2b_osu_components.csv",
+   "host": "OSU H200",
+   "command": "python -I vt_curves_rescore.py <root> 1.2b --stages spectral,components",
+   "cells": 9,
+   "steps": 90,
+   "steps_without_item_files": 0,
+   "scoring_conflicts": 0,
+   "sha256": "ca086c17c82fe608b4225ea5d63807f580008829137601ce280352936c57e66f",
+   "note": "components only (none/all, both sources) for blocks k0-o21, k2-o21 and p=0 of k0-o22; the 1.2B spectral arms and the k2-o22 components are on H100X"
+  }
+ ],
+ "checks": {
+  "final_step_vs_e4f_vt_final_20261201": "all 16 reference cells per scale (9 at 1.2B) reproduce that file's valid and exact fields",
+  "old_paper_csv": "all 360 rows per scale reproduce the old G2_valid in the new G2_exact column, with identical M_nll"
+ }
+}

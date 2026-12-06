@@ -1,0 +1,31 @@
+{
+ "reading": "Model-level summaries of the fine-tuning update spectra (dW), for tab:dwmetrics and fig:dw",
+ "run": "2026-12-06, about 22:45-22:48 CST, OSU H200 host, read-only, nice -n 19, no GPU",
+ "tool": "todo/runtime/dw_means_extract.py",
+ "tool_sha256": "a9df89bef714f3ff32d071061f5ab86abb984e0a09aae90fe7387eab8d7465a4",
+ "files": {
+  "dw_130m.json": {
+   "source_dir": "reports/RR_VARTRACE_PASSES_20261120_DW_SPECTRA/130m",
+   "runs": 80,
+   "with_singular_values": 80,
+   "sha256": "90933e95ebe8cc623a30f6722491605d9f0d444c351c3e1f8048576a5fa32cb5"
+  },
+  "dw_1p2b_p1.json": {
+   "source_dir": "reports/RR_VARTRACE_PASSES_20261120_DW_SPECTRA/1.2b_tf32/p1",
+   "runs": 8,
+   "with_singular_values": 8,
+   "sha256": "a7f7723056610ab3daf1e175de8e6ebd502251f16d4e47ccad6b9a52fe47da8a"
+  },
+  "dw_e4f_vartrace.json": {
+   "source_dir": "reports/RR_E4F_20261121_DW_SPECTRA/vartrace",
+   "runs": 437,
+   "with_singular_values": 0,
+   "sha256": "e87a8f21baf2f717af3c0250ae29c9577b27b2bd404f9eea15af4091da320710"
+  }
+ },
+ "checks": {
+  "against_the_paper_file": "10 runs were already in figs/data/dw_followups.json and all 10 agree to 1e-12; 78 were added by todo/runtime/dw_merge_followups.py",
+  "orderings": "in all 149 Muon/AdamW pairs of the merged file (same scale, source, block, epochs) Muon has the higher effective rank, the lower E16 and the higher stable rank"
+ },
+ "note": "The spectra themselves (DW_SPECTRA.json, DW_SIGMA.npz) stay on the server; these files hold the four model-level means per run, and for the two passes files the median sigma_i/sigma_1 the figure plots."
+}

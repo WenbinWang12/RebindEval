@@ -6,3 +6,8 @@
 *.py    text eol=lf
 *.json  text eol=lf
 *.md    text eol=lf
+
+# Result CSVs are checked against the sha256 in their receipt, so they must not be converted on the
+# way in or out of the repository: an end-of-line rewrite changes every byte of the hash while the
+# numbers stay identical. Treat them as opaque bytes, whatever endings the delivering host wrote.
+*.csv   -text

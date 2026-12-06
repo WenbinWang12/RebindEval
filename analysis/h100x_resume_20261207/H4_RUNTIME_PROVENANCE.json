@@ -1,0 +1,142 @@
+[
+  {
+    "file": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1long_20261207/TRAINER_CODE_SHA256.json",
+    "source_sha256": "010bd85bc5b6d30d61cb3bfff7f6fe67e367f2f7bf020121a4f5c75701f63975",
+    "derived_sha256": "010bd85bc5b6d30d61cb3bfff7f6fe67e367f2f7bf020121a4f5c75701f63975"
+  },
+  {
+    "file": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1long_20261207/gate_e1x4_4scale.py",
+    "source_sha256": "4329bbc062cb9575fdf085b1abae3dfaf6471866b7f8d44fdb48cb333b266c85",
+    "derived_sha256": "e6437f33c0b6f2804e194395ba97a67042ce8c1d68778b839d49fbbd8620f6cc"
+  },
+  {
+    "file": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1long_20261207/prepare_e1x4_4scale.py",
+    "source_sha256": "c91f1a07b7ac8f7e8c1c60b89a12c919e4428221261f7502ab92e998d095e607",
+    "derived_sha256": "31160ac5a9be5a80cde7de02532ca1e8ccdbc9f7ba9df06f3f71ff917e86c23b"
+  },
+  {
+    "file": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1long_20261207/run_e1.py",
+    "source_sha256": "992b385dab747d963089111434941e033f37a1d977d5d8d11eb7219931046588",
+    "derived_sha256": "992b385dab747d963089111434941e033f37a1d977d5d8d11eb7219931046588"
+  },
+  {
+    "file": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1long_20261207/smoke_summary_e1.py",
+    "source_sha256": "9e03bcefd3f0a350605d281beb7ef94a4373f03e56280cb384e16916567ffae8",
+    "derived_sha256": "9e03bcefd3f0a350605d281beb7ef94a4373f03e56280cb384e16916567ffae8"
+  },
+  {
+    "file": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1long_20261207/surface_contract.py",
+    "source_sha256": "c3e78d2eb04034f8d3b84f66c8c007315d631582349f002a05dcf1a3aac40f94",
+    "derived_sha256": "c3e78d2eb04034f8d3b84f66c8c007315d631582349f002a05dcf1a3aac40f94"
+  },
+  {
+    "file": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1long_20261207/surface_eval_scale_opfix.py",
+    "source_sha256": "b2c9f67bc24d7484e38dbacec7948c8d238d605b510e69cd199855e643aa2dd7",
+    "derived_sha256": "b2c9f67bc24d7484e38dbacec7948c8d238d605b510e69cd199855e643aa2dd7"
+  },
+  {
+    "file": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1long_20261207/surface_symbols.py",
+    "source_sha256": "d44159860f75dccd99982bf86571e5be2549aaadaf889dc815dbf13736670d24",
+    "derived_sha256": "d44159860f75dccd99982bf86571e5be2549aaadaf889dc815dbf13736670d24"
+  },
+  {
+    "file": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1long_20261207/train_surface.py",
+    "source_sha256": "2a7b5081fc7ec1dc54108973dc595a8417bfeeba5833791497383003e9f8bd1f",
+    "derived_sha256": "2a7b5081fc7ec1dc54108973dc595a8417bfeeba5833791497383003e9f8bd1f"
+  },
+  {
+    "file": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1long_20261207/worker_e1.py",
+    "source_sha256": "d82dc2d20a5b4dd7187d72c7e318dff24d0fcf1ad371a572dc6b13a5e6720e63",
+    "derived_sha256": "993173c70e780b51791b766fcf8d9de760a382a4df50e28477cf2ebd6daf3d85"
+  },
+  {
+    "file": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1long_20261207/reuse/fantastic_loader.py",
+    "source_sha256": "12b1f2b23331c8565f6cf737a9a4c10335a0cbce712e96bfc778a5a5f0e11246",
+    "derived_sha256": "12b1f2b23331c8565f6cf737a9a4c10335a0cbce712e96bfc778a5a5f0e11246"
+  },
+  {
+    "file": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1long_20261207/reuse/optim.py",
+    "source_sha256": "16f1647d395440648c403b5dd4ee99c9f18a0b839bbc10bb9f6dd53b31be615b",
+    "derived_sha256": "16f1647d395440648c403b5dd4ee99c9f18a0b839bbc10bb9f6dd53b31be615b"
+  },
+  {
+    "file": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1long_20261207/reuse/optim_e4c.py",
+    "source_sha256": "a144ebaeeac6256eb05c87c11846509c15a128279ba00f672c606eae9f120fdd",
+    "derived_sha256": "a144ebaeeac6256eb05c87c11846509c15a128279ba00f672c606eae9f120fdd"
+  },
+  {
+    "file": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1long_20261207/reuse/protocol.py",
+    "source_sha256": "ecaf273b27c74c42cfb654c836bdad0828a856249d22c478a22a972e5203d64d",
+    "derived_sha256": "ecaf273b27c74c42cfb654c836bdad0828a856249d22c478a22a972e5203d64d"
+  },
+  {
+    "file": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1x4_20261207/TRAINER_CODE_SHA256.json",
+    "source_sha256": "91cc01627c5e7a0af8412e123f0dd12626742e5f3992a909b004c1a855c9896f",
+    "derived_sha256": "91cc01627c5e7a0af8412e123f0dd12626742e5f3992a909b004c1a855c9896f"
+  },
+  {
+    "file": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1x4_20261207/gate_e1x4_4scale.py",
+    "source_sha256": "4329bbc062cb9575fdf085b1abae3dfaf6471866b7f8d44fdb48cb333b266c85",
+    "derived_sha256": "e6437f33c0b6f2804e194395ba97a67042ce8c1d68778b839d49fbbd8620f6cc"
+  },
+  {
+    "file": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1x4_20261207/prepare_e1x4_4scale.py",
+    "source_sha256": "c91f1a07b7ac8f7e8c1c60b89a12c919e4428221261f7502ab92e998d095e607",
+    "derived_sha256": "72fbf2ab2f66d2ebb9c1c66f1bec885be6fd9e4f8f2bc3083557f40187aa16ac"
+  },
+  {
+    "file": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1x4_20261207/run_e1.py",
+    "source_sha256": "992b385dab747d963089111434941e033f37a1d977d5d8d11eb7219931046588",
+    "derived_sha256": "992b385dab747d963089111434941e033f37a1d977d5d8d11eb7219931046588"
+  },
+  {
+    "file": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1x4_20261207/smoke_summary_e1.py",
+    "source_sha256": "9e03bcefd3f0a350605d281beb7ef94a4373f03e56280cb384e16916567ffae8",
+    "derived_sha256": "9e03bcefd3f0a350605d281beb7ef94a4373f03e56280cb384e16916567ffae8"
+  },
+  {
+    "file": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1x4_20261207/surface_contract.py",
+    "source_sha256": "d42bd9be323466107eac54aa5406b758da693d406ca12d8ca788e648466ac588",
+    "derived_sha256": "d42bd9be323466107eac54aa5406b758da693d406ca12d8ca788e648466ac588"
+  },
+  {
+    "file": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1x4_20261207/surface_eval_scale_opfix.py",
+    "source_sha256": "b2c9f67bc24d7484e38dbacec7948c8d238d605b510e69cd199855e643aa2dd7",
+    "derived_sha256": "b2c9f67bc24d7484e38dbacec7948c8d238d605b510e69cd199855e643aa2dd7"
+  },
+  {
+    "file": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1x4_20261207/surface_symbols.py",
+    "source_sha256": "d44159860f75dccd99982bf86571e5be2549aaadaf889dc815dbf13736670d24",
+    "derived_sha256": "d44159860f75dccd99982bf86571e5be2549aaadaf889dc815dbf13736670d24"
+  },
+  {
+    "file": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1x4_20261207/train_surface.py",
+    "source_sha256": "2a7b5081fc7ec1dc54108973dc595a8417bfeeba5833791497383003e9f8bd1f",
+    "derived_sha256": "2a7b5081fc7ec1dc54108973dc595a8417bfeeba5833791497383003e9f8bd1f"
+  },
+  {
+    "file": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1x4_20261207/worker_e1.py",
+    "source_sha256": "d82dc2d20a5b4dd7187d72c7e318dff24d0fcf1ad371a572dc6b13a5e6720e63",
+    "derived_sha256": "993173c70e780b51791b766fcf8d9de760a382a4df50e28477cf2ebd6daf3d85"
+  },
+  {
+    "file": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1x4_20261207/reuse/fantastic_loader.py",
+    "source_sha256": "12b1f2b23331c8565f6cf737a9a4c10335a0cbce712e96bfc778a5a5f0e11246",
+    "derived_sha256": "12b1f2b23331c8565f6cf737a9a4c10335a0cbce712e96bfc778a5a5f0e11246"
+  },
+  {
+    "file": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1x4_20261207/reuse/optim.py",
+    "source_sha256": "16f1647d395440648c403b5dd4ee99c9f18a0b839bbc10bb9f6dd53b31be615b",
+    "derived_sha256": "16f1647d395440648c403b5dd4ee99c9f18a0b839bbc10bb9f6dd53b31be615b"
+  },
+  {
+    "file": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1x4_20261207/reuse/optim_e4c.py",
+    "source_sha256": "a144ebaeeac6256eb05c87c11846509c15a128279ba00f672c606eae9f120fdd",
+    "derived_sha256": "a144ebaeeac6256eb05c87c11846509c15a128279ba00f672c606eae9f120fdd"
+  },
+  {
+    "file": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1x4_20261207/reuse/protocol.py",
+    "source_sha256": "ecaf273b27c74c42cfb654c836bdad0828a856249d22c478a22a972e5203d64d",
+    "derived_sha256": "ecaf273b27c74c42cfb654c836bdad0828a856249d22c478a22a972e5203d64d"
+  }
+]

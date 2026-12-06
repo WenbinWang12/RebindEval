@@ -1,0 +1,264 @@
+{
+  "schema": "e4f-spectral-lr-decision",
+  "task": "igsm",
+  "size": "300m",
+  "block": "k0-o22",
+  "rule": "DESIGN_E4F.json spectral_arms.learning_rate; scoring and gate of select_lr_scale.py (imported); all families",
+  "campaigns": [
+    {
+      "campaign": "300m/spectral_lr/k0-o22/CAMPAIGN.json",
+      "sha256": "ad06897ac30198bfdfaf762935b83b9f9bad6be86abc855909683119a26cce80"
+    },
+    {
+      "campaign": "300m/spectral_lr_x1/k0-o22/CAMPAIGN.json",
+      "sha256": "1a903fc50425c625d6d94d0894c93f117e8783a92a70d820070aee4f130a07f3"
+    }
+  ],
+  "extension_rounds_used": 1,
+  "max_extensions": 3,
+  "decision": {
+    "A/spectral_p05": {
+      "tested": [
+        0.0001,
+        0.0003,
+        0.001,
+        0.003
+      ],
+      "best_lr": 0.001,
+      "best_cell": "e4f-igsm-300m-A-spectral_p05-lr0.001-k0-o22",
+      "edge": null,
+      "extend_lr": null,
+      "status": "final",
+      "final": true,
+      "points": [
+        {
+          "lr": 0.0001,
+          "cell": "e4f-igsm-300m-A-spectral_p05-lr0.0001-k0-o22",
+          "score": 46.78819444444444,
+          "namex": 58.59375,
+          "bothx": 34.982638888888886,
+          "g1": 76.953125,
+          "g1_all": 76.953125,
+          "eligible": false
+        },
+        {
+          "lr": 0.0003,
+          "cell": "e4f-igsm-300m-A-spectral_p05-lr0.0003-k0-o22",
+          "score": 59.41840277777778,
+          "namex": 63.454861111111114,
+          "bothx": 55.38194444444444,
+          "g1": 87.5,
+          "g1_all": 87.5,
+          "eligible": false
+        },
+        {
+          "lr": 0.001,
+          "cell": "e4f-igsm-300m-A-spectral_p05-lr0.001-k0-o22",
+          "score": 68.40277777777777,
+          "namex": 74.21875,
+          "bothx": 62.58680555555556,
+          "g1": 93.75,
+          "g1_all": 93.75,
+          "eligible": true
+        },
+        {
+          "lr": 0.003,
+          "cell": "e4f-igsm-300m-A-spectral_p05-lr0.003-k0-o22",
+          "score": 54.34027777777778,
+          "namex": 57.03125,
+          "bothx": 51.64930555555556,
+          "g1": 91.015625,
+          "g1_all": 91.015625,
+          "eligible": true
+        }
+      ]
+    },
+    "A/spectral_p1": {
+      "tested": [
+        0.0001,
+        0.0003,
+        0.001,
+        0.003
+      ],
+      "best_lr": null,
+      "best_cell": null,
+      "edge": null,
+      "extend_lr": null,
+      "status": "unresolved_no_eligible_point",
+      "final": false,
+      "points": [
+        {
+          "lr": 0.0001,
+          "cell": "e4f-igsm-300m-A-spectral_p1-lr0.0001-k0-o22",
+          "score": 49.392361111111114,
+          "namex": 59.46180555555556,
+          "bothx": 39.322916666666664,
+          "g1": 81.640625,
+          "g1_all": 81.640625,
+          "eligible": false
+        },
+        {
+          "lr": 0.0003,
+          "cell": "e4f-igsm-300m-A-spectral_p1-lr0.0003-k0-o22",
+          "score": 58.24652777777778,
+          "namex": 67.96875,
+          "bothx": 48.52430555555556,
+          "g1": 85.546875,
+          "g1_all": 85.546875,
+          "eligible": false
+        },
+        {
+          "lr": 0.001,
+          "cell": "e4f-igsm-300m-A-spectral_p1-lr0.001-k0-o22",
+          "score": 53.77604166666667,
+          "namex": 58.15972222222222,
+          "bothx": 49.392361111111114,
+          "g1": 85.9375,
+          "g1_all": 85.9375,
+          "eligible": false
+        },
+        {
+          "lr": 0.003,
+          "cell": "e4f-igsm-300m-A-spectral_p1-lr0.003-k0-o22",
+          "score": 38.888888888888886,
+          "namex": 40.27777777777778,
+          "bothx": 37.5,
+          "g1": 75.78125,
+          "g1_all": 75.78125,
+          "eligible": false
+        }
+      ]
+    },
+    "M/spectral_p05": {
+      "tested": [
+        1e-05,
+        3e-05,
+        0.0001,
+        0.0003
+      ],
+      "best_lr": 3e-05,
+      "best_cell": "e4f-igsm-300m-M-spectral_p05-lr3e-05-k0-o22",
+      "edge": null,
+      "extend_lr": null,
+      "status": "final",
+      "final": true,
+      "points": [
+        {
+          "lr": 1e-05,
+          "cell": "e4f-igsm-300m-M-spectral_p05-lr1e-05-k0-o22",
+          "score": 34.89583333333333,
+          "namex": 42.447916666666664,
+          "bothx": 27.34375,
+          "g1": 59.765625,
+          "g1_all": 59.765625,
+          "eligible": false
+        },
+        {
+          "lr": 3e-05,
+          "cell": "e4f-igsm-300m-M-spectral_p05-lr3e-05-k0-o22",
+          "score": 75.26041666666666,
+          "namex": 85.59027777777777,
+          "bothx": 64.93055555555556,
+          "g1": 92.96875,
+          "g1_all": 92.96875,
+          "eligible": true
+        },
+        {
+          "lr": 0.0001,
+          "cell": "e4f-igsm-300m-M-spectral_p05-lr0.0001-k0-o22",
+          "score": 72.82986111111111,
+          "namex": 74.82638888888889,
+          "bothx": 70.83333333333333,
+          "g1": 96.09375,
+          "g1_all": 96.09375,
+          "eligible": true
+        },
+        {
+          "lr": 0.0003,
+          "cell": "e4f-igsm-300m-M-spectral_p05-lr0.0003-k0-o22",
+          "score": 64.80034722222223,
+          "namex": 64.23611111111111,
+          "bothx": 65.36458333333333,
+          "g1": 96.875,
+          "g1_all": 96.875,
+          "eligible": true
+        }
+      ]
+    },
+    "M/spectral_p1": {
+      "tested": [
+        1e-05,
+        3e-05,
+        0.0001,
+        0.0003,
+        0.001
+      ],
+      "best_lr": 0.0003,
+      "best_cell": "e4f-igsm-300m-M-spectral_p1-lr0.0003-k0-o22",
+      "edge": null,
+      "extend_lr": null,
+      "status": "final",
+      "final": true,
+      "points": [
+        {
+          "lr": 1e-05,
+          "cell": "e4f-igsm-300m-M-spectral_p1-lr1e-05-k0-o22",
+          "score": 37.41319444444444,
+          "namex": 46.96180555555556,
+          "bothx": 27.864583333333332,
+          "g1": 66.796875,
+          "g1_all": 66.796875,
+          "eligible": false
+        },
+        {
+          "lr": 3e-05,
+          "cell": "e4f-igsm-300m-M-spectral_p1-lr3e-05-k0-o22",
+          "score": 67.70833333333334,
+          "namex": 76.64930555555556,
+          "bothx": 58.767361111111114,
+          "g1": 91.796875,
+          "g1_all": 91.796875,
+          "eligible": true
+        },
+        {
+          "lr": 0.0001,
+          "cell": "e4f-igsm-300m-M-spectral_p1-lr0.0001-k0-o22",
+          "score": 65.36458333333333,
+          "namex": 67.62152777777777,
+          "bothx": 63.107638888888886,
+          "g1": 93.75,
+          "g1_all": 93.75,
+          "eligible": true
+        },
+        {
+          "lr": 0.0003,
+          "cell": "e4f-igsm-300m-M-spectral_p1-lr0.0003-k0-o22",
+          "score": 68.27256944444446,
+          "namex": 70.57291666666667,
+          "bothx": 65.97222222222223,
+          "g1": 95.703125,
+          "g1_all": 95.703125,
+          "eligible": true
+        },
+        {
+          "lr": 0.001,
+          "cell": "e4f-igsm-300m-M-spectral_p1-lr0.001-k0-o22",
+          "score": 38.28125,
+          "namex": 39.40972222222222,
+          "bothx": 37.15277777777778,
+          "g1": 73.4375,
+          "g1_all": 73.4375,
+          "eligible": false
+        }
+      ]
+    }
+  },
+  "extend": {},
+  "unresolved": [
+    "A/spectral_p1"
+  ],
+  "complete": true,
+  "selector_sha256": "09a82bcd2f3b9afac77b52e732055c929be603ce6d045beb4a69020b0c43f517",
+  "imported_selector_sha256": "061991ed4c9485a03c425302ac078fcac52158b84f7a6d09d69ce42333f16e04",
+  "written_utc": "2026-12-05T13:11:14.782437+00:00"
+}

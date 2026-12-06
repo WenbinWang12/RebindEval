@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "cells": 52,
+  "evaluations": 520,
+  "checkpoints": 52,
+  "offhost": {
+    "repo": "WUrbane/rebindeval-h100x-results-20261128",
+    "repo_type": "dataset",
+    "private": false,
+    "visibility": "public",
+    "revision": "a8bce9a539ac6268c1c5b60f4f00c0954ae74306",
+    "file": "VT3H32_1P2B_H100X_20261206.zip",
+    "bytes": 2687423,
+    "sha256": "469f90b07cd95225655f5cb8a8eef2b846bcb71171fac14de8c98218bc20a8b4",
+    "readback_verified": true
+  }
+}

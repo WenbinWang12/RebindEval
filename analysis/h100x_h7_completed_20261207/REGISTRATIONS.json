@@ -1,0 +1,37 @@
+[
+  {
+    "phase": "SMOKE",
+    "source": "A",
+    "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/reports/RR_VT3H32_H100X_20261206/smoke_h100x/CAMPAIGN.json",
+    "sha256": "e3c4a5498a933606bb95246ee3536c2fc077ba4f2bae46826c87aabb4e7a2f6c",
+    "cells": 2
+  },
+  {
+    "phase": "PILOT",
+    "source": "A",
+    "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/reports/RR_VT3H32_H100X_20261206/pilot_1p2b_A/CAMPAIGN.json",
+    "sha256": "9c8b69a5dc29af18617ad882c5636f2014b42c831ae66a627aee39f8552c56e5",
+    "cells": 2
+  },
+  {
+    "phase": "PILOT",
+    "source": "M",
+    "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/reports/RR_VT3H32_H100X_20261206/pilot_1p2b_M/CAMPAIGN.json",
+    "sha256": "10372d5750b00fd8f8bce9f745f55ff84ff15ddff73de51516de45c7ed355ce7",
+    "cells": 2
+  },
+  {
+    "phase": "MAIN",
+    "source": "A",
+    "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/reports/RR_VT3H32_H100X_20261206/main_1p2b_A/CAMPAIGN.json",
+    "sha256": "ba62afe02b38b989c66a13c2dbb49f85f1ae3fc2c993907cdb5cb639f6d4774a",
+    "cells": 24
+  },
+  {
+    "phase": "MAIN",
+    "source": "M",
+    "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/reports/RR_VT3H32_H100X_20261206/main_1p2b_M/CAMPAIGN.json",
+    "sha256": "d4b27445dbb27eb9b1b4c83e482d1dbd7a00c1883c7e5d394b1bd7446f4bdb9e",
+    "cells": 24
+  }
+]

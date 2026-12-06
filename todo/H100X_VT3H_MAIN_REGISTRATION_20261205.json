@@ -1,0 +1,16 @@
+{
+  "utc": "2026-12-04T21:36:33.786620+00:00",
+  "status": "REGISTERED_PENDING_FORMAL_GATE",
+  "campaigns": [
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/reports/RR_VT3H_H100X_20261205/main_1p2b_A/CAMPAIGN.json",
+      "sha256": "f37ebb0b7f40025f69e1fcdc385c428a8a15dcdee25bcafab551f8d702adef0e",
+      "cells": 24
+    },
+    {
+      "path": "/gemini/user/private/RebindEval-frozen/vt3h1p2b-h100x-20261205/reports/RR_VT3H_H100X_20261205/main_1p2b_M/CAMPAIGN.json",
+      "sha256": "97446822b73a2968ab09d083e3dffb5dc93b997265416847a82528711b02e907",
+      "cells": 24
+    }
+  ]
+}

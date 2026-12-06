@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-06T16:45:23.736954+00:00",
+  "process_identities": {
+    "H4:ARCHIVER_LAUNCH.json": true,
+    "H4:CONTROLLER_LAUNCH.json": true,
+    "H1:archive_LAUNCH.json": true,
+    "H1:controller_LAUNCH.json": true
+  },
+  "h4_archive_smoke_exclusion": "PASS",
+  "scope": "H4 smokes running, H1 p0 original execution gate passed; formal H4 not yet claimed"
+}

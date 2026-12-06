@@ -1,0 +1,102 @@
+{
+  "utc": "2026-12-06T16:44:20.135209+00:00",
+  "status": "PASS",
+  "size": "1.2b",
+  "cells": 44,
+  "steps": 440,
+  "steps_without_item_files": 0,
+  "scoring_conflicts": 0,
+  "csv_sha256": "1cd5376b5996100dfb41748a3312d629848d07176fa508b07bc7f03398efb1eb",
+  "csv_bytes": 77731,
+  "script_sha256": "0cc4c43756b8e90134d998401fad5d586a9aa75bd92cb6d50bc1c28a99ee4658",
+  "upstream": "ca04660",
+  "campaigns": [
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/vartrace1p2b-h100x-20261130/reports/RR_E4F_20261121/vartrace/1.2b/components/k2-o22/CAMPAIGN.json",
+      "sha256": "41a5608a76bd7fcd5ca5493a1f1cbaf783533ce32f3d85243edf47d52ff1374f",
+      "cells": [
+        "e4f-vt-1p2b-M-none-k2-o22",
+        "e4f-vt-1p2b-M-all-k2-o22",
+        "e4f-vt-1p2b-A-none-k2-o22",
+        "e4f-vt-1p2b-A-all-k2-o22"
+      ]
+    },
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/vartrace1p2b-h100x-20261130/reports/RR_E4F_20261121/vartrace/1.2b/spectral_lr/k0-o22/CAMPAIGN.json",
+      "sha256": "cfbb792344e88c2456e41f2d6ec4822b8b2ef668c59dd11d42443cb40ee6d06b",
+      "cells": [
+        "e4f-vt-1p2b-A-spectral_p05-lr3e-05-k0-o22",
+        "e4f-vt-1p2b-A-spectral_p05-lr0.0001-k0-o22",
+        "e4f-vt-1p2b-A-spectral_p05-lr0.0003-k0-o22",
+        "e4f-vt-1p2b-A-spectral_p05-lr0.001-k0-o22",
+        "e4f-vt-1p2b-A-spectral_p1-lr3e-05-k0-o22",
+        "e4f-vt-1p2b-A-spectral_p1-lr0.0001-k0-o22",
+        "e4f-vt-1p2b-A-spectral_p1-lr0.0003-k0-o22",
+        "e4f-vt-1p2b-A-spectral_p1-lr0.001-k0-o22",
+        "e4f-vt-1p2b-M-spectral_p05-lr1e-05-k0-o22",
+        "e4f-vt-1p2b-M-spectral_p05-lr3e-05-k0-o22",
+        "e4f-vt-1p2b-M-spectral_p05-lr0.0001-k0-o22",
+        "e4f-vt-1p2b-M-spectral_p05-lr0.0003-k0-o22",
+        "e4f-vt-1p2b-M-spectral_p1-lr1e-05-k0-o22",
+        "e4f-vt-1p2b-M-spectral_p1-lr3e-05-k0-o22",
+        "e4f-vt-1p2b-M-spectral_p1-lr0.0001-k0-o22",
+        "e4f-vt-1p2b-M-spectral_p1-lr0.0003-k0-o22"
+      ]
+    },
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/vartrace1p2b-h100x-20261130/reports/RR_E4F_20261121/vartrace/1.2b/spectral/k0-o22/CAMPAIGN.json",
+      "sha256": "8c488a37330d2eb5859b1e008b32f7a5f6680b2e2a9320889aaf7f582e90151b",
+      "cells": [
+        "e4f-vt-1p2b-M-spectral_p0-k0-o22",
+        "e4f-vt-1p2b-A-spectral_p0-k0-o22"
+      ]
+    },
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/vartrace1p2b-h100x-20261130/reports/RR_E4F_20261121/vartrace/1.2b/spectral/k2-o22/CAMPAIGN.json",
+      "sha256": "d4058f9b70ab35fc2238fdca2ec18140ef6308c50ac55efc198d211cf947b98d",
+      "cells": [
+        "e4f-vt-1p2b-M-spectral_p0-k2-o22",
+        "e4f-vt-1p2b-M-spectral_p05-k2-o22",
+        "e4f-vt-1p2b-M-spectral_p1-k2-o22",
+        "e4f-vt-1p2b-A-spectral_p0-k2-o22",
+        "e4f-vt-1p2b-A-spectral_p05-k2-o22",
+        "e4f-vt-1p2b-A-spectral_p1-k2-o22"
+      ]
+    },
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/vartrace1p2b-h100x-20261130/reports/RR_E4F_20261121/vartrace/1.2b/spectral/k2-o21/CAMPAIGN.json",
+      "sha256": "eb888c784da3badb4c8b270e6d652b7d5258cc6ffbeae58dac3a7ed808db2c32",
+      "cells": [
+        "e4f-vt-1p2b-M-spectral_p0-k2-o21",
+        "e4f-vt-1p2b-M-spectral_p05-k2-o21",
+        "e4f-vt-1p2b-M-spectral_p1-k2-o21",
+        "e4f-vt-1p2b-A-spectral_p0-k2-o21",
+        "e4f-vt-1p2b-A-spectral_p05-k2-o21",
+        "e4f-vt-1p2b-A-spectral_p1-k2-o21"
+      ]
+    },
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/vartrace1p2b-h100x-20261130/reports/RR_E4F_20261121/vartrace/1.2b/spectral/k0-o21/CAMPAIGN.json",
+      "sha256": "6b8cca5f9b8f85dbbf8c5093894d930ecbf04c4716d23875dc5118cf905bd11d",
+      "cells": [
+        "e4f-vt-1p2b-M-spectral_p0-k0-o21",
+        "e4f-vt-1p2b-M-spectral_p05-k0-o21",
+        "e4f-vt-1p2b-M-spectral_p1-k0-o21",
+        "e4f-vt-1p2b-A-spectral_p0-k0-o21",
+        "e4f-vt-1p2b-A-spectral_p05-k0-o21",
+        "e4f-vt-1p2b-A-spectral_p1-k0-o21"
+      ]
+    },
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/vartrace1p2b-h100x-20261130/reports/RR_E4F_20261121/vartrace/1.2b/spectral_lr_x1/k0-o22/CAMPAIGN.json",
+      "sha256": "5a1bc76f05bb083d0637b31938731c689323be9baa5000a73a6e5e66b75d4aba",
+      "cells": [
+        "e4f-vt-1p2b-A-spectral_p05-lr1e-05-k0-o22",
+        "e4f-vt-1p2b-A-spectral_p1-lr1e-05-k0-o22",
+        "e4f-vt-1p2b-M-spectral_p05-lr3e-06-k0-o22",
+        "e4f-vt-1p2b-M-spectral_p1-lr3e-06-k0-o22"
+      ]
+    }
+  ],
+  "coverage": "40 spectral cells plus 4 component endpoints, all 10 registered steps; valid derived from per-item scoring, M_nll from family means"
+}

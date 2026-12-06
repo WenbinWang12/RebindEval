@@ -1,0 +1,8 @@
+{
+  "pid": 1694,
+  "command": [
+    "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+    "-B",
+    "/gemini/user/private/RebindEval/todo/runtime/run_h1_rest_20261207.py"
+  ]
+}

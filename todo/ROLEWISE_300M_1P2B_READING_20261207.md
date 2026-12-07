@@ -9,7 +9,8 @@ of every run was empty. Outputs and input hashes: `analysis/rolewise_300m_readin
 `analysis/rolewise_1p2b_reading_20261207/`; on the volume `READING_300m_20261207/` and
 `READING_1p2b_20261207/` beside the campaigns.
 
-520M (`520m/main_h100`) stood at 15 of 16 when this was written and is read when it completes.
+520M (`520m/main_h100`) stood at 15 of 16 when this was written. It completed and was read the same
+day: `ROLEWISE_520M_READING_20261207.md`, which also has the four scales side by side.
 
 ## 1. The registered primary reading
 

@@ -1,0 +1,552 @@
+{
+ "A/floor_families": [
+  "q1_f1",
+  "q2_f0",
+  "q2_f1",
+  "q2_f2",
+  "q3_f0",
+  "q3_f3"
+ ],
+ "A/full10/adamw/G1": [
+  92.3438,
+  40
+ ],
+ "A/full10/adamw/G2_heldout_pairs": [
+  16.875,
+  40
+ ],
+ "A/full10/adamw/G2_trained_pairs": [
+  86.4062,
+  40
+ ],
+ "A/full10/adamw/M": [
+  97.6562,
+  40
+ ],
+ "A/full10/muon/G1": [
+  90.9375,
+  40
+ ],
+ "A/full10/muon/G2_heldout_pairs": [
+  5.9375,
+  40
+ ],
+ "A/full10/muon/G2_trained_pairs": [
+  80.0,
+  40
+ ],
+ "A/full10/muon/M": [
+  97.1875,
+  40
+ ],
+ "A/identified_by_floor_rule": false,
+ "A/per_family_counts": {
+  "q0_f1": {
+   "adamw/G2_heldout_pairs": [
+    39,
+    64
+   ],
+   "adamw/G2_trained_pairs": [
+    64,
+    64
+   ],
+   "floored": false,
+   "muon/G2_heldout_pairs": [
+    0,
+    64
+   ],
+   "muon/G2_trained_pairs": [
+    31,
+    64
+   ]
+  },
+  "q0_f2": {
+   "adamw/G2_heldout_pairs": [
+    62,
+    64
+   ],
+   "adamw/G2_trained_pairs": [
+    63,
+    64
+   ],
+   "floored": false,
+   "muon/G2_heldout_pairs": [
+    20,
+    64
+   ],
+   "muon/G2_trained_pairs": [
+    60,
+    64
+   ]
+  },
+  "q0_f3": {
+   "adamw/G2_heldout_pairs": [
+    0,
+    64
+   ],
+   "adamw/G2_trained_pairs": [
+    38,
+    64
+   ],
+   "floored": false,
+   "muon/G2_heldout_pairs": [
+    7,
+    64
+   ],
+   "muon/G2_trained_pairs": [
+    17,
+    64
+   ]
+  },
+  "q1_f1": {
+   "adamw/G2_heldout_pairs": [
+    0,
+    64
+   ],
+   "adamw/G2_trained_pairs": [
+    41,
+    64
+   ],
+   "floored": true,
+   "muon/G2_heldout_pairs": [
+    0,
+    64
+   ],
+   "muon/G2_trained_pairs": [
+    56,
+    64
+   ]
+  },
+  "q1_f2": {
+   "adamw/G2_heldout_pairs": [
+    7,
+    64
+   ],
+   "adamw/G2_trained_pairs": [
+    56,
+    64
+   ],
+   "floored": false,
+   "muon/G2_heldout_pairs": [
+    11,
+    64
+   ],
+   "muon/G2_trained_pairs": [
+    55,
+    64
+   ]
+  },
+  "q2_f0": {
+   "adamw/G2_heldout_pairs": [
+    0,
+    64
+   ],
+   "adamw/G2_trained_pairs": [
+    58,
+    64
+   ],
+   "floored": true,
+   "muon/G2_heldout_pairs": [
+    0,
+    64
+   ],
+   "muon/G2_trained_pairs": [
+    58,
+    64
+   ]
+  },
+  "q2_f1": {
+   "adamw/G2_heldout_pairs": [
+    0,
+    64
+   ],
+   "adamw/G2_trained_pairs": [
+    60,
+    64
+   ],
+   "floored": true,
+   "muon/G2_heldout_pairs": [
+    0,
+    64
+   ],
+   "muon/G2_trained_pairs": [
+    59,
+    64
+   ]
+  },
+  "q2_f2": {
+   "adamw/G2_heldout_pairs": [
+    0,
+    64
+   ],
+   "adamw/G2_trained_pairs": [
+    54,
+    64
+   ],
+   "floored": true,
+   "muon/G2_heldout_pairs": [
+    0,
+    64
+   ],
+   "muon/G2_trained_pairs": [
+    53,
+    64
+   ]
+  },
+  "q3_f0": {
+   "adamw/G2_heldout_pairs": [
+    0,
+    64
+   ],
+   "adamw/G2_trained_pairs": [
+    55,
+    64
+   ],
+   "floored": true,
+   "muon/G2_heldout_pairs": [
+    0,
+    64
+   ],
+   "muon/G2_trained_pairs": [
+    64,
+    64
+   ]
+  },
+  "q3_f3": {
+   "adamw/G2_heldout_pairs": [
+    0,
+    64
+   ],
+   "adamw/G2_trained_pairs": [
+    64,
+    64
+   ],
+   "floored": true,
+   "muon/G2_heldout_pairs": [
+    0,
+    64
+   ],
+   "muon/G2_trained_pairs": [
+    59,
+    64
+   ]
+  }
+ },
+ "A/tertiary": {
+  "families": [
+   "q0_f1",
+   "q0_f2",
+   "q0_f3",
+   "q1_f2"
+  ],
+  "interaction": {
+   "ci95": [
+    -39.86328125,
+    54.296875
+   ],
+   "estimate": 4.6875,
+   "verdict": "interval covers zero"
+  },
+  "n_pairs": 16,
+  "per_optimizer": {
+   "adamw": {
+    "ci95": [
+     11.328125,
+     78.90625
+    ],
+    "estimate": 44.140625
+   },
+   "muon": {
+    "ci95": [
+     17.96875,
+     85.15625
+    ],
+    "estimate": 48.828125
+   }
+  }
+ },
+ "M/floor_families": [
+  "q0_f1",
+  "q1_f1",
+  "q1_f2",
+  "q2_f0",
+  "q2_f1",
+  "q2_f2",
+  "q3_f3"
+ ],
+ "M/full10/adamw/G1": [
+  92.8125,
+  40
+ ],
+ "M/full10/adamw/G2_heldout_pairs": [
+  10.4688,
+  40
+ ],
+ "M/full10/adamw/G2_trained_pairs": [
+  86.4062,
+  40
+ ],
+ "M/full10/adamw/M": [
+  97.3438,
+  40
+ ],
+ "M/full10/muon/G1": [
+  93.2812,
+  40
+ ],
+ "M/full10/muon/G2_heldout_pairs": [
+  6.5625,
+  40
+ ],
+ "M/full10/muon/G2_trained_pairs": [
+  85.7812,
+  40
+ ],
+ "M/full10/muon/M": [
+  97.6562,
+  40
+ ],
+ "M/identified_by_floor_rule": false,
+ "M/per_family_counts": {
+  "q0_f1": {
+   "adamw/G2_heldout_pairs": [
+    0,
+    64
+   ],
+   "adamw/G2_trained_pairs": [
+    62,
+    64
+   ],
+   "floored": true,
+   "muon/G2_heldout_pairs": [
+    0,
+    64
+   ],
+   "muon/G2_trained_pairs": [
+    64,
+    64
+   ]
+  },
+  "q0_f2": {
+   "adamw/G2_heldout_pairs": [
+    49,
+    64
+   ],
+   "adamw/G2_trained_pairs": [
+    61,
+    64
+   ],
+   "floored": false,
+   "muon/G2_heldout_pairs": [
+    27,
+    64
+   ],
+   "muon/G2_trained_pairs": [
+    61,
+    64
+   ]
+  },
+  "q0_f3": {
+   "adamw/G2_heldout_pairs": [
+    7,
+    64
+   ],
+   "adamw/G2_trained_pairs": [
+    22,
+    64
+   ],
+   "floored": false,
+   "muon/G2_heldout_pairs": [
+    15,
+    64
+   ],
+   "muon/G2_trained_pairs": [
+    0,
+    64
+   ]
+  },
+  "q1_f1": {
+   "adamw/G2_heldout_pairs": [
+    0,
+    64
+   ],
+   "adamw/G2_trained_pairs": [
+    64,
+    64
+   ],
+   "floored": true,
+   "muon/G2_heldout_pairs": [
+    0,
+    64
+   ],
+   "muon/G2_trained_pairs": [
+    64,
+    64
+   ]
+  },
+  "q1_f2": {
+   "adamw/G2_heldout_pairs": [
+    0,
+    64
+   ],
+   "adamw/G2_trained_pairs": [
+    60,
+    64
+   ],
+   "floored": true,
+   "muon/G2_heldout_pairs": [
+    0,
+    64
+   ],
+   "muon/G2_trained_pairs": [
+    62,
+    64
+   ]
+  },
+  "q2_f0": {
+   "adamw/G2_heldout_pairs": [
+    0,
+    64
+   ],
+   "adamw/G2_trained_pairs": [
+    57,
+    64
+   ],
+   "floored": true,
+   "muon/G2_heldout_pairs": [
+    0,
+    64
+   ],
+   "muon/G2_trained_pairs": [
+    59,
+    64
+   ]
+  },
+  "q2_f1": {
+   "adamw/G2_heldout_pairs": [
+    0,
+    64
+   ],
+   "adamw/G2_trained_pairs": [
+    58,
+    64
+   ],
+   "floored": true,
+   "muon/G2_heldout_pairs": [
+    0,
+    64
+   ],
+   "muon/G2_trained_pairs": [
+    56,
+    64
+   ]
+  },
+  "q2_f2": {
+   "adamw/G2_heldout_pairs": [
+    0,
+    64
+   ],
+   "adamw/G2_trained_pairs": [
+    57,
+    64
+   ],
+   "floored": true,
+   "muon/G2_heldout_pairs": [
+    0,
+    64
+   ],
+   "muon/G2_trained_pairs": [
+    56,
+    64
+   ]
+  },
+  "q3_f0": {
+   "adamw/G2_heldout_pairs": [
+    11,
+    64
+   ],
+   "adamw/G2_trained_pairs": [
+    64,
+    64
+   ],
+   "floored": false,
+   "muon/G2_heldout_pairs": [
+    0,
+    64
+   ],
+   "muon/G2_trained_pairs": [
+    64,
+    64
+   ]
+  },
+  "q3_f3": {
+   "adamw/G2_heldout_pairs": [
+    0,
+    64
+   ],
+   "adamw/G2_trained_pairs": [
+    48,
+    64
+   ],
+   "floored": true,
+   "muon/G2_heldout_pairs": [
+    0,
+    64
+   ],
+   "muon/G2_trained_pairs": [
+    63,
+    64
+   ]
+  }
+ },
+ "M/tertiary": {
+  "families": [
+   "q0_f2",
+   "q0_f3",
+   "q3_f0"
+  ],
+  "interaction": {
+   "ci95": [
+    -68.75,
+    45.833333333333336
+   ],
+   "estimate": 1.5625,
+   "verdict": "interval covers zero"
+  },
+  "n_pairs": 12,
+  "per_optimizer": {
+   "adamw": {
+    "ci95": [
+     0.0,
+     82.8125
+    ],
+    "estimate": 41.666666666666664
+   },
+   "muon": {
+    "ci95": [
+     -23.4375,
+     100.0
+    ],
+    "estimate": 43.229166666666664
+   }
+  }
+ },
+ "campaign": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/reports/RR_ROLEWISE_4SCALE_20261205/520m/main_h100",
+ "campaign_sha256": "d8226d8dc0efb5d1642004a7f4a762bd643b5c622a1c8bf02f50ccdf20cabb98",
+ "cells_complete": 16,
+ "cells_total": 16,
+ "floor_rule": "G2_heldout_pairs has zero correct at step 682 in every block for both optimizers (AMENDMENT_ROLEWISE_4SCALE_20261205.md)",
+ "primary_families": [
+  "q0_f1",
+  "q0_f2",
+  "q0_f3",
+  "q1_f1",
+  "q1_f2",
+  "q2_f0",
+  "q2_f1",
+  "q2_f2",
+  "q3_f0",
+  "q3_f3"
+ ],
+ "registered_reader_sha256": "41962bdb2502869849614d7a3bb06aa2656af8d677ab90961f6ee58fcf2ffdbf"
+}

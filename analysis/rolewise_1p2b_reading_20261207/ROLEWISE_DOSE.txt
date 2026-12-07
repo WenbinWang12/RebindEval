@@ -1,0 +1,28 @@
+contrast D(Muon) - D(AdamW) on role-wise iGSM, by share of unseen pairs
+The two sources are different base models at different learning rates, so they are
+reported separately and never pooled.
+
+========================================================================
+SOURCE A  (4 blocks)
+dose    families    contrast  95% interval        
+0.50    1               4.69  [ -43.75,   46.88]
+0.75    2              -3.91  [ -29.69,   20.31]
+1.00    7               0.22  [ -16.52,   18.53]
+
+slope against dose: -1.99 points per unit share  [-95.83, +102.73]
+(negative = the deficit grows as more of the problem's pairs are unseen)
+
+========================================================================
+SOURCE M  (4 blocks)
+dose    families    contrast  95% interval        
+0.50    1              40.62  [  15.62,   62.50]
+0.75    2              -7.03  [ -35.94,   10.94]
+1.00    7              -6.70  [ -26.79,   16.08]
+
+slope against dose: -68.47 points per unit share  [-153.76, +85.94]
+(negative = the deficit grows as more of the problem's pairs are unseen)
+
+LIMIT: the dose is confounded with family identity (0.50:1, 0.75:2, 1.00:7), so this is suggestive, not a
+controlled dose-response. The controlled test is the VarTrace partial-move variant.
+Appendix only; at most one sentence in the main text noting the direction agrees.
+wrote /research/nfs_liu_1736/wang.21020/Muon_reasoning/reports/RR_ROLEWISE_4SCALE_20261205/READING_1p2b_20261207/ROLEWISE_DOSE.json

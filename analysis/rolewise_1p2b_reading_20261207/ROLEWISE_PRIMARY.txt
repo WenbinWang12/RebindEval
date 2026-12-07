@@ -1,0 +1,80 @@
+Role-wise iGSM 130M -- registered primary reading
+campaign : /research/nfs_liu_1736/wang.21020/Muon_reasoning/reports/RR_ROLEWISE_4SCALE_20261205/1.2b/main_h200
+cells    : 16 of 16 complete at step 682
+blocks   : source A -- 4  (k0-o21, k0-o22, k2-o21, k2-o22)
+blocks   : source M -- 4  (k0-o21, k0-o22, k2-o21, k2-o22)
+families : 10 full-contrast (primary), 7 original-rule (secondary)
+estimator: D = G2_trained_pairs - G2_heldout_pairs, points; mean over (family, block);
+           two-way cluster bootstrap over families and blocks, 2000 draws, seed 20261121
+note     : the two sources are DIFFERENT base models at different learning rates
+           (A: AdamW 1e-4 / Muon 1e-3; M: AdamW 3e-5 / Muon 3e-4), so they are read
+           separately and never pooled into a single block.
+
+==============================================================================
+SOURCE A -- PRIMARY: full-contrast families
+families: q0_f1, q0_f2, q0_f3, q1_f1, q1_f2, q2_f0, q2_f1, q2_f2, q3_f0, q3_f3
+
+  interaction  D(Muon) - D(AdamW) =  -0.16 pts   95% CI [-15.32, +14.69]   interval covers zero
+
+    D(muon ) = +81.09 pts   95% CI [+64.38, +92.97]   interval excludes zero, positive
+    D(adamw) = +81.25 pts   95% CI [+64.06, +94.69]   interval excludes zero, positive
+
+    (40 family x block pairs contribute to the interaction)
+
+    sensitivity: SE ~ 7.66 pts; this source could detect a gap of about 21.4 pts
+                 at 80% power. A covered interval means no effect of that size
+                 was found -- not that a smaller effect is absent.
+
+==============================================================================
+SOURCE A -- SECONDARY (registered in advance): original-rule families
+families: q0_f3, q1_f1, q1_f2, q2_f0, q2_f1, q3_f0, q3_f3
+
+  interaction  D(Muon) - D(AdamW) =  +0.22 pts   95% CI [-16.52, +18.53]   interval covers zero
+
+    D(muon ) = +85.71 pts   95% CI [+69.86, +98.21]   interval excludes zero, positive
+    D(adamw) = +85.49 pts   95% CI [+64.73, +99.33]   interval excludes zero, positive
+
+    (28 family x block pairs contribute to the interaction)
+
+    sensitivity: SE ~ 8.94 pts; this source could detect a gap of about 25.1 pts
+                 at 80% power. A covered interval means no effect of that size
+                 was found -- not that a smaller effect is absent.
+
+==============================================================================
+SOURCE M -- PRIMARY: full-contrast families
+families: q0_f1, q0_f2, q0_f3, q1_f1, q1_f2, q2_f0, q2_f1, q2_f2, q3_f0, q3_f3
+
+  interaction  D(Muon) - D(AdamW) =  -2.03 pts   95% CI [-19.22, +16.25]   interval covers zero
+
+    D(muon ) = +73.28 pts   95% CI [+50.00, +90.62]   interval excludes zero, positive
+    D(adamw) = +75.31 pts   95% CI [+47.18, +97.19]   interval excludes zero, positive
+
+    (40 family x block pairs contribute to the interaction)
+
+    sensitivity: SE ~ 9.05 pts; this source could detect a gap of about 25.4 pts
+                 at 80% power. A covered interval means no effect of that size
+                 was found -- not that a smaller effect is absent.
+
+==============================================================================
+SOURCE M -- SECONDARY (registered in advance): original-rule families
+families: q0_f3, q1_f1, q1_f2, q2_f0, q2_f1, q3_f0, q3_f3
+
+  interaction  D(Muon) - D(AdamW) =  -6.70 pts   95% CI [-26.79, +16.08]   interval covers zero
+
+    D(muon ) = +75.00 pts   95% CI [+45.53, +93.53]   interval excludes zero, positive
+    D(adamw) = +81.70 pts   95% CI [+45.75, +99.33]   interval excludes zero, positive
+
+    (28 family x block pairs contribute to the interaction)
+
+    sensitivity: SE ~ 10.94 pts; this source could detect a gap of about 30.6 pts
+                 at 80% power. A covered interval means no effect of that size
+                 was found -- not that a smaller effect is absent.
+
+==============================================================================
+Both sources are reported, and both family subsets within each; none was chosen after
+seeing the numbers. An interval covering zero is the result and is reported as such.
+Section 3.2's wording follows the outcome, per the two forms agreed in advance.
+The sources are NOT pooled: they are different base models at different learning rates,
+and a single pooled number would not be the quantity the design registers.
+
+wrote /research/nfs_liu_1736/wang.21020/Muon_reasoning/reports/RR_ROLEWISE_4SCALE_20261205/READING_1p2b_20261207/ROLEWISE_PRIMARY.json

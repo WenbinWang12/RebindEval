@@ -1,0 +1,35 @@
+==============================================================================
+SOURCE A   blocks k0-o21, k0-o22, k2-o21, k2-o22
+  adamw  Train  95.6  Seen  89.8  Rebind trained pairs  81.1  withheld pairs   5.8
+  muon   Train  95.0  Seen  90.8  Rebind trained pairs  75.3  withheld pairs   4.7
+  floored families: 6 of 10 (q1_f1, q1_f2, q2_f0, q2_f1, q2_f2, q3_f3) -> estimand NOT identified (more than half floored)
+    q0_f1    withheld adamw  16/64  muon   0/64  | trained adamw  63/64  muon  63/64 
+    q0_f2    withheld adamw  20/64  muon  23/64  | trained adamw  60/64  muon  59/64 
+    q0_f3    withheld adamw   0/64  muon   7/64  | trained adamw  13/64  muon   6/64 
+    q1_f1    withheld adamw   0/64  muon   0/64  | trained adamw  56/64  muon  61/64    FLOORED
+    q1_f2    withheld adamw   0/64  muon   0/64  | trained adamw  64/64  muon  38/64    FLOORED
+    q2_f0    withheld adamw   0/64  muon   0/64  | trained adamw  38/64  muon  45/64    FLOORED
+    q2_f1    withheld adamw   0/64  muon   0/64  | trained adamw  57/64  muon  52/64    FLOORED
+    q2_f2    withheld adamw   0/64  muon   0/64  | trained adamw  50/64  muon  51/64    FLOORED
+    q3_f0    withheld adamw   1/64  muon   0/64  | trained adamw  63/64  muon  64/64 
+    q3_f3    withheld adamw   0/64  muon   0/64  | trained adamw  55/64  muon  43/64    FLOORED
+  tertiary (4 families off the floor): interaction +0.00 [-28.12, +30.47]  interval covers zero
+     D(muon) +63.28  D(adamw) +63.28
+==============================================================================
+SOURCE M   blocks k0-o21, k0-o22, k2-o21, k2-o22
+  adamw  Train  96.7  Seen  92.8  Rebind trained pairs  80.9  withheld pairs  11.7
+  muon   Train  96.7  Seen  90.5  Rebind trained pairs  85.5  withheld pairs  10.0
+  floored families: 5 of 10 (q1_f1, q2_f0, q2_f1, q2_f2, q3_f3) -> estimand identified
+    q0_f1    withheld adamw  16/64  muon   1/64  | trained adamw  64/64  muon  62/64 
+    q0_f2    withheld adamw  49/64  muon  59/64  | trained adamw  60/64  muon  61/64 
+    q0_f3    withheld adamw   7/64  muon   0/64  | trained adamw  22/64  muon  24/64 
+    q1_f1    withheld adamw   0/64  muon   0/64  | trained adamw  56/64  muon  64/64    FLOORED
+    q1_f2    withheld adamw   0/64  muon   4/64  | trained adamw  48/64  muon  48/64 
+    q2_f0    withheld adamw   0/64  muon   0/64  | trained adamw  58/64  muon  56/64    FLOORED
+    q2_f1    withheld adamw   0/64  muon   0/64  | trained adamw  58/64  muon  56/64    FLOORED
+    q2_f2    withheld adamw   0/64  muon   0/64  | trained adamw  53/64  muon  51/64    FLOORED
+    q3_f0    withheld adamw   3/64  muon   0/64  | trained adamw  64/64  muon  64/64 
+    q3_f3    withheld adamw   0/64  muon   0/64  | trained adamw  35/64  muon  61/64    FLOORED
+  tertiary (5 families off the floor): interaction +3.75 [-19.07, +28.75]  interval covers zero
+     D(muon) +60.94  D(adamw) +57.19
+wrote /research/nfs_liu_1736/wang.21020/Muon_reasoning/reports/RR_ROLEWISE_4SCALE_20261205/READING_300m_20261207/ROLEWISE_LEVELS_FLOOR.json

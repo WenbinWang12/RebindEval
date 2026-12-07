@@ -1,0 +1,63 @@
+{
+  "utc": "2026-12-07T16:19:22.993836+00:00",
+  "H3": {
+    "campaign_sha256": "898cebeae10688ea4e09685beee8ef329f6208b6f8ac1469033dae15d600a431",
+    "cells": 16,
+    "worker_states": {
+      "running": 3
+    },
+    "gate": {
+      "status": "pass",
+      "campaign_sha256": "898cebeae10688ea4e09685beee8ef329f6208b6f8ac1469033dae15d600a431",
+      "phase": "E4F",
+      "time": 1796660244.9259665,
+      "smoke_passed_host_classes": [
+        "h100x"
+      ],
+      "evidence": [
+        {
+          "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/reports/RR_SURFACE_V4_E1S_20261021/DATA_AUDIT.json",
+          "sha256": "475eee8508557e49aac7c76cb52022245915830009d59de157908e634801885f"
+        },
+        {
+          "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/reports/RR_SURFACE_V4_E1S_20261021/STOP_EQUIV_adamw_c680.json",
+          "sha256": "d0368bb3a751d42cd1823c4d3195973e0aa8f14246497c677edabd48773db5cf"
+        },
+        {
+          "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/reports/RR_SURFACE_V4_E1S_20261021/STOP_EQUIV_muon_k2_w030.json",
+          "sha256": "2e57ff75acc31315672fc24d8ec108cc0ee3f47d767138dad073c36109169aac"
+        },
+        {
+          "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/reports/RR_SURFACE_V4_E1S_20261021/STOP_EQUIV_muon_w045.json",
+          "sha256": "1395f688693947922367a4df8e2095995ef91965498e705682bad3440cc2ed70"
+        },
+        {
+          "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/reports/RR_SURFACE_V4_E1S_20261021/STOP_EQUIV_muon_w100.json",
+          "sha256": "22f1162c1ef5f04266197a8223e0b0053a0de43d1578276fb05a3e6d6a9127ad"
+        },
+        {
+          "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/reports/RR_SURFACE_V5_SCALE_20261024/EXPECTED_SOURCES_1.2b.json",
+          "sha256": "f4b0e637bfbd92493aad8c6a9f525c7f3bbe92c1fc215479bbfaf2bdd97dd9c1"
+        },
+        {
+          "path": "/gemini/user/private/RebindEval-frozen/igsm1p2b-h100x-20261207/reports/RR_E4F_20261121/igsm/1.2b/smoke_h100x/SMOKE_SUMMARY.json",
+          "sha256": "0c8ae642a0638a62e58b4c9b3dc9fecb35ef5b2cd655efb5c6bb1a88a5d8fd33"
+        }
+      ]
+    }
+  },
+  "H4": {
+    "formal_registered": 16,
+    "formal_started": 0,
+    "status": "STOPPED_SMOKE_EVALUATION_FAILURE_NO_THIRD_RETRY",
+    "helpers_cpu_preflight": "PASS"
+  },
+  "H6": "WAITING_FOR_H3_FINAL_THEN_OWN_SPECTRAL_SMOKE",
+  "H3_rest": "WAITING_FOR_H6_START",
+  "visible_gpus": [
+    0,
+    1,
+    2,
+    3
+  ]
+}

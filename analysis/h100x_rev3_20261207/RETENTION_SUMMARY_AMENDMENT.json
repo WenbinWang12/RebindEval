@@ -1,0 +1,7 @@
+{
+  "source": "/gemini/user/private/RebindEval-frozen/igsm1p2b-h100x-20261207/scripts/igsm_h3_20261207/smoke_summary_e1.py",
+  "source_sha256": "9e03bcefd3f0a350605d281beb7ef94a4373f03e56280cb384e16916567ffae8",
+  "derived": "/gemini/user/private/RebindEval-results/igsm1p2b_spectral_20261207/retained_summary/smoke_summary_e1.py",
+  "derived_sha256": "5042d2e9c1565c74281d67604aed0976954c81e26efee7a6cdddb4d27e3d75b7",
+  "change": "deleted-weight predicate replaced by retained byte hash equality against trainer and evaluator; other predicates unchanged"
+}

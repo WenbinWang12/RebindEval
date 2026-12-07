@@ -18,3 +18,14 @@ H4 recovery restores external helper paths without changing registered trainer b
 new host registrations will use fresh reports/runs and preserve old failed smokes.
 No formal job may start before its budget-specific smoke passes. H6 waits for final
 H3 decision and 4x base registration, then has priority over short H3 rest cells.
+
+## H3 retention-only smoke-summary correction
+
+All two training stages and four evaluated steps passed, including six batch-identity
+checks. The original summary failed solely because the deliberately preserved evaluation
+weights were not deleted. Correct only that operational predicate: require each retained
+weight's SHA256 to match its training weight_report and evaluation COMPLETE weight hash.
+Keep original status/manifest/checkpoint/batch/evaluation predicates unchanged. Record the
+source and derived summary hashes and preserve the original failed summary/controller marker.
+No scientific run or evaluation is retried. Only after the corrected retention proof passes,
+archive the resolved marker and resume the existing runner with original preflight evidence.

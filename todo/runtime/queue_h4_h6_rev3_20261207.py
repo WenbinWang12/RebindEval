@@ -20,7 +20,14 @@ def execute(C,root,report,smoke):
  cp=report/'CAMPAIGN.json';run([PY,C/'gate_e1x4_4scale.py','--campaign',cp,'--smoke-root',root],report/'gate.log')
  run([PY,C/'run_e1.py','--campaign',cp,'--campaign-sha256',hashlib.sha256(cp.read_bytes()).hexdigest(),'--host-class','h100x'],report/'driver.log')
  if smoke:
-  run([PY,C/'smoke_summary_e1.py','--campaign',cp],report/'summary.log');assert json.loads((report/'SMOKE_SUMMARY.json').read_text())['status']=='pass'
+  summary_dir=report/'retention_summary';summary_dir.mkdir(exist_ok=True)
+  original=(C/'smoke_summary_e1.py').read_text()
+  derived=original.replace('"weights_deleted": complete.get("weights_deleted_after_scoring") is True\n                          and not (run / f"weights-{step:04d}.pt").exists(),', '"weights_retained_verified": (run / f"weights-{step:04d}.pt").is_file()\n                          and sha(run / f"weights-{step:04d}.pt") == complete["weights_sha256"]\n                          and complete["weights_sha256"] == next(w["sha256"] for w in manifest["weight_reports"] if w["step"] == step),').replace('s["weights_deleted"]','s["weights_retained_verified"]')
+  assert derived != original and '"weights_deleted"' not in derived
+  (summary_dir/'smoke_summary_e1.py').write_text(derived)
+  (summary_dir/'train_surface.py').symlink_to(C/'train_surface.py')
+  save(summary_dir/'PROVENANCE.json',{'source_sha256':hashlib.sha256(original.encode()).hexdigest(),'derived_sha256':hashlib.sha256(derived.encode()).hexdigest(),'reason':'preserved weight bytes verified against trainer/evaluator rather than deleted'})
+  run([PY,summary_dir/'smoke_summary_e1.py','--campaign',cp],report/'summary.log');assert json.loads((report/'SMOKE_SUMMARY.json').read_text())['status']=='pass'
 def budget(b):
  try:
   smoke=register(b,'SMOKE');formal=register(b,'E1')

@@ -1,0 +1,46 @@
+{
+ "site": "h100x",
+ "cells": 34,
+ "evaluation_steps": 340,
+ "item_rows": 369920,
+ "units_not_reproduced": 0,
+ "scoring_conflicts": 0,
+ "campaigns": {
+  "igsm/300m/spectral/k0-o21": {
+   "cells": 5,
+   "packaged": 5,
+   "earlier_package": 0,
+   "not_complete": []
+  },
+  "igsm/300m/spectral/k0-o22": {
+   "cells": 2,
+   "packaged": 2,
+   "earlier_package": 0,
+   "not_complete": []
+  },
+  "igsm/300m/spectral/k2-o21": {
+   "cells": 5,
+   "packaged": 5,
+   "earlier_package": 0,
+   "not_complete": []
+  },
+  "igsm/300m/spectral/k2-o22": {
+   "cells": 5,
+   "packaged": 5,
+   "earlier_package": 0,
+   "not_complete": []
+  },
+  "igsm/300m/spectral_lr/k0-o22": {
+   "cells": 16,
+   "packaged": 16,
+   "earlier_package": 0,
+   "not_complete": []
+  },
+  "igsm/300m/spectral_lr_x1/k0-o22": {
+   "cells": 1,
+   "packaged": 1,
+   "earlier_package": 0,
+   "not_complete": []
+  }
+ }
+}

@@ -1,0 +1,4 @@
+{
+  "error": "Command '['/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python', '/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1long_rev3_20261207/run_e1.py', '--campaign', '/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/reports/RR_E1X4_H100X_REV3_20261207/e1long/smoke_h100x/CAMPAIGN.json', '--campaign-sha256', '205779c88c1300e748f171813d1b7520d31b4e3e13e87df0397597935609ac0b', '--host-class', 'h100x']' returned non-zero exit status 1.",
+  "no_further_retry": true
+}

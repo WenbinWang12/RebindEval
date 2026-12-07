@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1x4_rev3_20261207/surface_eval_scale_opfix.py", line 395, in <module>
+    main()
+  File "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1x4_rev3_20261207/surface_eval_scale_opfix.py", line 178, in main
+    builder = BuilderV2(root, eval_plan)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/rr_surface_v3_20261021/surface_compile_v3.py", line 80, in __init__
+    super().__init__(root, plan)
+  File "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_surface_v1_20261020/surface_compile.py", line 187, in __init__
+    self.h = load_helpers(root)
+             ^^^^^^^^^^^^^^^^^^
+  File "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_surface_v1_20261020/surface_compile.py", line 61, in load_helpers
+    if hashlib.sha256(module.read_bytes()).hexdigest() != OLD_HELPER_SHA:
+                      ^^^^^^^^^^^^^^^^^^^
+  File "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/review_eval_20261020/surface_panels.py'

@@ -1,0 +1,24 @@
+{
+  "OFFHOST_RECEIPT.json": {
+    "repo": "WUrbane/rebindeval-h100x-results-20261128",
+    "repo_type": "dataset",
+    "private": false,
+    "visibility": "public",
+    "revision": "2baa6359806f9e6fee4e6f06d19a9a8032ec8224",
+    "file": "E4F_IGSM_300M_SPECTRAL_20261207_h100x.zip",
+    "bytes": 9223843,
+    "sha256": "9959acd00f5f279a449864526374ca41bccd8166ef019157abbb2dfcf3352a19",
+    "readback_verified": true
+  },
+  "SPECTRA_OFFHOST_RECEIPT.json": {
+    "repo": "WUrbane/rebindeval-h100x-results-20261128",
+    "repo_type": "dataset",
+    "private": false,
+    "visibility": "public",
+    "revision": "9609fd370c75ef5c34cfa3a1c3e8af6be9d0b976",
+    "file": "E4F_IGSM_300M_SPECTRAL_20261207_spectra_h100x.zip",
+    "bytes": 23442660,
+    "sha256": "f7c262471354fe2a94f56f1c0ac03d83cf4611b48bfde97dd50748e710906bea",
+    "readback_verified": true
+  }
+}

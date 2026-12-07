@@ -1,0 +1,17 @@
+{
+  "paths": [
+    "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/review_eval_20261020",
+    "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/rr_e4f_igsm_20261121",
+    "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/rr_e4f_stage_tools_20261121",
+    "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/rr_e4f_vartrace_20261121",
+    "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/rr_surface_v1_20261020",
+    "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/rr_surface_v4_e1s_20261021",
+    "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/rr_surface_v5_scale_20261024",
+    "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/rr_vartrace_passes_stage_tools_20261121",
+    "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/rr_vartrace_rescore_20261025",
+    "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/rr_vartrace_v1_20261024",
+    "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/rr_e4f_igsm_h100x_20261127",
+    "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/rr_e4f_vartrace_h100x_20261127"
+  ],
+  "no_third_evaluation_started": true
+}

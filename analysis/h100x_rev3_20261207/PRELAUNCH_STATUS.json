@@ -1,0 +1,116 @@
+{
+  "utc": "2026-12-07T15:58:00.758736+00:00",
+  "hostname": "0d0a947e76f6a122f42134e7c9e181b9-taskrole1-0",
+  "visible_gpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "campaigns": [
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/a100-project/reports/RR_E4F_20261121/igsm/300m/spectral_lr/k0-o22/CAMPAIGN.json",
+      "cells": 16,
+      "complete_all_evaluations": 16,
+      "passing_evaluations": 160,
+      "states": [
+        "complete",
+        "complete",
+        "complete",
+        "complete",
+        "complete",
+        "complete",
+        "complete",
+        "complete",
+        "complete",
+        "complete",
+        "complete",
+        "complete",
+        "complete",
+        "complete",
+        "complete",
+        "complete"
+      ]
+    },
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/a100-project/reports/RR_E4F_20261121/igsm/300m/spectral_lr_x1/k0-o22/CAMPAIGN.json",
+      "cells": 1,
+      "complete_all_evaluations": 1,
+      "passing_evaluations": 10,
+      "states": [
+        "complete"
+      ]
+    },
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/a100-project/reports/RR_E4F_20261121/igsm/300m/spectral/k0-o22/CAMPAIGN.json",
+      "cells": 2,
+      "complete_all_evaluations": 2,
+      "passing_evaluations": 20,
+      "states": [
+        "complete",
+        "complete"
+      ]
+    },
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/a100-project/reports/RR_E4F_20261121/igsm/300m/spectral/k0-o21/CAMPAIGN.json",
+      "cells": 5,
+      "complete_all_evaluations": 5,
+      "passing_evaluations": 50,
+      "states": [
+        "complete",
+        "complete",
+        "complete",
+        "complete",
+        "complete"
+      ]
+    },
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/a100-project/reports/RR_E4F_20261121/igsm/300m/spectral/k2-o21/CAMPAIGN.json",
+      "cells": 5,
+      "complete_all_evaluations": 5,
+      "passing_evaluations": 50,
+      "states": [
+        "complete",
+        "complete",
+        "complete",
+        "complete",
+        "complete"
+      ]
+    },
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/a100-project/reports/RR_E4F_20261121/igsm/300m/spectral/k2-o22/CAMPAIGN.json",
+      "cells": 5,
+      "complete_all_evaluations": 5,
+      "passing_evaluations": 50,
+      "states": [
+        "complete",
+        "complete",
+        "complete",
+        "complete",
+        "complete"
+      ]
+    },
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/reports/RR_E1X4_H100X_20261207/e1long/smoke_h100x/CAMPAIGN.json",
+      "cells": 2,
+      "complete_all_evaluations": 0,
+      "passing_evaluations": 0,
+      "states": [
+        "failed",
+        "failed"
+      ]
+    },
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/reports/RR_E1X4_H100X_20261207/e1x4/smoke_h100x/CAMPAIGN.json",
+      "cells": 2,
+      "complete_all_evaluations": 0,
+      "passing_evaluations": 0,
+      "states": [
+        "failed",
+        "failed"
+      ]
+    }
+  ],
+  "H4_formal_registered": 0,
+  "H4_failure": "smoke evaluator ModuleNotFoundError reeval_runner; training passed; original evidence preserved"
+}

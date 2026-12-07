@@ -1,0 +1,14 @@
+[
+  {
+    "budget": "e1long",
+    "helper_imports": "PASS",
+    "BuilderV2_initialization": "PASS",
+    "campaign_sha256": "205779c88c1300e748f171813d1b7520d31b4e3e13e87df0397597935609ac0b"
+  },
+  {
+    "budget": "e1x4",
+    "helper_imports": "PASS",
+    "BuilderV2_initialization": "PASS",
+    "campaign_sha256": "2ad6e13240574dbe03e8b20319f18ed5d2253c9758ddcc925ffdae45bae1c01e"
+  }
+]

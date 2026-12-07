@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1long_rev3_20261207/surface_eval_scale_opfix.py", line 395, in <module>
+    main()
+  File "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1long_rev3_20261207/surface_eval_scale_opfix.py", line 115, in main
+    from tools.sol_parser import Parser
+  File "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/iGSM_legacy_a1ed1d0/tools/sol_parser.py", line 6, in <module>
+    from math_gen.problem_gen import Problem, Num, mod
+  File "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/iGSM_legacy_a1ed1d0/math_gen/problem_gen.py", line 7, in <module>
+    from math_gen.graph_gen import Graph
+  File "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/iGSM_legacy_a1ed1d0/math_gen/graph_gen.py", line 11, in <module>
+    from tools.tools import random_topological_sort
+  File "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/iGSM_legacy_a1ed1d0/tools/tools.py", line 18, in <module>
+    tokenizer = GPT2Tokenizer.from_pretrained('gpt2')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 2197, in from_pretrained
+    raise EnvironmentError(
+OSError: Can't load tokenizer for 'gpt2'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure 'gpt2' is the correct path to a directory containing all relevant files for a GPT2Tokenizer tokenizer.

@@ -1,0 +1,8 @@
+{
+  "failed_cells": [
+    "rrsurf-e1long-1.2b-smoke-M-adamw-lr3e-6-k0-o22",
+    "rrsurf-e1long-1.2b-smoke-M-muon-lr3e-5-k0-o22"
+  ],
+  "action": "one evaluator recovery via original worker; complete training reused",
+  "cache": "existing verified project GPT2 cache linked; no scientific code changed"
+}

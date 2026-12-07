@@ -1,0 +1,17 @@
+[
+  {
+    "root": "/gemini/user/private/RebindEval-frozen/igsm1p2b-h100x-20261207/scripts/igsm_h3_20261207",
+    "trainer_closure": "PASS",
+    "files": 7
+  },
+  {
+    "root": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1long_rev3_20261207",
+    "trainer_closure": "PASS",
+    "files": 7
+  },
+  {
+    "root": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/scripts/h100x_e1x4_rev3_20261207",
+    "trainer_closure": "PASS",
+    "files": 7
+  }
+]

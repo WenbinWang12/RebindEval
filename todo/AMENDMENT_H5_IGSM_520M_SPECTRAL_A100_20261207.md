@@ -70,8 +70,73 @@ could not be selected on: the chain deletes a cell's checkpoints within four min
 completion, and the panel S evaluator needs the final checkpoint. The new chain keeps the final
 checkpoint until that cell's S result exists, scores S on a permitted idle card under the per-card
 lock all our jobs share, uses the iGSM gate script and the derived selector, and is otherwise the
-follow-up script. Its name, its sha256 and a rehearsal record are added to this file **before the
-grid is registered**.
+follow-up script. It is described, with its sha256 and its rehearsal, in the next section, which
+was added to this file before the grid was registered.
+
+## The chain, its rehearsal and the dry run (added 2026-12-07 14:36 CST, before registration)
+
+Files, here under `todo/runtime/igsm_spectral_a100_20261207/` and on the A100 under
+`scripts/rr_e4f_igsm_spectral_tools_20261207/`:
+
+| file | sha256 | role |
+|---|---|---|
+| `e4f_igsm_spectral_select_a100.sh` | `987ba7b92ae64b64df41c17a97e84f0045f86e2b28c25d81ebde5247c7e96cc7` | the chain: grid with panel S, selection, extension rounds, final decision, then the rest chain |
+| `e4f_select_spectral_lr.py` | `09a82bcd2f3b9afac77b52e732055c929be603ce6d045beb4a69020b0c43f517` | copy of `todo/runtime/e4f_select_spectral_lr.py`; the chain refuses any other bytes |
+| `a100_igsm_520m_spectral_select.env` | `80c16857097180813cf0c1aa8e635d4aa1e5d343f450f895d8b7498bd52704d2` | grid and selection: 520M, cards 4–7, microbatch 8, the template above |
+| `a100_igsm_520m_spectral_rest.env` | `9a92387571c674677a47c30e0a9a585eee82f5ba4a73b95bce3f90d5982c0e5c` | for the unmodified `e4f_chain.sh`: p = 0 on k0-o22, then the three arms on k2-o22, k0-o21, k2-o21 |
+| `rehearsal/rehearse.sh` | `d5b741e24c1a1814fd83d4b4dab9350232e54f7935bd654169c6e4d4ccdbe187` | the rehearsal below |
+
+What the chain does that the host's follow-up script does not, in full:
+
+- it registers and runs the grid itself (same registrar call as `e4f_chain.sh`), without the
+  four-minute checkpoint pruner;
+- while the driver runs and after it, every completed cell is scored on panel S by the unmodified
+  `eval_s_panel_opfix.py` into `<campaign>/S/<cell>/`, on one of cards 4–7 that shows under 1 GiB in
+  use, **holding `/tmp/rr_surface_gpu<g>.lock`**, the lock the driver and every worker of ours test,
+  so an evaluation and a training cell never share a card. An evaluation takes about four minutes;
+  a card that loses the race to the driver is simply tried again;
+- of a completed cell, `checkpoint-0682.pt` is deleted once its S result exists, and
+  `checkpoint-best.pt` and `checkpoint-final.pt` once the keep process holds the cell's final-step
+  weights; every deletion is logged in `RETENTION.jsonl` with its reason. A 520M cell leaves three
+  checkpoints of 7 to 9 GB, so sixteen unpruned cells would not fit on the disk (424 GB free);
+- a failed S evaluation stops further S evaluations, lets the running cells finish, keeps the final
+  checkpoints of all unscored cells, stops the chain with a `FAILED` marker and is **not retried
+  automatically**;
+- each selection round is written to `E4F_SPECTRAL_LR_DECISION.round<r>.json` and never overwritten;
+  the last one is copied to `E4F_SPECTRAL_LR_DECISION.json`.
+
+**Rehearsal** (A100, CPU only, 14:31 CST, scratch directory, discarded): the real chain script and the
+real selector with the host's real `select_lr_scale.py`, against stub registrar, gate, driver and
+evaluator that write files of the real shapes; the stub driver holds the per-card lock while a cell
+"runs", as the real worker does. **57 of 57 checks passed**, in seven scenarios:
+
+1. the whole chain on a made-up score landscape that needs two extension rounds and leaves one case
+   unresolved: 16 + 2 + 1 cells, the expected points in each round, the expected decision, one
+   decision file per round, the final one identical to the last round, 19 S results, no S evaluation
+   overlapping a cell or another evaluation on the same card, retention as described, the rest chain
+   started with its env file;
+2. an S evaluation that fails: no further evaluation, the driver runs to its end, final checkpoints
+   kept for every unscored cell, no selection, chain stopped;
+3. the same chain started again after the failure note is removed: the grid driver is not started
+   a second time, the missing S results are scored, and the result equals scenario 1;
+4. a cell that fails in training: the chain stops and does not wait for cells that never complete;
+5. a second instance while the first holds the chain lock: refused;
+6. a selector with other bytes: refused before anything is registered;
+7. a wrong host name: refused.
+
+**Dry run with the real registrar** (scratch report directory, discarded): the 520M grid registers
+with the 16 expected cells at the rates listed above, TF32, microbatch 8, cards 4–7; its 49 code
+files and 18 data files are byte-identical to those of the registered 520M component campaign
+k0-o22; a grid cell differs from that campaign's Muon cell only in the arm fields, the learning
+rate, the id, the unit and the run directory; the real gate passes it on the existing `a100` smoke;
+an extension registration with `--lrs` gives the two cells asked for; the selector's self-test
+passes with this host's rule file; and the selector run on a grid without results exits 2 and
+writes nothing.
+
+What the rehearsal does not cover: the real panel S evaluator on a 520M spectral checkpoint. It is
+the file that scored the 520M main-experiment grid on this host and the 300M spectral grid on
+H100X, but its first run inside this chain is on the first grid cell to finish, several hours in.
+If it fails there, nothing is lost: the cells keep training and keep their final checkpoints.
 
 The update spectra the design asks for are taken by the host's `e4f_keep_spectra_a100.py`, as for
 every E4F cell here. Its two processes (CPU only) were stopped when the E4F chains ended; they are
@@ -91,6 +156,24 @@ A 300M grid cell took 3.2 h of training and 0.9 h of scoring on this host. At 52
 cell is expected: the grid in a little over a day on four cards, each extension round about 7 h, the
 remaining blocks about a day and a half.
 
-## Executed
+## Executed (recorded after launch, 2026-12-07 14:40 CST)
 
-(Filled in after launch.)
+Everything above this section (sha256 `28d78a346428da82b8f7b3763b7286e9a14f06ac2f26d9144f22599d93531d9b`,
+11,528 bytes) was placed in `reports/RR_E4F_20261121/` on the A100 at 14:35 CST, when neither
+`igsm/520m/spectral_lr` nor `igsm/520m/spectral` nor a 520M decision file existed (the launch script
+checks this and stops otherwise). `origin/main` was fetched at 14:35 CST: no commit after `8009c90`,
+and H100X's latest note lists H5 as not started.
+
+| step | time (CST, 12-07) | record |
+|---|---|---|
+| cards 4–7 idle, their locks free, no driver or chain of ours on the host, 424 GB free | 14:35:38 | |
+| the five files of the section above on the host, hashes verified | 14:35:38 | `scripts/rr_e4f_igsm_spectral_tools_20261207/` |
+| keep processes started (`e4f_keep_spectra_a100.py --mode keep`, `--mode work --threads 8`) | 14:35:38 | `keep_spectra_alibaba-10.log`; no cell of an earlier campaign was touched |
+| chain started (`nohup setsid`) | 14:35:43 | `chain_a100_igsm_520m_spectral_select.log` |
+| grid registered | 14:35:43 | campaign `040912f7ceb2aede28f2dfb09ee06f9b250bab530c901cea9cb45fdd3518afe5`, 16 cells in 16 units |
+| gate `pass` on the `a100` smoke of 11-25, driver started | 14:35:50 | microbatch 8, cards 4–7 |
+
+Owed on this side, in order: the first panel S result (the one step the rehearsal could not cover);
+the decision, published under `analysis/` as soon as it is final; the 520M tranche of E1X4 spectral
+on the OSU H100 from that decision; the result package; and stopping the two keep processes when the
+rest chain has ended.

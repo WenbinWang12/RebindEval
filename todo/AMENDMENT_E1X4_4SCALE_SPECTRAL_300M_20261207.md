@@ -149,3 +149,49 @@ Two things about how this was done that the record should carry:
 - The first upload, at 01:09 EST, went to a wrong path under the account's home directory (the
   local shell had rewritten the remote paths). The three files were removed a minute later, the
   volume was untouched, and nothing was registered from them.
+
+## 9. The reader (written 2026-12-07 14:57 CST, before any spectral 4× cell was scored)
+
+Section 7 owed a reader. It exists now, and it was written and pushed while the six cells were between
+steps 100 and 200 of 2,728, with no evaluation of any of them on disk.
+
+| file (in `todo/runtime/e1x4_4scale_20261205/`) | sha256 |
+|---|---|
+| `e1x4_4scale_spectral_analyze.py` | `a13b88ea489185a21a4b727096dd748b05c9ee22a73f6d9c1567b00200f54c02` |
+| `e1x4_4scale_spectral_analyze_test.py` | `5a75a109f0661636810227d2c7392b42943e0a736d31feb03aec186512035a6e` |
+
+What it does, and what it takes from where:
+
+- **Estimator and bootstrap are imported, not copied**, from the AdamW/Muon reader of this extension
+  (`e1x4_4scale_analyze.py`, `4597a6b5…`; the script refuses any other bytes): accuracy from the curves
+  of the unmodified `analyze_e1.py`, most frequent level, family-cluster bootstrap with rotations
+  pooled, 2,000 draws, seed 20261022.
+- **Order of the bootstrap calls: that of the 130M analysis** the design names (`e1x4_analyze.py`,
+  `b80a7387…`): one generator per scale; Muon − AdamW at 1×, 2×, 4× for source A, then M; then per
+  source p = 1 − Muon and p = 0.5 − Muon at 2,728. The six Muon − AdamW values this yields must equal
+  the registered reading of 12-06 (`analysis/e1x4_4scale_reading_20261206/E1X4_4SCALE_RESULTS.json`)
+  to the last digit, or the script stops. They do, at 300M and at 520M.
+- **The arm of a spectral cell comes from the campaign that registered it** (`arm` of the cell), not
+  from its name; the curves file says `spectral` for both arms.
+- **Readings as in the 130M script**: "advantage persists" if the interval of p = 1 − Muon lies above
+  zero in both sources, "does not persist" if it contains zero in both, otherwise "partial". With a
+  source unresolved (A at 300M) the reading is printed as **not evaluable at this scale**, naming the
+  source and the reason, as section 3 announced. A contrast with an arm whose Rebind moved by more
+  than 5 points between steps 2,000 and 2,728 is labelled "still moving" (the design's stability rule).
+- An arm is read for a source only when both rotations are present and every unit reached 2,728;
+  otherwise it is listed as pending and no number is printed for it.
+- **1×** ("and x1" in the design; the 130M script did not compute it): the same two contrasts at 682
+  steps, computed after the 4× ones so that they cannot move them, and only if the 1× spectral
+  curves are given together with a list of the cells to use (one per arm, source and rotation).
+
+Test, no GPU and no spectral result involved: the "spectral" cells are the registered 300M AdamW and
+Muon 4× cells under other names, so the expected values are known (p = 0.5 := Muon gives exactly
+0 [0, 0]; p = 1 := AdamW gives minus the registered Muon − AdamW estimate). 36 of 36 checks pass,
+among them: an existing output is not overwritten; a cell the campaign does not register, a cell
+that disagrees with its registration, two cells for one slot, a campaign of another size, a smoke
+campaign, an arm listed as unresolved that nevertheless has a cell, a changed base reader and a
+registered reading that is not reproduced are each refused; a cell short of 2,728 or a missing
+rotation makes its arm pending without changing the other arms' values.
+
+Still needed for the 1× contrasts at 300M, **from H100X**: the curves of the 1× spectral cells of
+blocks k0-o22 (the grid cells at the decided rates) and k2-o22, see `PROGRESS_20261207.md` section 3c.

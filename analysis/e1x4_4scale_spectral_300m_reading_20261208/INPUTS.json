@@ -1,0 +1,68 @@
+{
+ "written": "2026-12-08",
+ "reader": {
+  "path": "todo/runtime/e1x4_4scale_20261205/e1x4_4scale_spectral_analyze.py",
+  "sha256": "a13b88ea489185a21a4b727096dd748b05c9ee22a73f6d9c1567b00200f54c02",
+  "base": "todo/runtime/e1x4_4scale_20261205/e1x4_4scale_analyze.py",
+  "base_sha256": "4597a6b5e66bb1fe0ed2a0380231838bcd326ebd903b0b0ed6328dc90389d405"
+ },
+ "curve_extractor": "analyze_e1.py, unmodified, sha256 df61a2d34c4d372cc05a354c8630fef467b2dae660400e21d863fbc28035ce15 (OSU: scripts/rr_e4f_igsm_20261121/analyze_e1.py; the copy the 12-06 reading used)",
+ "x4_spectral": {
+  "host_class": "h200",
+  "campaign_sha256": "354188d4933d819070f58103843cacc60444622c24b2ab68a3e9ed37a56bd68d",
+  "cells": [
+   "rrsurf-e1x4-300m-A-spectral_p05-lr1e-3-k0-o22",
+   "rrsurf-e1x4-300m-A-spectral_p05-lr1e-3-k2-o22",
+   "rrsurf-e1x4-300m-M-spectral_p05-lr3e-5-k0-o22",
+   "rrsurf-e1x4-300m-M-spectral_p05-lr3e-5-k2-o22",
+   "rrsurf-e1x4-300m-M-spectral_p1-lr3e-4-k0-o22",
+   "rrsurf-e1x4-300m-M-spectral_p1-lr3e-4-k2-o22"
+  ],
+  "report": "reports/RR_E1X4_4SCALE_20261205/300m/e1x4_spectral/main_h200"
+ },
+ "x1_spectral": {
+  "host_class": "h100x",
+  "delivered_in": "analysis/h100x_rev3_20261207/H1/",
+  "cells": [
+   "e4f-igsm-300m-A-spectral_p05-k2-o22",
+   "e4f-igsm-300m-A-spectral_p05-lr0.001-k0-o22",
+   "e4f-igsm-300m-M-spectral_p05-k2-o22",
+   "e4f-igsm-300m-M-spectral_p05-lr3e-05-k0-o22",
+   "e4f-igsm-300m-M-spectral_p1-k2-o22",
+   "e4f-igsm-300m-M-spectral_p1-lr0.0003-k0-o22"
+  ],
+  "note": "H100X's cells.json is a list of records without the rotation; it was turned into the {cell: {arm, source, rotation}} map the reader takes, the rotation read from the cell id. The reader checks arm, source and rotation of every curve row against this map and stops on any disagreement. No accuracy was touched."
+ },
+ "adamw_muon_curves": "the three 300M files of analysis/e1x4_4scale_reading_20261206/curves, unchanged",
+ "registered_reading": {
+  "path": "analysis/e1x4_4scale_reading_20261206/E1X4_4SCALE_RESULTS.json",
+  "sha256": "a494fc8b94294ec5a28f70c9f9fd8b92eadc9db75747cfd3c40e45c19461163e",
+  "note": "the reader reproduced its six Muon - AdamW contrasts exactly before computing anything"
+ },
+ "curve_files": {
+  "300m_spectral_x4_curves_long.csv": {
+   "sha256": "ab8fed6b8bf318b5ab84d47b34de5ea6e276783d7bb656c237fd7e3e8e51f0bf",
+   "bytes": 1023045,
+   "stored_as": "curves/300m_spectral_x4_curves_long.csv.gz"
+  },
+  "300m_spectral_x1_curves_long.csv": {
+   "sha256": "966e95ce5e45e54628e4470a1032c35a24252e68e94996165bd28ec9942942b0",
+   "bytes": 683525,
+   "stored_as": "curves/300m_spectral_x1_curves_long.csv.gz"
+  },
+  "300m_spectral_x4_CAMPAIGN.json": {
+   "sha256": "354188d4933d819070f58103843cacc60444622c24b2ab68a3e9ed37a56bd68d",
+   "bytes": 18494,
+   "stored_as": "curves/300m_spectral_x4_CAMPAIGN.json"
+  },
+  "300m_spectral_x1_cells.json": {
+   "sha256": "590580237aae44a091eb66bbe39cf71f51510240983e491d4c565068f1872d00",
+   "bytes": 648,
+   "stored_as": "curves/300m_spectral_x1_cells.json"
+  }
+ },
+ "results": {
+  "E1X4_4SCALE_SPECTRAL_RESULTS.json": "a84c2ee7f18113daf6348220d8d075907df604506f782bc325509d50531c2ded",
+  "E1X4_4SCALE_SPECTRAL_RESULTS.md": "e95502c0d0ee0834b6acab111261cea935a07019c1cef6c9974df5dd06cbca13"
+ }
+}

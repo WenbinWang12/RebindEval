@@ -1,0 +1,330 @@
+{
+ "scale": "300m",
+ "reproduced_registered_muon_minus_adamw": true,
+ "unresolved": [
+  "A/spectral_p1"
+ ],
+ "cells_read": {
+  "x4_spectral": [
+   "rrsurf-e1x4-300m-A-spectral_p05-lr1e-3-k0-o22",
+   "rrsurf-e1x4-300m-A-spectral_p05-lr1e-3-k2-o22",
+   "rrsurf-e1x4-300m-M-spectral_p05-lr3e-5-k0-o22",
+   "rrsurf-e1x4-300m-M-spectral_p05-lr3e-5-k2-o22",
+   "rrsurf-e1x4-300m-M-spectral_p1-lr3e-4-k0-o22",
+   "rrsurf-e1x4-300m-M-spectral_p1-lr3e-4-k2-o22"
+  ],
+  "x1_spectral": [
+   "e4f-igsm-300m-A-spectral_p05-k2-o22",
+   "e4f-igsm-300m-A-spectral_p05-lr0.001-k0-o22",
+   "e4f-igsm-300m-M-spectral_p05-k2-o22",
+   "e4f-igsm-300m-M-spectral_p05-lr3e-05-k0-o22",
+   "e4f-igsm-300m-M-spectral_p1-k2-o22",
+   "e4f-igsm-300m-M-spectral_p1-lr0.0003-k0-o22"
+  ],
+  "x1_spectral_cells_in_file_not_listed": []
+ },
+ "arms_analysed": {
+  "x4": [
+   "A/spectral_p05",
+   "M/spectral_p05",
+   "M/spectral_p1"
+  ],
+  "x1": [
+   "A/spectral_p05",
+   "M/spectral_p05",
+   "M/spectral_p1"
+  ]
+ },
+ "arms_pending": {
+  "x4": [],
+  "x1": []
+ },
+ "levels": {
+  "300m/A/M/L0/adamw": [
+   100.0,
+   96.875,
+   100.0,
+   100.0,
+   100.0
+  ],
+  "300m/A/M/L0/muon": [
+   100.0,
+   99.21875,
+   100.0,
+   100.0,
+   100.0
+  ],
+  "300m/A/M/L0/spectral_p1": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "300m/A/M/L0/spectral_p05": [
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0
+  ],
+  "300m/A/G1/L0/adamw": [
+   94.53125,
+   87.5,
+   94.53125,
+   98.4375,
+   98.4375
+  ],
+  "300m/A/G1/L0/muon": [
+   92.96875,
+   93.75,
+   96.875,
+   96.875,
+   98.4375
+  ],
+  "300m/A/G1/L0/spectral_p1": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "300m/A/G1/L0/spectral_p05": [
+   93.75,
+   86.71875,
+   93.75,
+   97.65625,
+   98.4375
+  ],
+  "300m/A/G2/L0/adamw": [
+   73.4375,
+   51.5625,
+   73.046875,
+   67.96875,
+   68.359375
+  ],
+  "300m/A/G2/L0/muon": [
+   49.609375,
+   65.625,
+   54.296875,
+   62.890625,
+   64.84375
+  ],
+  "300m/A/G2/L0/spectral_p1": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "300m/A/G2/L0/spectral_p05": [
+   62.109375,
+   50.390625,
+   60.15625,
+   69.53125,
+   64.84375
+  ],
+  "300m/M/M/L0/adamw": [
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0
+  ],
+  "300m/M/M/L0/muon": [
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0
+  ],
+  "300m/M/M/L0/spectral_p1": [
+   100.0,
+   96.875,
+   99.21875,
+   100.0,
+   100.0
+  ],
+  "300m/M/M/L0/spectral_p05": [
+   100.0,
+   98.4375,
+   100.0,
+   100.0,
+   100.0
+  ],
+  "300m/M/G1/L0/adamw": [
+   95.3125,
+   93.75,
+   97.65625,
+   98.4375,
+   98.4375
+  ],
+  "300m/M/G1/L0/muon": [
+   94.53125,
+   91.40625,
+   95.3125,
+   98.4375,
+   98.4375
+  ],
+  "300m/M/G1/L0/spectral_p1": [
+   94.53125,
+   89.0625,
+   94.53125,
+   96.875,
+   98.4375
+  ],
+  "300m/M/G1/L0/spectral_p05": [
+   93.75,
+   92.1875,
+   96.09375,
+   98.4375,
+   98.4375
+  ],
+  "300m/M/G2/L0/adamw": [
+   82.421875,
+   79.6875,
+   80.46875,
+   85.15625,
+   85.15625
+  ],
+  "300m/M/G2/L0/muon": [
+   64.84375,
+   66.015625,
+   70.3125,
+   64.84375,
+   79.6875
+  ],
+  "300m/M/G2/L0/spectral_p1": [
+   67.96875,
+   53.90625,
+   64.0625,
+   67.96875,
+   69.140625
+  ],
+  "300m/M/G2/L0/spectral_p05": [
+   74.609375,
+   65.625,
+   67.96875,
+   78.90625,
+   80.859375
+  ]
+ },
+ "stability": {
+  "300m/A/muon": {
+   "change": 1.953125,
+   "stable": true
+  },
+  "300m/A/spectral_p1": null,
+  "300m/A/spectral_p05": {
+   "change": -4.6875,
+   "stable": true
+  },
+  "300m/M/muon": {
+   "change": 14.84375,
+   "stable": false
+  },
+  "300m/M/spectral_p1": {
+   "change": 1.171875,
+   "stable": true
+  },
+  "300m/M/spectral_p05": {
+   "change": 1.953125,
+   "stable": true
+  }
+ },
+ "primary": {
+  "300m/A/p1-muon": {
+   "x4": null,
+   "state": "unresolved",
+   "x1": null,
+   "x1_state": "unresolved"
+  },
+  "300m/A/p05-muon": {
+   "x4": {
+    "estimate": 0.0,
+    "ci95": [
+     -24.305555555555554,
+     23.958333333333336
+    ],
+    "n_units": 32,
+    "n_families": 8
+   },
+   "state": "read",
+   "label": "interval covers zero",
+   "x1": {
+    "estimate": 12.5,
+    "ci95": [
+     -0.5208333333333333,
+     21.52777777777778
+    ],
+    "n_units": 32,
+    "n_families": 8
+   },
+   "x1_state": "read"
+  },
+  "300m/M/p1-muon": {
+   "x4": {
+    "estimate": -10.546875,
+    "ci95": [
+     -34.69389204545455,
+     20.089285714285715
+    ],
+    "n_units": 32,
+    "n_families": 8
+   },
+   "state": "read",
+   "label": "interval covers zero; still moving",
+   "x1": {
+    "estimate": 3.125,
+    "ci95": [
+     -17.412946428571427,
+     20.004261363636342
+    ],
+    "n_units": 32,
+    "n_families": 8
+   },
+   "x1_state": "read"
+  },
+  "300m/M/p05-muon": {
+   "x4": {
+    "estimate": 1.171875,
+    "ci95": [
+     -9.028645833333334,
+     16.52157738095236
+    ],
+    "n_units": 32,
+    "n_families": 8
+   },
+   "state": "read",
+   "label": "interval covers zero; still moving",
+   "x1": {
+    "estimate": 9.765625,
+    "ci95": [
+     -6.25,
+     23.75
+    ],
+    "n_units": 32,
+    "n_families": 8
+   },
+   "x1_state": "read"
+  },
+  "300m/spectral_reading": "not evaluable at this scale (the reading needs p=1 - Muon in both sources; source A: unresolved)"
+ },
+ "auc": {
+  "300m/A/adamw": 40.928279162011364,
+  "300m/A/muon": 32.40667788234791,
+  "300m/A/spectral_p05": 33.09942616048205,
+  "300m/M/adamw": 46.514515834262205,
+  "300m/M/muon": 39.41725233714022,
+  "300m/M/spectral_p1": 35.50276938175392,
+  "300m/M/spectral_p05": 39.33027830053886
+ },
+ "inputs": {
+  "base_reader_sha256": "4597a6b5e66bb1fe0ed2a0380231838bcd326ebd903b0b0ed6328dc90389d405",
+  "spectral_campaign_sha256": "354188d4933d819070f58103843cacc60444622c24b2ab68a3e9ed37a56bd68d",
+  "x4_spectral_curves_sha256": "ab8fed6b8bf318b5ab84d47b34de5ea6e276783d7bb656c237fd7e3e8e51f0bf",
+  "registered_reading_sha256": "a494fc8b94294ec5a28f70c9f9fd8b92eadc9db75747cfd3c40e45c19461163e",
+  "x1_spectral_curves_sha256": "966e95ce5e45e54628e4470a1032c35a24252e68e94996165bd28ec9942942b0",
+  "x1_spectral_cells_sha256": "590580237aae44a091eb66bbe39cf71f51510240983e491d4c565068f1872d00"
+ }
+}

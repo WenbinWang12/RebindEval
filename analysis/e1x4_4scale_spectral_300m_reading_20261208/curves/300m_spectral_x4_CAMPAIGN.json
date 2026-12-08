@@ -1,0 +1,562 @@
+{
+  "schema": "rr-surface-v5-scale-campaign",
+  "extension": "E1X4_4SCALE",
+  "arms": "spectral",
+  "phase": "E1",
+  "size": "300m",
+  "budget": "e1x4",
+  "status": "frozen_pending_gate",
+  "created_utc": "2026-12-07T06:23:16.379506+00:00",
+  "root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning",
+  "report_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/reports/RR_E1X4_4SCALE_20261205/300m/e1x4_spectral/main_h200",
+  "eval_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/reports/RR_E1X4_4SCALE_20261205/300m/e1x4_spectral/main_h200/evaluations",
+  "run_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_e1x4_4scale/main_300m_e1x4_spectral",
+  "data_root": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_surface_v4_E1x4",
+  "train_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_surface_v3_SC_o20261022/train.jsonl",
+  "dev_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_surface_v3_SC_o20261022/dev_seen.jsonl",
+  "source_manifest_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/reports/RR_VARTRACE_V1_20261024/EXPECTED_SOURCES_300m.json",
+  "trainer_protocol": "RR-surface-v5-SCALE",
+  "evaluator": "surface_eval_scale_opfix.py",
+  "probes": {
+    "M": {
+      "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_surface_v4_E1x4/probe_M.jsonl",
+      "sha256": "3b1e95278127e6dbce6430010e3a3a3386eebc087d3ccbce6c8b3ca8dd4378be",
+      "rows": 256
+    },
+    "G1": {
+      "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_surface_v4_E1x4/probe_G1.jsonl",
+      "sha256": "e63d9e5fb77253537fe3b622af2b8a49e5f4ac603ebe60644cd81663e1c4108d",
+      "rows": 256
+    },
+    "G2": {
+      "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_surface_v4_E1x4/probe_G2.jsonl",
+      "sha256": "4759fec91b0af0076ca859e331c639768bcfb842a23ccc842889e15da9a2bddd",
+      "rows": 576
+    }
+  },
+  "selection_panel": {
+    "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_surface_v4_E1s_selection/probe_S.jsonl",
+    "sha256": "496a6cbc57c47051dabf549357634ae9d5e5b0eca88070bc0c5c86bd3cee6048"
+  },
+  "spectral_lr_decision": {
+    "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/reports/RR_E1X4_4SCALE_20261205/300m/e1x4_spectral/E4F_SPECTRAL_LR_DECISION.json",
+    "sha256": "f01ea209fd420954092093317eed2536245930c237235d7ebbfe789857b30c41"
+  },
+  "lr_table": {
+    "A/spectral_p05": 0.001,
+    "M/spectral_p05": 3e-05,
+    "M/spectral_p1": 0.0003
+  },
+  "unresolved": [
+    {
+      "unit": "A/spectral_p1",
+      "status": "unresolved_no_eligible_point",
+      "tested": [
+        0.0001,
+        0.0003,
+        0.001,
+        0.003
+      ]
+    }
+  ],
+  "lr_rule": "DESIGN_E1X4_4SCALE.json learning_rates.spectral: the learning rates selected in E4F for spectral_p05 and spectral_p1 at this scale and source, not retuned for the longer budget; an unresolved (source, arm) has no rate and no cell (DESIGN_E4F.json spectral_arms.learning_rate)",
+  "hosts": {
+    "h200": {
+      "hostname": "ece-drf95318s.coeit.osu.edu",
+      "gpus": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "min_free_to_claim": 1,
+      "python": "/local/scratch2/wang.21020/Muon_reasoning/venv/bin/python",
+      "microbatch": 16
+    }
+  },
+  "wandb_mode": "offline",
+  "wandb_entity": "wenbinwang248-nanyang-technological-university-singapore",
+  "wandb_project": "Muon Tail-end Reasoning",
+  "wandb_group": "rrsurf-e1x4-300m-spectral-e1",
+  "gate_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/reports/RR_E1X4_4SCALE_20261205/300m/e1x4_spectral/main_h200/EXECUTION_GATE.json",
+  "units": [
+    {
+      "id": "A-spectral_p05-k0-o22",
+      "cells": [
+        "rrsurf-e1x4-300m-A-spectral_p05-lr1e-3-k0-o22"
+      ],
+      "launch_order": 0
+    },
+    {
+      "id": "M-spectral_p05-k0-o22",
+      "cells": [
+        "rrsurf-e1x4-300m-M-spectral_p05-lr3e-5-k0-o22"
+      ],
+      "launch_order": 1
+    },
+    {
+      "id": "M-spectral_p1-k0-o22",
+      "cells": [
+        "rrsurf-e1x4-300m-M-spectral_p1-lr3e-4-k0-o22"
+      ],
+      "launch_order": 2
+    },
+    {
+      "id": "A-spectral_p05-k2-o22",
+      "cells": [
+        "rrsurf-e1x4-300m-A-spectral_p05-lr1e-3-k2-o22"
+      ],
+      "launch_order": 3
+    },
+    {
+      "id": "M-spectral_p05-k2-o22",
+      "cells": [
+        "rrsurf-e1x4-300m-M-spectral_p05-lr3e-5-k2-o22"
+      ],
+      "launch_order": 4
+    },
+    {
+      "id": "M-spectral_p1-k2-o22",
+      "cells": [
+        "rrsurf-e1x4-300m-M-spectral_p1-lr3e-4-k2-o22"
+      ],
+      "launch_order": 5
+    }
+  ],
+  "cells": [
+    {
+      "id": "rrsurf-e1x4-300m-A-spectral_p05-lr1e-3-k0-o22",
+      "unit": "A-spectral_p05-k0-o22",
+      "arm": "spectral_p05",
+      "source": "A",
+      "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/adamw_300m_4",
+      "size": "300m",
+      "optimizer": "spectral",
+      "main_lr": 0.001,
+      "aux_lr": 3e-05,
+      "spectral_power": 0.5,
+      "spectral_anneal_steps": 0,
+      "rotation": 0,
+      "order_seed": 20261022,
+      "schedule": "schedules/schedule_k0_s20261022.jsonl",
+      "schedule_sha256": "13aae84ac5e92386eb561e8719eccc14680d8884215b9afbef419a555252f687",
+      "steps": 2728,
+      "schedule_total_steps": 2728,
+      "eval_steps": [
+        20,
+        30,
+        45,
+        70,
+        100,
+        150,
+        220,
+        320,
+        460,
+        682,
+        1000,
+        1364,
+        2000,
+        2728
+      ],
+      "worker_eval_steps": [
+        20,
+        30,
+        45,
+        70,
+        100,
+        150,
+        220,
+        320,
+        460,
+        682,
+        1000,
+        1364,
+        2000,
+        2728
+      ],
+      "matmul_precision": "tf32",
+      "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_e1x4_4scale/main_300m_e1x4_spectral/rrsurf-e1x4-300m-A-spectral_p05-lr1e-3-k0-o22"
+    },
+    {
+      "id": "rrsurf-e1x4-300m-M-spectral_p05-lr3e-5-k0-o22",
+      "unit": "M-spectral_p05-k0-o22",
+      "arm": "spectral_p05",
+      "source": "M",
+      "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_300m_4",
+      "size": "300m",
+      "optimizer": "spectral",
+      "main_lr": 3e-05,
+      "aux_lr": 3e-05,
+      "spectral_power": 0.5,
+      "spectral_anneal_steps": 0,
+      "rotation": 0,
+      "order_seed": 20261022,
+      "schedule": "schedules/schedule_k0_s20261022.jsonl",
+      "schedule_sha256": "13aae84ac5e92386eb561e8719eccc14680d8884215b9afbef419a555252f687",
+      "steps": 2728,
+      "schedule_total_steps": 2728,
+      "eval_steps": [
+        20,
+        30,
+        45,
+        70,
+        100,
+        150,
+        220,
+        320,
+        460,
+        682,
+        1000,
+        1364,
+        2000,
+        2728
+      ],
+      "worker_eval_steps": [
+        20,
+        30,
+        45,
+        70,
+        100,
+        150,
+        220,
+        320,
+        460,
+        682,
+        1000,
+        1364,
+        2000,
+        2728
+      ],
+      "matmul_precision": "tf32",
+      "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_e1x4_4scale/main_300m_e1x4_spectral/rrsurf-e1x4-300m-M-spectral_p05-lr3e-5-k0-o22"
+    },
+    {
+      "id": "rrsurf-e1x4-300m-M-spectral_p1-lr3e-4-k0-o22",
+      "unit": "M-spectral_p1-k0-o22",
+      "arm": "spectral_p1",
+      "source": "M",
+      "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_300m_4",
+      "size": "300m",
+      "optimizer": "spectral",
+      "main_lr": 0.0003,
+      "aux_lr": 3e-05,
+      "spectral_power": 1.0,
+      "spectral_anneal_steps": 0,
+      "rotation": 0,
+      "order_seed": 20261022,
+      "schedule": "schedules/schedule_k0_s20261022.jsonl",
+      "schedule_sha256": "13aae84ac5e92386eb561e8719eccc14680d8884215b9afbef419a555252f687",
+      "steps": 2728,
+      "schedule_total_steps": 2728,
+      "eval_steps": [
+        20,
+        30,
+        45,
+        70,
+        100,
+        150,
+        220,
+        320,
+        460,
+        682,
+        1000,
+        1364,
+        2000,
+        2728
+      ],
+      "worker_eval_steps": [
+        20,
+        30,
+        45,
+        70,
+        100,
+        150,
+        220,
+        320,
+        460,
+        682,
+        1000,
+        1364,
+        2000,
+        2728
+      ],
+      "matmul_precision": "tf32",
+      "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_e1x4_4scale/main_300m_e1x4_spectral/rrsurf-e1x4-300m-M-spectral_p1-lr3e-4-k0-o22"
+    },
+    {
+      "id": "rrsurf-e1x4-300m-A-spectral_p05-lr1e-3-k2-o22",
+      "unit": "A-spectral_p05-k2-o22",
+      "arm": "spectral_p05",
+      "source": "A",
+      "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/adamw_300m_4",
+      "size": "300m",
+      "optimizer": "spectral",
+      "main_lr": 0.001,
+      "aux_lr": 3e-05,
+      "spectral_power": 0.5,
+      "spectral_anneal_steps": 0,
+      "rotation": 2,
+      "order_seed": 20261022,
+      "schedule": "schedules/schedule_k2_s20261022.jsonl",
+      "schedule_sha256": "3032407d09068cefd154456baeb5aaf667f0b1251f8b3986df4ea14947025322",
+      "steps": 2728,
+      "schedule_total_steps": 2728,
+      "eval_steps": [
+        20,
+        30,
+        45,
+        70,
+        100,
+        150,
+        220,
+        320,
+        460,
+        682,
+        1000,
+        1364,
+        2000,
+        2728
+      ],
+      "worker_eval_steps": [
+        20,
+        30,
+        45,
+        70,
+        100,
+        150,
+        220,
+        320,
+        460,
+        682,
+        1000,
+        1364,
+        2000,
+        2728
+      ],
+      "matmul_precision": "tf32",
+      "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_e1x4_4scale/main_300m_e1x4_spectral/rrsurf-e1x4-300m-A-spectral_p05-lr1e-3-k2-o22"
+    },
+    {
+      "id": "rrsurf-e1x4-300m-M-spectral_p05-lr3e-5-k2-o22",
+      "unit": "M-spectral_p05-k2-o22",
+      "arm": "spectral_p05",
+      "source": "M",
+      "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_300m_4",
+      "size": "300m",
+      "optimizer": "spectral",
+      "main_lr": 3e-05,
+      "aux_lr": 3e-05,
+      "spectral_power": 0.5,
+      "spectral_anneal_steps": 0,
+      "rotation": 2,
+      "order_seed": 20261022,
+      "schedule": "schedules/schedule_k2_s20261022.jsonl",
+      "schedule_sha256": "3032407d09068cefd154456baeb5aaf667f0b1251f8b3986df4ea14947025322",
+      "steps": 2728,
+      "schedule_total_steps": 2728,
+      "eval_steps": [
+        20,
+        30,
+        45,
+        70,
+        100,
+        150,
+        220,
+        320,
+        460,
+        682,
+        1000,
+        1364,
+        2000,
+        2728
+      ],
+      "worker_eval_steps": [
+        20,
+        30,
+        45,
+        70,
+        100,
+        150,
+        220,
+        320,
+        460,
+        682,
+        1000,
+        1364,
+        2000,
+        2728
+      ],
+      "matmul_precision": "tf32",
+      "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_e1x4_4scale/main_300m_e1x4_spectral/rrsurf-e1x4-300m-M-spectral_p05-lr3e-5-k2-o22"
+    },
+    {
+      "id": "rrsurf-e1x4-300m-M-spectral_p1-lr3e-4-k2-o22",
+      "unit": "M-spectral_p1-k2-o22",
+      "arm": "spectral_p1",
+      "source": "M",
+      "source_path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/models/muon_300m_4",
+      "size": "300m",
+      "optimizer": "spectral",
+      "main_lr": 0.0003,
+      "aux_lr": 3e-05,
+      "spectral_power": 1.0,
+      "spectral_anneal_steps": 0,
+      "rotation": 2,
+      "order_seed": 20261022,
+      "schedule": "schedules/schedule_k2_s20261022.jsonl",
+      "schedule_sha256": "3032407d09068cefd154456baeb5aaf667f0b1251f8b3986df4ea14947025322",
+      "steps": 2728,
+      "schedule_total_steps": 2728,
+      "eval_steps": [
+        20,
+        30,
+        45,
+        70,
+        100,
+        150,
+        220,
+        320,
+        460,
+        682,
+        1000,
+        1364,
+        2000,
+        2728
+      ],
+      "worker_eval_steps": [
+        20,
+        30,
+        45,
+        70,
+        100,
+        150,
+        220,
+        320,
+        460,
+        682,
+        1000,
+        1364,
+        2000,
+        2728
+      ],
+      "matmul_precision": "tf32",
+      "run_dir": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/runs/rr_e1x4_4scale/main_300m_e1x4_spectral/rrsurf-e1x4-300m-M-spectral_p1-lr3e-4-k2-o22"
+    }
+  ],
+  "code_files": [
+    {
+      "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_e1x4_4scale_20261205_e1x4/train_surface.py",
+      "sha256": "2a7b5081fc7ec1dc54108973dc595a8417bfeeba5833791497383003e9f8bd1f"
+    },
+    {
+      "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_e1x4_4scale_20261205_e1x4/surface_contract.py",
+      "sha256": "d42bd9be323466107eac54aa5406b758da693d406ca12d8ca788e648466ac588"
+    },
+    {
+      "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_e1x4_4scale_20261205_e1x4/surface_symbols.py",
+      "sha256": "d44159860f75dccd99982bf86571e5be2549aaadaf889dc815dbf13736670d24"
+    },
+    {
+      "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_e1x4_4scale_20261205_e1x4/TRAINER_CODE_SHA256.json",
+      "sha256": "91cc01627c5e7a0af8412e123f0dd12626742e5f3992a909b004c1a855c9896f"
+    },
+    {
+      "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_e1x4_4scale_20261205_e1x4/worker_e1.py",
+      "sha256": "d82dc2d20a5b4dd7187d72c7e318dff24d0fcf1ad371a572dc6b13a5e6720e63"
+    },
+    {
+      "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_e1x4_4scale_20261205_e1x4/surface_eval_scale_opfix.py",
+      "sha256": "b2c9f67bc24d7484e38dbacec7948c8d238d605b510e69cd199855e643aa2dd7"
+    },
+    {
+      "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_e1x4_4scale_20261205_e1x4/run_e1.py",
+      "sha256": "992b385dab747d963089111434941e033f37a1d977d5d8d11eb7219931046588"
+    },
+    {
+      "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_e1x4_4scale_20261205_e1x4/smoke_summary_e1.py",
+      "sha256": "9e03bcefd3f0a350605d281beb7ef94a4373f03e56280cb384e16916567ffae8"
+    },
+    {
+      "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_e1x4_4scale_20261205_e1x4/prepare_e1x4_4scale.py",
+      "sha256": "c91f1a07b7ac8f7e8c1c60b89a12c919e4428221261f7502ab92e998d095e607"
+    },
+    {
+      "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_e1x4_4scale_20261205_e1x4/gate_e1x4_4scale.py",
+      "sha256": "4329bbc062cb9575fdf085b1abae3dfaf6471866b7f8d44fdb48cb333b266c85"
+    },
+    {
+      "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_e1x4_4scale_20261205_e1x4/reuse/optim.py",
+      "sha256": "16f1647d395440648c403b5dd4ee99c9f18a0b839bbc10bb9f6dd53b31be615b"
+    },
+    {
+      "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_e1x4_4scale_20261205_e1x4/reuse/optim_e4c.py",
+      "sha256": "a144ebaeeac6256eb05c87c11846509c15a128279ba00f672c606eae9f120fdd"
+    },
+    {
+      "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_e1x4_4scale_20261205_e1x4/reuse/fantastic_loader.py",
+      "sha256": "12b1f2b23331c8565f6cf737a9a4c10335a0cbce712e96bfc778a5a5f0e11246"
+    },
+    {
+      "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_e1x4_4scale_20261205_e1x4/reuse/protocol.py",
+      "sha256": "ecaf273b27c74c42cfb654c836bdad0828a856249d22c478a22a972e5203d64d"
+    },
+    {
+      "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/scripts/rr_e1x4_4scale_20261207_spectral_tools/prepare_e1x4_4scale_spectral.py",
+      "sha256": "4a9b947e4ac4bd523bb707211d557ad50efbd6aa955ca983e75155ff22854ae3"
+    }
+  ],
+  "data_files": [
+    {
+      "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_surface_v4_E1x4/manifest.json",
+      "sha256": "6e8d6529e7495c746137aa0d5f157881e0cee75dcaeea2d256789291360484ef"
+    },
+    {
+      "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_surface_v4_E1x4/eval_plan.json",
+      "sha256": "fe1121687f90885e9723a4d9442f2945cdad4fb94be5bba635f21af0b9ee8560"
+    },
+    {
+      "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_surface_v4_E1x4/probe_M.jsonl",
+      "sha256": "3b1e95278127e6dbce6430010e3a3a3386eebc087d3ccbce6c8b3ca8dd4378be"
+    },
+    {
+      "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_surface_v4_E1x4/probe_G1.jsonl",
+      "sha256": "e63d9e5fb77253537fe3b622af2b8a49e5f4ac603ebe60644cd81663e1c4108d"
+    },
+    {
+      "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_surface_v4_E1x4/probe_G2.jsonl",
+      "sha256": "4759fec91b0af0076ca859e331c639768bcfb842a23ccc842889e15da9a2bddd"
+    },
+    {
+      "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_surface_v4_E1x4/schedules/schedule_k0_s20261022.jsonl",
+      "sha256": "13aae84ac5e92386eb561e8719eccc14680d8884215b9afbef419a555252f687"
+    },
+    {
+      "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_surface_v4_E1x4/schedules/schedule_k2_s20261022.jsonl",
+      "sha256": "3032407d09068cefd154456baeb5aaf667f0b1251f8b3986df4ea14947025322"
+    },
+    {
+      "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_surface_v3_SC_o20261022/train.jsonl",
+      "sha256": "a6b7b0a99b2b68a8482da8e8ce839dfbcaed9e314423e0db6f1b8a9c7db3f06a"
+    },
+    {
+      "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_surface_v3_SC_o20261022/dev_seen.jsonl",
+      "sha256": "1cbcb5b5c8946e4ae7c49e3e666d6455e7b676ef83559b067accfb435c178367"
+    },
+    {
+      "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/reports/RR_VARTRACE_V1_20261024/EXPECTED_SOURCES_300m.json",
+      "sha256": "39e108fa9ea20ae84ba8a3221964e9e8f06f3788571292b688a7bdcbc0d100e3"
+    },
+    {
+      "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_surface_v4_E1s_selection/probe_S.jsonl",
+      "sha256": "496a6cbc57c47051dabf549357634ae9d5e5b0eca88070bc0c5c86bd3cee6048"
+    },
+    {
+      "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/data/rr_surface_v4_E1s_selection/manifest.json",
+      "sha256": "0fa00af43e3c9445fe1c80c804b397848dc3ca25a317ee4d5446584e04eeda2b"
+    },
+    {
+      "path": "/research/nfs_liu_1736/wang.21020/Muon_reasoning/reports/RR_E1X4_4SCALE_20261205/300m/e1x4_spectral/E4F_SPECTRAL_LR_DECISION.json",
+      "sha256": "f01ea209fd420954092093317eed2536245930c237235d7ebbfe789857b30c41"
+    }
+  ]
+}

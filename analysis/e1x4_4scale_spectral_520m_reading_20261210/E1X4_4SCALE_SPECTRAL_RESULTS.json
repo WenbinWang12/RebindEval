@@ -1,0 +1,370 @@
+{
+ "scale": "520m",
+ "reproduced_registered_muon_minus_adamw": true,
+ "unresolved": [],
+ "cells_read": {
+  "x4_spectral": [
+   "rrsurf-e1x4-520m-A-spectral_p05-lr3e-4-k0-o22",
+   "rrsurf-e1x4-520m-A-spectral_p05-lr3e-4-k2-o22",
+   "rrsurf-e1x4-520m-A-spectral_p1-lr3e-4-k0-o22",
+   "rrsurf-e1x4-520m-A-spectral_p1-lr3e-4-k2-o22",
+   "rrsurf-e1x4-520m-M-spectral_p05-lr1e-4-k0-o22",
+   "rrsurf-e1x4-520m-M-spectral_p05-lr1e-4-k2-o22",
+   "rrsurf-e1x4-520m-M-spectral_p1-lr1e-4-k0-o22",
+   "rrsurf-e1x4-520m-M-spectral_p1-lr1e-4-k2-o22"
+  ],
+  "x1_spectral": [
+   "e4f-igsm-520m-A-spectral_p05-k2-o22",
+   "e4f-igsm-520m-A-spectral_p05-lr0.0003-k0-o22",
+   "e4f-igsm-520m-A-spectral_p1-k2-o22",
+   "e4f-igsm-520m-A-spectral_p1-lr0.0003-k0-o22",
+   "e4f-igsm-520m-M-spectral_p05-k2-o22",
+   "e4f-igsm-520m-M-spectral_p05-lr0.0001-k0-o22",
+   "e4f-igsm-520m-M-spectral_p1-k2-o22",
+   "e4f-igsm-520m-M-spectral_p1-lr0.0001-k0-o22"
+  ],
+  "x1_spectral_cells_in_file_not_listed": [
+   "e4f-igsm-520m-A-spectral_p0-k2-o22",
+   "e4f-igsm-520m-A-spectral_p05-lr0.0001-k0-o22",
+   "e4f-igsm-520m-A-spectral_p05-lr0.001-k0-o22",
+   "e4f-igsm-520m-A-spectral_p05-lr0.003-k0-o22",
+   "e4f-igsm-520m-A-spectral_p1-lr0.0001-k0-o22",
+   "e4f-igsm-520m-A-spectral_p1-lr0.001-k0-o22",
+   "e4f-igsm-520m-A-spectral_p1-lr0.003-k0-o22",
+   "e4f-igsm-520m-M-spectral_p0-k2-o22",
+   "e4f-igsm-520m-M-spectral_p05-lr0.0003-k0-o22",
+   "e4f-igsm-520m-M-spectral_p05-lr0.001-k0-o22",
+   "e4f-igsm-520m-M-spectral_p05-lr3e-05-k0-o22",
+   "e4f-igsm-520m-M-spectral_p1-lr0.0003-k0-o22",
+   "e4f-igsm-520m-M-spectral_p1-lr0.001-k0-o22",
+   "e4f-igsm-520m-M-spectral_p1-lr3e-05-k0-o22"
+  ]
+ },
+ "arms_analysed": {
+  "x4": [
+   "A/spectral_p05",
+   "A/spectral_p1",
+   "M/spectral_p05",
+   "M/spectral_p1"
+  ],
+  "x1": [
+   "A/spectral_p05",
+   "A/spectral_p1",
+   "M/spectral_p05",
+   "M/spectral_p1"
+  ]
+ },
+ "arms_pending": {
+  "x4": [],
+  "x1": []
+ },
+ "levels": {
+  "520m/A/M/L0/adamw": [
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0
+  ],
+  "520m/A/M/L0/muon": [
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0
+  ],
+  "520m/A/M/L0/spectral_p1": [
+   100.0,
+   99.21875,
+   100.0,
+   100.0,
+   100.0
+  ],
+  "520m/A/M/L0/spectral_p05": [
+   100.0,
+   99.21875,
+   99.21875,
+   100.0,
+   100.0
+  ],
+  "520m/A/G1/L0/adamw": [
+   96.875,
+   92.1875,
+   97.65625,
+   99.21875,
+   99.21875
+  ],
+  "520m/A/G1/L0/muon": [
+   94.53125,
+   94.53125,
+   97.65625,
+   96.09375,
+   99.21875
+  ],
+  "520m/A/G1/L0/spectral_p1": [
+   96.09375,
+   92.1875,
+   95.3125,
+   97.65625,
+   97.65625
+  ],
+  "520m/A/G1/L0/spectral_p05": [
+   96.09375,
+   90.625,
+   97.65625,
+   98.4375,
+   98.4375
+  ],
+  "520m/A/G2/L0/adamw": [
+   74.21875,
+   77.34375,
+   82.03125,
+   85.9375,
+   87.890625
+  ],
+  "520m/A/G2/L0/muon": [
+   69.140625,
+   69.53125,
+   80.078125,
+   75.390625,
+   78.90625
+  ],
+  "520m/A/G2/L0/spectral_p1": [
+   80.859375,
+   74.21875,
+   77.734375,
+   80.078125,
+   81.640625
+  ],
+  "520m/A/G2/L0/spectral_p05": [
+   79.296875,
+   64.0625,
+   72.65625,
+   82.421875,
+   83.59375
+  ],
+  "520m/M/M/L0/adamw": [
+   100.0,
+   99.21875,
+   100.0,
+   100.0,
+   100.0
+  ],
+  "520m/M/M/L0/muon": [
+   100.0,
+   99.21875,
+   100.0,
+   100.0,
+   100.0
+  ],
+  "520m/M/M/L0/spectral_p1": [
+   100.0,
+   97.65625,
+   100.0,
+   100.0,
+   100.0
+  ],
+  "520m/M/M/L0/spectral_p05": [
+   100.0,
+   98.4375,
+   100.0,
+   100.0,
+   100.0
+  ],
+  "520m/M/G1/L0/adamw": [
+   97.65625,
+   96.09375,
+   98.4375,
+   99.21875,
+   99.21875
+  ],
+  "520m/M/G1/L0/muon": [
+   97.65625,
+   92.1875,
+   97.65625,
+   96.875,
+   99.21875
+  ],
+  "520m/M/G1/L0/spectral_p1": [
+   95.3125,
+   90.625,
+   97.65625,
+   97.65625,
+   99.21875
+  ],
+  "520m/M/G1/L0/spectral_p05": [
+   96.875,
+   92.96875,
+   96.875,
+   97.65625,
+   99.21875
+  ],
+  "520m/M/G2/L0/adamw": [
+   86.328125,
+   78.90625,
+   92.96875,
+   90.625,
+   86.328125
+  ],
+  "520m/M/G2/L0/muon": [
+   69.53125,
+   52.734375,
+   57.8125,
+   68.359375,
+   62.5
+  ],
+  "520m/M/G2/L0/spectral_p1": [
+   86.71875,
+   70.703125,
+   68.359375,
+   78.125,
+   78.125
+  ],
+  "520m/M/G2/L0/spectral_p05": [
+   86.71875,
+   68.359375,
+   76.171875,
+   72.65625,
+   73.4375
+  ]
+ },
+ "stability": {
+  "520m/A/muon": {
+   "change": 3.515625,
+   "stable": true
+  },
+  "520m/A/spectral_p1": {
+   "change": 1.5625,
+   "stable": true
+  },
+  "520m/A/spectral_p05": {
+   "change": 1.171875,
+   "stable": true
+  },
+  "520m/M/muon": {
+   "change": -5.859375,
+   "stable": false
+  },
+  "520m/M/spectral_p1": {
+   "change": 0.0,
+   "stable": true
+  },
+  "520m/M/spectral_p05": {
+   "change": 0.78125,
+   "stable": true
+  }
+ },
+ "primary": {
+  "520m/A/p1-muon": {
+   "x4": {
+    "estimate": 2.734375,
+    "ci95": [
+     -1.25,
+     7.594866071428541
+    ],
+    "n_units": 32,
+    "n_families": 8
+   },
+   "state": "read",
+   "label": "interval covers zero",
+   "x1": {
+    "estimate": 11.71875,
+    "ci95": [
+     -3.125,
+     24.695312499999957
+    ],
+    "n_units": 32,
+    "n_families": 8
+   },
+   "x1_state": "read"
+  },
+  "520m/A/p05-muon": {
+   "x4": {
+    "estimate": 4.6875,
+    "ci95": [
+     -2.232142857142857,
+     9.82328869047618
+    ],
+    "n_units": 32,
+    "n_families": 8
+   },
+   "state": "read",
+   "label": "interval covers zero",
+   "x1": {
+    "estimate": 10.15625,
+    "ci95": [
+     4.6875,
+     16.073288690476183
+    ],
+    "n_units": 32,
+    "n_families": 8
+   },
+   "x1_state": "read"
+  },
+  "520m/M/p1-muon": {
+   "x4": {
+    "estimate": 15.625,
+    "ci95": [
+     -7.154017857142857,
+     28.819444444444443
+    ],
+    "n_units": 32,
+    "n_families": 8
+   },
+   "state": "read",
+   "label": "interval covers zero; still moving",
+   "x1": {
+    "estimate": 17.1875,
+    "ci95": [
+     4.6875,
+     33.482142857142854
+    ],
+    "n_units": 32,
+    "n_families": 8
+   },
+   "x1_state": "read"
+  },
+  "520m/M/p05-muon": {
+   "x4": {
+    "estimate": 10.9375,
+    "ci95": [
+     3.571428571428571,
+     19.196428571428573
+    ],
+    "n_units": 32,
+    "n_families": 8
+   },
+   "state": "read",
+   "label": "interval above zero; still moving",
+   "x1": {
+    "estimate": 17.1875,
+    "ci95": [
+     3.125,
+     35.41666666666667
+    ],
+    "n_units": 32,
+    "n_families": 8
+   },
+   "x1_state": "read"
+  },
+  "520m/spectral_reading": "does not persist"
+ },
+ "auc": {
+  "520m/A/adamw": 50.70378609364522,
+  "520m/A/muon": 46.5543123882495,
+  "520m/A/spectral_p1": 43.75649490228917,
+  "520m/A/spectral_p05": 43.655996696874766,
+  "520m/M/adamw": 57.32740144156661,
+  "520m/M/muon": 48.07081473390405,
+  "520m/M/spectral_p1": 45.812312467243025,
+  "520m/M/spectral_p05": 51.82009313795549
+ },
+ "inputs": {
+  "base_reader_sha256": "4597a6b5e66bb1fe0ed2a0380231838bcd326ebd903b0b0ed6328dc90389d405",
+  "spectral_campaign_sha256": "65edb6b568f2ab811b39fdf7792cb8b698a0afd650ef92410bceca13db957413",
+  "x4_spectral_curves_sha256": "6f4fcd9a5ac4385f511733199f0d4eeb97c3535433c75d6f2396569c513648f0",
+  "registered_reading_sha256": "a494fc8b94294ec5a28f70c9f9fd8b92eadc9db75747cfd3c40e45c19461163e",
+  "x1_spectral_curves_sha256": "0813f4a76807277e7ceaec7224fefbb0f9e07323356dcee7f865e5a4572a780b",
+  "x1_spectral_cells_sha256": "2514d34e2336a26f4167709e69204050f028616000a4e3e1aa7d54323138df3e"
+ }
+}

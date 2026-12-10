@@ -1,0 +1,62 @@
+{
+ "written": "2026-12-10",
+ "reader": {
+  "path": "todo/runtime/e1x4_4scale_20261205/e1x4_4scale_spectral_analyze.py",
+  "sha256": "a13b88ea489185a21a4b727096dd748b05c9ee22a73f6d9c1567b00200f54c02",
+  "base": "todo/runtime/e1x4_4scale_20261205/e1x4_4scale_analyze.py",
+  "base_sha256": "4597a6b5e66bb1fe0ed2a0380231838bcd326ebd903b0b0ed6328dc90389d405"
+ },
+ "curve_extractor": "analyze_e1.py, unmodified, sha256 df61a2d34c4d372cc05a354c8630fef467b2dae660400e21d863fbc28035ce15 (OSU and A100 copies are the same bytes)",
+ "x4_spectral": {
+  "host_class": "h100 (OSU)",
+  "campaign_sha256": "65edb6b568f2ab811b39fdf7792cb8b698a0afd650ef92410bceca13db957413",
+  "report": "reports/RR_E1X4_4SCALE_20261205/520m/e1x4_spectral/main_h100",
+  "cells": 8
+ },
+ "x1_spectral": {
+  "host_class": "a100",
+  "campaigns": {
+   "spectral_lr/k0-o22": "040912f7ceb2aede28f2dfb09ee06f9b250bab530c901cea9cb45fdd3518afe5",
+   "spectral/k2-o22": "7c831f39c0d388cc67ab9124af89a999438a0a648202dec138ad428253c39eaa"
+  },
+  "cells": "the selected k0-o22 grid cell of each case (IGSM_520M_FINAL_DECISION.json best_cell) and the k2-o22 E4F spectral cell of the same arm and source",
+  "note": "the two campaigns were read separately by the unmodified analyze_e1.py and their curves_long.csv concatenated after checking that the headers agree; no accuracy was touched"
+ },
+ "adamw_muon_curves": "the three 520M files of analysis/e1x4_4scale_reading_20261206/curves, unchanged (sha256 verified on unpacking)",
+ "registered_reading": {
+  "path": "analysis/e1x4_4scale_reading_20261206/E1X4_4SCALE_RESULTS.json",
+  "sha256": "a494fc8b94294ec5a28f70c9f9fd8b92eadc9db75747cfd3c40e45c19461163e",
+  "note": "the reader reproduced its six Muon - AdamW contrasts exactly before computing anything"
+ },
+ "decision": {
+  "path": "analysis/igsm_520m_decision_20261208/IGSM_520M_FINAL_DECISION.json",
+  "sha256": "f58455b66da9247fd2fc03dc554ef70daab68a44a8b159f2c7d706a822c6d94f",
+  "unresolved": []
+ },
+ "curve_files": {
+  "520m_spectral_x4_curves_long.csv": {
+   "sha256": "6f4fcd9a5ac4385f511733199f0d4eeb97c3535433c75d6f2396569c513648f0",
+   "bytes": 1365129,
+   "stored_as": "curves/520m_spectral_x4_curves_long.csv.gz"
+  },
+  "520m_spectral_x4_CAMPAIGN.json": {
+   "sha256": "65edb6b568f2ab811b39fdf7792cb8b698a0afd650ef92410bceca13db957413",
+   "bytes": 21254,
+   "stored_as": "curves/520m_spectral_x4_CAMPAIGN.json.gz"
+  },
+  "520m_spectral_x1_curves_long.csv": {
+   "sha256": "0813f4a76807277e7ceaec7224fefbb0f9e07323356dcee7f865e5a4572a780b",
+   "bytes": 2572843,
+   "stored_as": "curves/520m_spectral_x1_curves_long.csv.gz"
+  },
+  "520m_spectral_x1_cells.json": {
+   "sha256": "2514d34e2336a26f4167709e69204050f028616000a4e3e1aa7d54323138df3e",
+   "bytes": 863,
+   "stored_as": "curves/520m_spectral_x1_cells.json"
+  }
+ },
+ "results": {
+  "E1X4_4SCALE_SPECTRAL_RESULTS.md": "1f2dfc6a68e1444eb0c90d13e2193d5ab799d3bd133aa72ef948c4ba9eeedba8",
+  "E1X4_4SCALE_SPECTRAL_RESULTS.json": "505be195d876c446859a98cc633229a445b6827695966f26af6392f2803dfb11"
+ }
+}

@@ -1,0 +1,448 @@
+{
+ "what": "iGSM 130M component arms, Rebind (G2) in the most frequent tier",
+ "estimator": "official solution check, final step 682, probe G2, level 0; per block the mean over the four families of that level, then the mean over blocks",
+ "blocks": [
+  "k0-o21",
+  "k0-o22",
+  "k0-o23",
+  "k2-o21",
+  "k2-o22",
+  "k2-o23"
+ ],
+ "n_cells_read": 144,
+ "provenance": {
+  "twelve new arms": "E4F_IGSM_130M_20261129_h100x.zip, host class h100x, delivered 2026-11-29",
+  "six E4S arms": "e4s_E4S_RESULTS.json (RR_SURFACE_V4_E4S_20261027, OSU), block means only",
+  "note": "the two sets did not run on the same host class, so a contrast between an E4S arm and a new arm inside this column is not a same-hardware contrast"
+ },
+ "arms": {
+  "A/none": {
+   "share": 0.0,
+   "g2": 65.625,
+   "host_class": "osu"
+  },
+  "A/q": {
+   "share": 0.0625,
+   "g2": 67.6215,
+   "host_class": "h100x",
+   "spread": 10.9375,
+   "per_block": {
+    "k0-o21": 67.1875,
+    "k0-o22": 68.2292,
+    "k0-o23": 73.9583,
+    "k2-o21": 64.5833,
+    "k2-o22": 68.75,
+    "k2-o23": 63.0208
+   }
+  },
+  "A/k": {
+   "share": 0.0625,
+   "g2": 59.0278,
+   "host_class": "h100x",
+   "spread": 19.2708,
+   "per_block": {
+    "k0-o21": 64.0625,
+    "k0-o22": 67.7083,
+    "k0-o23": 67.7083,
+    "k2-o21": 56.25,
+    "k2-o22": 48.4375,
+    "k2-o23": 50.0
+   }
+  },
+  "A/v": {
+   "share": 0.0625,
+   "g2": 62.5,
+   "host_class": "h100x",
+   "spread": 9.8958,
+   "per_block": {
+    "k0-o21": 67.7083,
+    "k0-o22": 59.8958,
+    "k0-o23": 63.0208,
+    "k2-o21": 66.1458,
+    "k2-o22": 57.8125,
+    "k2-o23": 60.4167
+   }
+  },
+  "A/o": {
+   "share": 0.0625,
+   "g2": 62.2396,
+   "host_class": "h100x",
+   "spread": 18.75,
+   "per_block": {
+    "k0-o21": 64.5833,
+    "k0-o22": 67.7083,
+    "k0-o23": 72.3958,
+    "k2-o21": 53.6458,
+    "k2-o22": 53.6458,
+    "k2-o23": 61.4583
+   }
+  },
+  "A/qk": {
+   "share": 0.125,
+   "g2": 70.9635,
+   "host_class": "osu"
+  },
+  "A/vo": {
+   "share": 0.125,
+   "g2": 69.5312,
+   "host_class": "osu"
+  },
+  "A/attn": {
+   "share": 0.25,
+   "g2": 61.6319,
+   "host_class": "h100x",
+   "spread": 32.2917,
+   "per_block": {
+    "k0-o21": 79.6875,
+    "k0-o22": 63.5417,
+    "k0-o23": 68.2292,
+    "k2-o21": 56.25,
+    "k2-o22": 47.3958,
+    "k2-o23": 54.6875
+   }
+  },
+  "A/gate": {
+   "share": 0.25,
+   "g2": 59.375,
+   "host_class": "h100x",
+   "spread": 13.0208,
+   "per_block": {
+    "k0-o21": 64.5833,
+    "k0-o22": 56.25,
+    "k0-o23": 60.9375,
+    "k2-o21": 60.4167,
+    "k2-o22": 51.5625,
+    "k2-o23": 62.5
+   }
+  },
+  "A/up": {
+   "share": 0.25,
+   "g2": 63.1076,
+   "host_class": "h100x",
+   "spread": 11.4583,
+   "per_block": {
+    "k0-o21": 63.5417,
+    "k0-o22": 65.625,
+    "k0-o23": 65.625,
+    "k2-o21": 57.2917,
+    "k2-o22": 68.75,
+    "k2-o23": 57.8125
+   }
+  },
+  "A/down": {
+   "share": 0.25,
+   "g2": 58.7674,
+   "host_class": "h100x",
+   "spread": 18.2292,
+   "per_block": {
+    "k0-o21": 63.0208,
+    "k0-o22": 54.6875,
+    "k0-o23": 69.7917,
+    "k2-o21": 55.2083,
+    "k2-o22": 51.5625,
+    "k2-o23": 58.3333
+   }
+  },
+  "A/ffn_every3": {
+   "share": 0.258,
+   "g2": 57.7257,
+   "host_class": "h100x",
+   "spread": 14.5833,
+   "per_block": {
+    "k0-o21": 63.5417,
+    "k0-o22": 61.4583,
+    "k0-o23": 61.9792,
+    "k2-o21": 53.6458,
+    "k2-o22": 56.7708,
+    "k2-o23": 48.9583
+   }
+  },
+  "A/even_layers": {
+   "share": 0.5,
+   "g2": 57.5521,
+   "host_class": "h100x",
+   "spread": 14.0625,
+   "per_block": {
+    "k0-o21": 56.7708,
+    "k0-o22": 65.625,
+    "k0-o23": 59.375,
+    "k2-o21": 55.7292,
+    "k2-o22": 51.5625,
+    "k2-o23": 56.25
+   }
+  },
+  "A/attn_down": {
+   "share": 0.5,
+   "g2": 60.6771,
+   "host_class": "h100x",
+   "spread": 15.1042,
+   "per_block": {
+    "k0-o21": 67.1875,
+    "k0-o22": 65.625,
+    "k0-o23": 65.625,
+    "k2-o21": 54.1667,
+    "k2-o22": 52.0833,
+    "k2-o23": 59.375
+   }
+  },
+  "A/gate_up": {
+   "share": 0.5,
+   "g2": 51.8229,
+   "host_class": "h100x",
+   "spread": 15.625,
+   "per_block": {
+    "k0-o21": 60.4167,
+    "k0-o22": 48.9583,
+    "k0-o23": 59.375,
+    "k2-o21": 44.7917,
+    "k2-o22": 45.3125,
+    "k2-o23": 52.0833
+   }
+  },
+  "A/ffn": {
+   "share": 0.75,
+   "g2": 59.5052,
+   "host_class": "osu"
+  },
+  "A/vo_ffn": {
+   "share": 0.875,
+   "g2": 55.8594,
+   "host_class": "osu"
+  },
+  "A/all": {
+   "share": 1.0,
+   "g2": 58.5938,
+   "host_class": "osu"
+  },
+  "M/none": {
+   "share": 0.0,
+   "g2": 82.6823,
+   "host_class": "osu"
+  },
+  "M/q": {
+   "share": 0.0625,
+   "g2": 72.309,
+   "host_class": "h100x",
+   "spread": 30.7292,
+   "per_block": {
+    "k0-o21": 70.3125,
+    "k0-o22": 80.7292,
+    "k0-o23": 89.0625,
+    "k2-o21": 70.8333,
+    "k2-o22": 58.3333,
+    "k2-o23": 64.5833
+   }
+  },
+  "M/k": {
+   "share": 0.0625,
+   "g2": 72.9167,
+   "host_class": "h100x",
+   "spread": 21.3542,
+   "per_block": {
+    "k0-o21": 75.5208,
+    "k0-o22": 83.8542,
+    "k0-o23": 77.0833,
+    "k2-o21": 72.3958,
+    "k2-o22": 62.5,
+    "k2-o23": 66.1458
+   }
+  },
+  "M/v": {
+   "share": 0.0625,
+   "g2": 73.0903,
+   "host_class": "h100x",
+   "spread": 36.9792,
+   "per_block": {
+    "k0-o21": 73.9583,
+    "k0-o22": 79.1667,
+    "k0-o23": 91.6667,
+    "k2-o21": 68.75,
+    "k2-o22": 54.6875,
+    "k2-o23": 70.3125
+   }
+  },
+  "M/o": {
+   "share": 0.0625,
+   "g2": 72.5694,
+   "host_class": "h100x",
+   "spread": 23.9583,
+   "per_block": {
+    "k0-o21": 82.8125,
+    "k0-o22": 80.2083,
+    "k0-o23": 82.2917,
+    "k2-o21": 58.8542,
+    "k2-o22": 59.8958,
+    "k2-o23": 71.3542
+   }
+  },
+  "M/qk": {
+   "share": 0.125,
+   "g2": 80.7292,
+   "host_class": "osu"
+  },
+  "M/vo": {
+   "share": 0.125,
+   "g2": 79.4271,
+   "host_class": "osu"
+  },
+  "M/attn": {
+   "share": 0.25,
+   "g2": 74.566,
+   "host_class": "h100x",
+   "spread": 18.2292,
+   "per_block": {
+    "k0-o21": 84.375,
+    "k0-o22": 75.0,
+    "k0-o23": 82.8125,
+    "k2-o21": 66.1458,
+    "k2-o22": 67.7083,
+    "k2-o23": 71.3542
+   }
+  },
+  "M/gate": {
+   "share": 0.25,
+   "g2": 75.5208,
+   "host_class": "h100x",
+   "spread": 14.5833,
+   "per_block": {
+    "k0-o21": 79.6875,
+    "k0-o22": 78.6458,
+    "k0-o23": 82.8125,
+    "k2-o21": 71.875,
+    "k2-o22": 71.875,
+    "k2-o23": 68.2292
+   }
+  },
+  "M/up": {
+   "share": 0.25,
+   "g2": 73.4375,
+   "host_class": "h100x",
+   "spread": 28.6458,
+   "per_block": {
+    "k0-o21": 73.4375,
+    "k0-o22": 86.9792,
+    "k0-o23": 86.4583,
+    "k2-o21": 59.375,
+    "k2-o22": 58.3333,
+    "k2-o23": 76.0417
+   }
+  },
+  "M/down": {
+   "share": 0.25,
+   "g2": 72.3958,
+   "host_class": "h100x",
+   "spread": 37.5,
+   "per_block": {
+    "k0-o21": 95.3125,
+    "k0-o22": 67.7083,
+    "k0-o23": 82.2917,
+    "k2-o21": 57.8125,
+    "k2-o22": 60.4167,
+    "k2-o23": 70.8333
+   }
+  },
+  "M/ffn_every3": {
+   "share": 0.258,
+   "g2": 71.7014,
+   "host_class": "h100x",
+   "spread": 39.5833,
+   "per_block": {
+    "k0-o21": 96.875,
+    "k0-o22": 72.3958,
+    "k0-o23": 82.8125,
+    "k2-o21": 60.4167,
+    "k2-o22": 57.2917,
+    "k2-o23": 60.4167
+   }
+  },
+  "M/even_layers": {
+   "share": 0.5,
+   "g2": 74.8264,
+   "host_class": "h100x",
+   "spread": 18.2292,
+   "per_block": {
+    "k0-o21": 84.8958,
+    "k0-o22": 69.7917,
+    "k0-o23": 76.5625,
+    "k2-o21": 76.0417,
+    "k2-o22": 75.0,
+    "k2-o23": 66.6667
+   }
+  },
+  "M/attn_down": {
+   "share": 0.5,
+   "g2": 68.4896,
+   "host_class": "h100x",
+   "spread": 31.25,
+   "per_block": {
+    "k0-o21": 66.6667,
+    "k0-o22": 79.6875,
+    "k0-o23": 79.1667,
+    "k2-o21": 75.0,
+    "k2-o22": 48.4375,
+    "k2-o23": 61.9792
+   }
+  },
+  "M/gate_up": {
+   "share": 0.5,
+   "g2": 71.0069,
+   "host_class": "h100x",
+   "spread": 33.8542,
+   "per_block": {
+    "k0-o21": 77.0833,
+    "k0-o22": 80.2083,
+    "k0-o23": 89.0625,
+    "k2-o21": 55.2083,
+    "k2-o22": 60.9375,
+    "k2-o23": 63.5417
+   }
+  },
+  "M/ffn": {
+   "share": 0.75,
+   "g2": 73.4375,
+   "host_class": "osu"
+  },
+  "M/vo_ffn": {
+   "share": 0.875,
+   "g2": 67.8385,
+   "host_class": "osu"
+  },
+  "M/all": {
+   "share": 1.0,
+   "g2": 67.4479,
+   "host_class": "osu"
+  }
+ },
+ "summary": {
+  "A": {
+   "complete": true,
+   "n_blocks": 6,
+   "arms_present": 18,
+   "mixed_host": true,
+   "slope": -12.6906,
+   "slope_arms": 6,
+   "slope_host_class": "osu",
+   "slope_all18": -9.3486,
+   "qk_minus_vo": 1.4323,
+   "max_block_spread": 32.2917,
+   "spread_0.0625": 8.5938,
+   "spread_0.25": 4.3403,
+   "spread_0.5": 8.8542
+  },
+  "M": {
+   "complete": true,
+   "n_blocks": 6,
+   "arms_present": 18,
+   "mixed_host": true,
+   "slope": -14.7381,
+   "slope_arms": 6,
+   "slope_host_class": "osu",
+   "slope_all18": -8.6453,
+   "qk_minus_vo": 1.3021,
+   "max_block_spread": 39.5833,
+   "spread_0.0625": 0.7812,
+   "spread_0.25": 3.125,
+   "spread_0.5": 6.3368
+  }
+ }
+}

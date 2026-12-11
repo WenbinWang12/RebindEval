@@ -1,0 +1,10 @@
+{
+  "case": "M/spectral_p1",
+  "original_best_lr": 0.0001,
+  "corrected_best_lr": 3e-05,
+  "corrected_best_cell": "e4f-igsm-1p2b-M-spectral_p1-lr3e-05-k0-o22",
+  "exact_score": "44725/576",
+  "rule": "ties select smaller LR",
+  "original_decision_unchanged": true,
+  "note": "H6 had already registered and started before note was pulled; wrong-LR worker suspended, other cases unchanged"
+}

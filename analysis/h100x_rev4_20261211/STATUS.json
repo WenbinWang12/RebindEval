@@ -1,0 +1,639 @@
+{
+  "utc": "2026-12-11T13:26:30.480916+00:00",
+  "upstream": "bb63fc8",
+  "hostname": "e584c370c8b36a6a04a4f3068ce68ea7-taskrole1-0",
+  "gpus": 8,
+  "gpu_model": "H100 80GB",
+  "all_gpus_idle": true,
+  "prior_training_processes_present": false,
+  "launches_this_turn": 0,
+  "scope": "status-first inventory; completeness requires worker complete plus every registered evaluation COMPLETE.json present, not full content revalidation",
+  "campaigns": [
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/reports/RR_E1X4_H100X_20261207/e1long/smoke_h100x/CAMPAIGN.json",
+      "sha256": "5bd344103ec215f8346dc95d68b0eb23af575dcad0c7883a42c3862b2d9d5a09",
+      "phase": "SMOKE",
+      "counts": {
+        "incomplete": 2
+      },
+      "cells": [
+        {
+          "cell": "rrsurf-e1long-1.2b-smoke-M-adamw-lr3e-6-k0-o22",
+          "worker_status": "failed",
+          "evaluations_present": 0,
+          "evaluations_expected": 2,
+          "complete": false,
+          "main_lr": 3e-06,
+          "attempt": 1
+        },
+        {
+          "cell": "rrsurf-e1long-1.2b-smoke-M-muon-lr3e-5-k0-o22",
+          "worker_status": "failed",
+          "evaluations_present": 0,
+          "evaluations_expected": 2,
+          "complete": false,
+          "main_lr": 3e-05,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/reports/RR_E1X4_H100X_20261207/e1x4/smoke_h100x/CAMPAIGN.json",
+      "sha256": "86053cacdc3365cb94dca8cad5f2c9467afa972cd4044a1797d345b1b7f7afd1",
+      "phase": "SMOKE",
+      "counts": {
+        "incomplete": 2
+      },
+      "cells": [
+        {
+          "cell": "rrsurf-e1x4-1.2b-smoke-M-adamw-lr3e-6-k0-o22",
+          "worker_status": "failed",
+          "evaluations_present": 0,
+          "evaluations_expected": 2,
+          "complete": false,
+          "main_lr": 3e-06,
+          "attempt": 1
+        },
+        {
+          "cell": "rrsurf-e1x4-1.2b-smoke-M-muon-lr3e-5-k0-o22",
+          "worker_status": "failed",
+          "evaluations_present": 0,
+          "evaluations_expected": 2,
+          "complete": false,
+          "main_lr": 3e-05,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/reports/RR_E1X4_H100X_REV3_20261207/e1long/smoke_h100x/CAMPAIGN.json",
+      "sha256": "205779c88c1300e748f171813d1b7520d31b4e3e13e87df0397597935609ac0b",
+      "phase": "SMOKE",
+      "counts": {
+        "incomplete": 2
+      },
+      "cells": [
+        {
+          "cell": "rrsurf-e1long-1.2b-smoke-M-adamw-lr3e-6-k0-o22",
+          "worker_status": "failed",
+          "evaluations_present": 0,
+          "evaluations_expected": 2,
+          "complete": false,
+          "main_lr": 3e-06,
+          "attempt": 2
+        },
+        {
+          "cell": "rrsurf-e1long-1.2b-smoke-M-muon-lr3e-5-k0-o22",
+          "worker_status": "failed",
+          "evaluations_present": 0,
+          "evaluations_expected": 2,
+          "complete": false,
+          "main_lr": 3e-05,
+          "attempt": 2
+        }
+      ]
+    },
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/reports/RR_E1X4_H100X_REV3_20261207/e1x4/smoke_h100x/CAMPAIGN.json",
+      "sha256": "2ad6e13240574dbe03e8b20319f18ed5d2253c9758ddcc925ffdae45bae1c01e",
+      "phase": "SMOKE",
+      "counts": {
+        "incomplete": 2
+      },
+      "cells": [
+        {
+          "cell": "rrsurf-e1x4-1.2b-smoke-M-adamw-lr3e-6-k0-o22",
+          "worker_status": "failed",
+          "evaluations_present": 0,
+          "evaluations_expected": 2,
+          "complete": false,
+          "main_lr": 3e-06,
+          "attempt": 1
+        },
+        {
+          "cell": "rrsurf-e1x4-1.2b-smoke-M-muon-lr3e-5-k0-o22",
+          "worker_status": "failed",
+          "evaluations_present": 0,
+          "evaluations_expected": 2,
+          "complete": false,
+          "main_lr": 3e-05,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/reports/RR_E1X4_H100X_REV3_20261207/e1x4_spectral/smoke_h100x/CAMPAIGN.json",
+      "sha256": "d977df7687fef943fc54daeed93c67d6b5fb3b386dbd5cd0035280e68c418046",
+      "phase": "SMOKE",
+      "counts": {
+        "verified_complete": 2
+      },
+      "cells": [
+        {
+          "cell": "rrsurf-e1x4-1.2b-smoke-M-spectral_p05-lr9e-6-k0-o22",
+          "worker_status": "complete",
+          "evaluations_present": 2,
+          "evaluations_expected": 2,
+          "complete": true,
+          "main_lr": 9e-06,
+          "attempt": 1
+        },
+        {
+          "cell": "rrsurf-e1x4-1.2b-smoke-M-spectral_p1-lr3e-5-k0-o22",
+          "worker_status": "complete",
+          "evaluations_present": 2,
+          "evaluations_expected": 2,
+          "complete": true,
+          "main_lr": 3e-05,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/reports/RR_E1X4_H100X_REV3_20261207/main_e1long/CAMPAIGN.json",
+      "sha256": "b355741c832f49fdd96408f2f9645b49f7a1ce1f578cc4be110df14249628d45",
+      "phase": "E1",
+      "counts": {
+        "incomplete": 8
+      },
+      "cells": [
+        {
+          "cell": "rrsurf-e1long-1.2b-A-adamw-lr3e-5-k0-o22",
+          "worker_status": "not_started",
+          "evaluations_present": 0,
+          "evaluations_expected": 12,
+          "complete": false,
+          "main_lr": 3e-05,
+          "attempt": null
+        },
+        {
+          "cell": "rrsurf-e1long-1.2b-A-muon-lr1e-3-k0-o22",
+          "worker_status": "not_started",
+          "evaluations_present": 0,
+          "evaluations_expected": 12,
+          "complete": false,
+          "main_lr": 0.001,
+          "attempt": null
+        },
+        {
+          "cell": "rrsurf-e1long-1.2b-M-adamw-lr1e-5-k0-o22",
+          "worker_status": "not_started",
+          "evaluations_present": 0,
+          "evaluations_expected": 12,
+          "complete": false,
+          "main_lr": 1e-05,
+          "attempt": null
+        },
+        {
+          "cell": "rrsurf-e1long-1.2b-M-muon-lr1e-4-k0-o22",
+          "worker_status": "not_started",
+          "evaluations_present": 0,
+          "evaluations_expected": 12,
+          "complete": false,
+          "main_lr": 0.0001,
+          "attempt": null
+        },
+        {
+          "cell": "rrsurf-e1long-1.2b-A-adamw-lr3e-5-k2-o22",
+          "worker_status": "not_started",
+          "evaluations_present": 0,
+          "evaluations_expected": 12,
+          "complete": false,
+          "main_lr": 3e-05,
+          "attempt": null
+        },
+        {
+          "cell": "rrsurf-e1long-1.2b-A-muon-lr1e-3-k2-o22",
+          "worker_status": "not_started",
+          "evaluations_present": 0,
+          "evaluations_expected": 12,
+          "complete": false,
+          "main_lr": 0.001,
+          "attempt": null
+        },
+        {
+          "cell": "rrsurf-e1long-1.2b-M-adamw-lr1e-5-k2-o22",
+          "worker_status": "not_started",
+          "evaluations_present": 0,
+          "evaluations_expected": 12,
+          "complete": false,
+          "main_lr": 1e-05,
+          "attempt": null
+        },
+        {
+          "cell": "rrsurf-e1long-1.2b-M-muon-lr1e-4-k2-o22",
+          "worker_status": "not_started",
+          "evaluations_present": 0,
+          "evaluations_expected": 12,
+          "complete": false,
+          "main_lr": 0.0001,
+          "attempt": null
+        }
+      ]
+    },
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/reports/RR_E1X4_H100X_REV3_20261207/main_e1x4/CAMPAIGN.json",
+      "sha256": "0052fbde65446dcb341828227fa7b101b931846a12de2fbae3e210b1886cd79e",
+      "phase": "E1",
+      "counts": {
+        "incomplete": 8
+      },
+      "cells": [
+        {
+          "cell": "rrsurf-e1x4-1.2b-A-adamw-lr3e-5-k0-o22",
+          "worker_status": "not_started",
+          "evaluations_present": 0,
+          "evaluations_expected": 14,
+          "complete": false,
+          "main_lr": 3e-05,
+          "attempt": null
+        },
+        {
+          "cell": "rrsurf-e1x4-1.2b-A-muon-lr1e-3-k0-o22",
+          "worker_status": "not_started",
+          "evaluations_present": 0,
+          "evaluations_expected": 14,
+          "complete": false,
+          "main_lr": 0.001,
+          "attempt": null
+        },
+        {
+          "cell": "rrsurf-e1x4-1.2b-M-adamw-lr1e-5-k0-o22",
+          "worker_status": "not_started",
+          "evaluations_present": 0,
+          "evaluations_expected": 14,
+          "complete": false,
+          "main_lr": 1e-05,
+          "attempt": null
+        },
+        {
+          "cell": "rrsurf-e1x4-1.2b-M-muon-lr1e-4-k0-o22",
+          "worker_status": "not_started",
+          "evaluations_present": 0,
+          "evaluations_expected": 14,
+          "complete": false,
+          "main_lr": 0.0001,
+          "attempt": null
+        },
+        {
+          "cell": "rrsurf-e1x4-1.2b-A-adamw-lr3e-5-k2-o22",
+          "worker_status": "not_started",
+          "evaluations_present": 0,
+          "evaluations_expected": 14,
+          "complete": false,
+          "main_lr": 3e-05,
+          "attempt": null
+        },
+        {
+          "cell": "rrsurf-e1x4-1.2b-A-muon-lr1e-3-k2-o22",
+          "worker_status": "not_started",
+          "evaluations_present": 0,
+          "evaluations_expected": 14,
+          "complete": false,
+          "main_lr": 0.001,
+          "attempt": null
+        },
+        {
+          "cell": "rrsurf-e1x4-1.2b-M-adamw-lr1e-5-k2-o22",
+          "worker_status": "not_started",
+          "evaluations_present": 0,
+          "evaluations_expected": 14,
+          "complete": false,
+          "main_lr": 1e-05,
+          "attempt": null
+        },
+        {
+          "cell": "rrsurf-e1x4-1.2b-M-muon-lr1e-4-k2-o22",
+          "worker_status": "not_started",
+          "evaluations_present": 0,
+          "evaluations_expected": 14,
+          "complete": false,
+          "main_lr": 0.0001,
+          "attempt": null
+        }
+      ]
+    },
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/reports/RR_E1X4_H100X_REV3_20261207/main_e1x4_spectral/CAMPAIGN.json",
+      "sha256": "f146ced44af0a2c088b5154da12576ed49f727077e5df94efa55ce6981fa0fef",
+      "phase": "E1",
+      "counts": {
+        "verified_complete": 3,
+        "incomplete": 5
+      },
+      "cells": [
+        {
+          "cell": "rrsurf-e1x4-1.2b-A-spectral_p05-lr1e-4-k0-o22",
+          "worker_status": "complete",
+          "evaluations_present": 14,
+          "evaluations_expected": 14,
+          "complete": true,
+          "main_lr": 0.0001,
+          "attempt": 1
+        },
+        {
+          "cell": "rrsurf-e1x4-1.2b-A-spectral_p1-lr1e-4-k0-o22",
+          "worker_status": "complete",
+          "evaluations_present": 14,
+          "evaluations_expected": 14,
+          "complete": true,
+          "main_lr": 0.0001,
+          "attempt": 1
+        },
+        {
+          "cell": "rrsurf-e1x4-1.2b-M-spectral_p05-lr3e-5-k0-o22",
+          "worker_status": "complete",
+          "evaluations_present": 14,
+          "evaluations_expected": 14,
+          "complete": true,
+          "main_lr": 3e-05,
+          "attempt": 1
+        },
+        {
+          "cell": "rrsurf-e1x4-1.2b-M-spectral_p1-lr1e-4-k0-o22",
+          "worker_status": "running",
+          "evaluations_present": 0,
+          "evaluations_expected": 14,
+          "complete": false,
+          "main_lr": 0.0001,
+          "attempt": 1
+        },
+        {
+          "cell": "rrsurf-e1x4-1.2b-A-spectral_p05-lr1e-4-k2-o22",
+          "worker_status": "not_started",
+          "evaluations_present": 0,
+          "evaluations_expected": 14,
+          "complete": false,
+          "main_lr": 0.0001,
+          "attempt": null
+        },
+        {
+          "cell": "rrsurf-e1x4-1.2b-A-spectral_p1-lr1e-4-k2-o22",
+          "worker_status": "not_started",
+          "evaluations_present": 0,
+          "evaluations_expected": 14,
+          "complete": false,
+          "main_lr": 0.0001,
+          "attempt": null
+        },
+        {
+          "cell": "rrsurf-e1x4-1.2b-M-spectral_p05-lr3e-5-k2-o22",
+          "worker_status": "not_started",
+          "evaluations_present": 0,
+          "evaluations_expected": 14,
+          "complete": false,
+          "main_lr": 3e-05,
+          "attempt": null
+        },
+        {
+          "cell": "rrsurf-e1x4-1.2b-M-spectral_p1-lr1e-4-k2-o22",
+          "worker_status": "not_started",
+          "evaluations_present": 0,
+          "evaluations_expected": 14,
+          "complete": false,
+          "main_lr": 0.0001,
+          "attempt": null
+        }
+      ]
+    },
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/igsm1p2b-h100x-20261207/reports/RR_E4F_20261121/igsm/1.2b/smoke_h100x/CAMPAIGN.json",
+      "sha256": "4459590a2fa47442e1052ee1d1a08af28accb630046d447ccd3aa1efdb24047a",
+      "phase": "SMOKE",
+      "counts": {
+        "verified_complete": 2
+      },
+      "cells": [
+        {
+          "cell": "e4f-igsm-1p2b-smoke-M-ffn_every3-k0-o22-h100x",
+          "worker_status": "complete",
+          "evaluations_present": 2,
+          "evaluations_expected": 2,
+          "complete": true,
+          "main_lr": 0.0001,
+          "attempt": 1
+        },
+        {
+          "cell": "e4f-igsm-1p2b-smoke-M-spectral_p05-k0-o22-h100x",
+          "worker_status": "complete",
+          "evaluations_present": 2,
+          "evaluations_expected": 2,
+          "complete": true,
+          "main_lr": 0.0001,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/igsm1p2b-h100x-20261207/reports/RR_E4F_20261121/igsm/1.2b/spectral/k0-o22/CAMPAIGN.json",
+      "sha256": "9e694e46c46b55792e8c12440015fb28f090623096edbd121668a9c9a387259b",
+      "phase": "E4F",
+      "counts": {
+        "verified_complete": 1,
+        "incomplete": 1
+      },
+      "cells": [
+        {
+          "cell": "e4f-igsm-1p2b-M-spectral_p0-k0-o22",
+          "worker_status": "complete",
+          "evaluations_present": 10,
+          "evaluations_expected": 10,
+          "complete": true,
+          "main_lr": 0.0001,
+          "attempt": 1
+        },
+        {
+          "cell": "e4f-igsm-1p2b-A-spectral_p0-k0-o22",
+          "worker_status": "not_started",
+          "evaluations_present": 0,
+          "evaluations_expected": 10,
+          "complete": false,
+          "main_lr": 0.001,
+          "attempt": null
+        }
+      ]
+    },
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/igsm1p2b-h100x-20261207/reports/RR_E4F_20261121/igsm/1.2b/spectral_lr/k0-o22/CAMPAIGN.json",
+      "sha256": "898cebeae10688ea4e09685beee8ef329f6208b6f8ac1469033dae15d600a431",
+      "phase": "E4F",
+      "counts": {
+        "verified_complete": 16
+      },
+      "cells": [
+        {
+          "cell": "e4f-igsm-1p2b-A-spectral_p05-lr0.0001-k0-o22",
+          "worker_status": "complete",
+          "evaluations_present": 10,
+          "evaluations_expected": 10,
+          "complete": true,
+          "main_lr": 0.0001,
+          "attempt": 1
+        },
+        {
+          "cell": "e4f-igsm-1p2b-A-spectral_p05-lr0.0003-k0-o22",
+          "worker_status": "complete",
+          "evaluations_present": 10,
+          "evaluations_expected": 10,
+          "complete": true,
+          "main_lr": 0.0003,
+          "attempt": 1
+        },
+        {
+          "cell": "e4f-igsm-1p2b-A-spectral_p05-lr0.001-k0-o22",
+          "worker_status": "complete",
+          "evaluations_present": 10,
+          "evaluations_expected": 10,
+          "complete": true,
+          "main_lr": 0.001,
+          "attempt": 1
+        },
+        {
+          "cell": "e4f-igsm-1p2b-A-spectral_p05-lr0.003-k0-o22",
+          "worker_status": "complete",
+          "evaluations_present": 10,
+          "evaluations_expected": 10,
+          "complete": true,
+          "main_lr": 0.003,
+          "attempt": 1
+        },
+        {
+          "cell": "e4f-igsm-1p2b-A-spectral_p1-lr0.0001-k0-o22",
+          "worker_status": "complete",
+          "evaluations_present": 10,
+          "evaluations_expected": 10,
+          "complete": true,
+          "main_lr": 0.0001,
+          "attempt": 1
+        },
+        {
+          "cell": "e4f-igsm-1p2b-A-spectral_p1-lr0.0003-k0-o22",
+          "worker_status": "complete",
+          "evaluations_present": 10,
+          "evaluations_expected": 10,
+          "complete": true,
+          "main_lr": 0.0003,
+          "attempt": 1
+        },
+        {
+          "cell": "e4f-igsm-1p2b-A-spectral_p1-lr0.001-k0-o22",
+          "worker_status": "complete",
+          "evaluations_present": 10,
+          "evaluations_expected": 10,
+          "complete": true,
+          "main_lr": 0.001,
+          "attempt": 1
+        },
+        {
+          "cell": "e4f-igsm-1p2b-A-spectral_p1-lr0.003-k0-o22",
+          "worker_status": "complete",
+          "evaluations_present": 10,
+          "evaluations_expected": 10,
+          "complete": true,
+          "main_lr": 0.003,
+          "attempt": 1
+        },
+        {
+          "cell": "e4f-igsm-1p2b-M-spectral_p05-lr1e-05-k0-o22",
+          "worker_status": "complete",
+          "evaluations_present": 10,
+          "evaluations_expected": 10,
+          "complete": true,
+          "main_lr": 1e-05,
+          "attempt": 1
+        },
+        {
+          "cell": "e4f-igsm-1p2b-M-spectral_p05-lr3e-05-k0-o22",
+          "worker_status": "complete",
+          "evaluations_present": 10,
+          "evaluations_expected": 10,
+          "complete": true,
+          "main_lr": 3e-05,
+          "attempt": 1
+        },
+        {
+          "cell": "e4f-igsm-1p2b-M-spectral_p05-lr0.0001-k0-o22",
+          "worker_status": "complete",
+          "evaluations_present": 10,
+          "evaluations_expected": 10,
+          "complete": true,
+          "main_lr": 0.0001,
+          "attempt": 1
+        },
+        {
+          "cell": "e4f-igsm-1p2b-M-spectral_p05-lr0.0003-k0-o22",
+          "worker_status": "complete",
+          "evaluations_present": 10,
+          "evaluations_expected": 10,
+          "complete": true,
+          "main_lr": 0.0003,
+          "attempt": 1
+        },
+        {
+          "cell": "e4f-igsm-1p2b-M-spectral_p1-lr1e-05-k0-o22",
+          "worker_status": "complete",
+          "evaluations_present": 10,
+          "evaluations_expected": 10,
+          "complete": true,
+          "main_lr": 1e-05,
+          "attempt": 1
+        },
+        {
+          "cell": "e4f-igsm-1p2b-M-spectral_p1-lr3e-05-k0-o22",
+          "worker_status": "complete",
+          "evaluations_present": 10,
+          "evaluations_expected": 10,
+          "complete": true,
+          "main_lr": 3e-05,
+          "attempt": 1
+        },
+        {
+          "cell": "e4f-igsm-1p2b-M-spectral_p1-lr0.0001-k0-o22",
+          "worker_status": "complete",
+          "evaluations_present": 10,
+          "evaluations_expected": 10,
+          "complete": true,
+          "main_lr": 0.0001,
+          "attempt": 1
+        },
+        {
+          "cell": "e4f-igsm-1p2b-M-spectral_p1-lr0.0003-k0-o22",
+          "worker_status": "complete",
+          "evaluations_present": 10,
+          "evaluations_expected": 10,
+          "complete": true,
+          "main_lr": 0.0003,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/igsm1p2b-h100x-20261207/reports/RR_E4F_20261121/igsm/1.2b/spectral_lr_x1/k0-o22/CAMPAIGN.json",
+      "sha256": "41647d54ba3dc48e7c1bc6fef89e652617d9642ce4acbb117b12e8bc54b9b6dd",
+      "phase": "E4F",
+      "counts": {
+        "verified_complete": 2
+      },
+      "cells": [
+        {
+          "cell": "e4f-igsm-1p2b-A-spectral_p05-lr3e-05-k0-o22",
+          "worker_status": "complete",
+          "evaluations_present": 10,
+          "evaluations_expected": 10,
+          "complete": true,
+          "main_lr": 3e-05,
+          "attempt": 1
+        },
+        {
+          "cell": "e4f-igsm-1p2b-A-spectral_p1-lr3e-05-k0-o22",
+          "worker_status": "complete",
+          "evaluations_present": 10,
+          "evaluations_expected": 10,
+          "complete": true,
+          "main_lr": 3e-05,
+          "attempt": 1
+        }
+      ]
+    }
+  ]
+}

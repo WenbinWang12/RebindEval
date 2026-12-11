@@ -1,0 +1,25 @@
+{
+  "utc": "2026-12-09T16:46:55.196912+00:00",
+  "upstream": "9ea5c1d",
+  "held": [
+    {
+      "pid": 62712,
+      "reason": "hold future launches pending exact-tie registration correction"
+    },
+    {
+      "pid": 62765,
+      "reason": "hold future launches pending exact-tie registration correction"
+    },
+    {
+      "pid": 71390,
+      "reason": "wrong selected LR: frozen 1e-4 vs registered tie rule 3e-5; evidence preserved"
+    },
+    {
+      "pid": 71393,
+      "reason": "wrong selected LR: frozen 1e-4 vs registered tie rule 3e-5; evidence preserved"
+    }
+  ],
+  "other_three_H6_workers": "continue unchanged",
+  "no_campaign_mutated": true,
+  "needs": "new dated corrected registrations; preserve existing wrong-LR run outside primary analysis"
+}

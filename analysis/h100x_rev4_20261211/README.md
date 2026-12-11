@@ -20,3 +20,5 @@ assignment limits H100X to H4/H6. No H3 rest campaign exists under this host's
 The original frozen campaigns, old smoke failures and tie hold remain immutable.
 Recovery will document any hostname-only infrastructure registration and any
 corrected H6 campaign before launching; finished evidence is preserved and reused.
+
+Activation update: both H4 smokes passed, all eight GPUs now hold formal workers. See [running status](../../todo/H4_H6_RUNNING_REV4_20261211.md) and ACTIVE_STATUS.json.

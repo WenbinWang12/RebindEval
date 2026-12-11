@@ -1,0 +1,134 @@
+{
+  "checked_utc": "2026-12-11T13:51:15.860246+00:00",
+  "status": {
+    "utc": "2026-12-11T13:47:24.070885+00:00",
+    "status": "H4_H6_FORMAL_RUNNING",
+    "gpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "formal_cells": 21,
+    "h6_reused_complete": 3
+  },
+  "campaigns": [
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/reports/RR_E1X4_H100X_REV4_20261211/main_e1long/CAMPAIGN.json",
+      "cells": 8,
+      "states": {
+        "running": 5
+      },
+      "not_started": 3
+    },
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/reports/RR_E1X4_H100X_REV4_20261211/main_e1x4/CAMPAIGN.json",
+      "cells": 8,
+      "states": {},
+      "not_started": 8
+    },
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/reports/RR_E1X4_H100X_REV3_20261207/main_e1x4_spectral_rev4_20261211/CAMPAIGN.json",
+      "cells": 5,
+      "states": {
+        "running": 3
+      },
+      "not_started": 2
+    }
+  ],
+  "active_workers": [
+    {
+      "cell": "rrsurf-e1long-1.2b-A-adamw-lr3e-5-k0-o22",
+      "gpu": 2,
+      "pid": 2545,
+      "pid_alive": true,
+      "stage": "train",
+      "last_train_step": 20,
+      "early_median_step_seconds": 5.648796796798706,
+      "timing_intervals": 18
+    },
+    {
+      "cell": "rrsurf-e1long-1.2b-A-muon-lr1e-3-k0-o22",
+      "gpu": 3,
+      "pid": 2658,
+      "pid_alive": true,
+      "stage": "train",
+      "last_train_step": 19,
+      "early_median_step_seconds": 6.0966713428497314,
+      "timing_intervals": 17
+    },
+    {
+      "cell": "rrsurf-e1long-1.2b-M-adamw-lr1e-5-k0-o22",
+      "gpu": 4,
+      "pid": 2805,
+      "pid_alive": true,
+      "stage": "train",
+      "last_train_step": 11,
+      "early_median_step_seconds": 5.6201417446136475,
+      "timing_intervals": 9
+    },
+    {
+      "cell": "rrsurf-e1long-1.2b-M-muon-lr1e-4-k0-o22",
+      "gpu": 5,
+      "pid": 3014,
+      "pid_alive": true,
+      "stage": "train",
+      "last_train_step": 10,
+      "early_median_step_seconds": 6.063515901565552,
+      "timing_intervals": 8
+    },
+    {
+      "cell": "rrsurf-e1long-1.2b-A-adamw-lr3e-5-k2-o22",
+      "gpu": 7,
+      "pid": 3073,
+      "pid_alive": true,
+      "stage": "train",
+      "last_train_step": 2,
+      "early_median_step_seconds": null,
+      "timing_intervals": 0
+    },
+    {
+      "cell": "rrsurf-e1x4-1.2b-M-spectral_p1-lr3e-5-k0-o22",
+      "gpu": 0,
+      "pid": 2496,
+      "pid_alive": true,
+      "stage": "train",
+      "last_train_step": 5,
+      "early_median_step_seconds": 38.48003172874451,
+      "timing_intervals": 3
+    },
+    {
+      "cell": "rrsurf-e1x4-1.2b-A-spectral_p05-lr1e-4-k2-o22",
+      "gpu": 1,
+      "pid": 2523,
+      "pid_alive": true,
+      "stage": "train",
+      "last_train_step": 4,
+      "early_median_step_seconds": 39.06435215473175,
+      "timing_intervals": 2
+    },
+    {
+      "cell": "rrsurf-e1x4-1.2b-A-spectral_p1-lr1e-4-k2-o22",
+      "gpu": 6,
+      "pid": 3049,
+      "pid_alive": true,
+      "stage": "train",
+      "last_train_step": null,
+      "early_median_step_seconds": null,
+      "timing_intervals": 0
+    }
+  ],
+  "all_eight_gpus_assigned": true,
+  "process_identity_checks": {
+    "LAUNCH.json": true,
+    "ARCHIVER_LAUNCH.json": true
+  },
+  "failure_record_present": false,
+  "h6_completed_reused": 3,
+  "remaining_formal_cells": 21,
+  "gpu_sample_csv": "index, utilization.gpu [%], memory.used [MiB]\n0, 99 %, 33247 MiB\n1, 100 %, 35229 MiB\n2, 90 %, 39439 MiB\n3, 0 %, 34899 MiB\n4, 100 %, 39299 MiB\n5, 100 %, 34759 MiB\n6, 100 %, 27427 MiB\n7, 100 %, 39639 MiB\n"
+}

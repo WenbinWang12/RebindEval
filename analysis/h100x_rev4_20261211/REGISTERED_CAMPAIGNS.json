@@ -1,0 +1,96 @@
+{
+  "remaining_formal_cells": 21,
+  "h6_reused_cells": 3,
+  "registrations": [
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/reports/RR_E1X4_H100X_REV4_20261211/main_e1long/CAMPAIGN.json",
+      "sha256": "e2e59f63937af6f8e5dff6589d2ffd376c005972d13bd505624cd35b5e24ec83",
+      "cells": 8,
+      "host": {
+        "hostname": "e584c370c8b36a6a04a4f3068ce68ea7-taskrole1-0",
+        "gpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "min_free_to_claim": 1,
+        "python": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+        "microbatch": 4
+      },
+      "cell_ids": [
+        "rrsurf-e1long-1.2b-A-adamw-lr3e-5-k0-o22",
+        "rrsurf-e1long-1.2b-A-muon-lr1e-3-k0-o22",
+        "rrsurf-e1long-1.2b-M-adamw-lr1e-5-k0-o22",
+        "rrsurf-e1long-1.2b-M-muon-lr1e-4-k0-o22",
+        "rrsurf-e1long-1.2b-A-adamw-lr3e-5-k2-o22",
+        "rrsurf-e1long-1.2b-A-muon-lr1e-3-k2-o22",
+        "rrsurf-e1long-1.2b-M-adamw-lr1e-5-k2-o22",
+        "rrsurf-e1long-1.2b-M-muon-lr1e-4-k2-o22"
+      ]
+    },
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/reports/RR_E1X4_H100X_REV4_20261211/main_e1x4/CAMPAIGN.json",
+      "sha256": "c6da287da67bf74a0d94a8c503a66e928bc91bd66cc0b328f09a727f4071fbe7",
+      "cells": 8,
+      "host": {
+        "hostname": "e584c370c8b36a6a04a4f3068ce68ea7-taskrole1-0",
+        "gpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "min_free_to_claim": 1,
+        "python": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+        "microbatch": 4
+      },
+      "cell_ids": [
+        "rrsurf-e1x4-1.2b-A-adamw-lr3e-5-k0-o22",
+        "rrsurf-e1x4-1.2b-A-muon-lr1e-3-k0-o22",
+        "rrsurf-e1x4-1.2b-M-adamw-lr1e-5-k0-o22",
+        "rrsurf-e1x4-1.2b-M-muon-lr1e-4-k0-o22",
+        "rrsurf-e1x4-1.2b-A-adamw-lr3e-5-k2-o22",
+        "rrsurf-e1x4-1.2b-A-muon-lr1e-3-k2-o22",
+        "rrsurf-e1x4-1.2b-M-adamw-lr1e-5-k2-o22",
+        "rrsurf-e1x4-1.2b-M-muon-lr1e-4-k2-o22"
+      ]
+    },
+    {
+      "campaign": "/gemini/user/private/RebindEval-frozen/e1x4_1p2b_h100x_20261205/reports/RR_E1X4_H100X_REV3_20261207/main_e1x4_spectral_rev4_20261211/CAMPAIGN.json",
+      "sha256": "14836184f831516dc4dfb42642161d3fef4939851bfc1a2b04a1da4e55166a14",
+      "cells": 5,
+      "host": {
+        "hostname": "e584c370c8b36a6a04a4f3068ce68ea7-taskrole1-0",
+        "gpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "min_free_to_claim": 1,
+        "python": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python",
+        "microbatch": 4
+      },
+      "cell_ids": [
+        "rrsurf-e1x4-1.2b-M-spectral_p1-lr3e-5-k0-o22",
+        "rrsurf-e1x4-1.2b-A-spectral_p05-lr1e-4-k2-o22",
+        "rrsurf-e1x4-1.2b-A-spectral_p1-lr1e-4-k2-o22",
+        "rrsurf-e1x4-1.2b-M-spectral_p05-lr3e-5-k2-o22",
+        "rrsurf-e1x4-1.2b-M-spectral_p1-lr3e-5-k2-o22"
+      ]
+    }
+  ]
+}

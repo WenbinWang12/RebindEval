@@ -8,7 +8,7 @@
 
 [![Paper](https://img.shields.io/badge/Paper-under%20review-b31b1b)](#citation)
 [![Project page](https://img.shields.io/badge/Project-page-1f6feb)](https://wenbinwang12.github.io/RebindEval/)
-[![Models](https://img.shields.io/badge/%F0%9F%A4%97%20Models-23%20repositories-ffcc4d)](https://huggingface.co/collections/WUrbane/rebindeval-models-and-data-6b02e99f64daa99e5a95a36a)
+[![Models](https://img.shields.io/badge/%F0%9F%A4%97%20Models-23%20repositories-ffcc4d)](https://huggingface.co/collections/WUrbane/rebindeval-models-6b02e99f64daa99e5a95a36a)
 [![VarTrace](https://img.shields.io/badge/%F0%9F%A4%97%20Data-vartrace--v1-ff9d00)](https://huggingface.co/datasets/WUrbane/vartrace-v1)
 [![Evaluation records](https://img.shields.io/badge/%F0%9F%A4%97%20Data-evaluation%20records-ff9d00)](https://huggingface.co/datasets/WUrbane/rebindeval-results)
 [![Data licence](https://img.shields.io/badge/Data-CC%20BY%204.0-lightgrey)](https://creativecommons.org/licenses/by/4.0/)
@@ -61,7 +61,7 @@ Most additional errors of Muon begin when a step reads an operand: the wrong nam
 
 ## Models and data
 
-The fine-tuned models and the datasets are on Hugging Face, gathered in one [collection](https://huggingface.co/collections/WUrbane/rebindeval-models-and-data-6b02e99f64daa99e5a95a36a). Each card states its licence.
+On Hugging Face, the fine-tuned models are in the collection [RebindEval: models](https://huggingface.co/collections/WUrbane/rebindeval-models-6b02e99f64daa99e5a95a36a) and the datasets in [RebindEval: data](https://huggingface.co/collections/WUrbane/rebindeval-data-6b214e32a5a05d2729dc6220). Each card states its licence.
 
 ### Models
 

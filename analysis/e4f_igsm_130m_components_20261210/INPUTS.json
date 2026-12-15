@@ -1,0 +1,26 @@
+{
+ "read_on": "2026-12-10",
+ "package": {
+  "name": "E4F_IGSM_130M_20261129.zip",
+  "from": "the public results dataset WUrbane/rebindeval-results",
+  "bytes": 10827495,
+  "sha256": "84a6994ae76f4f327749b776a66a1bed9107ecfce4eea1eb9bc32cbd5ca020fe",
+  "contains": "144 cells of igsm/130m/components, 12 arms x 2 sources x 6 blocks, STATUS.json complete for all 144 and ten evaluation steps each"
+ },
+ "campaign_sha256": "2e756d4537ce2e11c88c4195a986f4745c16163c1ab3d0c73c7568943bbc50a2",
+ "other_input": {
+  "name": "e4s_E4S_RESULTS.json",
+  "what": "the pre-registered E4S means of the six arms none, Q/K, V/O, MLP, V/O+MLP and all at 130M over the same six blocks (RR_SURFACE_V4_E4S_20261027)"
+ },
+ "scripts": {
+  "prep_e4f_components_130m.py": "410493d3aa7fa38dc6adaceffdee465154b4a0ec954cb95cd70882d41965cb48",
+  "prep_e4f_pkg_readings.py": "e8eb1c45e83a7c744e6ab8f95551f119934073c54ec5439a0c134a42b7434d46"
+ },
+ "outputs": {
+  "E4F_IGSM_130M_COMPONENTS.json": "0676bd8a4027f32a8b71af3bbfc051728c57c1b0f874e758d307d47bd3a67036",
+  "E4F_IGSM_130M_COMPONENTS.md": "dab77598b5069e9c701329d5d822f322f20438f1321ef4ed4932f360d5e99b2d",
+  "E4F_IGSM_130M_READINGS.json": "6499e474556cd0ee40be0fc498355f873a9db8d1af13305c9812579ff1cc7983"
+ },
+ "validation": "prep_e4f_pkg_readings.py reproduces all 936 values (72 cells x 13 fields) that the registered readings file e4f_readings_20261206.json holds for E4F_IGSM_1P2B_20261128.zip, exactly.",
+ "paper": "the 130M column of tab:igsmcomp (30 cells that were dashes), its caption and the prose of app:arms"
+}

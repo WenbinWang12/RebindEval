@@ -1,0 +1,9 @@
+# Scripts and records are read on Linux; keep LF endings.
+*.sh    text eol=lf
+*.py    text eol=lf
+*.json  text eol=lf
+*.md    text eol=lf
+
+# Curve files are checked against the SHA256 recorded by each reading, so they are stored byte for byte.
+*.csv   -text
+*.gz    -text

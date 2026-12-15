@@ -1,0 +1,247 @@
+{
+  "schema": "e4f-spectral-lr-decision",
+  "task": "igsm",
+  "size": "520m",
+  "block": "k0-o22",
+  "rule": "DESIGN_E4F.json spectral_arms.learning_rate; scoring and gate of select_lr_scale.py (imported); all families",
+  "campaigns": [
+    {
+      "campaign": "520m/spectral_lr/k0-o22/CAMPAIGN.json",
+      "sha256": "040912f7ceb2aede28f2dfb09ee06f9b250bab530c901cea9cb45fdd3518afe5"
+    }
+  ],
+  "extension_rounds_used": 0,
+  "max_extensions": 3,
+  "decision": {
+    "A/spectral_p05": {
+      "tested": [
+        0.0001,
+        0.0003,
+        0.001,
+        0.003
+      ],
+      "best_lr": 0.0003,
+      "best_cell": "e4f-igsm-520m-A-spectral_p05-lr0.0003-k0-o22",
+      "edge": null,
+      "extend_lr": null,
+      "status": "final",
+      "final": true,
+      "points": [
+        {
+          "lr": 0.0001,
+          "cell": "e4f-igsm-520m-A-spectral_p05-lr0.0001-k0-o22",
+          "score": 64.23611111111111,
+          "namex": 73.69791666666667,
+          "bothx": 54.77430555555556,
+          "g1": 89.0625,
+          "g1_all": 89.0625,
+          "eligible": false
+        },
+        {
+          "lr": 0.0003,
+          "cell": "e4f-igsm-520m-A-spectral_p05-lr0.0003-k0-o22",
+          "score": 76.21527777777777,
+          "namex": 81.51041666666667,
+          "bothx": 70.92013888888889,
+          "g1": 96.484375,
+          "g1_all": 96.484375,
+          "eligible": true
+        },
+        {
+          "lr": 0.001,
+          "cell": "e4f-igsm-520m-A-spectral_p05-lr0.001-k0-o22",
+          "score": 66.05902777777777,
+          "namex": 72.91666666666667,
+          "bothx": 59.201388888888886,
+          "g1": 95.3125,
+          "g1_all": 95.3125,
+          "eligible": true
+        },
+        {
+          "lr": 0.003,
+          "cell": "e4f-igsm-520m-A-spectral_p05-lr0.003-k0-o22",
+          "score": 41.36284722222223,
+          "namex": 42.708333333333336,
+          "bothx": 40.017361111111114,
+          "g1": 86.71875,
+          "g1_all": 86.71875,
+          "eligible": false
+        }
+      ]
+    },
+    "A/spectral_p1": {
+      "tested": [
+        0.0001,
+        0.0003,
+        0.001,
+        0.003
+      ],
+      "best_lr": 0.0003,
+      "best_cell": "e4f-igsm-520m-A-spectral_p1-lr0.0003-k0-o22",
+      "edge": null,
+      "extend_lr": null,
+      "status": "final",
+      "final": true,
+      "points": [
+        {
+          "lr": 0.0001,
+          "cell": "e4f-igsm-520m-A-spectral_p1-lr0.0001-k0-o22",
+          "score": 66.796875,
+          "namex": 75.95486111111111,
+          "bothx": 57.638888888888886,
+          "g1": 94.140625,
+          "g1_all": 94.140625,
+          "eligible": true
+        },
+        {
+          "lr": 0.0003,
+          "cell": "e4f-igsm-520m-A-spectral_p1-lr0.0003-k0-o22",
+          "score": 70.57291666666666,
+          "namex": 75.08680555555556,
+          "bothx": 66.05902777777777,
+          "g1": 95.703125,
+          "g1_all": 95.703125,
+          "eligible": true
+        },
+        {
+          "lr": 0.001,
+          "cell": "e4f-igsm-520m-A-spectral_p1-lr0.001-k0-o22",
+          "score": 62.23958333333333,
+          "namex": 63.97569444444444,
+          "bothx": 60.50347222222222,
+          "g1": 90.234375,
+          "g1_all": 90.234375,
+          "eligible": true
+        },
+        {
+          "lr": 0.003,
+          "cell": "e4f-igsm-520m-A-spectral_p1-lr0.003-k0-o22",
+          "score": 33.89756944444444,
+          "namex": 38.020833333333336,
+          "bothx": 29.774305555555557,
+          "g1": 79.296875,
+          "g1_all": 79.296875,
+          "eligible": false
+        }
+      ]
+    },
+    "M/spectral_p05": {
+      "tested": [
+        3e-05,
+        0.0001,
+        0.0003,
+        0.001
+      ],
+      "best_lr": 0.0001,
+      "best_cell": "e4f-igsm-520m-M-spectral_p05-lr0.0001-k0-o22",
+      "edge": null,
+      "extend_lr": null,
+      "status": "final",
+      "final": true,
+      "points": [
+        {
+          "lr": 3e-05,
+          "cell": "e4f-igsm-520m-M-spectral_p05-lr3e-05-k0-o22",
+          "score": 76.171875,
+          "namex": 81.25,
+          "bothx": 71.09375,
+          "g1": 93.75,
+          "g1_all": 93.75,
+          "eligible": true
+        },
+        {
+          "lr": 0.0001,
+          "cell": "e4f-igsm-520m-M-spectral_p05-lr0.0001-k0-o22",
+          "score": 78.90625,
+          "namex": 81.33680555555556,
+          "bothx": 76.47569444444444,
+          "g1": 95.703125,
+          "g1_all": 95.703125,
+          "eligible": true
+        },
+        {
+          "lr": 0.0003,
+          "cell": "e4f-igsm-520m-M-spectral_p05-lr0.0003-k0-o22",
+          "score": 59.72222222222222,
+          "namex": 63.36805555555556,
+          "bothx": 56.076388888888886,
+          "g1": 96.09375,
+          "g1_all": 96.09375,
+          "eligible": true
+        },
+        {
+          "lr": 0.001,
+          "cell": "e4f-igsm-520m-M-spectral_p05-lr0.001-k0-o22",
+          "score": 43.142361111111114,
+          "namex": 45.486111111111114,
+          "bothx": 40.798611111111114,
+          "g1": 91.40625,
+          "g1_all": 91.40625,
+          "eligible": true
+        }
+      ]
+    },
+    "M/spectral_p1": {
+      "tested": [
+        3e-05,
+        0.0001,
+        0.0003,
+        0.001
+      ],
+      "best_lr": 0.0001,
+      "best_cell": "e4f-igsm-520m-M-spectral_p1-lr0.0001-k0-o22",
+      "edge": null,
+      "extend_lr": null,
+      "status": "final",
+      "final": true,
+      "points": [
+        {
+          "lr": 3e-05,
+          "cell": "e4f-igsm-520m-M-spectral_p1-lr3e-05-k0-o22",
+          "score": 76.77951388888889,
+          "namex": 82.20486111111111,
+          "bothx": 71.35416666666667,
+          "g1": 91.015625,
+          "g1_all": 91.015625,
+          "eligible": true
+        },
+        {
+          "lr": 0.0001,
+          "cell": "e4f-igsm-520m-M-spectral_p1-lr0.0001-k0-o22",
+          "score": 86.24131944444444,
+          "namex": 86.71875,
+          "bothx": 85.76388888888889,
+          "g1": 97.65625,
+          "g1_all": 97.65625,
+          "eligible": true
+        },
+        {
+          "lr": 0.0003,
+          "cell": "e4f-igsm-520m-M-spectral_p1-lr0.0003-k0-o22",
+          "score": 65.06076388888889,
+          "namex": 67.10069444444444,
+          "bothx": 63.020833333333336,
+          "g1": 95.3125,
+          "g1_all": 95.3125,
+          "eligible": true
+        },
+        {
+          "lr": 0.001,
+          "cell": "e4f-igsm-520m-M-spectral_p1-lr0.001-k0-o22",
+          "score": 34.80902777777778,
+          "namex": 36.63194444444444,
+          "bothx": 32.986111111111114,
+          "g1": 77.34375,
+          "g1_all": 77.34375,
+          "eligible": false
+        }
+      ]
+    }
+  },
+  "extend": {},
+  "unresolved": [],
+  "complete": true,
+  "selector_sha256": "09a82bcd2f3b9afac77b52e732055c929be603ce6d045beb4a69020b0c43f517",
+  "imported_selector_sha256": "061991ed4c9485a03c425302ac078fcac52158b84f7a6d09d69ce42333f16e04",
+  "written_utc": "2026-12-08T06:57:07.014082+00:00"
+}

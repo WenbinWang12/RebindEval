@@ -1,0 +1,58 @@
+{
+ "rrsurf-v5300m-lr-A-adamw-lr3e-4-k0-o22": {
+  "phase": "lr",
+  "rotation": 0,
+  "source": "A",
+  "optimizer": "adamw",
+  "main_lr": 0.0003
+ },
+ "rrsurf-v5300m-lr-M-adamw-lr1e-5-k0-o22": {
+  "phase": "lr",
+  "rotation": 0,
+  "source": "M",
+  "optimizer": "adamw",
+  "main_lr": 1e-05
+ },
+ "rrsurf-v5300m-lr-M-muon-lr1e-4-k0-o22": {
+  "phase": "lr",
+  "rotation": 0,
+  "source": "M",
+  "optimizer": "muon",
+  "main_lr": 0.0001
+ },
+ "rrsurf-v5300m-lr-A-muon-lr1e-3-k0-o22": {
+  "phase": "lr",
+  "rotation": 0,
+  "source": "A",
+  "optimizer": "muon",
+  "main_lr": 0.001
+ },
+ "rrsurf-v5300m-M-adamw-lr1e-5-k2-o22": {
+  "phase": "e1",
+  "rotation": 2,
+  "source": "M",
+  "optimizer": "adamw",
+  "main_lr": 1e-05
+ },
+ "rrsurf-v5300m-M-muon-lr1e-4-k2-o22": {
+  "phase": "e1",
+  "rotation": 2,
+  "source": "M",
+  "optimizer": "muon",
+  "main_lr": 0.0001
+ },
+ "rrsurf-v5300m-A-adamw-lr3e-4-k2-o22": {
+  "phase": "e1",
+  "rotation": 2,
+  "source": "A",
+  "optimizer": "adamw",
+  "main_lr": 0.0003
+ },
+ "rrsurf-v5300m-A-muon-lr1e-3-k2-o22": {
+  "phase": "e1",
+  "rotation": 2,
+  "source": "A",
+  "optimizer": "muon",
+  "main_lr": 0.001
+ }
+}

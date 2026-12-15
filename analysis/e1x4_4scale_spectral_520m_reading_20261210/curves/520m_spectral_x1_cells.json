@@ -1,0 +1,42 @@
+{
+ "e4f-igsm-520m-A-spectral_p05-k2-o22": {
+  "arm": "spectral_p05",
+  "rotation": 2,
+  "source": "A"
+ },
+ "e4f-igsm-520m-A-spectral_p05-lr0.0003-k0-o22": {
+  "arm": "spectral_p05",
+  "rotation": 0,
+  "source": "A"
+ },
+ "e4f-igsm-520m-A-spectral_p1-k2-o22": {
+  "arm": "spectral_p1",
+  "rotation": 2,
+  "source": "A"
+ },
+ "e4f-igsm-520m-A-spectral_p1-lr0.0003-k0-o22": {
+  "arm": "spectral_p1",
+  "rotation": 0,
+  "source": "A"
+ },
+ "e4f-igsm-520m-M-spectral_p05-k2-o22": {
+  "arm": "spectral_p05",
+  "rotation": 2,
+  "source": "M"
+ },
+ "e4f-igsm-520m-M-spectral_p05-lr0.0001-k0-o22": {
+  "arm": "spectral_p05",
+  "rotation": 0,
+  "source": "M"
+ },
+ "e4f-igsm-520m-M-spectral_p1-k2-o22": {
+  "arm": "spectral_p1",
+  "rotation": 2,
+  "source": "M"
+ },
+ "e4f-igsm-520m-M-spectral_p1-lr0.0001-k0-o22": {
+  "arm": "spectral_p1",
+  "rotation": 0,
+  "source": "M"
+ }
+}

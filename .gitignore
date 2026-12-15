@@ -1,0 +1,23 @@
+# Editor state
+.vscode/
+.idea/
+
+# Credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Weights, checkpoints and run outputs (the released models are on Hugging Face)
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.ckpt
+runs/
+reports/
+wandb/
+
+# Python caches
+__pycache__/
+*.py[cod]

@@ -1,0 +1,686 @@
+{
+ "schema": "rr-surface-v5-scale-campaign",
+ "extension": "E1X4_4SCALE",
+ "arms": "spectral",
+ "phase": "E1",
+ "size": "1.2b",
+ "budget": "e1x4",
+ "status": "frozen_pending_gate",
+ "created_utc": "2026-12-09T06:59:43.741906+00:00",
+ "root": ".",
+ "report_root": "reports/RR_E1X4_REV3_20261207/main_e1x4_spectral",
+ "eval_root": "reports/RR_E1X4_REV3_20261207/main_e1x4_spectral/evaluations",
+ "run_root": "runs/e1x4_spectral/e1",
+ "data_root": "data/rr_surface_v4_E1x4",
+ "train_path": "data/rr_surface_v3_SC_o20261022/train.jsonl",
+ "dev_path": "data/rr_surface_v3_SC_o20261022/dev_seen.jsonl",
+ "source_manifest_path": "reports/RR_VARTRACE_V1_20261024/EXPECTED_SOURCES_1.2b.json",
+ "trainer_protocol": "RR-surface-v5-SCALE",
+ "evaluator": "surface_eval_scale_opfix.py",
+ "probes": {
+  "M": {
+   "path": "data/rr_surface_v4_E1x4/probe_M.jsonl",
+   "sha256": "3b1e95278127e6dbce6430010e3a3a3386eebc087d3ccbce6c8b3ca8dd4378be",
+   "rows": 256
+  },
+  "G1": {
+   "path": "data/rr_surface_v4_E1x4/probe_G1.jsonl",
+   "sha256": "e63d9e5fb77253537fe3b622af2b8a49e5f4ac603ebe60644cd81663e1c4108d",
+   "rows": 256
+  },
+  "G2": {
+   "path": "data/rr_surface_v4_E1x4/probe_G2.jsonl",
+   "sha256": "4759fec91b0af0076ca859e331c639768bcfb842a23ccc842889e15da9a2bddd",
+   "rows": 576
+  }
+ },
+ "selection_panel": {
+  "path": "data/rr_surface_v4_E1s_selection/probe_S.jsonl",
+  "sha256": "496a6cbc57c47051dabf549357634ae9d5e5b0eca88070bc0c5c86bd3cee6048"
+ },
+ "spectral_lr_decision": {
+  "path": "reports/RR_E4F_20261121/igsm/1.2b/E4F_SPECTRAL_LR_DECISION.json",
+  "sha256": "5bce1a351cb2cb30e888ad2d2eaa2e33fc2adb285b22ced2eae029db7c41dc24"
+ },
+ "lr_table": {
+  "A/spectral_p05": 0.0001,
+  "A/spectral_p1": 0.0001,
+  "M/spectral_p05": 3e-05,
+  "M/spectral_p1": 0.0001
+ },
+ "unresolved": [],
+ "lr_rule": "DESIGN_E1X4_4SCALE.json learning_rates.spectral: the learning rates selected in E4F for spectral_p05 and spectral_p1 at this scale and source, not retuned for the longer budget; an unresolved (source, arm) has no rate and no cell (DESIGN_E4F.json spectral_arms.learning_rate)",
+ "hosts": {
+  "h100": {
+   "gpus": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "min_free_to_claim": 1,
+   "python": "python",
+   "microbatch": 4
+  }
+ },
+ "wandb_mode": "offline",
+ "wandb_entity": null,
+ "wandb_project": "Muon Tail-end Reasoning",
+ "wandb_group": "rrsurf-e1x4-1.2b-spectral-e1",
+ "gate_path": "reports/RR_E1X4_REV3_20261207/main_e1x4_spectral/EXECUTION_GATE.json",
+ "units": [
+  {
+   "id": "A-spectral_p05-k0-o22",
+   "cells": [
+    "rrsurf-e1x4-1.2b-A-spectral_p05-lr1e-4-k0-o22"
+   ],
+   "launch_order": 0
+  },
+  {
+   "id": "A-spectral_p1-k0-o22",
+   "cells": [
+    "rrsurf-e1x4-1.2b-A-spectral_p1-lr1e-4-k0-o22"
+   ],
+   "launch_order": 1
+  },
+  {
+   "id": "M-spectral_p05-k0-o22",
+   "cells": [
+    "rrsurf-e1x4-1.2b-M-spectral_p05-lr3e-5-k0-o22"
+   ],
+   "launch_order": 2
+  },
+  {
+   "id": "M-spectral_p1-k0-o22",
+   "cells": [
+    "rrsurf-e1x4-1.2b-M-spectral_p1-lr1e-4-k0-o22"
+   ],
+   "launch_order": 3
+  },
+  {
+   "id": "A-spectral_p05-k2-o22",
+   "cells": [
+    "rrsurf-e1x4-1.2b-A-spectral_p05-lr1e-4-k2-o22"
+   ],
+   "launch_order": 4
+  },
+  {
+   "id": "A-spectral_p1-k2-o22",
+   "cells": [
+    "rrsurf-e1x4-1.2b-A-spectral_p1-lr1e-4-k2-o22"
+   ],
+   "launch_order": 5
+  },
+  {
+   "id": "M-spectral_p05-k2-o22",
+   "cells": [
+    "rrsurf-e1x4-1.2b-M-spectral_p05-lr3e-5-k2-o22"
+   ],
+   "launch_order": 6
+  },
+  {
+   "id": "M-spectral_p1-k2-o22",
+   "cells": [
+    "rrsurf-e1x4-1.2b-M-spectral_p1-lr1e-4-k2-o22"
+   ],
+   "launch_order": 7
+  }
+ ],
+ "code_files": [
+  {
+   "path": "scripts/e1x4_1p2b_20261207/train_surface.py",
+   "sha256": "2a7b5081fc7ec1dc54108973dc595a8417bfeeba5833791497383003e9f8bd1f"
+  },
+  {
+   "path": "scripts/e1x4_1p2b_20261207/surface_contract.py",
+   "sha256": "d42bd9be323466107eac54aa5406b758da693d406ca12d8ca788e648466ac588"
+  },
+  {
+   "path": "scripts/e1x4_1p2b_20261207/surface_symbols.py",
+   "sha256": "d44159860f75dccd99982bf86571e5be2549aaadaf889dc815dbf13736670d24"
+  },
+  {
+   "path": "scripts/e1x4_1p2b_20261207/TRAINER_CODE_SHA256.json",
+   "sha256": "91cc01627c5e7a0af8412e123f0dd12626742e5f3992a909b004c1a855c9896f"
+  },
+  {
+   "path": "scripts/e1x4_1p2b_20261207/worker_e1.py",
+   "sha256": "01f55ac1ef90bd4a6196ec7a64142dd509e5c418cfac13d5f14f2539441a29b8"
+  },
+  {
+   "path": "scripts/e1x4_1p2b_20261207/surface_eval_scale_opfix.py",
+   "sha256": "b2c9f67bc24d7484e38dbacec7948c8d238d605b510e69cd199855e643aa2dd7"
+  },
+  {
+   "path": "scripts/e1x4_1p2b_20261207/run_e1.py",
+   "sha256": "756104b49fc860702a2e07345c5cf670a7f9a9425bab34f4cf3102636774c4cc"
+  },
+  {
+   "path": "scripts/e1x4_1p2b_20261207/smoke_summary_e1.py",
+   "sha256": "9e03bcefd3f0a350605d281beb7ef94a4373f03e56280cb384e16916567ffae8"
+  },
+  {
+   "path": "scripts/e1x4_1p2b_20261207/prepare_e1x4_4scale.py",
+   "sha256": "7486fb938e133a117e49fbe88a9bedf8a9f163711a42b79fe3579448facec2f2"
+  },
+  {
+   "path": "scripts/e1x4_1p2b_20261207/gate_e1x4_4scale.py",
+   "sha256": "e6437f33c0b6f2804e194395ba97a67042ce8c1d68778b839d49fbbd8620f6cc"
+  },
+  {
+   "path": "scripts/e1x4_1p2b_20261207/reuse/optim.py",
+   "sha256": "16f1647d395440648c403b5dd4ee99c9f18a0b839bbc10bb9f6dd53b31be615b"
+  },
+  {
+   "path": "scripts/e1x4_1p2b_20261207/reuse/optim_e4c.py",
+   "sha256": "a144ebaeeac6256eb05c87c11846509c15a128279ba00f672c606eae9f120fdd"
+  },
+  {
+   "path": "scripts/e1x4_1p2b_20261207/reuse/fantastic_loader.py",
+   "sha256": "12b1f2b23331c8565f6cf737a9a4c10335a0cbce712e96bfc778a5a5f0e11246"
+  },
+  {
+   "path": "scripts/e1x4_1p2b_20261207/reuse/protocol.py",
+   "sha256": "ecaf273b27c74c42cfb654c836bdad0828a856249d22c478a22a972e5203d64d"
+  },
+  {
+   "path": "scripts/e1x4_1p2b_20261207/prepare_spectral_campaign.py",
+   "sha256": "b2bbd5583bed50e46b6141749e2cf43a57c8e9e451c66aaa906f6fd30dcf5b9e"
+  }
+ ],
+ "data_files": [
+  {
+   "path": "data/rr_surface_v4_E1x4/manifest.json",
+   "sha256": "6e8d6529e7495c746137aa0d5f157881e0cee75dcaeea2d256789291360484ef"
+  },
+  {
+   "path": "data/rr_surface_v4_E1x4/eval_plan.json",
+   "sha256": "fe1121687f90885e9723a4d9442f2945cdad4fb94be5bba635f21af0b9ee8560"
+  },
+  {
+   "path": "data/rr_surface_v4_E1x4/probe_M.jsonl",
+   "sha256": "3b1e95278127e6dbce6430010e3a3a3386eebc087d3ccbce6c8b3ca8dd4378be"
+  },
+  {
+   "path": "data/rr_surface_v4_E1x4/probe_G1.jsonl",
+   "sha256": "e63d9e5fb77253537fe3b622af2b8a49e5f4ac603ebe60644cd81663e1c4108d"
+  },
+  {
+   "path": "data/rr_surface_v4_E1x4/probe_G2.jsonl",
+   "sha256": "4759fec91b0af0076ca859e331c639768bcfb842a23ccc842889e15da9a2bddd"
+  },
+  {
+   "path": "data/rr_surface_v4_E1x4/schedules/schedule_k0_s20261022.jsonl",
+   "sha256": "13aae84ac5e92386eb561e8719eccc14680d8884215b9afbef419a555252f687"
+  },
+  {
+   "path": "data/rr_surface_v4_E1x4/schedules/schedule_k2_s20261022.jsonl",
+   "sha256": "3032407d09068cefd154456baeb5aaf667f0b1251f8b3986df4ea14947025322"
+  },
+  {
+   "path": "data/rr_surface_v3_SC_o20261022/train.jsonl",
+   "sha256": "a6b7b0a99b2b68a8482da8e8ce839dfbcaed9e314423e0db6f1b8a9c7db3f06a"
+  },
+  {
+   "path": "data/rr_surface_v3_SC_o20261022/dev_seen.jsonl",
+   "sha256": "1cbcb5b5c8946e4ae7c49e3e666d6455e7b676ef83559b067accfb435c178367"
+  },
+  {
+   "path": "reports/RR_VARTRACE_V1_20261024/EXPECTED_SOURCES_1.2b.json",
+   "sha256": "6e1515a78c663bbc18705298e649e0e4d809d0e36a7b81061de253c304c23828"
+  },
+  {
+   "path": "data/rr_surface_v4_E1s_selection/probe_S.jsonl",
+   "sha256": "496a6cbc57c47051dabf549357634ae9d5e5b0eca88070bc0c5c86bd3cee6048"
+  },
+  {
+   "path": "data/rr_surface_v4_E1s_selection/manifest.json",
+   "sha256": "0fa00af43e3c9445fe1c80c804b397848dc3ca25a317ee4d5446584e04eeda2b"
+  },
+  {
+   "path": "reports/RR_E4F_20261121/igsm/1.2b/E4F_SPECTRAL_LR_DECISION.json",
+   "sha256": "5bce1a351cb2cb30e888ad2d2eaa2e33fc2adb285b22ced2eae029db7c41dc24"
+  }
+ ],
+ "cells": [
+  {
+   "id": "rrsurf-e1x4-1.2b-A-spectral_p05-lr1e-4-k0-o22",
+   "unit": "A-spectral_p05-k0-o22",
+   "arm": "spectral_p05",
+   "source": "A",
+   "source_path": "models/adamw_1.2b_4",
+   "size": "1.2b",
+   "optimizer": "spectral",
+   "main_lr": 0.0001,
+   "aux_lr": 3e-05,
+   "spectral_power": 0.5,
+   "spectral_anneal_steps": 0,
+   "rotation": 0,
+   "order_seed": 20261022,
+   "schedule": "schedules/schedule_k0_s20261022.jsonl",
+   "schedule_sha256": "13aae84ac5e92386eb561e8719eccc14680d8884215b9afbef419a555252f687",
+   "steps": 2728,
+   "schedule_total_steps": 2728,
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682,
+    1000,
+    1364,
+    2000,
+    2728
+   ],
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682,
+    1000,
+    1364,
+    2000,
+    2728
+   ],
+   "matmul_precision": "tf32",
+   "run_dir": "runs/e1x4_spectral/e1/rrsurf-e1x4-1.2b-A-spectral_p05-lr1e-4-k0-o22"
+  },
+  {
+   "id": "rrsurf-e1x4-1.2b-A-spectral_p1-lr1e-4-k0-o22",
+   "unit": "A-spectral_p1-k0-o22",
+   "arm": "spectral_p1",
+   "source": "A",
+   "source_path": "models/adamw_1.2b_4",
+   "size": "1.2b",
+   "optimizer": "spectral",
+   "main_lr": 0.0001,
+   "aux_lr": 3e-05,
+   "spectral_power": 1.0,
+   "spectral_anneal_steps": 0,
+   "rotation": 0,
+   "order_seed": 20261022,
+   "schedule": "schedules/schedule_k0_s20261022.jsonl",
+   "schedule_sha256": "13aae84ac5e92386eb561e8719eccc14680d8884215b9afbef419a555252f687",
+   "steps": 2728,
+   "schedule_total_steps": 2728,
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682,
+    1000,
+    1364,
+    2000,
+    2728
+   ],
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682,
+    1000,
+    1364,
+    2000,
+    2728
+   ],
+   "matmul_precision": "tf32",
+   "run_dir": "runs/e1x4_spectral/e1/rrsurf-e1x4-1.2b-A-spectral_p1-lr1e-4-k0-o22"
+  },
+  {
+   "id": "rrsurf-e1x4-1.2b-M-spectral_p05-lr3e-5-k0-o22",
+   "unit": "M-spectral_p05-k0-o22",
+   "arm": "spectral_p05",
+   "source": "M",
+   "source_path": "models/muon_1.2b_4",
+   "size": "1.2b",
+   "optimizer": "spectral",
+   "main_lr": 3e-05,
+   "aux_lr": 3e-05,
+   "spectral_power": 0.5,
+   "spectral_anneal_steps": 0,
+   "rotation": 0,
+   "order_seed": 20261022,
+   "schedule": "schedules/schedule_k0_s20261022.jsonl",
+   "schedule_sha256": "13aae84ac5e92386eb561e8719eccc14680d8884215b9afbef419a555252f687",
+   "steps": 2728,
+   "schedule_total_steps": 2728,
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682,
+    1000,
+    1364,
+    2000,
+    2728
+   ],
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682,
+    1000,
+    1364,
+    2000,
+    2728
+   ],
+   "matmul_precision": "tf32",
+   "run_dir": "runs/e1x4_spectral/e1/rrsurf-e1x4-1.2b-M-spectral_p05-lr3e-5-k0-o22"
+  },
+  {
+   "id": "rrsurf-e1x4-1.2b-M-spectral_p1-lr3e-5-k0-o22",
+   "unit": "M-spectral_p1-k0-o22",
+   "arm": "spectral_p1",
+   "source": "M",
+   "source_path": "models/muon_1.2b_4",
+   "size": "1.2b",
+   "optimizer": "spectral",
+   "main_lr": 3e-05,
+   "aux_lr": 3e-05,
+   "spectral_power": 1.0,
+   "spectral_anneal_steps": 0,
+   "rotation": 0,
+   "order_seed": 20261022,
+   "schedule": "schedules/schedule_k0_s20261022.jsonl",
+   "schedule_sha256": "13aae84ac5e92386eb561e8719eccc14680d8884215b9afbef419a555252f687",
+   "steps": 2728,
+   "schedule_total_steps": 2728,
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682,
+    1000,
+    1364,
+    2000,
+    2728
+   ],
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682,
+    1000,
+    1364,
+    2000,
+    2728
+   ],
+   "matmul_precision": "tf32",
+   "run_dir": "runs/e1x4_spectral/main/rrsurf-e1x4-1.2b-M-spectral_p1-lr3e-5-k0-o22"
+  },
+  {
+   "id": "rrsurf-e1x4-1.2b-A-spectral_p05-lr1e-4-k2-o22",
+   "unit": "A-spectral_p05-k2-o22",
+   "arm": "spectral_p05",
+   "source": "A",
+   "source_path": "models/adamw_1.2b_4",
+   "size": "1.2b",
+   "optimizer": "spectral",
+   "main_lr": 0.0001,
+   "aux_lr": 3e-05,
+   "spectral_power": 0.5,
+   "spectral_anneal_steps": 0,
+   "rotation": 2,
+   "order_seed": 20261022,
+   "schedule": "schedules/schedule_k2_s20261022.jsonl",
+   "schedule_sha256": "3032407d09068cefd154456baeb5aaf667f0b1251f8b3986df4ea14947025322",
+   "steps": 2728,
+   "schedule_total_steps": 2728,
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682,
+    1000,
+    1364,
+    2000,
+    2728
+   ],
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682,
+    1000,
+    1364,
+    2000,
+    2728
+   ],
+   "matmul_precision": "tf32",
+   "run_dir": "runs/e1x4_spectral/main/rrsurf-e1x4-1.2b-A-spectral_p05-lr1e-4-k2-o22"
+  },
+  {
+   "id": "rrsurf-e1x4-1.2b-A-spectral_p1-lr1e-4-k2-o22",
+   "unit": "A-spectral_p1-k2-o22",
+   "arm": "spectral_p1",
+   "source": "A",
+   "source_path": "models/adamw_1.2b_4",
+   "size": "1.2b",
+   "optimizer": "spectral",
+   "main_lr": 0.0001,
+   "aux_lr": 3e-05,
+   "spectral_power": 1.0,
+   "spectral_anneal_steps": 0,
+   "rotation": 2,
+   "order_seed": 20261022,
+   "schedule": "schedules/schedule_k2_s20261022.jsonl",
+   "schedule_sha256": "3032407d09068cefd154456baeb5aaf667f0b1251f8b3986df4ea14947025322",
+   "steps": 2728,
+   "schedule_total_steps": 2728,
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682,
+    1000,
+    1364,
+    2000,
+    2728
+   ],
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682,
+    1000,
+    1364,
+    2000,
+    2728
+   ],
+   "matmul_precision": "tf32",
+   "run_dir": "runs/e1x4_spectral/main/rrsurf-e1x4-1.2b-A-spectral_p1-lr1e-4-k2-o22"
+  },
+  {
+   "id": "rrsurf-e1x4-1.2b-M-spectral_p05-lr3e-5-k2-o22",
+   "unit": "M-spectral_p05-k2-o22",
+   "arm": "spectral_p05",
+   "source": "M",
+   "source_path": "models/muon_1.2b_4",
+   "size": "1.2b",
+   "optimizer": "spectral",
+   "main_lr": 3e-05,
+   "aux_lr": 3e-05,
+   "spectral_power": 0.5,
+   "spectral_anneal_steps": 0,
+   "rotation": 2,
+   "order_seed": 20261022,
+   "schedule": "schedules/schedule_k2_s20261022.jsonl",
+   "schedule_sha256": "3032407d09068cefd154456baeb5aaf667f0b1251f8b3986df4ea14947025322",
+   "steps": 2728,
+   "schedule_total_steps": 2728,
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682,
+    1000,
+    1364,
+    2000,
+    2728
+   ],
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682,
+    1000,
+    1364,
+    2000,
+    2728
+   ],
+   "matmul_precision": "tf32",
+   "run_dir": "runs/e1x4_spectral/main/rrsurf-e1x4-1.2b-M-spectral_p05-lr3e-5-k2-o22"
+  },
+  {
+   "id": "rrsurf-e1x4-1.2b-M-spectral_p1-lr3e-5-k2-o22",
+   "unit": "M-spectral_p1-k2-o22",
+   "arm": "spectral_p1",
+   "source": "M",
+   "source_path": "models/muon_1.2b_4",
+   "size": "1.2b",
+   "optimizer": "spectral",
+   "main_lr": 3e-05,
+   "aux_lr": 3e-05,
+   "spectral_power": 1.0,
+   "spectral_anneal_steps": 0,
+   "rotation": 2,
+   "order_seed": 20261022,
+   "schedule": "schedules/schedule_k2_s20261022.jsonl",
+   "schedule_sha256": "3032407d09068cefd154456baeb5aaf667f0b1251f8b3986df4ea14947025322",
+   "steps": 2728,
+   "schedule_total_steps": 2728,
+   "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682,
+    1000,
+    1364,
+    2000,
+    2728
+   ],
+   "worker_eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682,
+    1000,
+    1364,
+    2000,
+    2728
+   ],
+   "matmul_precision": "tf32",
+   "run_dir": "runs/e1x4_spectral/main/rrsurf-e1x4-1.2b-M-spectral_p1-lr3e-5-k2-o22"
+  }
+ ],
+ "merged_for_reading_20261215": {
+  "note": "Reading input, not a registration: the eight cells of two campaigns (3 and 5), copied field for field.",
+  "first_campaign": [
+   "rrsurf-e1x4-1.2b-A-spectral_p05-lr1e-4-k0-o22",
+   "rrsurf-e1x4-1.2b-A-spectral_p1-lr1e-4-k0-o22",
+   "rrsurf-e1x4-1.2b-M-spectral_p05-lr3e-5-k0-o22"
+  ],
+  "second_campaign": [
+   "rrsurf-e1x4-1.2b-M-spectral_p1-lr3e-5-k0-o22",
+   "rrsurf-e1x4-1.2b-A-spectral_p05-lr1e-4-k2-o22",
+   "rrsurf-e1x4-1.2b-A-spectral_p1-lr1e-4-k2-o22",
+   "rrsurf-e1x4-1.2b-M-spectral_p05-lr3e-5-k2-o22",
+   "rrsurf-e1x4-1.2b-M-spectral_p1-lr3e-5-k2-o22"
+  ]
+ }
+}

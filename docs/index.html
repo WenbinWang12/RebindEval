@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Same Fit, Different Bindings: Muon and AdamW Diverge on Variable Rebinding</title>
+  <meta name="description" content="RebindEval tests whether a fine-tuned model applies a learned computation to trained names in roles they never held. Muon and AdamW fine-tuning fit the training problems and transfer to new numbers alike, but Muon rebinds worse at every scale from 130M to 1.2B.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Same Fit, Different Bindings: Muon and AdamW Diverge on Variable Rebinding">
+  <meta property="og:description" content="RebindEval: Muon and AdamW fine-tuning fit the training problems alike, yet Muon is worse on rebinding at every scale. The gap follows the equal singular values of the Muon update.">
+  <meta property="og:url" content="https://wenbinwang12.github.io/RebindEval/">
+  <meta property="og:image" content="https://wenbinwang12.github.io/RebindEval/assets/overview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffffff'/%3E%3Ccircle cx='12' cy='16' r='7' fill='%232a78d6'/%3E%3Ccircle cx='20' cy='16' r='7' fill='%23eb6834' fill-opacity='.9'/%3E%3C/svg%3E">
+  <style>
+    /* ---------- tokens: light ---------- */
+    :root {
+      color-scheme: light;
+      --bg: #ffffff;
+      --surface: #f6f8fa;
+      --card: #ffffff;
+      --ink: #1f2328;
+      --ink-2: #4b5563;
+      --ink-3: #636c76;
+      --line: #e4e7eb;
+      --line-2: #d0d7de;
+      --link: #1d5fb4;
+      --adamw: #2a78d6;      /* AdamW fine-tuning: the blue of the paper figures */
+      --muon: #eb6834;       /* Muon fine-tuning: the orange of the paper figures */
+      --grid: #eceef1;
+      --axis: #b6bdc6;
+      --btn: #1f2328;
+      --btn-ink: #ffffff;
+      --btn-2: #ffffff;
+      --btn-2-ink: #1f2328;
+      --mark: #fff0b8;
+      --code: #f6f8fa;
+      --ok: #1a7f37;
+      --no: #b42318;
+      --pill-ok: #dafbe1;
+      --pill-no: #ffebe9;
+      --pill-mid: #eef1f4;
+      --shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 6px 24px rgba(15, 23, 42, .06);
+      --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    }
+    /* ---------- tokens: dark (OS setting, unless the reader picked light) ---------- */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #0d1117; --surface: #11161d; --card: #161b22; --ink: #e6edf3; --ink-2: #b1bac4; --ink-3: #8b949e;
+        --line: #262d36; --line-2: #3a424d; --link: #6cb6ff; --adamw: #5b9be6; --muon: #e8743f;
+        --grid: #222932; --axis: #4a525d; --btn: #e6edf3; --btn-ink: #0d1117; --btn-2: #161b22; --btn-2-ink: #e6edf3;
+        --mark: #5a4a12; --code: #161b22; --ok: #56d364; --no: #ff7b72; --pill-ok: #12301c; --pill-no: #3a1715; --pill-mid: #222932;
+        --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 24px rgba(0, 0, 0, .25);
+      }
+    }
+    /* ---------- tokens: dark (picked with the toggle) ---------- */
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0d1117; --surface: #11161d; --card: #161b22; --ink: #e6edf3; --ink-2: #b1bac4; --ink-3: #8b949e;
+      --line: #262d36; --line-2: #3a424d; --link: #6cb6ff; --adamw: #5b9be6; --muon: #e8743f;
+      --grid: #222932; --axis: #4a525d; --btn: #e6edf3; --btn-ink: #0d1117; --btn-2: #161b22; --btn-2-ink: #e6edf3;
+      --mark: #5a4a12; --code: #161b22; --ok: #56d364; --no: #ff7b72; --pill-ok: #12301c; --pill-no: #3a1715; --pill-mid: #222932;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 24px rgba(0, 0, 0, .25);
+    }
+
+    /* ---------- base ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.65; overflow-x: hidden; }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 3px solid #7fb2f0; outline-offset: 2px; border-radius: 4px; }
+    p { margin: 0 0 1em; }
+    p:last-child { margin-bottom: 0; }
+    img { max-width: 100%; height: auto; }
+    code { font-family: var(--mono); font-size: .88em; }
+    a.zoom { display: block; cursor: zoom-in; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .prose { max-width: 740px; }
+    .center { margin-left: auto; margin-right: auto; }
+    section { padding: 72px 0; }
+    section.alt { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .kicker { display: block; margin: 0 0 6px; color: var(--muon); font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h2 { margin: 0 0 18px; font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem); line-height: 1.2; font-weight: 800; letter-spacing: -.025em; }
+    h3 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.35; font-weight: 700; letter-spacing: -.01em; }
+    .lead { color: var(--ink-2); font-size: 1.06rem; }
+    .num { font-variant-numeric: tabular-nums; }
+    .skip { position: absolute; left: -9999px; top: 8px; z-index: 50; padding: 8px 12px; background: var(--card); border: 1px solid var(--line-2); border-radius: 8px; }
+    .skip:focus { left: 8px; }
+
+    /* ---------- top bar ---------- */
+    .topbar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: saturate(160%) blur(12px); -webkit-backdrop-filter: saturate(160%) blur(12px); border-bottom: 1px solid var(--line); }
+    .topbar .wrap { display: flex; align-items: center; gap: 18px; height: 56px; }
+    .brand { color: var(--ink); font-weight: 800; letter-spacing: -.02em; font-size: 1.02rem; display: inline-flex; align-items: center; gap: 8px; }
+    .brand:hover { text-decoration: none; }
+    .brand i { display: inline-block; width: 18px; height: 12px; background: radial-gradient(circle at 6px 6px, var(--adamw) 5.5px, transparent 6px), radial-gradient(circle at 12px 6px, var(--muon) 5.5px, transparent 6px); }
+    .topnav { display: flex; gap: 18px; margin-left: auto; font-size: .9rem; font-weight: 500; }
+    .topnav a { color: var(--ink-2); }
+    .topnav a:hover { color: var(--ink); text-decoration: none; }
+    .theme-btn { flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink-2); cursor: pointer; }
+    .theme-btn svg { width: 17px; height: 17px; }
+    .theme-btn .moon { display: none; }
+    :root[data-theme="dark"] .theme-btn .sun { display: none; }
+    :root[data-theme="dark"] .theme-btn .moon { display: block; }
+
+    /* ---------- hero ---------- */
+    .hero { padding: 72px 0 40px; text-align: center; background:
+      radial-gradient(60rem 22rem at 15% -10%, color-mix(in srgb, var(--adamw) 12%, transparent), transparent 70%),
+      radial-gradient(50rem 22rem at 90% -10%, color-mix(in srgb, var(--muon) 11%, transparent), transparent 70%); }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--card); color: var(--ink-2); font-size: .8rem; font-weight: 600; }
+    .pill b { width: 7px; height: 7px; border-radius: 50%; background: var(--muon); }
+    h1 { margin: 22px auto 0; max-width: 940px; font-size: clamp(2rem, 1.1rem + 3.3vw, 3.35rem); line-height: 1.08; font-weight: 800; letter-spacing: -.035em; }
+    h1 .l2 { display: block; color: var(--ink-2); font-weight: 700; font-size: .62em; letter-spacing: -.02em; margin-top: 12px; line-height: 1.2; }
+    .anon { margin: 18px 0 0; color: var(--ink-3); font-size: .92rem; }
+    .tagline { margin: 18px auto 0; max-width: 720px; color: var(--ink-2); font-size: 1.1rem; line-height: 1.6; }
+    .links { margin: 28px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 999px; background: var(--btn); color: var(--btn-ink); border: 1px solid var(--btn); font-size: .94rem; font-weight: 600; line-height: 1; white-space: nowrap; transition: transform .15s ease, box-shadow .15s ease; }
+    .btn.sec { background: var(--btn-2); color: var(--btn-2-ink); border-color: var(--line-2); }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); box-shadow: var(--shadow); }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+    .btn[hidden] { display: none; }
+
+    /* ---------- figures ---------- */
+    figure { margin: 0; }
+    .card { border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: var(--shadow); }
+    .plate { display: block; background: #ffffff; border-radius: 12px; padding: 14px; }   /* paper figures stay on white in both themes */
+    .fig { padding: 14px; }
+    figcaption { margin: 14px 4px 0; color: var(--ink-2); font-size: .9rem; line-height: 1.55; }
+    figcaption b { color: var(--ink); }
+    .teaser { margin-top: 44px; }
+    .teaser .plate { padding: 18px; }
+
+    /* ---------- TL;DR ---------- */
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+    .stat { padding: 18px 18px 16px; }
+    .stat .lab { color: var(--ink-3); font-size: .76rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .stat .big { margin: 6px 0 6px; font-size: 1.75rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .stat .big small { font-size: .55em; font-weight: 700; color: var(--ink-2); letter-spacing: 0; }
+    .stat p { color: var(--ink-2); font-size: .9rem; line-height: 1.5; }
+    .c-a { color: var(--adamw); }
+    .c-m { color: var(--muon); }
+
+    /* ---------- benchmark ---------- */
+    .probes { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; margin-top: 30px; }
+    .probe { display: flex; flex-direction: column; border: 1px solid var(--line-2); border-radius: 12px; background: var(--card); overflow: hidden; }
+    .probe-head { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-bottom: 1px solid var(--line); font-weight: 700; font-size: .96rem; }
+    .tag { display: inline-grid; place-items: center; height: 24px; padding: 0 9px; border-radius: 6px; background: var(--btn); color: var(--btn-ink); font-size: .74rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    .problem { margin: 0; padding: 12px 14px 4px; font-family: var(--mono); font-size: .84rem; line-height: 1.7; white-space: pre-wrap; color: var(--ink); }
+    .answer { padding: 0 14px 12px; font-family: var(--mono); font-size: .84rem; line-height: 1.7; }
+    .problem mark, .answer mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 1px 2px; margin: 0 -2px; }
+    .probe-foot { margin-top: auto; padding: 10px 14px 12px; border-top: 1px solid var(--line); font-size: .86rem; line-height: 1.45; color: var(--ink-2); }
+    .probe-foot b { display: block; color: var(--ink); font-weight: 600; }
+    .step { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 86px; padding: 0 6px; color: var(--ink-3); font-size: .78rem; line-height: 1.25; text-align: center; }
+    .step svg { width: 30px; height: 14px; }
+    .two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin-top: 30px; }
+    .box { padding: 20px 22px; }
+    .box h3 { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .box h3 span { color: var(--ink-3); font-size: .84rem; font-weight: 600; }
+    .box p { color: var(--ink-2); font-size: .95rem; }
+    .facts { margin: 30px 0 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 24px; font-size: .95rem; line-height: 1.55; }
+    .facts dt { font-weight: 700; }
+    .facts dd { margin: 0; color: var(--ink-2); }
+
+    /* ---------- results chart ---------- */
+    .seg { display: inline-flex; padding: 3px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface); }
+    .seg button { font: inherit; font-size: .9rem; font-weight: 600; border: 0; border-radius: 7px; padding: 6px 16px; background: transparent; color: var(--ink-2); cursor: pointer; }
+    .seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(15, 23, 42, .12); }
+    .chart-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-bottom: 14px; }
+    .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; color: var(--ink-2); font-size: .86rem; }
+    .legend span { display: inline-flex; align-items: center; gap: 7px; }
+    .legend svg { width: 30px; height: 12px; flex: none; overflow: visible; }
+    .panels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 28px; }
+    .panel { position: relative; min-width: 0; }
+    .panel svg { display: block; width: 100%; overflow: visible; font-family: var(--sans); }
+    .chart .c-title { font-size: 14px; font-weight: 700; fill: var(--ink); }
+    .chart .c-sub { font-size: 12px; fill: var(--ink-3); }
+    .chart .grid { stroke: var(--grid); stroke-width: 1; }
+    .chart .axis { stroke: var(--axis); stroke-width: 1; }
+    .chart .tick { font-size: 11.5px; fill: var(--ink-3); }
+    .chart .cat { font-size: 12.5px; font-weight: 600; fill: var(--ink); }
+    .chart .gap { font-size: 12px; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+    .chart .gap.sig { font-weight: 800; fill: var(--ink); }
+    .chart .end { font-size: 12px; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+    .chart .end b, .chart .end .v { font-weight: 700; fill: var(--ink); }
+    .chart .ln { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+    .chart .ln.a { stroke: var(--adamw); }
+    .chart .ln.m { stroke: var(--muon); stroke-dasharray: 6 4; }
+    .chart .ln.re { stroke-width: 2.4; }
+    .chart .ln.se { stroke-width: 1.5; opacity: .75; }
+    .chart .dot.re.a { fill: var(--adamw); }
+    .chart .dot.re.m { fill: var(--muon); }
+    .chart .dot.re { stroke: var(--card); stroke-width: 2; }
+    .chart .dot.se { fill: var(--card); stroke-width: 1.8; }
+    .chart .dot.se.a { stroke: var(--adamw); }
+    .chart .dot.se.m { stroke: var(--muon); }
+    .chart .xhair { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 2 3; }
+    .chart .hit { fill: transparent; cursor: default; outline: none; }
+    .chart .hit:focus-visible { fill: color-mix(in srgb, var(--ink) 6%, transparent); }
+    .tip { position: absolute; z-index: 5; min-width: 178px; padding: 10px 12px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--card); box-shadow: var(--shadow); font-size: .82rem; line-height: 1.4; pointer-events: none; }
+    .tip[hidden] { display: none; }
+    .tip .h { font-weight: 700; margin-bottom: 6px; }
+    .tip table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+    .tip th, .tip td { padding: 2px 0 2px 10px; text-align: right; border: 0; }
+    .tip th:first-child, .tip td:first-child { padding-left: 0; text-align: left; color: var(--ink-2); font-weight: 500; }
+    .tip th { font-weight: 600; color: var(--ink-2); }
+    .tip .g { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); color: var(--ink-2); }
+    .tip .g b { color: var(--ink); }
+    .sw { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: 0; }
+    .sw.a { background: var(--adamw); }
+    .sw.m { background: var(--muon); }
+
+    details.data { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; font-size: .88rem; color: var(--ink-2); }
+    details.data summary { cursor: pointer; color: var(--link); width: fit-content; font-weight: 500; }
+    .tablewrap { overflow-x: auto; margin-top: 10px; }
+    table.t { border-collapse: collapse; width: 100%; font-size: .86rem; font-variant-numeric: tabular-nums; }
+    table.t th, table.t td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+    table.t th:first-child, table.t td:first-child { text-align: left; }
+    table.t th { color: var(--ink-2); font-weight: 600; }
+    table.t td.grp { text-align: left; font-weight: 700; color: var(--ink); background: var(--surface); }
+    table.t caption { caption-side: top; text-align: left; padding: 0 0 6px; color: var(--ink); font-weight: 600; }
+    .after-chart { margin-top: 36px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .after-chart .box p { font-size: .93rem; }
+
+    /* ---------- why ---------- */
+    .acc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 30px; }
+    .acc .box { display: flex; flex-direction: column; gap: 6px; }
+    .acc .if { color: var(--ink-3); font-size: .86rem; }
+    .verdict { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: .76rem; font-weight: 700; letter-spacing: .02em; }
+    .verdict.no { background: var(--pill-no); color: var(--no); }
+    .verdict.ok { background: var(--pill-ok); color: var(--ok); }
+    .verdict.mid { background: var(--pill-mid); color: var(--ink-2); }
+    .mech { margin-top: 30px; }
+    .mech-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin: 2px 0 12px; color: #1f2328; font-size: .84rem; }
+    .mech-legend span { display: inline-flex; align-items: center; gap: 7px; }
+    .mech-legend svg { width: 28px; height: 12px; flex: none; }
+    .mech-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 14px; }
+    .mech-grid figure { text-align: center; color: #1f2328; font-size: .86rem; line-height: 1.35; }
+    .mech-grid figure div { margin-top: 4px; }
+    .theory { margin-top: 30px; padding: 26px 28px; }
+    .theory .eq { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 18px 0 20px; font-family: "Times New Roman", "STIX Two Text", Georgia, serif; font-size: 1.28rem; }
+    .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.15; }
+    .frac > span:first-child { border-bottom: 1px solid currentColor; padding: 0 4px 2px; }
+    .frac > span:last-child { padding: 2px 4px 0; }
+    .theory ol { margin: 0; padding-left: 1.25em; color: var(--ink-2); font-size: .95rem; }
+    .theory li { margin: 6px 0; }
+    .theory li b { color: var(--ink); }
+    .grid-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px; align-items: start; }
+    .video { margin-top: 30px; }
+    .videocard { border-radius: 14px; overflow: hidden; background: #0d1117; line-height: 0; }
+    .videocard video { display: block; width: 100%; height: auto; background: #0d1117; }
+
+    /* ---------- failure ---------- */
+    .fail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 14px; align-items: center; }
+    .fail .sub { color: #1f2328; font-size: .86rem; text-align: center; margin-top: 6px; }
+
+    /* ---------- scope ---------- */
+    .scope { margin: 26px 0 0; padding: 0; list-style: none; display: grid; gap: 16px; }
+    .scope li { position: relative; padding-left: 20px; color: var(--ink-2); }
+    .scope li::before { content: ""; position: absolute; left: 2px; top: .7em; width: 7px; height: 7px; border-radius: 50%; background: var(--ink-3); }
+    .scope b { color: var(--ink); }
+
+    /* ---------- resources ---------- */
+    .res { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+    .res a { display: flex; flex-direction: column; gap: 4px; padding: 18px; color: var(--ink); transition: border-color .15s ease, transform .15s ease; }
+    .res a:hover { text-decoration: none; border-color: var(--line-2); transform: translateY(-2px); }
+    .res svg { width: 22px; height: 22px; color: var(--ink-2); margin-bottom: 6px; }
+    .res .rt { font-weight: 700; }
+    .res .rd { color: var(--ink-2); font-size: .88rem; line-height: 1.45; }
+    .models { margin-top: 26px; }
+    .models td:first-child { white-space: normal; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chips a { display: inline-block; padding: 2px 9px; border: 1px solid var(--line-2); border-radius: 999px; font-family: var(--mono); font-size: .8rem; color: var(--ink); background: var(--card); }
+    .chips a:hover { border-color: var(--link); color: var(--link); text-decoration: none; }
+    table.models-t { border-collapse: collapse; width: 100%; font-size: .92rem; }
+    table.models-t th, table.models-t td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    table.models-t th { color: var(--ink-2); font-weight: 600; font-size: .86rem; }
+    table.models-t code { font-family: var(--mono); font-size: .86rem; }
+    .note { margin-top: 14px; color: var(--ink-3); font-size: .88rem; }
+
+    /* ---------- code ---------- */
+    .codeblock { position: relative; margin-top: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--code); }
+    .codeblock pre { margin: 0; padding: 16px 18px; overflow-x: auto; font-family: var(--mono); font-size: .82rem; line-height: 1.6; color: var(--ink); }
+    .codeblock .cap { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px 8px 18px; border-bottom: 1px solid var(--line); color: var(--ink-3); font-size: .8rem; font-weight: 600; }
+    .copy { font: inherit; font-size: .78rem; font-weight: 600; padding: 4px 10px; border: 1px solid var(--line-2); border-radius: 7px; background: var(--card); color: var(--ink-2); cursor: pointer; }
+    .copy:hover { color: var(--ink); }
+    .cm { color: var(--ink-3); }
+
+    footer { padding: 34px 0 48px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: .86rem; text-align: center; }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 980px) {
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .res { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .after-chart { grid-template-columns: minmax(0, 1fr); }
+      .grid-2 { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 820px) {
+      .topnav { display: none; }
+      .theme-btn { margin-left: auto; }
+      .probes { grid-template-columns: minmax(0, 1fr); }
+      .step { flex-direction: row; width: auto; padding: 8px 0; gap: 8px; }
+      .step svg { transform: rotate(90deg); width: 22px; }
+      .two-col, .acc, .panels, .fail { grid-template-columns: minmax(0, 1fr); }
+      .mech-grid { grid-template-columns: minmax(0, 1fr); max-width: 460px; margin: 0 auto; }
+      .panels { gap: 26px; }
+    }
+    @media (max-width: 560px) {
+      body { font-size: 16px; }
+      .wrap { padding: 0 16px; }
+      section { padding: 52px 0; }
+      .hero { padding: 48px 0 28px; }
+      .tagline { font-size: 1.02rem; }
+      .links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .btn { justify-content: center; padding: 0 12px; font-size: .88rem; }
+      .stats, .res { grid-template-columns: minmax(0, 1fr); }
+      .teaser .plate, .plate { padding: 8px; }
+      .fig { padding: 10px; }
+      .facts { grid-template-columns: minmax(0, 1fr); gap: 2px 0; }
+      .facts dd { margin-bottom: 10px; }
+      .theory { padding: 20px 16px; }
+      .theory .eq { font-size: 1.1rem; }
+      .box { padding: 18px 16px; }
+      table.models-t th:nth-child(2), table.models-t td:nth-child(2) { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn, .res a { transition: none; }
+      .btn:hover, .res a:hover { transform: none; }
+    }
+    @media print {
+      .topbar, .theme-btn, .seg, .copy { display: none; }
+      .card { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top"><i aria-hidden="true"></i>RebindEval</a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#benchmark">Benchmark</a>
+      <a href="#results">Results</a>
+      <a href="#why">Why</a>
+      <a href="#failures">Failures</a>
+      <a href="#resources">Models &amp; data</a>
+      <a href="#citation">Cite</a>
+    </nav>
+    <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch between light and dark theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ Hero ============ -->
+<div class="hero" id="top">
+  <div class="wrap">
+    <span class="pill"><b aria-hidden="true"></b>Under review &middot; anonymous submission</span>
+    <h1>Same Fit, Different Bindings:<span class="l2">Muon and AdamW Diverge on Variable Rebinding</span></h1>
+    <p class="tagline">Fine-tuned with Muon or with AdamW, a model fits its training problems and solves new numbers equally well. Move the trained names to roles they never held, and Muon falls behind at every scale from 130M to 1.2B. <b>RebindEval</b> measures this gap, and the gap traces back to the equal singular values of the Muon update.</p>
+
+    <nav class="links" id="links" aria-label="Project links">
+      <a class="btn" href="https://github.com/WenbinWang12/RebindEval">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        Code
+      </a>
+      <a class="btn" id="hf-link" href="https://huggingface.co/collections/WUrbane/rebindeval-models-and-data-6b02e99f64daa99e5a95a36a">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5L12 3z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>
+        Models &amp; data
+      </a>
+      <a class="btn sec" href="https://huggingface.co/datasets/WUrbane/vartrace-v1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13"/><path d="M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg>
+        VarTrace data
+      </a>
+    </nav>
+
+    <!-- Teaser: Figure 1 of the paper -->
+    <figure class="teaser card fig">
+      <a class="zoom" href="assets/overview.png" aria-label="Open the overview figure at full size"><img class="plate" src="assets/overview.png" width="1635" height="810" alt="Overview of RebindEval on a VarTrace family. Left: the family is a dependency graph over seven roles, shown with a training problem. Middle: a Seen problem keeps a trained name assignment with new numbers; its Rebind partner keeps the numbers, premise order and answer but moves every name to a role it never held. Right: the AdamW-fine-tuned 1.2B model answers the Rebind problem correctly; the Muon-fine-tuned model reads the value of a distractor and answers wrongly."></a>
+      <figcaption style="text-align:left"><b>RebindEval on one VarTrace family</b> (arithmetic modulo 23). <b>(1)</b> A family is a dependency graph over roles: the query <i>r</i><sub>4</sub> depends on <i>r</i><sub>1</sub>&ndash;<i>r</i><sub>3</sub>, and <i>r</i><sub>5</sub>&ndash;<i>r</i><sub>7</sub> are distractors. Each training parent appears in four training problems with trained name assignments. <b>(2)</b> A <b>Seen</b> problem has a held-out parent and a trained assignment. Its <b>Rebind</b> partner keeps the parent, the premise order and the answer, and fills every role with a name trained only in other roles. <b>(3)</b> Two 1.2B models fine-tuned from the AdamW-pretrained checkpoint for 682 steps: the Muon-fine-tuned model also evaluates the distractors and uses the value of <code>log</code> for <code>rem</code>.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<!-- ============ TL;DR ============ -->
+<section id="tldr" class="alt">
+  <div class="wrap">
+    <span class="kicker">TL;DR</span>
+    <h2>Muon's memory advantage does not carry over to rebinding</h2>
+    <p class="lead prose">Muon learns rare associations faster than AdamW on heavy-tailed data (<a href="https://arxiv.org/abs/2509.26030">Muon Outperforms Adam in Tail-End Associative Memory Learning</a>). We ask whether that advantage extends to fine-tuning for reasoning, and find that the same property of the update that helps memorization hurts rebinding.</p>
+    <div class="stats">
+      <div class="stat card">
+        <div class="lab">Same fit</div>
+        <div class="big">&le; 3 <small>points</small></div>
+        <p>On VarTrace, AdamW and Muon fine-tuning stay within 3 points of each other on the training problems and on new numbers, at every scale and from both pretrained checkpoints.</p>
+      </div>
+      <div class="stat card">
+        <div class="lab">Different bindings</div>
+        <div class="big">8 <small>of</small> 8</div>
+        <p>Muon is worse on Rebind in all eight settings of scale and pretraining source, by 3.1 to 32.6 points. The interval excludes zero in seven of them.</p>
+      </div>
+      <div class="stat card">
+        <div class="lab">Largest gap, 1.2B</div>
+        <div class="big"><span class="c-a">79.6</span> <small>vs</small> <span class="c-m">47.0</span></div>
+        <p>Percent of Rebind problems solved by AdamW and by Muon fine-tuning from the Muon-pretrained 1.2B checkpoint.</p>
+      </div>
+      <div class="stat card">
+        <div class="lab">Cause</div>
+        <div class="big" style="font-size:1.35rem;line-height:1.25">Equal singular values</div>
+        <p>The gap grows with the share of parameters under Muon and shrinks when the update keeps the singular values of the momentum. More epochs and fact memory do not explain it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Abstract ============ -->
+<section id="abstract">
+  <div class="wrap">
+    <div class="prose">
+      <span class="kicker">Abstract</span>
+      <h2>Overview</h2>
+      <p>Muon learns rare associations faster than AdamW on heavy-tailed data. We ask whether this advantage extends to fine-tuning for reasoning. Standard metrics cannot tell whether a model executes a learned computation or relies on memory. We therefore propose <b>RebindEval</b>, a benchmark of arithmetic programs and math word problems. It tests a model on new numbers and on trained names moved to roles they never held, which we call <i>rebinding</i>.</p>
+      <p>We fine-tune AdamW- and Muon-pretrained models from 130M to 1.2B parameters with both optimizers. On the arithmetic programs Muon stays within 3 points of AdamW on the training problems and on new numbers. Yet it rebinds worse at every scale, with gaps of up to 33 points. The memorization advantage of Muon thus does not carry over to rebinding.</p>
+      <p>To find out why, we control the singular values of the Muon update and analyze a model of one reasoning step. Setting all singular values equal strengthens the link between each name and its role in training. This helps Muon memorize rare associations but hurts rebinding, and keeping the original singular values shrinks the gap.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Benchmark ============ -->
+<section id="benchmark" class="alt">
+  <div class="wrap">
+    <div class="prose">
+      <span class="kicker">Benchmark</span>
+      <h2>RebindEval: new numbers versus names in new roles</h2>
+      <p>A correct procedure reads the value of a variable wherever it is defined; it does not matter which role the name played in training. A model that has tied each name to its training roles reads the wrong premise once the name appears in a new role. RebindEval controls both the training data and the test problems, so it can move trained names into new roles while keeping everything else fixed.</p>
+      <p>A <i>family</i> is a dependency graph over roles. A <i>parent</i> fixes its numbers and hence its answer, and a <i>surface form</i> assigns names to roles and orders the premises. Arithmetic is modulo 23, so errors come from the reasoning and not from multi-digit arithmetic.</p>
+    </div>
+
+    <div class="probes" role="group" aria-label="Three matched test problems">
+      <div class="probe">
+        <div class="probe-head"><span class="tag">Train</span>Training problem</div>
+<pre class="problem">ros = 8.
+ged = nir + ros.
+nir = 9.
+ruf = ged - nir.
+Question: What is the value of ruf?</pre>
+        <div class="answer">Answer: 8</div>
+        <div class="probe-foot"><b>Fit</b>Is a problem from the training set solved?</div>
+      </div>
+      <div class="step" aria-hidden="true"><span>new numbers</span><svg viewBox="0 0 30 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h25M21 2l6 5-6 5"/></svg></div>
+      <div class="probe">
+        <div class="probe-head"><span class="tag">Seen</span>Held-out parent</div>
+<pre class="problem">ros = <mark>5</mark>.
+ged = nir + ros.
+nir = <mark>14</mark>.
+ruf = ged - nir.
+Question: What is the value of ruf?</pre>
+        <div class="answer">Answer: <mark>5</mark></div>
+        <div class="probe-foot"><b>Transfer to new numbers</b>Same names in the same roles as in training.</div>
+      </div>
+      <div class="step" aria-hidden="true"><span>names move to new roles</span><svg viewBox="0 0 30 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h25M21 2l6 5-6 5"/></svg></div>
+      <div class="probe">
+        <div class="probe-head"><span class="tag">Rebind</span>Same parent, rebound</div>
+<pre class="problem"><mark>ged</mark> = 5.
+<mark>ruf</mark> = <mark>ros</mark> + <mark>ged</mark>.
+<mark>ros</mark> = 14.
+<mark>nir</mark> = <mark>ruf</mark> - <mark>ros</mark>.
+Question: What is the value of <mark>nir</mark>?</pre>
+        <div class="answer">Answer: 5</div>
+        <div class="probe-foot"><b>Transfer to new roles</b>Same numbers, order and answer; every name in a role it never held.</div>
+      </div>
+    </div>
+    <p class="note">Highlights mark what changed from the card to the left. The training problem is a VarTrace item (prompt header omitted); the Seen and Rebind problems are illustrative. Comparing two optimizers, we subtract their gap on Seen from their gap on Rebind; this difference-in-differences is the <i>rebinding interaction</i>.</p>
+
+    <div class="two-col">
+      <div class="box card">
+        <h3>VarTrace <span>role-wise rebinding</span></h3>
+        <p>Variable-assignment programs: each premise assigns a constant, another variable, a variable plus a constant, or the sum or difference of two variables, with up to four distractors. 16 families combine four graph shapes with query depths 2 to 5. In Rebind, <b>every</b> name comes from training and fills a role it never filled there.</p>
+      </div>
+      <div class="box card">
+        <h3>iGSM <span>assignment-level rebinding</span></h3>
+        <p>The same kind of graph written as grade-school word problems, with entity phrases as names. A family has only 4 to 12 names, so Rebind assignments are new only as a whole: 93.0% of their role&ndash;name pairs (556 of 598) occur in training.</p>
+      </div>
+    </div>
+
+    <dl class="facts prose">
+      <dt>Frequency tiers</dt><dd>The 16 families of each task appear 10,240, 512, 128 or 32 times in one training set, four families per tier. Four versions of the training set rotate the tiers, and three random orders of each give 12 training sets (<i>blocks</i>) of 43,648 problems.</dd>
+      <dt>Models</dt><dd>Llama-architecture checkpoints pretrained with AdamW and with Muon (from <i>Fantastic Pretraining Optimizers and Where to Find Them</i>), at 130M, 300M, 520M and 1.2B non-embedding parameters. Each pretrained source is fine-tuned once with AdamW and once with Muon: a 2&times;2 design at every scale.</dd>
+      <dt>Optimizers</dt><dd>The optimizer under comparison updates the hidden attention and MLP matrices; embeddings, output layer and normalization are updated by AdamW in both arms. Muon uses five Newton&ndash;Schulz iterations.</dd>
+      <dt>Training</dt><dd>All parameters, one epoch per block: 682 steps of 64 sequences. The learning rate of each optimizer is picked from a multiplicative grid, extended when the best rate lies on its edge.</dd>
+      <dt>Scoring</dt><dd>Greedy decoding. A VarTrace output is correct when its answer is correct and every derivation line is valid; an iGSM output when it passes the official iGSM check. Exact match and final-answer scoring are reported as well.</dd>
+      <dt>Comparison</dt><dd>Always on the same source and block: Muon minus AdamW on each test set, with 95% intervals from a bootstrap over families and blocks.</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ Results ============ -->
+<section id="results">
+  <div class="wrap">
+    <div class="prose">
+      <span class="kicker">Results</span>
+      <h2>Same fit, different bindings</h2>
+      <p>On VarTrace both optimizers solve 95&ndash;99% of the training problems and 90&ndash;98% of the problems with new numbers, and the two stay within 3 points of each other in every setting. Once the names move to new roles, Muon solves fewer problems than AdamW in every setting, from 3.1 points at 130M (AdamW source) to 32.6 points at 1.2B (Muon source). Both optimizers improve with scale; the gap does not shrink.</p>
+    </div>
+
+    <figure class="card fig" style="margin-top:26px" id="rebind-chart">
+      <div class="chart-head">
+        <div class="seg" role="group" aria-label="Task">
+          <button type="button" data-task="vartrace" aria-pressed="true">VarTrace</button>
+          <button type="button" data-task="igsm" aria-pressed="false">iGSM</button>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span><svg viewBox="0 0 30 12"><line x1="1" y1="6" x2="29" y2="6" stroke="var(--adamw)" stroke-width="2.4" stroke-linecap="round"/></svg>AdamW fine-tuning</span>
+          <span><svg viewBox="0 0 30 12"><line x1="1" y1="6" x2="29" y2="6" stroke="var(--muon)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="6 4"/></svg>Muon fine-tuning</span>
+          <span><svg viewBox="0 0 30 12"><circle cx="9" cy="6" r="3.6" fill="var(--card)" stroke="var(--ink-2)" stroke-width="1.8"/><circle cx="22" cy="6" r="4.2" fill="var(--ink-2)"/></svg>Seen / Rebind</span>
+          <span>Accuracy, %</span>
+        </div>
+      </div>
+      <div class="panels">
+        <div class="panel" data-src="A"></div>
+        <div class="panel" data-src="M"></div>
+      </div>
+      <figcaption id="chart-cap"></figcaption>
+      <details class="data">
+        <summary>Numbers behind this figure</summary>
+        <div class="tablewrap">
+          <table class="t">
+            <caption>VarTrace, after one epoch (AdamW / Muon, %)</caption>
+            <thead><tr><th>Scale</th><th>Train</th><th>Seen</th><th>Rebind</th><th>Gap</th><th>Int.</th><th>Int. at equal fit</th></tr></thead>
+            <tbody>
+              <tr><td class="grp" colspan="7">AdamW source</td></tr>
+              <tr><td>130M</td><td>94.6 / 95.5</td><td>90.1 / 92.8</td><td>17.2 / 14.1</td><td>&minus;3.1</td><td>&minus;0.55</td><td>&minus;0.26</td></tr>
+              <tr><td>300M</td><td>97.3 / 97.1</td><td>92.8 / 94.1</td><td>29.7 / 21.0</td><td><b>&minus;8.7</b></td><td><b>&minus;0.69</b></td><td>&minus;0.38</td></tr>
+              <tr><td>520M</td><td>97.9 / 98.0</td><td>94.3 / 95.9</td><td>35.8 / 22.3</td><td><b>&minus;13.5</b></td><td><b>&minus;1.04</b></td><td>&minus;0.34</td></tr>
+              <tr><td>1.2B</td><td>99.1 / 98.6</td><td>97.3 / 96.6</td><td>62.3 / 49.5</td><td><b>&minus;12.9</b></td><td>&minus;0.34</td><td>&minus;0.42</td></tr>
+              <tr><td class="grp" colspan="7">Muon source</td></tr>
+              <tr><td>130M</td><td>97.0 / 97.0</td><td>92.4 / 91.5</td><td>27.7 / 12.6</td><td><b>&minus;15.1</b></td><td><b>&minus;0.88</b></td><td>&minus;0.51</td></tr>
+              <tr><td>300M</td><td>97.9 / 97.6</td><td>93.4 / 95.4</td><td>39.8 / 25.7</td><td><b>&minus;14.1</b></td><td><b>&minus;1.12</b></td><td>&minus;0.70</td></tr>
+              <tr><td>520M</td><td>99.0 / 97.9</td><td>94.6 / 95.8</td><td>49.3 / 34.3</td><td><b>&minus;15.0</b></td><td><b>&minus;0.84</b></td><td><b>&minus;0.44</b></td></tr>
+              <tr><td>1.2B</td><td>98.8 / 98.9</td><td>97.6 / 97.0</td><td>79.6 / 47.0</td><td><b>&minus;32.6</b></td><td>&minus;1.07</td><td>&minus;0.45</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tablewrap" style="margin-top:18px">
+          <table class="t">
+            <caption>iGSM, after one epoch (AdamW / Muon, %)</caption>
+            <thead><tr><th>Scale</th><th>Seen</th><th>Rebind</th><th>Gap</th><th>Int.</th></tr></thead>
+            <tbody>
+              <tr><td class="grp" colspan="5">AdamW source</td></tr>
+              <tr><td>130M</td><td>92.8 / 93.0</td><td>66.5 / 60.2</td><td>&minus;6.2</td><td>&minus;0.39</td></tr>
+              <tr><td>300M</td><td>93.4 / 93.7</td><td>70.6 / 66.3</td><td>&minus;4.4</td><td>&minus;0.14</td></tr>
+              <tr><td>520M</td><td>95.6 / 93.3</td><td>83.6 / 74.7</td><td><b>&minus;9.0</b></td><td>&minus;0.10</td></tr>
+              <tr><td>1.2B</td><td>95.7 / 95.4</td><td>88.0 / 71.2</td><td><b>&minus;16.8</b></td><td><b>&minus;1.13</b></td></tr>
+              <tr><td class="grp" colspan="5">Muon source</td></tr>
+              <tr><td>130M</td><td>92.0 / 90.5</td><td>73.9 / 67.9</td><td><b>&minus;6.1</b></td><td>&minus;0.08</td></tr>
+              <tr><td>300M</td><td>94.1 / 92.9</td><td>79.9 / 76.8</td><td>&minus;3.1</td><td>&minus;0.01</td></tr>
+              <tr><td>520M</td><td>94.7 / 96.2</td><td>81.0 / 78.0</td><td>&minus;3.0</td><td>&minus;0.47</td></tr>
+              <tr><td>1.2B</td><td>93.8 / 97.6</td><td>84.7 / 88.1</td><td>+3.4</td><td>&minus;0.47</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:10px">Gap: Rebind accuracy of Muon minus AdamW, in points. Int.: rebinding interaction &Delta;<sub>Rebind</sub> &minus; &Delta;<sub>Seen</sub> on the log-odds scale; &ldquo;at equal fit&rdquo; reads it at the step where the gold negative log-likelihood on Train first reaches 1&times;10<sup>&minus;2</sup>. Bold: the 95% bootstrap interval over families and blocks excludes zero.</p>
+      </details>
+    </figure>
+
+    <div class="after-chart">
+      <div class="box card">
+        <h3>Every tier, every scoring</h3>
+        <p>Split by how often a family appears in training (10,240 down to 32 times), and rescored with exact match or the final answer alone, all 48 VarTrace gaps are negative. Frequent and rare families both show it.</p>
+      </div>
+      <div class="box card">
+        <h3>At equal fit</h3>
+        <p>The optimizers lower the training loss at different speeds. Read at the step where the training loss first reaches 1&times;10<sup>&minus;2</sup>, the rebinding interaction is negative in all eight VarTrace settings.</p>
+      </div>
+      <div class="box card">
+        <h3>Smaller on iGSM</h3>
+        <p>Where most names keep roles they held in training, Muon is below AdamW on Rebind in seven of eight settings, by 3.0 to 16.8 points; the interval excludes zero in three. iGSM agrees with VarTrace in direction while its size stays uncertain.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Why ============ -->
+<section id="why" class="alt">
+  <div class="wrap">
+    <div class="prose">
+      <span class="kicker">Analysis</span>
+      <h2>Why the gap arises</h2>
+      <p>Four explanations could produce a gap that appears only when names move. Each predicts something different, so the data can tell them apart. All four are tested on VarTrace.</p>
+    </div>
+
+    <div class="acc">
+      <div class="box card">
+        <span class="verdict no">Not supported</span>
+        <h3>Muon learns rebinding more slowly</h3>
+        <span class="if">Prediction: more epochs close the gap.</span>
+        <p>Trained for 1, 2, 4 and 8 epochs on six blocks, the gap stays negative at every scale and from both sources. At 1.2B from the Muon source it grows from &minus;28.3 points after one epoch to &minus;48.4 after eight.</p>
+      </div>
+      <div class="box card">
+        <span class="verdict no">Not supported</span>
+        <h3>The memory advantage of Muon</h3>
+        <span class="if">Prediction: Muon also memorizes facts better here.</span>
+        <p>A reduced replication confirms the published memory advantage in its own setting. Under our protocol, recall on BioFacts and TwoHop changes sign across scales and sources, while the rebinding interaction is negative in every setting. Two-hop composition never favours AdamW.</p>
+      </div>
+      <div class="box card">
+        <span class="verdict mid">Share, not module</span>
+        <h3>One particular module</h3>
+        <span class="if">Prediction: Muon on that module alone reproduces the gap.</span>
+        <p>Across 18 subsets of the hidden matrices under Muon (AdamW on the rest), Rebind accuracy falls with the share of parameters under Muon: &minus;3.2 to &minus;12.7 points per unit share from the AdamW source, &minus;10.3 to &minus;26.4 from the Muon source. Muon on Q/K and on V/O differ by at most 4.0 points.</p>
+      </div>
+      <div class="box card">
+        <span class="verdict ok">Supported</span>
+        <h3>The equal singular values of the update</h3>
+        <span class="if">Prediction: keeping the singular values restores rebinding.</span>
+        <p>Updates <i>U</i>&Sigma;<sup><i>p</i></sup><i>V</i><sup>&#8868;</sup> at equal Frobenius norm, compared at equal training loss: <i>p</i>&nbsp;=&nbsp;0 stays near Muon, and <i>p</i>&nbsp;=&nbsp;0.5 and <i>p</i>&nbsp;=&nbsp;1 lie above Muon in all six lines from 130M to 520M. From the Muon source, <i>p</i>&nbsp;=&nbsp;1 matches or exceeds AdamW at every scale.</p>
+      </div>
+    </div>
+
+    <figure class="mech card fig">
+      <div class="plate">
+        <div class="mech-legend" aria-hidden="true">
+          <span><svg viewBox="0 0 28 12"><line x1="1" y1="6" x2="27" y2="6" stroke="#84b9f3" stroke-width="2.4"/><circle cx="14" cy="6" r="3.6" fill="#84b9f3"/></svg>130M</span>
+          <span><svg viewBox="0 0 28 12"><line x1="1" y1="6" x2="27" y2="6" stroke="#338ced" stroke-width="2.4"/><circle cx="14" cy="6" r="3.6" fill="#338ced"/></svg>300M</span>
+          <span><svg viewBox="0 0 28 12"><line x1="1" y1="6" x2="27" y2="6" stroke="#1b64be" stroke-width="2.4"/><circle cx="14" cy="6" r="3.6" fill="#1b64be"/></svg>520M</span>
+          <span><svg viewBox="0 0 28 12"><line x1="1" y1="6" x2="27" y2="6" stroke="#0e3d7e" stroke-width="2.4"/><circle cx="14" cy="6" r="3.6" fill="#0e3d7e"/></svg>1.2B</span>
+          <span><svg viewBox="0 0 28 12"><line x1="1" y1="6" x2="27" y2="6" stroke="#555" stroke-width="2.4"/><circle cx="14" cy="6" r="3.6" fill="#555"/></svg>AdamW source</span>
+          <span><svg viewBox="0 0 28 12"><line x1="1" y1="6" x2="27" y2="6" stroke="#555" stroke-width="2.4" stroke-dasharray="5 3"/><circle cx="14" cy="6" r="3.3" fill="#fff" stroke="#555" stroke-width="1.8"/></svg>Muon source</span>
+        </div>
+        <div class="mech-grid">
+          <figure><img src="assets/why_repeat.png" width="660" height="435" alt="Rebind gap of Muon minus AdamW against the number of epochs (1, 2, 4, 8): all lines stay below zero, and the 1.2B Muon-source line falls to about minus 48 points."><div>(a) More epochs</div></figure>
+          <figure><img src="assets/why_share.png" width="660" height="435" alt="Change in Rebind accuracy against the share of hidden parameters updated by Muon: every fitted line falls, most steeply at 1.2B from the Muon source."><div>(b) Muon on part of the network</div></figure>
+          <figure><img src="assets/why_spectral.png" width="660" height="435" alt="Rebind accuracy of Muon, of spectral updates with p equal to 0, 0.5 and 1, and of AdamW, at 130M to 520M: p equal to 0.5 and 1 lie above Muon in every line."><div>(c) Keeping the singular values</div></figure>
+        </div>
+      </div>
+      <figcaption><b>Tests of the explanations on VarTrace.</b> Line shade gives the scale and line style the pretraining source. <b>(a)</b> Rebind accuracy of Muon minus that of AdamW after 1, 2, 4 and 8 epochs, on six blocks. <b>(b)</b> Change in Rebind accuracy relative to AdamW on all hidden matrices, when Muon updates a subset of the hidden matrices and AdamW the rest; points are the 18 subsets, lines least-squares fits. <b>(c)</b> Rebind accuracy of updates <i>U</i>&Sigma;<sup><i>p</i></sup><i>V</i><sup>&#8868;</sup> next to Muon and AdamW, read where the training loss first reaches 1&times;10<sup>&minus;2</sup> (130M to 520M). The arms also differ in learning rate, so this shows that the singular values move rebinding without pinning down by how much. On iGSM from 300M to 1.2B, the arms with <i>p</i> = 0.5 and <i>p</i> = 1 lie above Muon in ten of twelve cases, but only <i>p</i> = 1 from the AdamW source has an interval above zero (at 300M and 1.2B), and after four epochs the advantage no longer holds.</figcaption>
+    </figure>
+
+    <div class="theory card">
+      <div class="grid-2">
+        <div>
+          <span class="kicker">Theory</span>
+          <h3 style="font-size:1.3rem">A model of one reasoning step</h3>
+          <p style="color:var(--ink-2)">A step reads an operand by scoring the premises of a problem with a bilinear map <i>W</i>. Two cues point to the right premise in training: a <i>match</i> signal of strength &gamma; that marks the premise defining the operand, and the <i>association</i> between the name and the role it held. In Rebind only the match is left. Trained from zero with a spectral update <i>U</i>&Sigma;<sup><i>p</i></sup><i>V</i><sup>&#8868;</sup>, <i>W</i> moves along one fixed direction, and the closed-form solution gives the Rebind margin against the premise in the operand's trained role as &Delta;<sub><i>t</i></sub>(1&nbsp;&minus;&nbsp;&kappa;<sub><i>p</i></sub>)/(1&nbsp;+&nbsp;&kappa;<sub><i>p</i></sub>), with</p>
+          <div class="eq" role="math" aria-label="kappa p equals beta over gamma squared times N plus one, times sigma zero over sigma one to the power one minus p">
+            <span>&kappa;<sub><i>p</i></sub> =</span>
+            <span class="frac"><span>&beta;</span><span>&gamma;<sup>2</sup>(<i>N</i>+1)</span></span>
+            <span>(&sigma;<sub>0</sub>&thinsp;/&thinsp;&sigma;<sub>1</sub>)<sup>1&minus;<i>p</i></sup></span>
+          </div>
+          <p style="color:var(--ink-2)">&sigma;<sub>0</sub> carries the match and &sigma;<sub>1</sub> the role&ndash;name associations. Because the match is the strongest gradient direction, &kappa;<sub><i>p</i></sub> is largest for Muon (<i>p</i>&nbsp;=&nbsp;0). When &kappa;<sub><i>p</i></sub>&nbsp;&gt;&nbsp;1 the step reads the operand from its old role.</p>
+        </div>
+        <div>
+          <h3>What the model predicts</h3>
+          <ol>
+            <li><b>Fit and new numbers are untouched.</b> Train and Seen share one margin for every <i>p</i>; the optimizers differ only on Rebind.</li>
+            <li><b>Singular values matter.</b> Keeping more of them lowers &kappa;<sub><i>p</i></sub> and raises the Rebind margin, the order of the arms in panel (c).</li>
+            <li><b>Repetition cannot repair it.</b> More training scales the margin but leaves &kappa;<sub><i>p</i></sub> unchanged, as in panel (a).</li>
+            <li><b>Share, not module.</b> With Muon on a fraction of the matrices, &kappa; grows with that fraction whichever matrices they are, as in panel (b).</li>
+            <li><b>Errors read the old role.</b> The wrong premise with the smallest margin is the one in the operand's trained role.</li>
+          </ol>
+          <p style="color:var(--ink-2);margin-top:12px;font-size:.95rem">The same spectrum explains the memory advantage: a name-specific target lies in the small singular directions, which Muon learns as fast as the large one. That helps memorization and hurts rebinding.</p>
+        </div>
+      </div>
+    </div>
+
+    <figure class="video">
+      <div class="videocard">
+        <video id="explainer" controls preload="none" playsinline
+               poster="media/explainer_fancy-poster.jpg"
+               aria-label="Narrated explainer: a gradient moves through the network, and the two optimizers turn it into differently shaped updates.">
+          <source src="media/explainer_fancy.mp4" type="video/mp4">
+          Your browser cannot play this video. It is also available in the
+          <a href="https://github.com/WenbinWang12/RebindEval/blob/main/docs/media/explainer_fancy.mp4">repository</a>.
+        </video>
+      </div>
+      <figcaption><b>Explainer video</b> (2 min 5 s, narrated). Up to the gradient the two optimizers are identical. The video then zooms into one attention layer of the 1.2B model and draws each direction of the update as a strand, brighter the stronger it is: the gradient lights 11 of 1536 directions, AdamW rescales entry by entry and reaches 28, and Muon, whose five Newton&ndash;Schulz iterations push every singular value toward one, reaches 442. After 682 steps AdamW has used 43% of each layer's directions on average and Muon 69%. The first two scenes are schematic; everything after is measured on a real training step at the protocol's batch size.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ Failures ============ -->
+<section id="failures">
+  <div class="wrap">
+    <div class="prose">
+      <span class="kicker">Error analysis</span>
+      <h2>Where the failure occurs</h2>
+      <p>For every VarTrace Rebind problem we find the first output line that departs from a valid derivation. It may use a wrong operand name (<b>Name</b>), the right name with the value of another variable (<b>Value</b>), a wrong result (<b>Result</b>), or fail otherwise. At 1.2B, Muon has 383 additional wrong solutions from the AdamW source and 979 from the Muon source, and Name and Value errors account for 69% and 80% of them: at the largest scale most of the gap comes from reading operands. At smaller scales the picture is mixed.</p>
+      <p>When a Value error reads another variable, Muon picks one that sits in a role the operand held in training (class T) more often than chance in all eight settings, and more often than AdamW on average, as the model predicts. The excess is a few points, so the trained role explains part of the Value errors and leaves the rest open.</p>
+    </div>
+    <figure class="card fig" style="margin-top:26px">
+      <div class="plate fail">
+        <div><a class="zoom" href="assets/failure_kinds.png"><img src="assets/failure_kinds.png" width="1000" height="686" alt="Excess wrong solutions of Muon over AdamW by kind of first error, at four scales and two sources. At 1.2B, Name errors dominate the excess from the Muon source."></a><div class="sub">(a) First errors of the additional wrong solutions of Muon</div></div>
+        <div><a class="zoom" href="assets/failure_classes.png"><img src="assets/failure_classes.png" width="975" height="480" alt="Rate at which a Value error reads a variable of class T or class T2, minus chance. Muon reads class T above chance in all eight conditions; class T2 shows no consistent difference."></a><div class="sub">(b) Which variable is read in place of an operand <i>x</i></div></div>
+      </div>
+      <figcaption><b>Additional wrong solutions of Muon on VarTrace Rebind</b> (one epoch, pooled tiers, four blocks). (a) Count for Muon minus count for AdamW, by kind of first error; the label under each panel gives the total excess from the AdamW and the Muon source. (b) How often a Value error reads a variable of class T (it holds a role the operand held in training) or T2 (control: it was trained in the role the operand holds now), minus the rate of a random choice. Dots are the eight conditions, lines their mean.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ Scope ============ -->
+<section id="scope" class="alt">
+  <div class="wrap">
+    <div class="prose">
+      <span class="kicker">Scope</span>
+      <h2>Limitations</h2>
+      <ul class="scope">
+        <li><b>Weaker evidence on iGSM.</b> Most iGSM names keep roles they held in training. The gap agrees with VarTrace in direction, but its interval excludes zero in three of eight settings and the interaction in one. Rebinding there also falls with the share of hidden matrices under Muon, at every scale.</li>
+        <li><b>Spectral arms.</b> The arms differ in learning rate as well as in spectrum, so the VarTrace comparison shows that the singular values move rebinding, not by how much. On iGSM from 300M to 1.2B, the arms with <i>p</i> = 0.5 and <i>p</i> = 1 lie above Muon in ten of twelve cases, but only <i>p</i> = 1 from the AdamW source has an interval above zero (at 300M and 1.2B), and after four epochs the advantage no longer holds.</li>
+        <li><b>Which pairs are new.</b> In a VarTrace variant that varies whether names keep one role in training and whether tested role&ndash;name pairs occur in training, the deficit at 130M is largest when names keep one role and the pairs are new, the condition of the main benchmark; from 300M on, no interaction interval in the variant excludes zero. An iGSM variant that withholds role&ndash;name pairs cannot separate the accounts, because both optimizers fail on withheld pairs.</li>
+        <li><b>Budget and scale.</b> Hyperparameters are selected for one epoch, means are over four to six blocks, each pretraining source is a single checkpoint, and the largest model has 1.2B parameters.</li>
+        <li><b>Run-to-run variation.</b> Training uses non-deterministic GPU kernels, so retraining one configuration can move the accuracy of a single model by several points. The paper compares paired blocks and reports bootstrap intervals over families and blocks.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Resources ============ -->
+<section id="resources">
+  <div class="wrap">
+    <div class="prose">
+      <span class="kicker">Release</span>
+      <h2>Models and data</h2>
+      <p>Everything is in one Hugging Face collection. Each model repository holds one experiment at one scale, with one subfolder per setting; every subfolder is a complete model directory with a model card and an <code>EXPORT.json</code> recording hyperparameters, hashes and the base model. Only final models are published.</p>
+    </div>
+    <div class="res">
+      <a class="card js-hf" href="#links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5L12 3z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>
+        <span class="rt">Hugging Face collection</span>
+        <span class="rd">23 model repositories and both datasets.</span>
+      </a>
+      <a class="card" href="https://huggingface.co/datasets/WUrbane/vartrace-v1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13"/><path d="M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg>
+        <span class="rt">VarTrace v1</span>
+        <span class="rd">Training set, test sets and the 12 training schedules. CC BY 4.0.</span>
+      </a>
+      <a class="card" href="https://huggingface.co/datasets/WUrbane/rebindeval-results">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        <span class="rt">Evaluation records</span>
+        <span class="rd">Per-step scores, outputs and weight-update spectra of part of the runs. CC BY 4.0.</span>
+      </a>
+      <a class="card" href="https://github.com/WenbinWang12/RebindEval">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span class="rt">Code repository</span>
+        <span class="rd">Trainer, evaluators and experiment designs, and the readings behind the tables with their input curves.</span>
+      </a>
+    </div>
+
+    <div class="models card" style="padding:6px 8px">
+      <div class="tablewrap" style="margin:0">
+        <table class="models-t">
+          <thead><tr><th>Experiment</th><th>Content</th><th>Repositories</th></tr></thead>
+          <tbody>
+            <tr><td><b>VarTrace, repeated training</b></td><td>1, 2, 4 and 8 epochs over the training set</td><td><div class="chips"><a href="https://huggingface.co/WUrbane/vartrace-multipass-130m">130m</a><a href="https://huggingface.co/WUrbane/vartrace-multipass-300m">300m</a><a href="https://huggingface.co/WUrbane/vartrace-multipass-520m">520m</a><a href="https://huggingface.co/WUrbane/vartrace-multipass-1.2b">1.2b</a></div></td></tr>
+            <tr><td><b>VarTrace, optimizer arms</b></td><td>Component arms (which hidden matrices Muon updates) and spectral arms</td><td><div class="chips"><a href="https://huggingface.co/WUrbane/vartrace-optimizer-arms-130m">130m</a><a href="https://huggingface.co/WUrbane/vartrace-optimizer-arms-300m">300m</a><a href="https://huggingface.co/WUrbane/vartrace-optimizer-arms-520m">520m</a><a href="https://huggingface.co/WUrbane/vartrace-optimizer-arms-1.2b">1.2b</a></div></td></tr>
+            <tr><td><b>VarTrace, coverage variant</b></td><td>Stable or permuted names, covered or uncovered role&ndash;name pairs</td><td><div class="chips"><a href="https://huggingface.co/WUrbane/vartrace-coverage-130m">130m</a><a href="https://huggingface.co/WUrbane/vartrace-coverage-300m">300m</a><a href="https://huggingface.co/WUrbane/vartrace-coverage-520m">520m</a><a href="https://huggingface.co/WUrbane/vartrace-coverage-1.2b">1.2b</a></div></td></tr>
+            <tr><td><b>iGSM fine-tuning</b></td><td>Main iGSM comparison</td><td><div class="chips"><a href="https://huggingface.co/WUrbane/igsm-finetune-300m">300m</a><a href="https://huggingface.co/WUrbane/igsm-finetune-520m">520m</a><a href="https://huggingface.co/WUrbane/igsm-finetune-1.2b">1.2b</a></div></td></tr>
+            <tr><td><b>iGSM, optimizer arms</b></td><td>Component and spectral arms</td><td><div class="chips"><a href="https://huggingface.co/WUrbane/igsm-optimizer-arms-130m">130m</a><a href="https://huggingface.co/WUrbane/igsm-optimizer-arms-300m">300m</a><a href="https://huggingface.co/WUrbane/igsm-optimizer-arms-520m">520m</a><a href="https://huggingface.co/WUrbane/igsm-optimizer-arms-1.2b">1.2b</a></div></td></tr>
+            <tr><td><b>Memory controls</b></td><td>BioFacts (fact recall) and TwoHop (composition of stored facts)</td><td><div class="chips"><a href="https://huggingface.co/WUrbane/biofacts-300m">biofacts-300m</a><a href="https://huggingface.co/WUrbane/biofacts-520m">biofacts-520m</a><a href="https://huggingface.co/WUrbane/twohop-300m">twohop-300m</a><a href="https://huggingface.co/WUrbane/twohop-520m">twohop-520m</a></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="note">Datasets: CC BY 4.0. Model weights are fine-tuned from the AdamW- and Muon-pretrained base checkpoints and are subject to the terms of those base models; each card states its licence.</p>
+
+    <div class="prose" style="margin-top:44px">
+      <h3 style="font-size:1.3rem">Quick start</h3>
+      <p style="color:var(--ink-2)">As in training and evaluation: no beginning-of-sequence token, greedy decoding. The Seen and Rebind test sets are the <code>G1</code> and <code>G2</code> splits of the <code>probes</code> configuration.</p>
+    </div>
+    <div class="codeblock">
+      <div class="cap"><span>Load the data</span><button class="copy" type="button" data-copy="code-data">Copy</button></div>
+<pre id="code-data">from datasets import load_dataset
+
+train = load_dataset("WUrbane/vartrace-v1", split="train")                      <span class="cm"># 16,384 training rows</span>
+seen = load_dataset("WUrbane/vartrace-v1", "probes", split="G1")                <span class="cm"># Seen</span>
+rebind = load_dataset("WUrbane/vartrace-v1", "probes", split="G2")              <span class="cm"># Rebind</span>
+order = load_dataset("WUrbane/vartrace-v1", "schedules", split="k0_s20261021")  <span class="cm"># one training block</span></pre>
+    </div>
+    <div class="codeblock">
+      <div class="cap"><span>Run a fine-tuned model</span><button class="copy" type="button" data-copy="code-model">Copy</button></div>
+<pre id="code-model">import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+repo = "WUrbane/vartrace-multipass-1.2b"
+subfolder = "pretrain-adamw_finetune-adamw_passes-1"  <span class="cm"># one subfolder per setting, listed on the model card</span>
+tokenizer = AutoTokenizer.from_pretrained(repo, subfolder=subfolder)
+model = AutoModelForCausalLM.from_pretrained(repo, subfolder=subfolder, torch_dtype=torch.float32)
+
+prompt = (
+    "Variables (arithmetic modulo 23):\n"
+    "ril = pem + 13.\n"
+    "kut = 22.\n"
+    "pem = rem - kut.\n"
+    "rem = 2.\n"
+    "lof = ril + 7.\n"
+    "zun = pem + 4.\n"
+    "kan = kut + kut.\n"
+    "Question: What is the value of zun?\n"
+    "Solution:"
+)
+
+<span class="cm"># As in training and evaluation: no beginning-of-sequence token, greedy decoding.</span>
+inputs = tokenizer(prompt, return_tensors="pt", add_special_tokens=False)
+output = model.generate(**inputs, max_new_tokens=256, do_sample=False, pad_token_id=tokenizer.eos_token_id)
+print(tokenizer.decode(output[0, inputs["input_ids"].shape[1]:], skip_special_tokens=True))</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Citation ============ -->
+<section id="citation" class="alt">
+  <div class="wrap">
+    <div class="prose">
+      <span class="kicker">Citation</span>
+      <h2>BibTeX</h2>
+      <p style="color:var(--ink-2)">The paper is under double-blind review. Please cite it as:</p>
+    </div>
+    <div class="codeblock">
+      <div class="cap"><span>BibTeX</span><button class="copy" type="button" data-copy="code-bib">Copy</button></div>
+<pre id="code-bib">@misc{rebindeval2026,
+  title  = {Same Fit, Different Bindings: Muon and AdamW Diverge on Variable Rebinding},
+  author = {Anonymous},
+  year   = {2026},
+  note   = {Under review},
+  url    = {https://wenbinwang12.github.io/RebindEval/}
+}</pre>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">RebindEval project page. The page source is in the <a href="https://github.com/WenbinWang12/RebindEval/tree/main/docs">docs folder</a> of the repository.</div>
+</footer>
+
+<script>
+  // One Hugging Face address for the whole page: links marked js-hf take it from the header button (id hf-link).
+  (function () {
+    var src = document.getElementById('hf-link');
+    if (!src) return;
+    var links = document.querySelectorAll('a.js-hf');
+    for (var i = 0; i < links.length; i++) links[i].href = src.href;
+  })();
+
+  // Theme toggle. The page follows the system setting until the reader picks a theme.
+  (function () {
+    var root = document.documentElement, btn = document.getElementById('theme-btn');
+    try { var saved = localStorage.getItem('rebindeval-theme'); if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved); } catch (e) {}
+    function current() {
+      var t = root.getAttribute('data-theme');
+      if (t) return t;
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    if (!root.getAttribute('data-theme')) root.setAttribute('data-theme', current());
+    btn.addEventListener('click', function () {
+      var next = current() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('rebindeval-theme', next); } catch (e) {}
+    });
+  })();
+
+  // Copy buttons for the code blocks.
+  (function () {
+    var btns = document.querySelectorAll('button.copy');
+    for (var i = 0; i < btns.length; i++) btns[i].addEventListener('click', function (ev) {
+      var b = ev.currentTarget, el = document.getElementById(b.getAttribute('data-copy'));
+      var text = el ? el.textContent : '';
+      function done(ok) { b.textContent = ok ? 'Copied' : 'Select and copy'; setTimeout(function () { b.textContent = 'Copy'; }, 1600); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+      else done(false);
+    });
+  })();
+
+  // Results chart: Seen and Rebind accuracy of both optimizers across scales (paper, Tables 1 and 2).
+  (function () {
+    // Each row: scale, Train [AdamW, Muon] (VarTrace only), Seen, Rebind, Gap (Muon - AdamW on Rebind, points), interval excludes zero.
+    var DATA = {
+      vartrace: {
+        cap: '<b>VarTrace, after one epoch</b> (682 steps), valid-derivation scoring. Hollow markers: Seen (new numbers, trained names in trained roles). Filled markers: Rebind (trained names in roles they never held). The row under each axis gives the Gap, Muon − AdamW on Rebind in points; bold where the 95% bootstrap interval over families and blocks excludes zero. Hover or focus a scale for all numbers.',
+        A: [['130M', [94.6, 95.5], [90.1, 92.8], [17.2, 14.1], -3.1, false], ['300M', [97.3, 97.1], [92.8, 94.1], [29.7, 21.0], -8.7, true],
+            ['520M', [97.9, 98.0], [94.3, 95.9], [35.8, 22.3], -13.5, true], ['1.2B', [99.1, 98.6], [97.3, 96.6], [62.3, 49.5], -12.9, true]],
+        M: [['130M', [97.0, 97.0], [92.4, 91.5], [27.7, 12.6], -15.1, true], ['300M', [97.9, 97.6], [93.4, 95.4], [39.8, 25.7], -14.1, true],
+            ['520M', [99.0, 97.9], [94.6, 95.8], [49.3, 34.3], -15.0, true], ['1.2B', [98.8, 98.9], [97.6, 97.0], [79.6, 47.0], -32.6, true]]
+      },
+      igsm: {
+        cap: '<b>iGSM, after one epoch</b>, official iGSM solution check. Hollow markers: Seen; filled markers: Rebind. In iGSM most role–name pairs of a Rebind problem (93.0%) already occur in training, so rebinding is assignment-level only. The row under each axis gives the Gap, Muon − AdamW on Rebind in points; bold where the 95% bootstrap interval excludes zero.',
+        A: [['130M', null, [92.8, 93.0], [66.5, 60.2], -6.2, false], ['300M', null, [93.4, 93.7], [70.6, 66.3], -4.4, false],
+            ['520M', null, [95.6, 93.3], [83.6, 74.7], -9.0, true], ['1.2B', null, [95.7, 95.4], [88.0, 71.2], -16.8, true]],
+        M: [['130M', null, [92.0, 90.5], [73.9, 67.9], -6.1, true], ['300M', null, [94.1, 92.9], [79.9, 76.8], -3.1, false],
+            ['520M', null, [94.7, 96.2], [81.0, 78.0], -3.0, false], ['1.2B', null, [93.8, 97.6], [84.7, 88.1], 3.4, false]]
+      }
+    };
+    var TITLES = { A: ['AdamW source', 'checkpoint pretrained with AdamW'], M: ['Muon source', 'checkpoint pretrained with Muon'] };
+    var task = 'vartrace';
+    var fig = document.getElementById('rebind-chart');
+    var panels = fig.querySelectorAll('.panel');
+    var cap = document.getElementById('chart-cap');
+
+    function sgn(v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1); }
+    function f1(v) { return v.toFixed(1); }
+
+    function draw(host) {
+      var src = host.getAttribute('data-src'), rows = DATA[task][src];
+      var W = Math.max(280, Math.round(host.clientWidth)), H = 318;
+      var L = 36, T = 54, B = 240, labelW = 84;
+      var R = W - labelW, n = rows.length;
+      var x0 = L + 20, x1 = R - 4;
+      var xs = rows.map(function (_, i) { return x0 + (x1 - x0) * i / (n - 1); });
+      function y(v) { return B - (B - T) * v / 100; }
+      var s = [];
+      s.push('<svg class="chart" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' +
+        TITLES[src][0] + ': Seen and Rebind accuracy of AdamW and Muon fine-tuning at 130M, 300M, 520M and 1.2B">');
+      s.push('<text class="c-title" x="0" y="16">' + TITLES[src][0] + '</text>');
+      s.push('<text class="c-sub" x="0" y="33">' + TITLES[src][1] + '</text>');
+      [0, 25, 50, 75, 100].forEach(function (v) {
+        s.push('<line class="' + (v ? 'grid' : 'axis') + '" x1="' + L + '" x2="' + (R + 4) + '" y1="' + y(v) + '" y2="' + y(v) + '"/>');
+        s.push('<text class="tick" x="' + (L - 7) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + v + '</text>');
+      });
+      rows.forEach(function (r, i) {
+        s.push('<text class="cat" x="' + xs[i] + '" y="' + (B + 20) + '" text-anchor="middle">' + r[0] + '</text>');
+        s.push('<text class="gap' + (r[5] ? ' sig' : '') + '" x="' + xs[i] + '" y="' + (B + 44) + '" text-anchor="middle">' + sgn(r[4]) + '</text>');
+      });
+      s.push('<text class="tick" x="' + (L - 7) + '" y="' + (B + 44) + '" text-anchor="end">Gap</text>');
+      s.push('<line class="xhair" x1="0" x2="0" y1="' + (T - 6) + '" y2="' + B + '" visibility="hidden"/>');
+      function path(k, o) { return xs.map(function (x, i) { return (i ? 'L' : 'M') + x.toFixed(1) + ',' + y(rows[i][k][o]).toFixed(1); }).join(''); }
+      // Seen (thin, hollow) under Rebind (thick, filled); AdamW solid, Muon dashed.
+      [['se', 2], ['re', 3]].forEach(function (p) {
+        [['a', 0], ['m', 1]].forEach(function (q) {
+          s.push('<path class="ln ' + p[0] + ' ' + q[0] + '" d="' + path(p[1], q[1]) + '"/>');
+        });
+      });
+      [['se', 2, 3.6], ['re', 3, 4.6]].forEach(function (p) {
+        [['a', 0], ['m', 1]].forEach(function (q) {
+          rows.forEach(function (r, i) {
+            s.push('<circle class="dot ' + p[0] + ' ' + q[0] + '" cx="' + xs[i].toFixed(1) + '" cy="' + y(r[p[1]][q[1]]).toFixed(1) + '" r="' + p[2] + '"/>');
+          });
+        });
+      });
+      // Direct labels at the right end, pushed apart where they would collide.
+      var last = rows[n - 1], lx = xs[n - 1] + 10;
+      var labs = [
+        { y: y((last[2][0] + last[2][1]) / 2), html: 'Seen' },
+        { y: y(last[3][0]), html: 'AdamW <tspan class="v">' + f1(last[3][0]) + '</tspan>' },
+        { y: y(last[3][1]), html: 'Muon <tspan class="v">' + f1(last[3][1]) + '</tspan>' }
+      ].sort(function (a, b) { return a.y - b.y; });
+      for (var k = 1; k < labs.length; k++) if (labs[k].y - labs[k - 1].y < 15) labs[k].y = labs[k - 1].y + 15;
+      var over = labs[labs.length - 1].y - B;
+      if (over > 0) labs.forEach(function (l) { l.y -= over; });
+      labs.forEach(function (l) { s.push('<text class="end" x="' + lx + '" y="' + (l.y + 4).toFixed(1) + '">' + l.html + '</text>'); });
+      // Hit areas, one per scale, for hover and keyboard focus.
+      rows.forEach(function (r, i) {
+        var left = i ? (xs[i - 1] + xs[i]) / 2 : L, right = i < n - 1 ? (xs[i] + xs[i + 1]) / 2 : R + 4;
+        var lab = r[0] + ', ' + TITLES[src][0] + ': Seen AdamW ' + f1(r[2][0]) + ', Muon ' + f1(r[2][1]) + '; Rebind AdamW ' + f1(r[3][0]) + ', Muon ' + f1(r[3][1]) + '; Gap ' + sgn(r[4]) + ' points';
+        s.push('<rect class="hit" data-i="' + i + '" x="' + left.toFixed(1) + '" y="' + (T - 10) + '" width="' + (right - left).toFixed(1) + '" height="' + (B - T + 66) + '" tabindex="0" aria-label="' + lab + '"/>');
+      });
+      s.push('</svg>');
+      host.innerHTML = s.join('') + '<div class="tip" hidden></div>';
+
+      var svg = host.querySelector('svg'), tip = host.querySelector('.tip'), xh = host.querySelector('.xhair');
+      function show(i) {
+        var r = rows[i];
+        xh.setAttribute('x1', xs[i]); xh.setAttribute('x2', xs[i]); xh.setAttribute('visibility', 'visible');
+        var h = '<div class="h">' + r[0] + ' &middot; ' + TITLES[src][0] + '</div><table><tr><th></th><th><i class="sw a"></i>AdamW</th><th><i class="sw m"></i>Muon</th></tr>';
+        if (r[1]) h += '<tr><td>Train</td><td>' + f1(r[1][0]) + '</td><td>' + f1(r[1][1]) + '</td></tr>';
+        h += '<tr><td>Seen</td><td>' + f1(r[2][0]) + '</td><td>' + f1(r[2][1]) + '</td></tr>';
+        h += '<tr><td>Rebind</td><td>' + f1(r[3][0]) + '</td><td>' + f1(r[3][1]) + '</td></tr></table>';
+        h += '<div class="g">Gap <b>' + sgn(r[4]) + '</b> points; interval ' + (r[5] ? 'excludes' : 'includes') + ' zero</div>';
+        tip.innerHTML = h; tip.hidden = false;
+        var tw = tip.offsetWidth, left = xs[i] + 14;
+        if (left + tw > W) left = xs[i] - 14 - tw;
+        if (left < 0) left = Math.max(0, (W - tw) / 2);
+        tip.style.left = left + 'px'; tip.style.top = (T - 4) + 'px';
+      }
+      function hide() { tip.hidden = true; xh.setAttribute('visibility', 'hidden'); }
+      var hits = svg.querySelectorAll('.hit');
+      for (var j = 0; j < hits.length; j++) {
+        hits[j].addEventListener('pointerenter', function (e) { show(+e.currentTarget.getAttribute('data-i')); });
+        hits[j].addEventListener('focus', function (e) { show(+e.currentTarget.getAttribute('data-i')); });
+        hits[j].addEventListener('blur', hide);
+      }
+      svg.addEventListener('pointerleave', hide);
+    }
+
+    function drawAll() {
+      for (var i = 0; i < panels.length; i++) draw(panels[i]);
+      cap.innerHTML = DATA[task].cap;
+    }
+
+    var btns = fig.querySelectorAll('.seg button');
+    for (var i = 0; i < btns.length; i++) btns[i].addEventListener('click', function (e) {
+      task = e.currentTarget.getAttribute('data-task');
+      for (var j = 0; j < btns.length; j++) btns[j].setAttribute('aria-pressed', btns[j] === e.currentTarget ? 'true' : 'false');
+      drawAll();
+    });
+
+    var lastW = 0, pending = false;
+    function onResize() {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(function () {
+        pending = false;
+        var w = panels[0].clientWidth;
+        if (w !== lastW) { lastW = w; drawAll(); }
+      });
+    }
+    if (window.ResizeObserver) new ResizeObserver(onResize).observe(fig); else window.addEventListener('resize', onResize);
+    drawAll();
+    lastW = panels[0].clientWidth;
+  })();
+</script>
+</body>
+</html>

@@ -266,13 +266,16 @@
     .scope b { color: var(--ink); }
 
     /* ---------- resources ---------- */
-    .res { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+    .sub { margin-top: 44px; }
+    .sub h3 { font-size: 1.3rem; }
+    .sub p { color: var(--ink-2); }
+    .res { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
     .res a { display: flex; flex-direction: column; gap: 4px; padding: 18px; color: var(--ink); transition: border-color .15s ease, transform .15s ease; }
     .res a:hover { text-decoration: none; border-color: var(--line-2); transform: translateY(-2px); }
     .res svg { width: 22px; height: 22px; color: var(--ink-2); margin-bottom: 6px; }
     .res .rt { font-weight: 700; }
     .res .rd { color: var(--ink-2); font-size: .88rem; line-height: 1.45; }
-    .models { margin-top: 26px; }
+    .models { margin-top: 18px; }
     .models td:first-child { white-space: normal; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .chips a { display: inline-block; padding: 2px 9px; border: 1px solid var(--line-2); border-radius: 999px; font-family: var(--mono); font-size: .8rem; color: var(--ink); background: var(--card); }
@@ -296,7 +299,6 @@
     /* ---------- responsive ---------- */
     @media (max-width: 980px) {
       .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .res { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .after-chart { grid-template-columns: minmax(0, 1fr); }
       .grid-2 { grid-template-columns: minmax(0, 1fr); }
     }
@@ -316,8 +318,7 @@
       section { padding: 52px 0; }
       .hero { padding: 48px 0 28px; }
       .tagline { font-size: 1.02rem; }
-      .links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .btn { justify-content: center; padding: 0 12px; font-size: .88rem; }
+      .btn { justify-content: center; padding: 0 14px; font-size: .88rem; }
       .stats, .res { grid-template-columns: minmax(0, 1fr); }
       .teaser .plate, .plate { padding: 8px; }
       .fig { padding: 10px; }
@@ -350,7 +351,8 @@
       <a href="#results">Results</a>
       <a href="#why">Why</a>
       <a href="#failures">Failures</a>
-      <a href="#resources">Models &amp; data</a>
+      <a href="#models">Models</a>
+      <a href="#data">Data</a>
       <a href="#citation">Cite</a>
     </nav>
     <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch between light and dark theme">
@@ -376,11 +378,11 @@
       </a>
       <a class="btn" id="hf-link" href="https://huggingface.co/collections/WUrbane/rebindeval-models-and-data-6b02e99f64daa99e5a95a36a">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5L12 3z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>
-        Models &amp; data
+        Models
       </a>
-      <a class="btn sec" href="https://huggingface.co/datasets/WUrbane/vartrace-v1">
+      <a class="btn" href="https://huggingface.co/datasets/WUrbane/vartrace-v1">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13"/><path d="M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg>
-        VarTrace data
+        Data
       </a>
     </nav>
 
@@ -729,31 +731,13 @@ Question: What is the value of <mark>nir</mark>?</pre>
     <div class="prose">
       <span class="kicker">Release</span>
       <h2>Models and data</h2>
-      <p>Everything is in one Hugging Face collection. Each model repository holds one experiment at one scale, with one subfolder per setting; every subfolder is a complete model directory with a model card and an <code>EXPORT.json</code> recording hyperparameters, hashes and the base model. Only final models are published.</p>
-    </div>
-    <div class="res">
-      <a class="card js-hf" href="#links">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5L12 3z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>
-        <span class="rt">Hugging Face collection</span>
-        <span class="rd">23 model repositories and both datasets.</span>
-      </a>
-      <a class="card" href="https://huggingface.co/datasets/WUrbane/vartrace-v1">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13"/><path d="M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg>
-        <span class="rt">VarTrace v1</span>
-        <span class="rd">Training set, test sets and the 12 training schedules. CC BY 4.0.</span>
-      </a>
-      <a class="card" href="https://huggingface.co/datasets/WUrbane/rebindeval-results">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
-        <span class="rt">Evaluation records</span>
-        <span class="rd">Per-step scores, outputs and weight-update spectra of part of the runs. CC BY 4.0.</span>
-      </a>
-      <a class="card" href="https://github.com/WenbinWang12/RebindEval">
-        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-        <span class="rt">Code repository</span>
-        <span class="rd">Trainer, evaluators and experiment designs, and the readings behind the tables with their input curves.</span>
-      </a>
+      <p>The fine-tuned models and the datasets are on Hugging Face, gathered in <a class="js-hf" href="#links">one collection</a>. The code is on <a href="https://github.com/WenbinWang12/RebindEval">GitHub</a>.</p>
     </div>
 
+    <div class="prose sub" id="models">
+      <h3>Models</h3>
+      <p>23 repositories, one per experiment and model size, with one subfolder per setting. Every subfolder is a complete model directory with a model card and an <code>EXPORT.json</code> recording hyperparameters, hashes and the base model. Only final models are published.</p>
+    </div>
     <div class="models card" style="padding:6px 8px">
       <div class="tablewrap" style="margin:0">
         <table class="models-t">
@@ -769,11 +753,28 @@ Question: What is the value of <mark>nir</mark>?</pre>
         </table>
       </div>
     </div>
-    <p class="note">Datasets: CC BY 4.0. Model weights are fine-tuned from the AdamW- and Muon-pretrained base checkpoints and are subject to the terms of those base models; each card states its licence.</p>
+    <p class="note">The model weights are fine-tuned from the AdamW- and Muon-pretrained base checkpoints and are subject to the terms of those base models; each card states its licence.</p>
 
-    <div class="prose" style="margin-top:44px">
-      <h3 style="font-size:1.3rem">Quick start</h3>
-      <p style="color:var(--ink-2)">As in training and evaluation: no beginning-of-sequence token, greedy decoding. The Seen and Rebind test sets are the <code>G1</code> and <code>G2</code> splits of the <code>probes</code> configuration.</p>
+    <div class="prose sub" id="data">
+      <h3>Data</h3>
+      <p>Two datasets, both released under CC BY 4.0.</p>
+    </div>
+    <div class="res">
+      <a class="card" href="https://huggingface.co/datasets/WUrbane/vartrace-v1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13"/><path d="M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg>
+        <span class="rt">VarTrace v1</span>
+        <span class="rd">The benchmark data: training set, test sets (Train, Seen, Rebind, Val) and the 12 training schedules.</span>
+      </a>
+      <a class="card" href="https://huggingface.co/datasets/WUrbane/rebindeval-results">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        <span class="rt">Evaluation records</span>
+        <span class="rd">Per-step scores, model outputs and weight-update spectra of part of the runs.</span>
+      </a>
+    </div>
+
+    <div class="prose sub">
+      <h3>Quick start</h3>
+      <p>As in training and evaluation: no beginning-of-sequence token, greedy decoding. The Seen and Rebind test sets are the <code>G1</code> and <code>G2</code> splits of the <code>probes</code> configuration.</p>
     </div>
     <div class="codeblock">
       <div class="cap"><span>Load the data</span><button class="copy" type="button" data-copy="code-data">Copy</button></div>

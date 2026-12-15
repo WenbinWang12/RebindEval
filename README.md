@@ -8,9 +8,9 @@
 
 [![Paper](https://img.shields.io/badge/Paper-under%20review-b31b1b)](#citation)
 [![Project page](https://img.shields.io/badge/Project-page-1f6feb)](https://wenbinwang12.github.io/RebindEval/)
-[![Collection](https://img.shields.io/badge/%F0%9F%A4%97%20Collection-models%20and%20data-ffcc4d)](https://huggingface.co/collections/WUrbane/rebindeval-models-and-data-6b02e99f64daa99e5a95a36a)
-[![VarTrace](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-vartrace--v1-ff9d00)](https://huggingface.co/datasets/WUrbane/vartrace-v1)
-[![Evaluation records](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-evaluation%20records-ff9d00)](https://huggingface.co/datasets/WUrbane/rebindeval-results)
+[![Models](https://img.shields.io/badge/%F0%9F%A4%97%20Models-23%20repositories-ffcc4d)](https://huggingface.co/collections/WUrbane/rebindeval-models-and-data-6b02e99f64daa99e5a95a36a)
+[![VarTrace](https://img.shields.io/badge/%F0%9F%A4%97%20Data-vartrace--v1-ff9d00)](https://huggingface.co/datasets/WUrbane/vartrace-v1)
+[![Evaluation records](https://img.shields.io/badge/%F0%9F%A4%97%20Data-evaluation%20records-ff9d00)](https://huggingface.co/datasets/WUrbane/rebindeval-results)
 [![Data licence](https://img.shields.io/badge/Data-CC%20BY%204.0-lightgrey)](https://creativecommons.org/licenses/by/4.0/)
 
 </div>
@@ -61,9 +61,11 @@ Most additional errors of Muon begin when a step reads an operand: the wrong nam
 
 ## Models and data
 
-Everything is in one [Hugging Face collection](https://huggingface.co/collections/WUrbane/rebindeval-models-and-data-6b02e99f64daa99e5a95a36a), and each card states its licence.
+The fine-tuned models and the datasets are on Hugging Face, gathered in one [collection](https://huggingface.co/collections/WUrbane/rebindeval-models-and-data-6b02e99f64daa99e5a95a36a). Each card states its licence.
 
-**Fine-tuned models.** There is one repository per experiment and model size, with one subfolder per setting. Every subfolder is a complete model directory with a model card and an `EXPORT.json` that records hyperparameters, hashes and the base model. Only final models are published, without optimizer states or intermediate checkpoints.
+### Models
+
+There are 23 repositories, one per experiment and model size, with one subfolder per setting. Every subfolder is a complete model directory with a model card and an `EXPORT.json` that records hyperparameters, hashes and the base model. Only final models are published, without optimizer states or intermediate checkpoints.
 
 | repositories | content |
 |---|---|
@@ -74,7 +76,9 @@ Everything is in one [Hugging Face collection](https://huggingface.co/collection
 | [`igsm-optimizer-arms-{130m,300m,520m,1.2b}`](https://huggingface.co/WUrbane/igsm-optimizer-arms-1.2b) | iGSM, component and spectral arms |
 | [`biofacts-{300m,520m}`](https://huggingface.co/WUrbane/biofacts-520m), [`twohop-{300m,520m}`](https://huggingface.co/WUrbane/twohop-520m) | BioFacts and TwoHop control tasks |
 
-**Datasets** (CC BY 4.0).
+### Data
+
+Two datasets, both released under CC BY 4.0.
 
 | repository | content |
 |---|---|

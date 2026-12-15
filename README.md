@@ -6,11 +6,11 @@
 
 **RebindEval** tests whether a fine-tuned model applies a learned computation to trained names in roles they never held.
 
-[![Paper](https://img.shields.io/badge/Paper-under%20review-b31b1b)](#citation)
 [![Project page](https://img.shields.io/badge/Project-page-1f6feb)](https://wenbinwang12.github.io/RebindEval/)
 [![Models](https://img.shields.io/badge/%F0%9F%A4%97%20Models-23%20repositories-ffcc4d)](https://huggingface.co/collections/WUrbane/rebindeval-models-6b02e99f64daa99e5a95a36a)
 [![VarTrace](https://img.shields.io/badge/%F0%9F%A4%97%20Data-vartrace--v1-ff9d00)](https://huggingface.co/datasets/WUrbane/vartrace-v1)
 [![Evaluation records](https://img.shields.io/badge/%F0%9F%A4%97%20Data-evaluation%20records-ff9d00)](https://huggingface.co/datasets/WUrbane/rebindeval-results)
+[![Code licence](https://img.shields.io/badge/Code-MIT-blue)](LICENSE)
 [![Data licence](https://img.shields.io/badge/Data-CC%20BY%204.0-lightgrey)](https://creativecommons.org/licenses/by/4.0/)
 
 </div>
@@ -147,18 +147,17 @@ Model weights, optimizer states and raw run directories are not stored here. The
 
 ## Citation
 
-The paper is under double-blind review.
+If you use RebindEval, please cite:
 
 ```bibtex
 @misc{rebindeval2026,
   title  = {Same Fit, Different Bindings: Muon and AdamW Diverge on Variable Rebinding},
-  author = {Anonymous},
+  author = {Wang, Wenbin and Mi, Lu},
   year   = {2026},
-  note   = {Under review},
   url    = {https://wenbinwang12.github.io/RebindEval/}
 }
 ```
 
 ## License
 
-The datasets [`vartrace-v1`](https://huggingface.co/datasets/WUrbane/vartrace-v1) and [`rebindeval-results`](https://huggingface.co/datasets/WUrbane/rebindeval-results) are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The model weights are fine-tuned from the AdamW- and Muon-pretrained base checkpoints and are subject to the terms of those base models; see each model card.
+The code in this repository is released under the [MIT License](LICENSE). The datasets [`vartrace-v1`](https://huggingface.co/datasets/WUrbane/vartrace-v1) and [`rebindeval-results`](https://huggingface.co/datasets/WUrbane/rebindeval-results) are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The model weights are fine-tuned from the AdamW- and Muon-pretrained base checkpoints and are subject to the terms of those base models; see each model card.

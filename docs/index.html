@@ -113,11 +113,10 @@
     .hero { padding: 72px 0 40px; text-align: center; background:
       radial-gradient(60rem 22rem at 15% -10%, color-mix(in srgb, var(--adamw) 12%, transparent), transparent 70%),
       radial-gradient(50rem 22rem at 90% -10%, color-mix(in srgb, var(--muon) 11%, transparent), transparent 70%); }
-    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--card); color: var(--ink-2); font-size: .8rem; font-weight: 600; }
-    .pill b { width: 7px; height: 7px; border-radius: 50%; background: var(--muon); }
-    h1 { margin: 22px auto 0; max-width: 940px; font-size: clamp(2rem, 1.1rem + 3.3vw, 3.35rem); line-height: 1.08; font-weight: 800; letter-spacing: -.035em; }
+    h1 { margin: 0 auto; max-width: 940px; font-size: clamp(2rem, 1.1rem + 3.3vw, 3.35rem); line-height: 1.08; font-weight: 800; letter-spacing: -.035em; }
     h1 .l2 { display: block; color: var(--ink-2); font-weight: 700; font-size: .62em; letter-spacing: -.02em; margin-top: 12px; line-height: 1.2; }
-    .anon { margin: 18px 0 0; color: var(--ink-3); font-size: .92rem; }
+    .authors { margin: 20px 0 0; color: var(--ink); font-size: 1.08rem; font-weight: 600; }
+    .authors span { margin: 0 .6em; color: var(--ink-3); font-weight: 400; }
     .tagline { margin: 18px auto 0; max-width: 720px; color: var(--ink-2); font-size: 1.1rem; line-height: 1.6; }
     .links { margin: 28px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
     .btn { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 999px; background: var(--btn); color: var(--btn-ink); border: 1px solid var(--btn); font-size: .94rem; font-weight: 600; line-height: 1; white-space: nowrap; transition: transform .15s ease, box-shadow .15s ease; }
@@ -367,8 +366,8 @@
 <!-- ============ Hero ============ -->
 <div class="hero" id="top">
   <div class="wrap">
-    <span class="pill"><b aria-hidden="true"></b>Under review &middot; anonymous submission</span>
     <h1>Same Fit, Different Bindings:<span class="l2">Muon and AdamW Diverge on Variable Rebinding</span></h1>
+    <p class="authors">Wenbin Wang<span aria-hidden="true">&middot;</span>Lu Mi</p>
     <p class="tagline">Fine-tuned with Muon or with AdamW, a model fits its training problems and solves new numbers equally well. Move the trained names to roles they never held, and Muon falls behind at every scale from 130M to 1.2B. <b>RebindEval</b> measures this gap, and the gap traces back to the equal singular values of the Muon update.</p>
 
     <nav class="links" id="links" aria-label="Project links">
@@ -731,7 +730,7 @@ Question: What is the value of <mark>nir</mark>?</pre>
     <div class="prose">
       <span class="kicker">Release</span>
       <h2>Models and data</h2>
-      <p>On Hugging Face, the fine-tuned models are in the collection <a href="https://huggingface.co/collections/WUrbane/rebindeval-models-6b02e99f64daa99e5a95a36a">RebindEval: models</a> and the datasets in <a href="https://huggingface.co/collections/WUrbane/rebindeval-data-6b214e32a5a05d2729dc6220">RebindEval: data</a>. The code is on <a href="https://github.com/WenbinWang12/RebindEval">GitHub</a>.</p>
+      <p>On Hugging Face, the fine-tuned models are in the collection <a href="https://huggingface.co/collections/WUrbane/rebindeval-models-6b02e99f64daa99e5a95a36a">RebindEval: models</a> and the datasets in <a href="https://huggingface.co/collections/WUrbane/rebindeval-data-6b214e32a5a05d2729dc6220">RebindEval: data</a>. The code is on <a href="https://github.com/WenbinWang12/RebindEval">GitHub</a> under the MIT License.</p>
     </div>
 
     <div class="prose sub" id="models">
@@ -822,15 +821,14 @@ print(tokenizer.decode(output[0, inputs["input_ids"].shape[1]:], skip_special_to
     <div class="prose">
       <span class="kicker">Citation</span>
       <h2>BibTeX</h2>
-      <p style="color:var(--ink-2)">The paper is under double-blind review. Please cite it as:</p>
+      <p style="color:var(--ink-2)">If you use RebindEval, please cite:</p>
     </div>
     <div class="codeblock">
       <div class="cap"><span>BibTeX</span><button class="copy" type="button" data-copy="code-bib">Copy</button></div>
 <pre id="code-bib">@misc{rebindeval2026,
   title  = {Same Fit, Different Bindings: Muon and AdamW Diverge on Variable Rebinding},
-  author = {Anonymous},
+  author = {Wang, Wenbin and Mi, Lu},
   year   = {2026},
-  note   = {Under review},
   url    = {https://wenbinwang12.github.io/RebindEval/}
 }</pre>
     </div>
@@ -840,7 +838,7 @@ print(tokenizer.decode(output[0, inputs["input_ids"].shape[1]:], skip_special_to
 </main>
 
 <footer>
-  <div class="wrap">RebindEval project page. The page source is in the <a href="https://github.com/WenbinWang12/RebindEval/tree/main/docs">docs folder</a> of the repository.</div>
+  <div class="wrap">RebindEval project page. Code under the <a href="https://github.com/WenbinWang12/RebindEval/blob/main/LICENSE">MIT License</a>, data under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The page source is in the <a href="https://github.com/WenbinWang12/RebindEval/tree/main/docs">docs folder</a> of the repository.</div>
 </footer>
 
 <script>

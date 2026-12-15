@@ -80,10 +80,10 @@ configs:
   <a href="https://wenbinwang12.github.io/RebindEval/"><img alt="Project page" src="https://img.shields.io/badge/Project-page-1f6feb"></a>
   <a href="https://github.com/WenbinWang12/RebindEval"><img alt="Code" src="https://img.shields.io/badge/GitHub-code-181717?logo=github"></a>
   <a href="https://huggingface.co/collections/WUrbane/rebindeval-models-6b02e99f64daa99e5a95a36a"><img alt="Models" src="https://img.shields.io/badge/%F0%9F%A4%97%20Models-23%20repositories-ffcc4d"></a>
-  <a href="https://huggingface.co/collections/WUrbane/rebindeval-data-6b214e32a5a05d2729dc6220"><img alt="Data" src="https://img.shields.io/badge/%F0%9F%A4%97%20Data-2%20datasets-ffcc4d"></a>
+  <a href="https://huggingface.co/collections/WUrbane/rebindeval-data-6b214e32a5a05d2729dc6220"><img alt="Data" src="https://img.shields.io/badge/%F0%9F%A4%97%20Data-3%20datasets-ffcc4d"></a>
 </p>
 
-The arithmetic-program task of **RebindEval**, the benchmark of *Same Fit, Different Bindings: Muon and AdamW Diverge on Variable Rebinding*.
+The arithmetic-program task of **RebindEval**, the benchmark of *Same Fit, Different Bindings: Muon and AdamW Diverge on Variable Rebinding*. Its sibling task is [iGSM](https://huggingface.co/datasets/WUrbane/rebindeval-igsm-v1).
 
 ## Dataset summary
 

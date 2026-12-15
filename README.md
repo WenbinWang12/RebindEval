@@ -9,6 +9,7 @@
 [![Project page](https://img.shields.io/badge/Project-page-1f6feb)](https://wenbinwang12.github.io/RebindEval/)
 [![Models](https://img.shields.io/badge/%F0%9F%A4%97%20Models-23%20repositories-ffcc4d)](https://huggingface.co/collections/WUrbane/rebindeval-models-6b02e99f64daa99e5a95a36a)
 [![VarTrace](https://img.shields.io/badge/%F0%9F%A4%97%20Data-vartrace--v1-ff9d00)](https://huggingface.co/datasets/WUrbane/vartrace-v1)
+[![iGSM](https://img.shields.io/badge/%F0%9F%A4%97%20Data-rebindeval--igsm--v1-ff9d00)](https://huggingface.co/datasets/WUrbane/rebindeval-igsm-v1)
 [![Evaluation records](https://img.shields.io/badge/%F0%9F%A4%97%20Data-evaluation%20records-ff9d00)](https://huggingface.co/datasets/WUrbane/rebindeval-results)
 [![Code licence](https://img.shields.io/badge/Code-MIT-blue)](LICENSE)
 [![Data licence](https://img.shields.io/badge/Data-CC%20BY%204.0-lightgrey)](https://creativecommons.org/licenses/by/4.0/)
@@ -78,11 +79,12 @@ There are 23 repositories, one per experiment and model size, with one subfolder
 
 ### Data
 
-Two datasets, both released under CC BY 4.0.
+Three datasets, all released under CC BY 4.0.
 
 | repository | content |
 |---|---|
 | [`vartrace-v1`](https://huggingface.co/datasets/WUrbane/vartrace-v1) | VarTrace: training set, test sets (Train, Seen, Rebind, Val) and the 12 training schedules |
+| [`rebindeval-igsm-v1`](https://huggingface.co/datasets/WUrbane/rebindeval-igsm-v1) | iGSM: training set, test sets (Train, Seen, Rebind, Val) and the 12 training schedules; problems from the iGSM generator of Ye et al. |
 | [`rebindeval-results`](https://huggingface.co/datasets/WUrbane/rebindeval-results) | Evaluation records and weight-update spectra of part of the runs, with an integrity table |
 
 ## Quick start
@@ -97,6 +99,8 @@ seen = load_dataset("WUrbane/vartrace-v1", "probes", split="G1")                
 rebind = load_dataset("WUrbane/vartrace-v1", "probes", split="G2")              # Rebind
 order = load_dataset("WUrbane/vartrace-v1", "schedules", split="k0_s20261021")  # one training block
 ```
+
+The iGSM data load the same way from `WUrbane/rebindeval-igsm-v1` (the same configurations, without `counterfactual`).
 
 Run a fine-tuned model the way it was trained and evaluated, with no beginning-of-sequence token and greedy decoding:
 
@@ -141,7 +145,7 @@ Training uses non-deterministic GPU kernels, so retraining one configuration can
 | [`tools/analysis/`](tools/analysis/) | the readers that turn evaluation curves into the numbers of the paper |
 | [`tools/rolewise/`](tools/rolewise/), [`tools/paper_figs/`](tools/paper_figs/), [`tools/stage/`](tools/stage/) | role-wise iGSM construction, figure and table scripts, campaign helpers |
 | [`analysis/`](analysis/) | the readings behind the appendix tables, with their input curves and a run script for each |
-| [`hf_dataset_cards/`](hf_dataset_cards/) | source of the VarTrace dataset card |
+| [`hf_dataset_cards/`](hf_dataset_cards/) | sources of the VarTrace and iGSM dataset cards |
 
 Model weights, optimizer states and raw run directories are not stored here. The final models and the evaluation records are on Hugging Face (above).
 
@@ -160,4 +164,4 @@ If you use RebindEval, please cite:
 
 ## License
 
-The code in this repository is released under the [MIT License](LICENSE). The datasets [`vartrace-v1`](https://huggingface.co/datasets/WUrbane/vartrace-v1) and [`rebindeval-results`](https://huggingface.co/datasets/WUrbane/rebindeval-results) are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The model weights are fine-tuned from the AdamW- and Muon-pretrained base checkpoints and are subject to the terms of those base models; see each model card.
+The code in this repository is released under the [MIT License](LICENSE). The datasets [`vartrace-v1`](https://huggingface.co/datasets/WUrbane/vartrace-v1), [`rebindeval-igsm-v1`](https://huggingface.co/datasets/WUrbane/rebindeval-igsm-v1) and [`rebindeval-results`](https://huggingface.co/datasets/WUrbane/rebindeval-results) are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the iGSM problems are produced with the [iGSM generator](https://github.com/facebookresearch/iGSM) of Ye et al. (MIT License). The model weights are fine-tuned from the AdamW- and Muon-pretrained base checkpoints and are subject to the terms of those base models; see each model card.

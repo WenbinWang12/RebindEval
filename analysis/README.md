@@ -17,6 +17,7 @@ with a bootstrap interval over families and blocks (2000 draws, fixed seed).
 | [`vt3h_300m_A_reading_20261206/`](vt3h_300m_A_reading_20261206/), [`vt3h_300m_M_reading_20261206/`](vt3h_300m_M_reading_20261206/), [`vt3h_520m_A_reading_20261206/`](vt3h_520m_A_reading_20261206/), [`vt3h_520m_M_reading_20261207/`](vt3h_520m_M_reading_20261207/), [`vt3w_M_reading_20261204/`](vt3w_M_reading_20261204/) | VarTrace coverage variant (which names keep one role, which pairs are new) | coverage appendix |
 | [`vt_spectral_curves_valid_20261206/`](vt_spectral_curves_valid_20261206/) | VarTrace spectral and component curves, valid-derivation scoring | Table `tab:vtspec` (VarTrace rows) |
 | [`dw_spectra_summaries_20261206/`](dw_spectra_summaries_20261206/), [`dw_spectra_vartrace_300m_20261207/`](dw_spectra_vartrace_300m_20261207/) | singular values of the fine-tuning update $\Delta W$ | update-spectrum figure |
+| [`open_weight_vartrace_reading_20261217/`](open_weight_vartrace_reading_20261217/) | VarTrace fine-tuning of ten public base checkpoints (eight pretrained with AdamW, two with Muon), AdamW against Muon with a learning-rate search per optimizer; its reader is [`../tools/open_adamw_vt/`](../tools/open_adamw_vt/) and its intervals use 10,000 draws | exploratory, not in the paper |
 
 Run every `run.sh` from the repository root with Python 3.10 or later and NumPy. It writes to `<folder>/rerun/`
 (or to the directory given as its argument), so the result can be compared byte for byte with the published one. At 1.2B the one-epoch iGSM

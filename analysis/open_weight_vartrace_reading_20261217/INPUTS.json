@@ -1,0 +1,27 @@
+{
+  "package": {
+    "repository": "WUrbane/rebindeval-results",
+    "repo_type": "dataset",
+    "file": "OPEN_WEIGHT_VARTRACE_20261217.zip",
+    "url": "https://huggingface.co/datasets/WUrbane/rebindeval-results/resolve/main/OPEN_WEIGHT_VARTRACE_20261217.zip",
+    "bytes": 11407040,
+    "sha256": "26facde9633e71412875ed96708d60c3d4b38bb13141d6c24a45a2cb48399bab"
+  },
+  "summary": {
+    "file": "scan.json",
+    "sha256": "6f4ea8f737c489407c902f493fb1c06ce92baf3a437afc204694091b392421d9",
+    "package_path": "OPEN_WEIGHT_VARTRACE_20261217/results/scan.json"
+  },
+  "test_sets": {
+    "probe_G1.jsonl": "808f2ed1115d7528f2c3cd0a4c231d4dd21666d75954f48b4729d895ea82bec5",
+    "probe_G2.jsonl": "e7913e5564734889ed7a67855e7477eb31583b131e83d7831dafd5290a89b5cf",
+    "probe_M.jsonl": "e97d157237718c55d4a05cd8e4b8d305a80c8128c76efbd35c0b30133cfd34ff",
+    "probe_S.jsonl": "652e0e87db952c5fa63ea5e6a0c6db5d92587c02de87553435c15298570a944b"
+  },
+  "runs": {
+    "baselines": 10,
+    "learning_rate_candidates": 100,
+    "selected_k0": 20,
+    "repeat_k2": 20
+  }
+}

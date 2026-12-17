@@ -60,6 +60,10 @@ On iGSM, Muon is below AdamW on Rebind in seven of the eight settings, by 3.0 to
 
 Most additional errors of Muon begin when a step reads an operand: the wrong name, or the right name with the value of another variable. More often than chance, that other variable sits in a role the operand held in training.
 
+## Public base checkpoints (exploratory)
+
+The same comparison starting from ten public base models, from 135M to 7B parameters. Eight were pretrained with AdamW (SmolLM2, SmolLM3, OLMo 2, TinyLlama and the original Qwen) and two with Muon (OSP-1.4B and LittleLearner-1.3B). Each is fine-tuned in full on VarTrace for one epoch, with a separate learning-rate search for each optimizer, and on two training blocks. Train and Seen stay within 3 points in 18 of the 20 blocks, and Muon is below AdamW on Rebind in 19 of them. The two-block mean of the Rebind gap is negative for all ten checkpoints, from −1.3 to −17.0 points, and its interval excludes zero for eight. The rebinding interaction on the log-odds scale is negative for seven checkpoints, but its interval excludes zero only for LittleLearner-1.3B. These runs are not part of the paper's tables. The [reading](analysis/open_weight_vartrace_reading_20261217/) gives the protocol, the full table and the caveats.
+
 ## Models and data
 
 On Hugging Face, the fine-tuned models are in the collection [RebindEval: models](https://huggingface.co/collections/WUrbane/rebindeval-models-6b02e99f64daa99e5a95a36a) and the datasets in [RebindEval: data](https://huggingface.co/collections/WUrbane/rebindeval-data-6b214e32a5a05d2729dc6220). Each card states its licence.
@@ -85,7 +89,7 @@ Three datasets, all released under CC BY 4.0.
 |---|---|
 | [`vartrace-v1`](https://huggingface.co/datasets/WUrbane/vartrace-v1) | VarTrace: training set, test sets (Train, Seen, Rebind, Val) and the 12 training schedules |
 | [`rebindeval-igsm-v1`](https://huggingface.co/datasets/WUrbane/rebindeval-igsm-v1) | iGSM: training set, test sets (Train, Seen, Rebind, Val) and the 12 training schedules; problems from the iGSM generator of Ye et al. |
-| [`rebindeval-results`](https://huggingface.co/datasets/WUrbane/rebindeval-results) | Evaluation records and weight-update spectra of part of the runs, with an integrity table |
+| [`rebindeval-results`](https://huggingface.co/datasets/WUrbane/rebindeval-results) | Evaluation records and weight-update spectra of part of the runs, and the per-problem outputs of the public-base-checkpoint runs, with an integrity table |
 
 ## Quick start
 
@@ -144,7 +148,8 @@ Training uses non-deterministic GPU kernels, so retraining one configuration can
 | [`tools/e4f_code/`](tools/e4f_code/) | trainer, evaluator, data generator and campaign scripts for iGSM and VarTrace |
 | [`tools/analysis/`](tools/analysis/) | the readers that turn evaluation curves into the numbers of the paper |
 | [`tools/rolewise/`](tools/rolewise/), [`tools/paper_figs/`](tools/paper_figs/), [`tools/stage/`](tools/stage/) | role-wise iGSM construction, figure and table scripts, campaign helpers |
-| [`analysis/`](analysis/) | the readings behind the appendix tables, with their input curves and a run script for each |
+| [`tools/open_adamw_vt/`](tools/open_adamw_vt/) | fine-tuning of public base checkpoints on VarTrace with AdamW and Muon (exploratory), with its protocol notes |
+| [`analysis/`](analysis/) | the readings behind the appendix tables and the public-checkpoint extension, with their inputs and a run script for each |
 | [`hf_dataset_cards/`](hf_dataset_cards/) | sources of the VarTrace and iGSM dataset cards |
 
 Model weights, optimizer states and raw run directories are not stored here. The final models and the evaluation records are on Hugging Face (above).

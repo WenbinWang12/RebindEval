@@ -1,0 +1,31 @@
+model,checkpoint,pretrain,probe,n,valid_count,valid_pct,exact_pct,answer_count,answer_pct,parsed_count,token_cap_count,valid_without_lines,loose_first_answer_matched,loose_first_answer_pct
+smol135m,SmolLM2-135M,AdamW,train,256,0,0.0,0.0,0,0.0,0,256,0,142,4.296875
+smol135m,SmolLM2-135M,AdamW,seen,256,0,0.0,0.0,0,0.0,0,256,0,141,8.203125
+smol135m,SmolLM2-135M,AdamW,rebind,768,0,0.0,0.0,0,0.0,0,768,0,480,7.161458333333333
+smol360m,SmolLM2-360M,AdamW,train,256,0,0.0,0.0,0,0.0,0,256,0,157,4.296875
+smol360m,SmolLM2-360M,AdamW,seen,256,0,0.0,0.0,0,0.0,0,255,0,173,3.90625
+smol360m,SmolLM2-360M,AdamW,rebind,768,0,0.0,0.0,0,0.0,0,768,0,436,4.296875
+smol1p7b,SmolLM2-1.7B,AdamW,train,256,0,0.0,0.0,0,0.0,0,256,0,230,3.515625
+smol1p7b,SmolLM2-1.7B,AdamW,seen,256,0,0.0,0.0,0,0.0,0,256,0,224,4.6875
+smol1p7b,SmolLM2-1.7B,AdamW,rebind,768,0,0.0,0.0,0,0.0,0,768,0,638,2.9947916666666665
+smol3b,SmolLM3-3B,AdamW,train,256,0,0.0,0.0,0,0.0,0,102,0,238,16.40625
+smol3b,SmolLM3-3B,AdamW,seen,256,0,0.0,0.0,0,0.0,0,103,0,240,17.96875
+smol3b,SmolLM3-3B,AdamW,rebind,768,0,0.0,0.0,1,0.13020833333333334,3,269,0,708,17.317708333333332
+olmo1b,OLMo-2-0425-1B,AdamW,train,256,0,0.0,0.0,0,0.0,0,48,0,256,8.59375
+olmo1b,OLMo-2-0425-1B,AdamW,seen,256,0,0.0,0.0,0,0.0,0,47,0,256,4.6875
+olmo1b,OLMo-2-0425-1B,AdamW,rebind,768,0,0.0,0.0,0,0.0,0,169,0,768,4.036458333333333
+tiny1p1b,TinyLlama-1.1B,AdamW,train,256,0,0.0,0.0,0,0.0,0,250,0,205,6.640625
+tiny1p1b,TinyLlama-1.1B,AdamW,seen,256,0,0.0,0.0,0,0.0,1,247,0,194,7.03125
+tiny1p1b,TinyLlama-1.1B,AdamW,rebind,768,0,0.0,0.0,0,0.0,4,747,0,595,7.161458333333333
+qwen1p8b,Qwen-1.8B,AdamW,train,256,0,0.0,0.0,0,0.0,0,166,0,127,4.6875
+qwen1p8b,Qwen-1.8B,AdamW,seen,256,0,0.0,0.0,0,0.0,0,179,0,120,4.6875
+qwen1p8b,Qwen-1.8B,AdamW,rebind,768,0,0.0,0.0,0,0.0,0,506,0,352,1.953125
+qwen7b,Qwen-7B,AdamW,train,256,0,0.0,0.0,0,0.0,0,250,0,242,5.859375
+qwen7b,Qwen-7B,AdamW,seen,256,0,0.0,0.0,0,0.0,0,254,0,242,1.171875
+qwen7b,Qwen-7B,AdamW,rebind,768,0,0.0,0.0,0,0.0,0,739,0,744,2.9947916666666665
+osp1p4b,OSP-1.4B (100B),Muon,train,256,0,0.0,0.0,0,0.0,0,256,0,80,1.5625
+osp1p4b,OSP-1.4B (100B),Muon,seen,256,0,0.0,0.0,0,0.0,0,256,0,79,1.953125
+osp1p4b,OSP-1.4B (100B),Muon,rebind,768,0,0.0,0.0,0,0.0,0,768,0,250,1.953125
+little1p3b,LittleLearner-1.3B,Muon,train,256,2,0.78125,0.0,2,0.78125,29,254,1,215,7.8125
+little1p3b,LittleLearner-1.3B,Muon,seen,256,4,1.5625,0.0,4,1.5625,38,254,3,213,9.765625
+little1p3b,LittleLearner-1.3B,Muon,rebind,768,13,1.6927083333333333,0.0,14,1.8229166666666667,86,741,6,626,11.979166666666666

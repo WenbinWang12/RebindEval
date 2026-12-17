@@ -1,0 +1,207 @@
+{
+  "repo": "HuggingFaceTB/SmolLM3-3B-Base",
+  "revision": "d78a42f79198603e614095753484a04c10c2b940",
+  "schedule": "schedule_k0_s20261022",
+  "schedule_sha256": "c55863573778453d1c0fa69323fb1cbf66442e38672d11255c0cb56704128285",
+  "step": 682,
+  "quick": false,
+  "consumed_per_arm": 43648,
+  "training": {
+    "adamw": {
+      "lr": 3e-05,
+      "train_loss": 1.299079258387792e-06,
+      "train_loss_last10_mean": 3.150178747546306e-06,
+      "train_loss_mean": 0.007250347970919011,
+      "supervised_tokens": 2928432
+    },
+    "muon": {
+      "lr": 0.0003,
+      "train_loss": 6.478386183061957e-08,
+      "train_loss_last10_mean": 1.533025321904802e-05,
+      "train_loss_mean": 0.01479055251217617,
+      "supervised_tokens": 2928432
+    }
+  },
+  "probes": {
+    "M": {
+      "n": 256,
+      "adamw": {
+        "valid": 99.21875,
+        "exact": 98.828125,
+        "answer": 99.21875
+      },
+      "muon": {
+        "valid": 100.0,
+        "exact": 100.0,
+        "answer": 100.0
+      },
+      "valid": {
+        "gap_pp": 0.78125,
+        "ci95_pp": [
+          0.0,
+          1.953125
+        ]
+      },
+      "valid_pct_by_tier": {
+        "0": {
+          "exposures": 10240,
+          "n": 64,
+          "adamw": 100.0,
+          "muon": 100.0,
+          "gap_pp": 0.0
+        },
+        "1": {
+          "exposures": 512,
+          "n": 64,
+          "adamw": 100.0,
+          "muon": 100.0,
+          "gap_pp": 0.0
+        },
+        "2": {
+          "exposures": 128,
+          "n": 64,
+          "adamw": 100.0,
+          "muon": 100.0,
+          "gap_pp": 0.0
+        },
+        "3": {
+          "exposures": 32,
+          "n": 64,
+          "adamw": 96.875,
+          "muon": 100.0,
+          "gap_pp": 3.125
+        }
+      }
+    },
+    "G1": {
+      "n": 256,
+      "adamw": {
+        "valid": 98.4375,
+        "exact": 97.65625,
+        "answer": 98.4375
+      },
+      "muon": {
+        "valid": 99.609375,
+        "exact": 98.828125,
+        "answer": 99.609375
+      },
+      "valid": {
+        "gap_pp": 1.171875,
+        "ci95_pp": [
+          -0.7910156249999994,
+          4.6875
+        ]
+      },
+      "valid_pct_by_tier": {
+        "0": {
+          "exposures": 10240,
+          "n": 64,
+          "adamw": 100.0,
+          "muon": 100.0,
+          "gap_pp": 0.0
+        },
+        "1": {
+          "exposures": 512,
+          "n": 64,
+          "adamw": 100.0,
+          "muon": 100.0,
+          "gap_pp": 0.0
+        },
+        "2": {
+          "exposures": 128,
+          "n": 64,
+          "adamw": 100.0,
+          "muon": 100.0,
+          "gap_pp": 0.0
+        },
+        "3": {
+          "exposures": 32,
+          "n": 64,
+          "adamw": 93.75,
+          "muon": 98.4375,
+          "gap_pp": 4.6875
+        }
+      }
+    },
+    "G2": {
+      "n": 768,
+      "adamw": {
+        "valid": 82.8125,
+        "exact": 65.625,
+        "answer": 87.5
+      },
+      "muon": {
+        "valid": 95.703125,
+        "exact": 88.54166666666667,
+        "answer": 97.265625
+      },
+      "valid": {
+        "gap_pp": 12.890625,
+        "ci95_pp": [
+          4.814453125,
+          22.659505208333314
+        ]
+      },
+      "valid_pct_by_tier": {
+        "0": {
+          "exposures": 10240,
+          "n": 192,
+          "adamw": 100.0,
+          "muon": 100.0,
+          "gap_pp": 0.0
+        },
+        "1": {
+          "exposures": 512,
+          "n": 192,
+          "adamw": 93.22916666666667,
+          "muon": 98.95833333333333,
+          "gap_pp": 5.729166666666657
+        },
+        "2": {
+          "exposures": 128,
+          "n": 192,
+          "adamw": 69.79166666666667,
+          "muon": 90.10416666666667,
+          "gap_pp": 20.3125
+        },
+        "3": {
+          "exposures": 32,
+          "n": 192,
+          "adamw": 68.22916666666667,
+          "muon": 93.75,
+          "gap_pp": 25.52083333333333
+        }
+      }
+    }
+  },
+  "seen_top_two_exact": {
+    "adamw": {
+      "n": 128,
+      "exact_pct": 100.0,
+      "meets_90_pct": true
+    },
+    "muon": {
+      "n": 128,
+      "exact_pct": 100.0,
+      "meets_90_pct": true
+    }
+  },
+  "gate_is_final": true,
+  "valid_rebind_minus_seen": {
+    "gap_pp": 11.71875,
+    "ci95_pp": [
+      5.078125,
+      19.140625000000004
+    ]
+  },
+  "bootstrap": {
+    "unit": "family",
+    "families": 16,
+    "blocks": 1,
+    "draws": 2000,
+    "seed": 20261024,
+    "method": "paired percentile",
+    "gap": "Muon minus AdamW, percentage points"
+  },
+  "differing_settings": []
+}

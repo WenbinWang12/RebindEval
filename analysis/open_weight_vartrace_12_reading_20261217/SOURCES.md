@@ -1,0 +1,11 @@
+# Pretraining evidence for the two additional checkpoints
+
+The [original release notes](../open_weight_vartrace_reading_20261217/SOURCES.md) cover the first ten checkpoints. The [results](summary.json) record all twelve pinned revisions. The labels below describe the main pretraining optimizer documented by the release team.
+
+## OLMo 3 7B
+
+We use [allenai/Olmo-3-1025-7B](https://huggingface.co/allenai/Olmo-3-1025-7B/tree/a81bae42db3975be1671e27b9c9a56da1a9f980f). The [official training guide](https://github.com/allenai/OLMo-core/blob/adeccd3654097d6b8541f65fce5de53b68551c95/src/scripts/official/OLMo3/README.md#L49-L57) identifies four configurations for the 7B model. Both [early pretraining](https://github.com/allenai/OLMo-core/blob/adeccd3654097d6b8541f65fce5de53b68551c95/src/scripts/official/OLMo3/OLMo-3-1025-7B-pretrain-1.py#L72-L79) and [late pretraining](https://github.com/allenai/OLMo-core/blob/adeccd3654097d6b8541f65fce5de53b68551c95/src/scripts/official/OLMo3/OLMo-3-1025-7B-pretrain-2.py#L77-L84), followed by [midtraining](https://github.com/allenai/OLMo-core/blob/adeccd3654097d6b8541f65fce5de53b68551c95/src/scripts/official/OLMo3/OLMo-3-1025-7B-midtrain.py#L72-L79) and [long-context extension](https://github.com/allenai/OLMo-core/blob/adeccd3654097d6b8541f65fce5de53b68551c95/src/scripts/official/OLMo3/OLMo-3-1025-7B-long-context.py#L73-L80), use **SkipStepAdamW**. This [AdamW variant](https://github.com/allenai/OLMo-core/blob/adeccd3654097d6b8541f65fce5de53b68551c95/src/olmo_core/optim/adamw.py#L12-L48) can [skip an update](https://github.com/allenai/OLMo-core/blob/adeccd3654097d6b8541f65fce5de53b68551c95/src/olmo_core/optim/skip_step_optimizer.py#L88-L109) after an unusually high loss or gradient norm.
+
+## LittleLearner-5B
+
+We use [littlelearner/unfiltered-5b-base](https://huggingface.co/littlelearner/unfiltered-5b-base/tree/5a4b4c69fbcf940d1d19009b6c2fea37f9ee9066). The [model card](https://huggingface.co/littlelearner/unfiltered-5b-base/blob/5a4b4c69fbcf940d1d19009b6c2fea37f9ee9066/README.md#L15-L25) and [paper, Appendix B](https://arxiv.org/pdf/2608.13545#page=24) document **sharded Muon**. LittleLearner trained this Qwen3 architecture independently on 88 billion FineWeb-Edu tokens. This evidence applies only to the LittleLearner release.

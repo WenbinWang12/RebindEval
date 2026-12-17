@@ -8,7 +8,7 @@
 | [`rolewise/`](rolewise/) | the hold-out rule, compiler extension and audit of role-wise iGSM, with tests |
 | [`paper_figs/`](paper_figs/) | scripts that turn readings into the tables and figures of the paper |
 | [`packaging/`](packaging/) | `vt_final_rescore.py`, the final-step VarTrace rescoring |
-| [`open_adamw_vt/`](open_adamw_vt/) | fine-tuning of public base checkpoints on VarTrace with AdamW and Muon (exploratory): checkpoint download at pinned revisions (`prepare.py`, `qwen7.py`), the trainer (`train.py`), the learning-rate search (`grid_worker.py`, `expand_worker.py`, `lr_select.py`, `audit_selection.py`) and the report (`report_all.py`, `interaction.py`); the protocol notes are in the same folder |
+| [`open_adamw_vt/`](open_adamw_vt/) | [Twelve public base checkpoints](../analysis/open_weight_vartrace_12_reading_20261217/) on VarTrace, with pinned releases, training, learning-rate search, paired evaluation, [selected-rate commands](open_adamw_vt/selected.py) and [matched-loss replays](open_adamw_vt/equalfit/PROTOCOL.md). The [original four-scale correction](../analysis/vartrace_equal_fit_reading_20261217/) uses the same [interaction estimator](open_adamw_vt/equalfit/analyze.py). |
 
 The scripts take the project root as the working directory and expect the layout `data/`, `reports/`, `runs/` and
 `scripts/` below it. Paths in campaign records are relative to that root.

@@ -1,0 +1,37 @@
+key,checkpoint,pretrain,probe,n,valid,valid_pct,exact_pct,answer_pct,valid_without_assignment_lines
+smol135m,SmolLM2-135M,AdamW,Train,256,0,0.0,0.0,0.0,0
+smol135m,SmolLM2-135M,AdamW,Seen,256,0,0.0,0.0,0.0,0
+smol135m,SmolLM2-135M,AdamW,Rebind,768,0,0.0,0.0,0.0,0
+smol360m,SmolLM2-360M,AdamW,Train,256,0,0.0,0.0,0.0,0
+smol360m,SmolLM2-360M,AdamW,Seen,256,0,0.0,0.0,0.0,0
+smol360m,SmolLM2-360M,AdamW,Rebind,768,0,0.0,0.0,0.0,0
+smol1p7b,SmolLM2-1.7B,AdamW,Train,256,0,0.0,0.0,0.0,0
+smol1p7b,SmolLM2-1.7B,AdamW,Seen,256,0,0.0,0.0,0.0,0
+smol1p7b,SmolLM2-1.7B,AdamW,Rebind,768,0,0.0,0.0,0.0,0
+smol3b,SmolLM3-3B,AdamW,Train,256,0,0.0,0.0,0.0,0
+smol3b,SmolLM3-3B,AdamW,Seen,256,0,0.0,0.0,0.0,0
+smol3b,SmolLM3-3B,AdamW,Rebind,768,0,0.0,0.0,0.13020833333333334,0
+olmo1b,OLMo-2-0425-1B,AdamW,Train,256,0,0.0,0.0,0.0,0
+olmo1b,OLMo-2-0425-1B,AdamW,Seen,256,0,0.0,0.0,0.0,0
+olmo1b,OLMo-2-0425-1B,AdamW,Rebind,768,0,0.0,0.0,0.0,0
+tiny1p1b,TinyLlama-1.1B,AdamW,Train,256,0,0.0,0.0,0.0,0
+tiny1p1b,TinyLlama-1.1B,AdamW,Seen,256,0,0.0,0.0,0.0,0
+tiny1p1b,TinyLlama-1.1B,AdamW,Rebind,768,0,0.0,0.0,0.0,0
+qwen1p8b,Qwen-1.8B,AdamW,Train,256,0,0.0,0.0,0.0,0
+qwen1p8b,Qwen-1.8B,AdamW,Seen,256,0,0.0,0.0,0.0,0
+qwen1p8b,Qwen-1.8B,AdamW,Rebind,768,0,0.0,0.0,0.0,0
+qwen7b,Qwen-7B,AdamW,Train,256,0,0.0,0.0,0.0,0
+qwen7b,Qwen-7B,AdamW,Seen,256,0,0.0,0.0,0.0,0
+qwen7b,Qwen-7B,AdamW,Rebind,768,0,0.0,0.0,0.0,0
+olmo3p7b,OLMo 3 7B,SkipStepAdamW,Train,256,3,1.171875,0.0,10.15625,3
+olmo3p7b,OLMo 3 7B,SkipStepAdamW,Seen,256,5,1.953125,0.0,8.59375,5
+olmo3p7b,OLMo 3 7B,SkipStepAdamW,Rebind,768,3,0.390625,0.0,6.510416666666667,3
+osp1p4b,OSP-1.4B (100B),Muon,Train,256,0,0.0,0.0,0.0,0
+osp1p4b,OSP-1.4B (100B),Muon,Seen,256,0,0.0,0.0,0.0,0
+osp1p4b,OSP-1.4B (100B),Muon,Rebind,768,0,0.0,0.0,0.0,0
+little1p3b,LittleLearner-1.3B,Muon,Train,256,2,0.78125,0.0,0.78125,1
+little1p3b,LittleLearner-1.3B,Muon,Seen,256,4,1.5625,0.0,1.5625,3
+little1p3b,LittleLearner-1.3B,Muon,Rebind,768,13,1.6927083333333333,0.0,1.8229166666666667,6
+little5b,LittleLearner-5B,Muon,Train,256,0,0.0,0.0,0.0,0
+little5b,LittleLearner-5B,Muon,Seen,256,0,0.0,0.0,0.0,0
+little5b,LittleLearner-5B,Muon,Rebind,768,2,0.2604166666666667,0.0,0.2604166666666667,2

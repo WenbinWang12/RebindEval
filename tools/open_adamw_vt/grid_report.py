@@ -8,6 +8,7 @@ from compare import ARMS, FULL, METRICS, compare, panel, pct, read
 from lr_select import MODELS, decide
 from rescore import rescore
 from sources import pretraining
+from audit_selection import check_little_gpu
 
 
 def save(path, value):
@@ -37,6 +38,20 @@ def baseline(grid, data, name):
     return dict(repo=cfg["repo"], revision=cfg["REVISION"], step=0, probes=scores)
 
 
+def check_pair_devices(folder, name, chosen, result):
+    """Check every difference, keeping the actual device of each selected arm."""
+    differences = result["differing_settings"]
+    if name == "little5b":
+        devices = {arm: check_little_gpu(read(folder / cell / "config.json"))
+                   for arm, cell in chosen.items()}
+        expected = ["gpu"] if len(set(devices.values())) > 1 else []
+        if differences != expected:
+            raise ValueError(f"Unexpected paired settings in {folder.name}/{name}: {differences}")
+        result["gpu_by_arm"] = devices
+    elif differences:
+        raise ValueError(f"Incompatible runs in {folder.name}/{name}: {differences}")
+
+
 def refresh(grid, data, name, out):
     base = out / f"{name}_baseline.json"
     if not (grid / f"{name}_base" / "COMPLETE.json").is_file():
@@ -52,7 +67,8 @@ def refresh(grid, data, name, out):
     result = compare(grid, name, 682, selected=chosen)
     rescore(data, grid, name, 682, selected=chosen)
     before = read(base)
-    if before["revision"] != result["revision"] or result["differing_settings"]:
+    check_pair_devices(grid, name, chosen, result)
+    if before["revision"] != result["revision"]:
         raise ValueError("Incompatible runs")
     result["selected_cells"] = chosen
     for pr, score in result["probes"].items():

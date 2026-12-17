@@ -1,12 +1,20 @@
-# VarTrace on public AdamW and Muon checkpoints
+# VarTrace on twelve public base checkpoints
 
 See [the LR search and baseline protocol](AMENDMENT_LR_20261216.md),
-[the original pilot](AMENDMENT_20261216.md) and the
-[source audit](../../analysis/open_weight_vartrace_reading_20261217/SOURCES.md). Each
+[the original pilot](AMENDMENT_20261216.md) and the source audits for the
+[first ten releases](../../analysis/open_weight_vartrace_reading_20261217/SOURCES.md)
+and [two later additions](../../analysis/open_weight_vartrace_12_reading_20261217/SOURCES.md). Each
 optimizer starts from the same base within a model. The primary measurement
 is valid derivation accuracy after all 43,648 scheduled training events.
-The results for ten releases are in
-[the reading](../../analysis/open_weight_vartrace_reading_20261217/README.md).
+The [twelve-model reading](../../analysis/open_weight_vartrace_12_reading_20261217/)
+covers all 124 learning-rate candidates, 24 fixed-rate repeats and 48
+loss-matched replays. The [earlier reading](../../analysis/open_weight_vartrace_reading_20261217/)
+preserves the initial ten-model comparison. The data for all twelve are in
+`OPEN_WEIGHT_VARTRACE_12_20261217.zip` in
+[WUrbane/rebindeval-results](https://huggingface.co/datasets/WUrbane/rebindeval-results).
+The sweeps and repeats ran with weight saving disabled. The loss-matched
+replays kept the previous model state in host memory only. The released
+records support offline verification without model weights.
 
 ## Reproduction on Linux
 
@@ -26,6 +34,14 @@ vt=tools/e4f_code/vartrace
 mkdir -p "$run/models"
 python "$vt/vt_generate.py" --out "$run/data"
 python "$vt/vt_audit.py" --data "$run/data"
+gpu=0
+```
+
+Set `gpu` to an allocated, idle device. For a shorter run, follow
+[the selected-rate instructions](#rerun-the-selected-configurations) after
+this setup. To repeat the search, start with the first two releases.
+
+```bash
 python "$src/prepare.py" "$run/models" smol3b
 python "$src/prepare.py" "$run/models" qwen7b
 python "$src/qwen7.py" "$run/models/Qwen-7B"
@@ -40,7 +56,6 @@ index against nvidia-smi and sets CUDA_VISIBLE_DEVICES by UUID itself.
 Use a clean run directory for each experiment.
 
 ```bash
-gpu=0
 mkdir -p "$run/grid" "$run/summary"
 for model in smol3b qwen7b; do
     case "$model" in
@@ -146,6 +161,90 @@ For unattended reporting on Linux use
 alongside the workers. It polls every five minutes, refreshes after
 completed runs, and writes a status file with SHA256 checksums and
 any failure flags. A partial result preserves unresolved cases.
+
+## OLMo 3 7B and LittleLearner 5B
+
+The [two-model extension](AMENDMENT_RECENT_20261217.md) adds an OLMo 3
+base pretrained with SkipStepAdamW and a LittleLearner base pretrained
+with Muon. The [capacity check](MEMORY_20261217.md) set their training
+microbatches to 8 and 2, respectively. Use H200 NVL for the commands
+below. The [device record](AMENDMENT_DEVICES_20261217.md) documents
+the original LittleLearner search across H100 NVL and H200 NVL, including
+the early computation of some candidates and the fixed-rate repeat.
+The public worker runs the same selection rule sequentially on one host.
+
+```bash
+recent=(olmo3p7b little5b)
+for model in "${recent[@]}"; do
+    python "$src/prepare.py" "$run/models" "$model" --curl
+done
+python "$src/expand_worker.py" "$run" "$run/data" "$gpu" "${recent[@]}"
+python "$src/report_all.py" "$run/grid" "$run/data" "$run/summary"
+python "$src/plot_scan.py" "$run/summary"
+```
+
+## Rerun the selected configurations
+
+Use a fresh run directory with the audited data from the setup above.
+`selected.py commands` prints four Linux commands for each requested
+model, covering both optimizers and blocks. It checks the revision and
+the selected cells in both blocks against the published scan. To keep
+the final FP32 state dicts, use `--save-weights`. This removes
+`--no-save-weights` from the trainer commands. With `--quick-step 0`
+the trainer writes just `weights0682.pt` in each output directory.
+These are weights from a new run. GPU kernels can produce different
+results from the published runs.
+
+```bash
+scan=analysis/open_weight_vartrace_12_reading_20261217/scan.json
+models=(olmo3p7b little5b)
+for model in "${models[@]}"; do
+    python "$src/prepare.py" "$run/models" "$model" --curl
+done
+python "$src/selected.py" commands "$run" "$scan" "${models[@]}" --save-weights > "$run/selected.sh"
+CUDA_VISIBLE_DEVICES="$gpu" bash -e "$run/selected.sh"
+```
+
+For all twelve, set `models=(smol135m smol360m smol1p7b smol3b olmo1b
+tiny1p1b qwen1p8b qwen7b osp1p4b little1p3b olmo3p7b little5b)`
+before preparing the weights. Omit `--save-weights` to reproduce the
+original storage settings. If you completed the full learning-rate search,
+skip this section and use `scan="$run/summary/scan.json"` and the desired
+`models` array in the next section.
+
+## Equal fit
+
+The [measurement protocol](equalfit/PROTOCOL.md) and
+[extension](AMENDMENT_DEVICES_20261217.md) specify the first crossing of
+0.01 mean gold NLL on the most frequent Train tier. Each replay starts
+from the base using the same 682-step learning-rate schedule. The two
+states bracketing the crossing are decoded on Seen and Rebind. Interpolation
+uses log NLL. A model contributes a two-block estimate only after all four
+trajectories cross.
+
+After training the selected pairs, use the same `run`, `scan` and `models`.
+The planner checks the local training configuration, source hashes, base
+revision and probe files. It writes a new plan and a copy of the training
+code under `$run/equalfit`. Keep Python assertions enabled. The following
+commands run the replays sequentially on a single allocated H200.
+
+```bash
+fit="$run/equalfit"
+python "$src/selected.py" plan "$run" "$scan" "${models[@]}" > "$run/jobs.txt"
+while read -r job; do
+    mkdir -p "$fit/runs/$job"
+    CUDA_VISIBLE_DEVICES="$gpu" python "$src/equalfit/run.py" "$run" "$fit" "$run/data" "$job"
+done < "$run/jobs.txt"
+python "$src/equalfit/analyze.py" "$fit" "$fit/report"
+VARTRACE_PROBES="$run/data" python "$src/equalfit/test_analyze.py"
+```
+
+The original LittleLearner 5B k2 replays used an H100 NVL for both arms.
+To match that choice, select an H100 NVL for `little5b_k2_adamw` and
+`little5b_k2_muon`. The public runner accepts a single BF16-capable GPU
+with enough memory. The archive contains the original device checks in
+`equalfit/run.py` and `recent/fit/run.py`. The twelve-model reading also
+explains how to verify the archived results on CPU.
 
 ## Fixed-rate pilot only
 

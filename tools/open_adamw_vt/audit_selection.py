@@ -20,6 +20,17 @@ HASHES = {
     "S": "652e0e87db952c5fa63ea5e6a0c6db5d92587c02de87553435c15298570a944b",
 }
 
+LITTLE_HARDWARE = frozenset({"NVIDIA H100 NVL", "NVIDIA H200 NVL"})
+
+
+def check_little_gpu(config):
+    """Only the two approved GPU types and the frozen 5B configuration may mix."""
+    if ((config["repo"], config["REVISION"]) != lr_select.CHECKPOINTS["little5b"]
+            or config["gpu"] not in LITTLE_HARDWARE
+            or config["microbatch"] != 2 or config["global_batch"] != 64):
+        raise ValueError("Unexpected LittleLearner-5B hardware, revision or batch configuration")
+    return config["gpu"]
+
 
 def reference(probes, panel):
     raw = (probes / f"probe_{panel}.jsonl").read_bytes().replace(b"\r\n", b"\n")
@@ -93,6 +104,9 @@ def audit(grid, probes):
                     "data", "seed", "gpu", "microbatch", "offload", "global_batch", "partition",
                     "torch", "transformers", "cuda", "autocast", "fp32_matmul", "code_sha256",
                     "warmup", "schedule_steps", "clip")}
+                if model == "little5b":
+                    check_little_gpu(cfg)
+                    del settings["gpu"]
                 if reference_settings is None:
                     reference_settings = settings
                 if settings != reference_settings:

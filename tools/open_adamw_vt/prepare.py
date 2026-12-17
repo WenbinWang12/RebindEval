@@ -1,4 +1,4 @@
-"""Download the two pinned base models and verify the files used in training."""
+"""Download a pinned base model and verify the files used in training."""
 import argparse
 import hashlib
 import json

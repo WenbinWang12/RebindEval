@@ -5,10 +5,10 @@ import json
 from pathlib import Path
 import re
 
-from audit_selection import audit
+from audit_selection import LITTLE_HARDWARE, audit, check_little_gpu
 from compare import ARMS, FULL, compare, read
 from first_answer import diagnostic
-from grid_report import baseline, save
+from grid_report import baseline, check_pair_devices, save
 from interaction import across_blocks, interaction
 from rescore import rescore, vt_rescore
 from sources import MODELS, ORIGINAL, pretraining
@@ -97,13 +97,16 @@ def format_check(cell, step):
 
 def measure(folder, data, model, chosen, base, rates, schedule):
     result = compare(folder, model, 682, selected=chosen)
+    check_pair_devices(folder, model, chosen, result)
     if (result["schedule"] != schedule or result["revision"] != base["revision"]
-            or result["differing_settings"] or result["repo"] != base["repo"]):
+            or result["repo"] != base["repo"]):
         raise ValueError(f"Inconsistent pairing in {folder.name}/{model}")
     for arm, cell in chosen.items():
         config = read(folder / cell / "config.json")
         zero = read(folder.parent / "grid" / (model + "_base") / "config.json")
-        if (any(config[k] != zero[k] for k in ("gpu", "torch", "transformers", "autocast"))
+        allowed_device = (zero["gpu"] in LITTLE_HARDWARE if model == "little5b"
+                          else config["gpu"] == zero["gpu"])
+        if (not allowed_device or any(config[k] != zero[k] for k in ("torch", "transformers", "autocast"))
                 or config["data"]["eos_token_id"] != zero["eos_token_id"]
                 or any(config["code_sha256"][k] != zero["code_sha256"][k]
                        for k in ("probes.py", "vt_task.py", "vt_generate.py", "vt_rescore.py"))):
@@ -142,7 +145,7 @@ def report(grid, data, out):
     audit_result = audit(grid, data)
     decisions = {(d["model"], d["arm"]): d for d in audit_result["decisions"]}
     bases, sweep, pairs, state, averages, diagnostics = [], [], [], [], [], []
-    details = {}
+    details, hardware = {}, []
     for model, (repo, rev) in MODELS.items():
         label = release_name(repo)
         source = pretraining(repo)
@@ -157,6 +160,19 @@ def report(grid, data, out):
         ready = (grid / (model + "_base") / "COMPLETE.json").exists()
         if ready:
             b = entry["base"] = baseline(grid, data, model)
+            if model == "little5b":
+                device = read(grid / (model + "_base") / "config.json")["gpu"]
+                if device not in LITTLE_HARDWARE:
+                    raise ValueError("Unexpected LittleLearner-5B baseline GPU")
+                b["gpu"] = device
+                hardware.append(f"| 零步 | — | — | {device} |")
+                candidates = entry["candidate_gpus"] = {}
+                for arm, decision in lr.items():
+                    for row in decision["rows"]:
+                        cell = row["cell"]
+                        gpu = check_little_gpu(read(grid / cell / "config.json"))
+                        candidates[cell] = gpu
+                        hardware.append(f"| k0 候选 | {arm} | {fmt(row['lr'])} | {gpu} |")
             entry["base_output_format"] = format_check(grid / (model + "_base"), 0)
             if b["revision"] != rev:
                 raise ValueError(f"Unexpected base for {model}")
@@ -183,6 +199,9 @@ def report(grid, data, out):
             main = r["interaction"]["metrics"]["valid"]
             p = main["probes"]
             block = "k0" if folder == "grid" else "k2"
+            if model == "little5b":
+                for arm, gpu in r["gpu_by_arm"].items():
+                    hardware.append(f"| {block} 配对 | {arm} | {fmt(rates[arm])} | {gpu} |")
             def pair(pr):
                 return f"{p[pr]['adamw_pct']:.2f} / {p[pr]['muon_pct']:.2f}"
             delta = interval(p["G2"]["gap_pp"], p["G2"]["gap_ci95_pp"])
@@ -265,6 +284,12 @@ def report(grid, data, out):
         "",
         "| 基座 | 预训练 | 微调 | 主学习率 | 高频 Seen | 全部 Seen | namex | bothx | Val | 结果 |",
         "|---|---|---|---|---|---|---|---|---|---|", *sweep, "",
+        *(["## LittleLearner-5B 运行设备", "",
+           "为加快搜索，允许 LittleLearner-5B 的后续任务使用 H100 NVL 和 H200 NVL。"
+           "每条轨迹只用一张卡，微批为 2，全局批量为 64。学习率仍仅由 Seen 门槛和 Val 得分确定。"
+           "以下列出已完成的候选及已完成的配对。k0 配对复用入选的候选训练。"
+           "若同一对的设备不同，硬件引起的数值差异也可能影响结果。其他基座仍要求同一设备型号。", "",
+           "| 阶段 | 微调 | 峰值学习率 | GPU |", "|---|---|---|---|", *hardware, ""] if hardware else []),
         "[完整数值](scan.json) · [AdamW 证据](SOURCES.md) · [Muon 证据](MUON_SOURCES.md) · "
         "[扫描规则](../../tools/open_adamw_vt/AMENDMENT_EXPAND_20261216.md) · "
         "[Muon 补充规则](../../tools/open_adamw_vt/AMENDMENT_MUON_20261216.md) · "

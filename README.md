@@ -32,18 +32,20 @@ Muon learns rare associations faster than AdamW on heavy-tailed data. We ask whe
 
 ## Main result
 
-VarTrace accuracy (%) after one epoch, given as AdamW / Muon. *Gap* is the Rebind accuracy of Muon minus that of AdamW, in points. **Bold** gaps have a 95% bootstrap interval over families and blocks that excludes zero.
+The first three scores give VarTrace accuracy (%) after one epoch as AdamW / Muon. *Gap* is Muon minus AdamW on Rebind, in percentage points. The last column measures the **interaction at equal fit**. It subtracts the Seen log-odds gap from the Rebind log-odds gap when each optimizer first reaches 0.01 reference loss on the most frequent Train tier. **Bold** estimates have a 95% bootstrap interval over families and training blocks that excludes zero.
 
-| Pretrained with | Scale | Train | Seen | Rebind | Gap |
-|:--|:--|:-:|:-:|:-:|--:|
-| AdamW | 130M | 94.6 / 95.5 | 90.1 / 92.8 | 17.2 / 14.1 | −3.1 |
-| AdamW | 300M | 97.3 / 97.1 | 92.8 / 94.1 | 29.7 / 21.0 | **−8.7** |
-| AdamW | 520M | 97.9 / 98.0 | 94.3 / 95.9 | 35.8 / 22.3 | **−13.5** |
-| AdamW | 1.2B | 99.1 / 98.6 | 97.3 / 96.6 | 62.3 / 49.5 | **−12.9** |
-| Muon | 130M | 97.0 / 97.0 | 92.4 / 91.5 | 27.7 / 12.6 | **−15.1** |
-| Muon | 300M | 97.9 / 97.6 | 93.4 / 95.4 | 39.8 / 25.7 | **−14.1** |
-| Muon | 520M | 99.0 / 97.9 | 94.6 / 95.8 | 49.3 / 34.3 | **−15.0** |
-| Muon | 1.2B | 98.8 / 98.9 | 97.6 / 97.0 | 79.6 / 47.0 | **−32.6** |
+| Pretrained with | Scale | Train | Seen | Rebind | Gap | Equal fit [95% CI] |
+|:--|:--|:-:|:-:|:-:|--:|--:|
+| AdamW | 130M | 94.6 / 95.5 | 90.1 / 92.8 | 17.2 / 14.1 | −3.1 | **−0.363** [−0.657, −0.053] |
+| AdamW | 300M | 97.3 / 97.1 | 92.8 / 94.1 | 29.7 / 21.0 | **−8.7** | **−0.418** [−0.796, −0.017] |
+| AdamW | 520M | 97.9 / 98.0 | 94.3 / 95.9 | 35.8 / 22.3 | **−13.5** | −0.444 [−0.875, 0.052] |
+| AdamW | 1.2B | 99.1 / 98.6 | 97.3 / 96.6 | 62.3 / 49.5 | **−12.9** | −0.201 [−0.544, 0.084] |
+| Muon | 130M | 97.0 / 97.0 | 92.4 / 91.5 | 27.7 / 12.6 | **−15.1** | **−0.731** [−1.179, −0.349] |
+| Muon | 300M | 97.9 / 97.6 | 93.4 / 95.4 | 39.8 / 25.7 | **−14.1** | **−0.645** [−0.999, −0.278] |
+| Muon | 520M | 99.0 / 97.9 | 94.6 / 95.8 | 49.3 / 34.3 | **−15.0** | **−0.365** [−0.733, −0.072] |
+| Muon | 1.2B | 98.8 / 98.9 | 97.6 / 97.0 | 79.6 / 47.0 | **−32.6** | **−0.381** [−0.669, −0.103] |
+
+The [corrected equal-fit calculation](analysis/vartrace_equal_fit_reading_20261217/) uses the selected runs’ loss curves, 256 Seen and 768 Rebind problems, and accuracies on a 0–1 scale. All eight interaction estimates are negative and six intervals lie below zero. The one-epoch scores are unchanged.
 
 On iGSM, Muon is below AdamW on Rebind in seven of the eight settings, by 3.0 to 16.8 points, and the interval excludes zero in three of them. The [project page](https://wenbinwang12.github.io/RebindEval/#results) has an interactive version of both tasks.
 
@@ -62,7 +64,23 @@ Most additional errors of Muon begin when a step reads an operand: the wrong nam
 
 ## Public base checkpoints (exploratory)
 
-The same comparison starting from ten public base models, from 135M to 7B parameters. Eight were pretrained with AdamW (SmolLM2, SmolLM3, OLMo 2, TinyLlama and the original Qwen) and two with Muon (OSP-1.4B and LittleLearner-1.3B). Each is fine-tuned in full on VarTrace for one epoch, with a separate learning-rate search for each optimizer, and on two training blocks. Train and Seen stay within 3 points in 18 of the 20 blocks, and Muon is below AdamW on Rebind in 19 of them. The two-block mean of the Rebind gap is negative for all ten checkpoints, from −1.3 to −17.0 points, and its interval excludes zero for eight. The rebinding interaction on the log-odds scale is negative for seven checkpoints, but its interval excludes zero only for LittleLearner-1.3B. These runs are not part of the paper's tables. The [reading](analysis/open_weight_vartrace_reading_20261217/) gives the protocol, the full table and the caveats.
+We fine-tuned **12 public base models** from 135M to 7B on VarTrace. Eight used AdamW in pretraining, OLMo 3 7B used SkipStepAdamW, and three used Muon. We selected a learning rate for each optimizer on the first training block and repeated the comparison on a second block at the same rates.
+
+| Measurement | Mean Rebind gap below zero | Rebind 95% interval below zero | Mean interaction below zero | Interaction 95% interval below zero |
+|:--|--:|--:|--:|--:|
+| After one epoch | 12/12 | 9/12 | 8/12 | 1/12 |
+| At equal fit | 12/12 | 11/12 | 12/12 | 2/12 |
+
+After one epoch, Train and Seen were each within three points in 22 of 24 paired blocks. Muon scored lower on Rebind in 22 blocks. Both conditions held in 20. At equal fit, only SmolLM2-360M and TinyLlama-1.1B had interaction intervals entirely below zero. With two blocks per model, the intervals capture limited training variation. The models share test items, and the intervals have no multiple-comparison adjustment.
+
+[Interactive results](https://wenbinwang12.github.io/RebindEval/#public-models) · [Tables and protocol](analysis/open_weight_vartrace_12_reading_20261217/) · [Reproduction code](tools/open_adamw_vt/) · [Evaluation records](https://huggingface.co/datasets/WUrbane/rebindeval-results/resolve/main/OPEN_WEIGHT_VARTRACE_12_20261217.zip)
+
+These exploratory runs saved the evaluations and training traces without fine-tuned weights. The [selected-rate commands](tools/open_adamw_vt/#rerun-the-selected-configurations) can save final weights on a fresh run. The following commands reproduce the published statistics on CPU with Python 3.10+, NumPy and curl.
+
+```sh
+bash analysis/vartrace_equal_fit_reading_20261217/run.sh
+bash analysis/open_weight_vartrace_12_reading_20261217/run.sh
+```
 
 ## Models and data
 
@@ -70,7 +88,7 @@ On Hugging Face, the fine-tuned models are in the collection [RebindEval: models
 
 ### Models
 
-There are 23 repositories, one per experiment and model size, with one subfolder per setting. Every subfolder is a complete model directory with a model card and an `EXPORT.json` that records hyperparameters, hashes and the base model. Only final models are published, without optimizer states or intermediate checkpoints.
+The original experiments have 23 model repositories, one per experiment and model size, with one subfolder per setting. Every subfolder is a complete model directory with a model card and an `EXPORT.json` that records hyperparameters, hashes and the base model. Only final models are published, without optimizer states or intermediate checkpoints.
 
 | repositories | content |
 |---|---|
@@ -89,7 +107,7 @@ Three datasets, all released under CC BY 4.0.
 |---|---|
 | [`vartrace-v1`](https://huggingface.co/datasets/WUrbane/vartrace-v1) | VarTrace: training set, test sets (Train, Seen, Rebind, Val) and the 12 training schedules |
 | [`rebindeval-igsm-v1`](https://huggingface.co/datasets/WUrbane/rebindeval-igsm-v1) | iGSM: training set, test sets (Train, Seen, Rebind, Val) and the 12 training schedules; problems from the iGSM generator of Ye et al. |
-| [`rebindeval-results`](https://huggingface.co/datasets/WUrbane/rebindeval-results) | Evaluation records and weight-update spectra of part of the runs, and the per-problem outputs of the public-base-checkpoint runs, with an integrity table |
+| [`rebindeval-results`](https://huggingface.co/datasets/WUrbane/rebindeval-results) | Evaluation records and weight-update spectra of part of the runs, plus the one-epoch and matched-loss records for 12 public base checkpoints, with checksums |
 
 ## Quick start
 
@@ -149,10 +167,10 @@ Training uses non-deterministic GPU kernels, so retraining one configuration can
 | [`tools/analysis/`](tools/analysis/) | the readers that turn evaluation curves into the numbers of the paper |
 | [`tools/rolewise/`](tools/rolewise/), [`tools/paper_figs/`](tools/paper_figs/), [`tools/stage/`](tools/stage/) | role-wise iGSM construction, figure and table scripts, campaign helpers |
 | [`tools/open_adamw_vt/`](tools/open_adamw_vt/) | fine-tuning of public base checkpoints on VarTrace with AdamW and Muon (exploratory), with its protocol notes |
-| [`analysis/`](analysis/) | the readings behind the appendix tables and the public-checkpoint extension, with their inputs and a run script for each |
-| [`hf_dataset_cards/`](hf_dataset_cards/) | sources of the VarTrace and iGSM dataset cards |
+| [`analysis/`](analysis/) | the readings behind the appendix tables, the corrected equal-fit estimates and the public-checkpoint extension, with their inputs and a run script for each |
+| [`hf_dataset_cards/`](hf_dataset_cards/) | sources of the VarTrace, iGSM and evaluation dataset cards |
 
-Model weights, optimizer states and raw run directories are not stored here. The final models and the evaluation records are on Hugging Face (above).
+Model weights, optimizer states and raw run directories are not stored here. The original final models and all released evaluation packages are on Hugging Face (above).
 
 ## Citation
 

@@ -32,71 +32,60 @@ On VarTrace, Muon and AdamW fine-tuning solve similar numbers of training proble
 
 ## Main results
 
-[Interactive comparisons](https://wenbinwang12.github.io/RebindEval/#results) · [Table 1 with all frequency tiers and scoring rules](docs/data/vartrace.csv) · [Paired accuracies and intervals](docs/data/paired.csv)
+[Interactive results](https://wenbinwang12.github.io/RebindEval/#results) · [VarTrace results by tier and scoring rule (CSV)](docs/data/vartrace.csv) · [Paired accuracies and intervals (CSV)](docs/data/paired.csv)
 
-Train, Seen and Rebind report **AdamW / Muon** accuracy (%) after one epoch. **Gap** is Muon minus AdamW on Rebind in percentage points, computed before rounding. **Paired** measures the same gap on the three Rebind partners of each Seen problem that both optimizers solve within a block. We average blocks equally. **Int.** subtracts the Seen difference from the Rebind difference in log odds. **Equal fit** measures that interaction when reference loss on the most frequent Train tier first reaches 0.01. Bold estimates have 95% bootstrap intervals that exclude zero.
+Train, Seen and Rebind show accuracy (%) after one epoch in **AdamW / Muon** order. Each comparison starts from the same pretrained weights and uses the same training blocks.
+
+- **Gap** is Muon minus AdamW on Rebind in percentage points. We compute differences before rounding.
+- **Paired** uses the three Rebind variants of each Seen problem that both optimizers solve in a block. We average the resulting gaps across blocks with equal weight.
+- **Int.** is the difference between optimizers on Rebind minus their difference on Seen, both in log odds.
+- **Equal fit** measures the same interaction when the reference loss on the most frequent Train tier first reaches 0.01 for each optimizer.
+
+Bold estimates have 95% intervals that exclude zero. We resample families and training blocks in 10,000 paired bootstrap draws. Each draw uses the same families across blocks and optimizers.
 
 ### VarTrace on the original checkpoints
 
-| Pretraining | Scale | Train | Seen | Rebind | Gap | Paired | Int. | Equal fit (Table 1) |
+| Pretraining | Scale | Train | Seen | Rebind | Gap | Paired | Int. | Equal fit |
 |:--|:--|--:|--:|--:|--:|--:|--:|--:|
-| AdamW | 130M | 94.6 / 95.5 | 90.1 / 92.8 | 17.2 / 14.1 | −3.1 | −3.3 | −0.55 | −0.26 |
-| AdamW | 300M | 97.3 / 97.1 | 92.8 / 94.1 | 29.7 / 21.0 | **−8.7** | **−9.3** | **−0.69** | −0.38 |
-| AdamW | 520M | 97.9 / 98.0 | 94.3 / 95.9 | 35.8 / 22.3 | **−13.5** | **−14.2** | **−1.04** | −0.34 |
-| AdamW | 1.2B | 99.1 / 98.6 | 97.3 / 96.6 | 62.3 / 49.5 | **−12.9** | **−13.1** | −0.34 | −0.42 |
-| Muon | 130M | 97.0 / 97.0 | 92.4 / 91.5 | 27.7 / 12.6 | **−15.1** | **−16.2** | **−0.88** | −0.51 |
-| Muon | 300M | 97.9 / 97.6 | 93.4 / 95.4 | 39.8 / 25.7 | **−14.1** | **−15.2** | **−1.12** | −0.70 |
-| Muon | 520M | 99.0 / 97.9 | 94.6 / 95.8 | 49.3 / 34.3 | **−15.0** | **−15.6** | **−0.84** | **−0.44** |
-| Muon | 1.2B | 98.8 / 98.9 | 97.6 / 97.0 | 79.6 / 47.0 | **−32.6** | **−33.1** | −1.07 | −0.45 |
+| AdamW | 130M | 94.6 / 95.5 | 90.1 / 92.8 | 17.2 / 14.1 | −3.1 | −3.3 | −0.55 | **−0.363** |
+| AdamW | 300M | 97.3 / 97.1 | 92.8 / 94.1 | 29.7 / 21.0 | **−8.7** | **−9.3** | **−0.69** | **−0.418** |
+| AdamW | 520M | 97.9 / 98.0 | 94.3 / 95.9 | 35.8 / 22.3 | **−13.5** | **−14.2** | **−1.04** | −0.444 |
+| AdamW | 1.2B | 99.1 / 98.6 | 97.3 / 96.6 | 62.3 / 49.5 | **−12.9** | **−13.1** | −0.34 | −0.201 |
+| Muon | 130M | 97.0 / 97.0 | 92.4 / 91.5 | 27.7 / 12.6 | **−15.1** | **−16.2** | **−0.88** | **−0.731** |
+| Muon | 300M | 97.9 / 97.6 | 93.4 / 95.4 | 39.8 / 25.7 | **−14.1** | **−15.2** | **−1.12** | **−0.645** |
+| Muon | 520M | 99.0 / 97.9 | 94.6 / 95.8 | 49.3 / 34.3 | **−15.0** | **−15.6** | **−0.84** | **−0.365** |
+| Muon | 1.2B | 98.8 / 98.9 | 97.6 / 97.0 | 79.6 / 47.0 | **−32.6** | **−33.1** | −1.07 | **−0.381** |
 
-**Equal-fit correction.** The last column reproduces the earlier calculation printed in Table 1. The [recomputation](analysis/vartrace_equal_fit_reading_20261217/) corrects the accuracy units, problem counts, choice of loss curves and bootstrap sampling. Both calculations give eight negative estimates. Six corrected intervals lie below zero, compared with one in Table 1. The one-epoch results, including Paired, are unchanged.
-
-<details>
-<summary>Compare the eight equal-fit estimates with the corrected 95% intervals</summary>
-
-| Pretraining | Scale | Table 1 | Corrected [95% CI] |
-|:--|:--|--:|--:|
-| AdamW | 130M | −0.26 | **−0.363** [−0.657, −0.053] |
-| AdamW | 300M | −0.38 | **−0.418** [−0.796, −0.017] |
-| AdamW | 520M | −0.34 | −0.444 [−0.875, +0.052] |
-| AdamW | 1.2B | −0.42 | −0.201 [−0.544, +0.084] |
-| Muon | 130M | −0.51 | **−0.731** [−1.179, −0.349] |
-| Muon | 300M | −0.70 | **−0.645** [−0.999, −0.278] |
-| Muon | 520M | **−0.44** | **−0.365** [−0.733, −0.072] |
-| Muon | 1.2B | −0.45 | **−0.381** [−0.669, −0.103] |
-
-</details>
-
-The paired comparison retains 7,474 of 8,192 Seen parent observations across four blocks per setting. Seven of eight intervals lie below zero for both Gap and Paired. All 48 gaps across four frequency tiers and two alternative scoring rules are negative.
+Both optimizers solve 7,474 of the 8,192 Seen problems counted across four blocks per setting. Seven of eight intervals lie below zero for both Gap and Paired. All 48 gaps across four frequency tiers and two alternative scoring rules are negative. At equal fit, all eight interactions are negative and six intervals lie below zero.
 
 ### VarTrace on public base models
 
-We selected a learning rate for each optimizer on the first block and reused it on a second block. Averaged over blocks, the optimizers differ by at most 1.8 points on Train and 2.7 on Seen. The AdamW group includes OLMo-3-7B, pretrained with SkipStepAdamW.
+We selected a learning rate for each optimizer on the first block and reused it on a second block. The AdamW group includes OLMo-3-7B, pretrained with SkipStepAdamW. Averaged over blocks, the optimizers differ by at most 1.8 points on Train and 2.7 on Seen. For ten of the twelve models, both differences stay within three points in each block.
 
 | Pretraining | Model | Train | Seen | Rebind | Gap | Paired | Int. | Equal fit |
 |:--|:--|--:|--:|--:|--:|--:|--:|--:|
-| AdamW | SmolLM2-135M | 95.1 / 96.9 | 92.4 / 91.8 | 32.1 / 23.0 | **−9.1** | **−10.0** | −0.31 | −0.21 |
-| AdamW | SmolLM2-360M | 99.0 / 97.9 | 95.3 / 96.5 | 67.6 / 59.8 | **−7.9** | **−8.1** | −0.56 | **−0.37** |
-| AdamW | OLMo-2-1B | 99.6 / 99.6 | 99.0 / 98.6 | 88.9 / 79.8 | **−9.0** | **−9.0** | +0.11 | −0.07 |
-| AdamW | TinyLlama-1.1B | 99.4 / 99.4 | 97.9 / 96.1 | 60.2 / 43.9 | **−16.3** | **−16.5** | −0.21 | **−0.31** |
-| AdamW | SmolLM2-1.7B | 98.8 / 97.7 | 98.2 / 98.0 | 92.0 / 85.4 | **−6.6** | **−6.7** | −0.62 | −0.03 |
-| AdamW | Qwen-1.8B | 99.6 / 99.4 | 97.9 / 97.5 | 77.4 / 70.4 | −7.0 | −6.7 | −0.48 | −0.09 |
-| AdamW | SmolLM3-3B | 99.8 / 99.6 | 99.6 / 99.0 | 97.6 / 96.3 | −1.3 | −1.3 | +0.36 | −0.16 |
-| AdamW | Qwen-7B | 99.8 / 100.0 | 99.2 / 99.0 | 95.4 / 89.6 | **−5.7** | **−5.4** | −0.69 | −0.17 |
-| SkipStepAdamW | OLMo-3-7B | 99.6 / 99.4 | 100.0 / 100.0 | 98.8 / 98.6 | −0.3 | −0.3 | −0.55 | −0.15 |
-| Muon | LittleLearner-1.3B | 98.4 / 98.8 | 95.9 / 97.5 | 55.5 / 39.0 | **−16.5** | **−16.8** | **−1.22** | −0.28 |
-| Muon | OSP-1.4B | 97.9 / 98.4 | 97.9 / 95.1 | 57.0 / 40.0 | **−17.0** | **−16.7** | +0.83 | −0.24 |
-| Muon | LittleLearner-5B | 99.8 / 99.0 | 99.2 / 97.3 | 74.0 / 59.1 | **−14.9** | **−15.1** | +0.44 | −0.16 |
+| AdamW | SmolLM2-135M | 95.1 / 96.9 | 92.4 / 91.8 | 32.1 / 23.0 | **−9.1** | **−10.0** | −0.31 | −0.205 |
+| AdamW | SmolLM2-360M | 99.0 / 97.9 | 95.3 / 96.5 | 67.6 / 59.8 | **−7.9** | **−8.1** | −0.56 | **−0.368** |
+| AdamW | OLMo-2-1B | 99.6 / 99.6 | 99.0 / 98.6 | 88.9 / 79.8 | **−9.0** | **−9.0** | +0.11 | −0.070 |
+| AdamW | TinyLlama-1.1B | 99.4 / 99.4 | 97.9 / 96.1 | 60.2 / 43.9 | **−16.3** | **−16.5** | −0.21 | **−0.313** |
+| AdamW | SmolLM2-1.7B | 98.8 / 97.7 | 98.2 / 98.0 | 92.0 / 85.4 | **−6.6** | **−6.7** | −0.62 | −0.031 |
+| AdamW | Qwen-1.8B | 99.6 / 99.4 | 97.9 / 97.5 | 77.4 / 70.4 | −7.0 | −6.7 | −0.48 | −0.093 |
+| AdamW | SmolLM3-3B | 99.8 / 99.6 | 99.6 / 99.0 | 97.6 / 96.3 | −1.3 | −1.3 | +0.36 | −0.164 |
+| AdamW | Qwen-7B | 99.8 / 100.0 | 99.2 / 99.0 | 95.4 / 89.6 | **−5.7** | **−5.4** | −0.69 | −0.172 |
+| SkipStepAdamW | OLMo-3-7B | 99.6 / 99.4 | 100.0 / 100.0 | 98.8 / 98.6 | −0.3 | −0.3 | −0.55 | −0.146 |
+| Muon | LittleLearner-1.3B | 98.4 / 98.8 | 95.9 / 97.5 | 55.5 / 39.0 | **−16.5** | **−16.8** | **−1.22** | −0.284 |
+| Muon | OSP-1.4B | 97.9 / 98.4 | 97.9 / 95.1 | 57.0 / 40.0 | **−17.0** | **−16.7** | +0.83 | −0.239 |
+| Muon | LittleLearner-5B | 99.8 / 99.0 | 99.2 / 97.3 | 74.0 / 59.1 | **−14.9** | **−15.1** | +0.44 | −0.164 |
 
 The paired comparison retains 5,879 of 6,144 Seen parent observations. All twelve paired gaps are negative, with nine intervals below zero. The one-epoch interaction is negative for eight models, with an interval below zero only for LittleLearner-1.3B. At equal fit all twelve interactions are negative, with intervals below zero for SmolLM2-360M and TinyLlama-1.1B. Near 100% Seen accuracy, small differences can move the log odds substantially.
 
 ### iGSM
 
-On these math word problems, 93.0% of Rebind name–role pairs already occur in training. Muon trails AdamW in seven of eight settings by 3.0 to 16.8 points and leads by 3.4 points at 1.2B from the Muon source. Three gap intervals exclude zero. All eight interactions are negative, with an interval below zero only at 1.2B from the AdamW source. [See Table 2 and the interactive chart](https://wenbinwang12.github.io/RebindEval/#rebind-chart).
+On these math word problems, 93.0% of Rebind name–role pairs already occur in training. Muon trails AdamW in seven of eight settings by 3.0 to 16.8 points and leads by 3.4 points at 1.2B from the Muon source. Three gap intervals exclude zero. All eight interactions are negative, with an interval below zero only at 1.2B from the AdamW source. [Explore the iGSM results](https://wenbinwang12.github.io/RebindEval/#rebind-chart).
 
 ## Two controls at 300M
 
-Both controls use the AdamW-pretrained checkpoint on VarTrace. [Table 3 data](docs/data/controls.csv) · [Project page](https://wenbinwang12.github.io/RebindEval/#controls)
+Both controls use the AdamW-pretrained checkpoint on VarTrace. [Control results (CSV)](docs/data/controls.csv) · [Project page](https://wenbinwang12.github.io/RebindEval/#controls)
 
 ### Giving training names more roles
 
@@ -133,16 +122,16 @@ At the closest observed displacements (1.59% and 1.66%), Muon trails by 8.7 poin
 </p>
 
 - **Module subsets.** Across 18 subsets, Rebind accuracy falls as Muon updates a larger share of the hidden parameters. Subsets of similar size yield similar results.
-- **Spectral updates.** At matched training loss, *U*Σ<sup>*p*</sup>*V*<sup>⊤</sup> with *p* = 0.5 or 1 scores above Muon in all six VarTrace comparisons from 130M to 520M. The plot uses the VarTrace values in Table 31. The spectral updates share a Frobenius normalization but use different learning rates. On iGSM the advantage weakens after four epochs.
+- **Spectral updates.** At matched training loss, *U*Σ<sup>*p*</sup>*V*<sup>⊤</sup> with *p* = 0.5 or 1 scores above Muon in all six VarTrace comparisons from 130M to 520M. The spectral updates share a Frobenius normalization but use different learning rates. On iGSM the advantage weakens after four epochs.
 - **Training duration and memory.** The VarTrace gap between Muon and AdamW remains negative after 1, 2, 4 and 8 epochs at every scale and from both sources. The BioFacts and TwoHop controls show no consistent memory advantage for Muon.
 - **Dense features in the model of one reasoning step.** Across 16 width pairs and 64 random bases per pair, Adam's ratio of Rebind margin to training margin falls between Muon (−0.016) and the gradient direction (0.470) in **1,008 of 1,024** bases. It exceeds Muon in 1,011. All 13 exceptions occur at the smallest premise width, 7. [Results by width](https://wenbinwang12.github.io/RebindEval/#dense)
-- **First errors.** At 1.2B, most excess errors flagged for Muon begin when the model reads an operand. The share is 69% from the AdamW source and 80% from the Muon source. In all eight settings, Muon reads a variable in the operand's old role more often than the pooled chance rate when it makes a value error. [Error analysis](https://wenbinwang12.github.io/RebindEval/#failures)
+- **First errors.** At 1.2B, operand reading accounts for 69% of Muon’s excess errors from the AdamW source and 80% from the Muon source, as measured by the first-error classifier. In all eight settings, Muon reads a variable in the operand's old role more often than the pooled chance rate when it makes a value error. [Error analysis](https://wenbinwang12.github.io/RebindEval/#failures)
 
 ## Reproducing the comparisons
 
 [Public-model tables and protocol](analysis/open_weight_vartrace_12_reading_20261217/) · [Training code](tools/open_adamw_vt/) · [Evaluation records](https://huggingface.co/datasets/WUrbane/rebindeval-results/resolve/main/OPEN_WEIGHT_VARTRACE_12_20261217.zip)
 
-The runs on twelve public models saved evaluations and training traces without fine-tuned weights. The [selected-rate commands](tools/open_adamw_vt/#rerun-the-selected-configurations) can save final weights on a fresh run. To recompute the corrected equal-fit statistics for the eight original settings and the public-model comparisons on CPU, use Python 3.10+, NumPy and curl.
+The runs on twelve public models saved evaluations and training traces without fine-tuned weights. The [selected-rate commands](tools/open_adamw_vt/#rerun-the-selected-configurations) can save final weights on a fresh run. To reproduce the equal-fit and public-model results on CPU, run the following commands from the repository root with Python 3.10+, NumPy and curl.
 
 ```sh
 bash analysis/vartrace_equal_fit_reading_20261217/run.sh
@@ -234,7 +223,7 @@ Training uses non-deterministic GPU kernels, so retraining one configuration can
 | [`tools/analysis/`](tools/analysis/) | the readers that turn evaluation curves into the numbers of the paper |
 | [`tools/rolewise/`](tools/rolewise/), [`tools/paper_figs/`](tools/paper_figs/), [`tools/stage/`](tools/stage/) | role-wise iGSM construction, figure and table scripts, campaign helpers |
 | [`tools/open_adamw_vt/`](tools/open_adamw_vt/) | fine-tuning of public base checkpoints on VarTrace with AdamW and Muon, with its protocol notes |
-| [`analysis/`](analysis/) | the readings behind the appendix tables, the corrected equal-fit estimates and the public-model results, with their inputs and a run script for each |
+| [`analysis/`](analysis/) | analysis scripts and inputs for the appendix tables, equal-fit estimates and public-model comparisons |
 | [`hf_dataset_cards/`](hf_dataset_cards/) | sources of the VarTrace, iGSM and evaluation dataset cards |
 
 Model weights, optimizer states and raw run directories are not stored here. The original final models and all released evaluation packages are on Hugging Face (above).

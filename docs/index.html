@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Same Fit, Different Bindings: Muon and AdamW Diverge on Variable Rebinding</title>
-  <meta name="description" content="RebindEval tests whether a fine-tuned model applies a learned computation to trained names in roles they never held. Muon and AdamW fine-tuning fit the training problems and transfer to new numbers alike, but Muon rebinds worse at every scale from 130M to 1.2B.">
+  <meta name="description" content="RebindEval compares Muon and AdamW fine-tuning. Muon solves fewer VarTrace problems when names move to new roles across eight original settings and twelve public models up to 7B.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Same Fit, Different Bindings: Muon and AdamW Diverge on Variable Rebinding">
-  <meta property="og:description" content="RebindEval: Muon and AdamW fine-tuning fit the training problems alike, yet Muon is worse on rebinding at every scale. The gap follows the equal singular values of the Muon update.">
+  <meta property="og:description" content="RebindEval compares Muon and AdamW fine-tuning. Muon solves fewer VarTrace problems when names move to new roles across eight original settings and twelve public models up to 7B.">
   <meta property="og:url" content="https://wenbinwang12.github.io/RebindEval/">
   <meta property="og:image" content="https://wenbinwang12.github.io/RebindEval/assets/overview.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -226,27 +226,28 @@
     .after-chart { margin-top: 36px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
     .after-chart .box p { font-size: .93rem; }
     #public-models { margin-top: 56px; }
+    #controls figure { margin-top: 24px; }
+    #controls figure h3 { padding: 6px 4px 0; }
+    #dense p { color: var(--ink-2); }
+    #dense tfoot { font-weight: 700; }
+    .tablewrap + .tablewrap:not([id^="public-"]) { margin-top: 20px; }
+    .tablewrap[hidden] { display: none; }
+    .scroll-hint { display: none; }
+    @media (max-width: 820px) {
+      .scroll-hint { display: block; color: var(--ink-3); font-size: .8rem; }
+    }
     #public-models figure { margin-top: 24px; }
     #public-models .seg[hidden] { display: none; }
-    #public-models tr > :first-child:not([colspan]) { position: sticky; left: 0; background: var(--card); }
-    #public-models th span, #public-models caption span { position: sticky; left: 6px; }
-    #public-models th[scope="row"] { color: var(--ink); font-weight: 500; }
-    #public-models th[scope="rowgroup"] { color: var(--ink); background: var(--surface); }
-    #public-models td small { color: var(--ink-2); font-size: .8rem; }
+    .tablewrap tr > :first-child:not([colspan]) { position: sticky; left: 0; background: var(--card); }
+    .tablewrap th span, .tablewrap caption span { position: sticky; left: 6px; }
+    .tablewrap th[scope="row"] { color: var(--ink); font-weight: 500; }
+    .tablewrap th[scope="rowgroup"] { color: var(--ink); background: var(--surface); }
+    .tablewrap td small { color: var(--ink-2); font-size: .8rem; }
 
     /* ---------- why ---------- */
-    .acc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 30px; }
-    .acc .box { display: flex; flex-direction: column; gap: 6px; }
-    .acc .if { color: var(--ink-3); font-size: .86rem; }
-    .verdict { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: .76rem; font-weight: 700; letter-spacing: .02em; }
-    .verdict.no { background: var(--pill-no); color: var(--no); }
-    .verdict.ok { background: var(--pill-ok); color: var(--ok); }
-    .verdict.mid { background: var(--pill-mid); color: var(--ink-2); }
     .mech { margin-top: 30px; }
-    .mech-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin: 2px 0 12px; color: #1f2328; font-size: .84rem; }
-    .mech-legend span { display: inline-flex; align-items: center; gap: 7px; }
-    .mech-legend svg { width: 28px; height: 12px; flex: none; }
-    .mech-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 14px; }
+    .mech-legend { display: block; margin: 0 auto 10px; max-width: min(100%, 760px); }
+    .mech-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; }
     .mech-grid figure { text-align: center; color: #1f2328; font-size: .86rem; line-height: 1.35; }
     .mech-grid figure div { margin-top: 4px; }
     .theory { margin-top: 30px; padding: 26px 28px; }
@@ -261,10 +262,6 @@
     .video { margin-top: 30px; }
     .videocard { border-radius: 14px; overflow: hidden; background: #0d1117; line-height: 0; }
     .videocard video { display: block; width: 100%; height: auto; background: #0d1117; }
-
-    /* ---------- failure ---------- */
-    .fail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 14px; align-items: center; }
-    .fail .sub { color: #1f2328; font-size: .86rem; text-align: center; margin-top: 6px; }
 
     /* ---------- scope ---------- */
     .scope { margin: 26px 0 0; padding: 0; list-style: none; display: grid; gap: 16px; }
@@ -309,17 +306,19 @@
       .after-chart { grid-template-columns: minmax(0, 1fr); }
       .grid-2 { grid-template-columns: minmax(0, 1fr); }
     }
-    @media (max-width: 820px) {
+    @media (max-width: 940px) {
       .topnav { display: none; }
       .theme-btn { margin-left: auto; }
+    }
+    @media (max-width: 820px) {
       .probes { grid-template-columns: minmax(0, 1fr); }
       .step { flex-direction: row; width: auto; padding: 8px 0; gap: 8px; }
       .step svg { transform: rotate(90deg); width: 22px; }
-      .two-col, .acc, .panels, .fail { grid-template-columns: minmax(0, 1fr); }
+      .two-col, .panels { grid-template-columns: minmax(0, 1fr); }
       .mech-grid { grid-template-columns: minmax(0, 1fr); max-width: 460px; margin: 0 auto; }
       .panels { gap: 26px; }
-      #public-models td small { display: block; }
-      #public-models tr > :first-child:not([colspan]) { box-shadow: 1px 0 var(--line); }
+      .tablewrap td small { display: block; }
+      .tablewrap tr > :first-child:not([colspan]) { box-shadow: 1px 0 var(--line); }
     }
     @media (max-width: 560px) {
       body { font-size: 16px; }
@@ -337,10 +336,15 @@
       .theory .eq { font-size: 1.1rem; }
       .box { padding: 18px 16px; }
       table.models-t th:nth-child(2), table.models-t td:nth-child(2) { display: none; }
-      #public-models table.t { font-size: .8rem; }
-      #public-models table.t th, #public-models table.t td { padding: 6px; }
-      #public-models th[scope="row"] { max-width: 7.2rem; white-space: normal; line-height: 1.25; }
-      #public-models td small { font-size: .72rem; }
+      .tablewrap table.t { font-size: .8rem; }
+      .tablewrap table.t th, .tablewrap table.t td { padding: 6px; }
+      .tablewrap th[scope="row"] { overflow-wrap: anywhere; max-width: 7.2rem; white-space: normal; line-height: 1.25; }
+      #public-models .tablewrap th[scope="row"] { min-width: 6.9rem; }
+      .tablewrap td small { font-size: .72rem; }
+      .tablewrap caption span { display: inline-block; max-width: calc(100vw - 96px); }
+      #public-models .seg button { padding: 6px 10px; font-size: .82rem; }
+      #public-models .seg { flex-wrap: wrap; }
+      .tablewrap { scrollbar-width: thin; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -363,11 +367,11 @@
     <nav class="topnav" aria-label="Sections">
       <a href="#benchmark">Benchmark</a>
       <a href="#results">Results</a>
-      <a href="#public-models">Extension</a>
+      <a href="#public-models">Public models</a>
+      <a href="#controls">Controls</a>
       <a href="#why">Why</a>
       <a href="#failures">Failures</a>
-      <a href="#models">Models</a>
-      <a href="#data">Data</a>
+      <a href="#resources">Resources</a>
       <a href="#citation">Cite</a>
     </nav>
     <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch between light and dark theme">
@@ -384,7 +388,7 @@
   <div class="wrap">
     <h1>Same Fit, Different Bindings:<span class="l2">Muon and AdamW Diverge on Variable Rebinding</span></h1>
     <p class="authors">Wenbin Wang<span aria-hidden="true">&middot;</span>Lu Mi</p>
-    <p class="tagline">Fine-tuned with Muon or with AdamW, a model fits its training problems and solves new numbers equally well. Move the trained names to roles they never held, and Muon falls behind at every scale from 130M to 1.2B. <b>RebindEval</b> measures this gap, and the gap traces back to the equal singular values of the Muon update.</p>
+    <p class="tagline">When a familiar name takes on a new role, can a model still follow the calculation? On <b>RebindEval</b>, Muon and AdamW fine-tuning give similar accuracy on new numbers. Move the names to new roles in VarTrace, and Muon falls behind across eight original settings and twelve public models up to 7B.</p>
 
     <nav class="links" id="links" aria-label="Project links">
       <a class="btn" href="https://github.com/WenbinWang12/RebindEval">
@@ -413,28 +417,28 @@
 <section id="tldr" class="alt">
   <div class="wrap">
     <span class="kicker">TL;DR</span>
-    <h2>Muon's memory advantage does not carry over to rebinding</h2>
-    <p class="lead prose">Muon learns rare associations faster than AdamW on heavy-tailed data (<a href="https://arxiv.org/abs/2509.26030">Muon Outperforms Adam in Tail-End Associative Memory Learning</a>). We ask whether that advantage extends to fine-tuning for reasoning, and find that the same property of the update that helps memorization hurts rebinding.</p>
+    <h2>What changes when names move?</h2>
+    <p class="lead prose">Muon learns <a href="https://arxiv.org/abs/2509.26030">rare associations</a> faster than AdamW on heavy-tailed data. Our fine-tuning controls show no consistent memory advantage. On VarTrace, Muon solves fewer problems when names move, even when both models solve the original problem.</p>
     <div class="stats">
       <div class="stat card">
-        <div class="lab">Same fit</div>
-        <div class="big">&le; 3 <small>points</small></div>
-        <p>On VarTrace, AdamW and Muon fine-tuning stay within 3 points of each other on the training problems and on new numbers, at every scale and from both pretrained checkpoints.</p>
+        <div class="lab">Similar fit</div>
+        <div class="big">≤ 3 <small>points</small></div>
+        <p>In the eight original settings the two optimizers differ by at most 1.1 points on Train and 2.7 on Seen.</p>
       </div>
       <div class="stat card">
-        <div class="lab">Different bindings</div>
+        <div class="lab">Original checkpoints</div>
         <div class="big">8 <small>of</small> 8</div>
-        <p>Muon is worse on Rebind in all eight settings of scale and pretraining source, by 3.1 to 32.6 points. The interval excludes zero in seven of them.</p>
+        <p>Muon trails on Rebind by 3.1 to 32.6 points. Seven of the eight 95% intervals lie below zero.</p>
       </div>
       <div class="stat card">
-        <div class="lab">Largest gap, 1.2B</div>
+        <div class="lab">Public base models</div>
+        <div class="big">12 <small>of</small> 12</div>
+        <p>Muon trails by 0.3 to 17.0 points. Nine of the twelve intervals lie below zero.</p>
+      </div>
+      <div class="stat card">
+        <div class="lab">Largest gap · 1.2B</div>
         <div class="big"><span class="c-a">79.6</span> <small>vs</small> <span class="c-m">47.0</span></div>
-        <p>Percent of Rebind problems solved by AdamW and by Muon fine-tuning from the Muon-pretrained 1.2B checkpoint.</p>
-      </div>
-      <div class="stat card">
-        <div class="lab">Cause</div>
-        <div class="big" style="font-size:1.35rem;line-height:1.25">Equal singular values</div>
-        <p>The gap grows with the share of parameters under Muon and shrinks when the update keeps the singular values of the momentum. More epochs and fact memory do not explain it.</p>
+        <p>Percent solved by AdamW and Muon from the Muon-pretrained checkpoint. On shared Seen parents, Muon trails by 33.1 points.</p>
       </div>
     </div>
   </div>
@@ -446,9 +450,9 @@
     <div class="prose">
       <span class="kicker">Abstract</span>
       <h2>Overview</h2>
-      <p>Muon learns rare associations faster than AdamW on heavy-tailed data. We ask whether this advantage extends to fine-tuning for reasoning. Standard metrics cannot tell whether a model executes a learned computation or relies on memory. We therefore propose <b>RebindEval</b>, a benchmark of arithmetic programs and math word problems. It tests a model on new numbers and on trained names moved to roles they never held, which we call <i>rebinding</i>.</p>
-      <p>We fine-tune AdamW- and Muon-pretrained models from 130M to 1.2B parameters with both optimizers. On the arithmetic programs Muon stays within 3 points of AdamW on the training problems and on new numbers. Yet it rebinds worse at every scale, with gaps of up to 33 points. The memorization advantage of Muon thus does not carry over to rebinding.</p>
-      <p>To find out why, we control the singular values of the Muon update and analyze a model of one reasoning step. Setting all singular values equal strengthens the link between each name and its role in training. This helps Muon memorize rare associations but hurts rebinding, and keeping the original singular values shrinks the gap.</p>
+      <p>Muon learns rare associations faster than AdamW on heavy-tailed data. We ask whether this advantage extends to fine-tuning for reasoning. Standard metrics cannot tell whether a model executes a learned computation or relies on memory. We therefore propose <b>RebindEval</b>, a benchmark of arithmetic programs and math word problems. It tests a model on new numbers and on trained names moved to roles they never held, which we call rebinding.</p>
+      <p>We fine-tune AdamW- and Muon-pretrained models from 130M to 1.2B parameters with both optimizers. On the arithmetic programs, Muon stays within 3 points of AdamW on the training problems and on new numbers. Yet it rebinds worse at every scale with gaps of up to 33 points. Twelve public base models of up to 7B parameters also rebind worse under Muon. The gap holds on the problems whose version with new numbers both optimizers solve, and it shrinks when the training data give names more varied roles. Our fine-tuning controls do not reproduce the memory advantage of Muon either.</p>
+      <p>To find out why, we control the singular values of the Muon update and analyze a model of one reasoning step. In this model, setting all singular values equal strengthens the link between each name and its role in training. This helps Muon memorize rare associations but hurts rebinding, and keeping the original singular values shrinks the gap.</p>
     </div>
   </div>
 </section>
@@ -497,7 +501,7 @@ Question: What is the value of <mark>nir</mark>?</pre>
         <div class="probe-foot"><b>Transfer to new roles</b>Same numbers, order and answer; every name in a role it never held.</div>
       </div>
     </div>
-    <p class="note">Highlights mark what changed from the card to the left. The training problem is a VarTrace item (prompt header omitted); the Seen and Rebind problems are illustrative. Comparing two optimizers, we subtract their gap on Seen from their gap on Rebind; this difference-in-differences is the <i>rebinding interaction</i>.</p>
+    <p class="note">Highlights mark what changed from the card to the left. The training problem is a VarTrace item (prompt header omitted); the Seen and Rebind problems are illustrative. The <i>rebinding interaction</i> is the Muon minus AdamW difference in log odds on Rebind minus the same difference on Seen.</p>
 
     <div class="two-col">
       <div class="box card">
@@ -506,13 +510,13 @@ Question: What is the value of <mark>nir</mark>?</pre>
       </div>
       <div class="box card">
         <h3>iGSM <span>assignment-level rebinding</span></h3>
-        <p>The same kind of graph written as grade-school word problems, with entity phrases as names. A family has only 4 to 12 names, so Rebind assignments are new only as a whole: 93.0% of their role&ndash;name pairs (556 of 598) occur in training.</p>
+        <p>iGSM expresses the same kind of graph as grade-school word problems, with entity phrases as names. A family has only 4 to 12 names, so Rebind assignments are new only as a whole: 93.0% of their role&ndash;name pairs (556 of 598) occur in training.</p>
       </div>
     </div>
 
     <dl class="facts prose">
       <dt>Frequency tiers</dt><dd>The 16 families of each task appear 10,240, 512, 128 or 32 times in one training set, four families per tier. Four versions of the training set rotate the tiers, and three random orders of each give 12 training sets (<i>blocks</i>) of 43,648 problems.</dd>
-      <dt>Models</dt><dd>Llama-architecture checkpoints pretrained with AdamW and with Muon (from <i>Fantastic Pretraining Optimizers and Where to Find Them</i>), at 130M, 300M, 520M and 1.2B non-embedding parameters. Each pretrained source is fine-tuned once with AdamW and once with Muon: a 2&times;2 design at every scale.</dd>
+      <dt>Models</dt><dd>Llama-architecture checkpoints pretrained with AdamW and with Muon (from <i>Fantastic Pretraining Optimizers and Where to Find Them</i>), at 130M, 300M, 520M and 1.2B non-embedding parameters. Each pretrained source is fine-tuned once with AdamW and once with Muon: a 2&times;2 design at every scale. We also fine-tune <a href="#public-models">twelve public base models</a> with both optimizers on VarTrace.</dd>
       <dt>Optimizers</dt><dd>The optimizer under comparison updates the hidden attention and MLP matrices; embeddings, output layer and normalization are updated by AdamW in both arms. Muon uses five Newton&ndash;Schulz iterations.</dd>
       <dt>Training</dt><dd>All parameters, one epoch per block: 682 steps of 64 sequences. The learning rate of each optimizer is picked from a multiplicative grid, extended when the best rate lies on its edge.</dd>
       <dt>Scoring</dt><dd>Greedy decoding. A VarTrace output is correct when its answer is correct and every derivation line is valid; an iGSM output when it passes the official iGSM check. Exact match and final-answer scoring are reported as well.</dd>
@@ -527,7 +531,8 @@ Question: What is the value of <mark>nir</mark>?</pre>
     <div class="prose">
       <span class="kicker">Results</span>
       <h2>Same fit, different bindings</h2>
-      <p>On VarTrace both optimizers solve 95&ndash;99% of the training problems and 90&ndash;98% of the problems with new numbers, and the two stay within 3 points of each other in every setting. Once the names move to new roles, Muon solves fewer problems than AdamW in every setting, from 3.1 points at 130M (AdamW source) to 32.6 points at 1.2B (Muon source). Both optimizers improve with scale; the gap does not shrink.</p>
+      <p>For each checkpoint we fine-tune with both optimizers on the same training blocks. On VarTrace, Muon trails by 3.1 points at 130M from the AdamW source and by as much as 32.6 points at 1.2B from the Muon source. Select a task and focus a scale to inspect both runs.</p>
+      <p><b>Paired</b> keeps only the Seen problems both models solve in a block. For each one, we score the same three Rebind variants and average the gaps across blocks with equal weight. This avoids magnifying small changes in Seen accuracy near 100% on the log-odds scale.</p>
     </div>
 
     <figure class="card fig" style="margin-top:26px" id="rebind-chart">
@@ -549,196 +554,283 @@ Question: What is the value of <mark>nir</mark>?</pre>
       </div>
       <figcaption id="chart-cap"></figcaption>
       <details class="data">
-        <summary>Numbers behind this figure</summary>
+        <summary>Tables 1 and 2 · One-epoch scores and equal-fit estimates</summary>
+        <p class="note">Accuracies are percentages in AdamW / Muon order. Gap and Paired are Muon minus AdamW in percentage points, calculated before rounding. Int. is the rebinding interaction in log odds. Equal fit measures Int. when the reference loss on the most frequent Train tier first reaches 0.01. Bold marks a 95% interval excluding zero.</p>
+        <span class="scroll-hint">Scroll the tables sideways for all columns.</span>
+        <div class="tablewrap" id="original-epoch">
+          <table class="t">
+            <caption><span>Table 1 · VarTrace on the original checkpoints</span></caption>
+            <thead><tr><th scope="col">Scale</th><th scope="col">Train</th><th scope="col">Seen</th><th scope="col">Rebind</th><th scope="col">Gap</th><th scope="col">Paired</th><th scope="col">Int.</th><th scope="col">Equal fit (printed)</th></tr></thead>
+            <tbody>
+              <tr><th scope="rowgroup" colspan="8"><span>AdamW source</span></th></tr>
+              <tr><th scope="row">130M</th><td>94.6 / 95.5</td><td>90.1 / 92.8</td><td>17.2 / 14.1</td><td>−3.1</td><td>−3.3</td><td>−0.55</td><td>−0.26</td></tr>
+              <tr><th scope="row">300M</th><td>97.3 / 97.1</td><td>92.8 / 94.1</td><td>29.7 / 21.0</td><td><b>−8.7</b></td><td><b>−9.3</b></td><td><b>−0.69</b></td><td>−0.38</td></tr>
+              <tr><th scope="row">520M</th><td>97.9 / 98.0</td><td>94.3 / 95.9</td><td>35.8 / 22.3</td><td><b>−13.5</b></td><td><b>−14.2</b></td><td><b>−1.04</b></td><td>−0.34</td></tr>
+              <tr><th scope="row">1.2B</th><td>99.1 / 98.6</td><td>97.3 / 96.6</td><td>62.3 / 49.5</td><td><b>−12.9</b></td><td><b>−13.1</b></td><td>−0.34</td><td>−0.42</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th scope="rowgroup" colspan="8"><span>Muon source</span></th></tr>
+              <tr><th scope="row">130M</th><td>97.0 / 97.0</td><td>92.4 / 91.5</td><td>27.7 / 12.6</td><td><b>−15.1</b></td><td><b>−16.2</b></td><td><b>−0.88</b></td><td>−0.51</td></tr>
+              <tr><th scope="row">300M</th><td>97.9 / 97.6</td><td>93.4 / 95.4</td><td>39.8 / 25.7</td><td><b>−14.1</b></td><td><b>−15.2</b></td><td><b>−1.12</b></td><td>−0.70</td></tr>
+              <tr><th scope="row">520M</th><td>99.0 / 97.9</td><td>94.6 / 95.8</td><td>49.3 / 34.3</td><td><b>−15.0</b></td><td><b>−15.6</b></td><td><b>−0.84</b></td><td><b>−0.44</b></td></tr>
+              <tr><th scope="row">1.2B</th><td>98.8 / 98.9</td><td>97.6 / 97.0</td><td>79.6 / 47.0</td><td><b>−32.6</b></td><td><b>−33.1</b></td><td>−1.07</td><td>−0.45</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note"><b>Equal-fit correction.</b> The final column reproduces Table 1 as printed. The <a href="https://github.com/WenbinWang12/RebindEval/tree/main/analysis/vartrace_equal_fit_reading_20261217/">recomputation</a> corrects the accuracy units, sample counts, loss curves and bootstrap sampling. The one-epoch and paired results are unchanged.</p>
+        <div class="tablewrap" id="original-fit">
+          <table class="t">
+            <caption><span>Equal-fit interactions for the eight original checkpoints</span></caption>
+            <thead><tr><th scope="col">Source and scale</th><th scope="col">Table 1</th><th scope="col">Recomputed [95% CI]</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">AdamW 130M</th><td>−0.26</td><td><b>−0.363</b> [−0.657, −0.053]</td></tr>
+              <tr><th scope="row">AdamW 300M</th><td>−0.38</td><td><b>−0.418</b> [−0.796, −0.017]</td></tr>
+              <tr><th scope="row">AdamW 520M</th><td>−0.34</td><td>−0.444 [−0.875, +0.052]</td></tr>
+              <tr><th scope="row">AdamW 1.2B</th><td>−0.42</td><td>−0.201 [−0.544, +0.084]</td></tr>
+              <tr><th scope="row">Muon 130M</th><td>−0.51</td><td><b>−0.731</b> [−1.179, −0.349]</td></tr>
+              <tr><th scope="row">Muon 300M</th><td>−0.70</td><td><b>−0.645</b> [−0.999, −0.278]</td></tr>
+              <tr><th scope="row">Muon 520M</th><td><b>−0.44</b></td><td><b>−0.365</b> [−0.733, −0.072]</td></tr>
+              <tr><th scope="row">Muon 1.2B</th><td>−0.45</td><td><b>−0.381</b> [−0.669, −0.103]</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tablewrap" id="igsm-epoch">
+          <table class="t">
+            <caption><span>Table 2 · iGSM after one epoch</span></caption>
+            <thead><tr><th scope="col">Scale</th><th scope="col">Train</th><th scope="col">Seen</th><th scope="col">Rebind</th><th scope="col">Gap</th><th scope="col">Int.</th></tr></thead>
+            <tbody>
+              <tr><th scope="rowgroup" colspan="6"><span>AdamW source</span></th></tr>
+              <tr><th scope="row">130M</th><td>94.3 / 94.2</td><td>92.8 / 93.0</td><td>66.5 / 60.2</td><td>−6.2</td><td>−0.39</td></tr>
+              <tr><th scope="row">300M</th><td>94.9 / 96.1</td><td>93.4 / 93.7</td><td>70.6 / 66.3</td><td>−4.4</td><td>−0.14</td></tr>
+              <tr><th scope="row">520M</th><td>97.5 / 95.9</td><td>95.6 / 93.3</td><td>83.6 / 74.7</td><td><b>−9.0</b></td><td>−0.10</td></tr>
+              <tr><th scope="row">1.2B</th><td>97.5 / 97.0</td><td>95.7 / 95.4</td><td>88.0 / 71.2</td><td><b>−16.8</b></td><td><b>−1.13</b></td></tr>
+            </tbody>
+            <tbody>
+              <tr><th scope="rowgroup" colspan="6"><span>Muon source</span></th></tr>
+              <tr><th scope="row">130M</th><td>95.1 / 95.1</td><td>92.0 / 90.5</td><td>73.9 / 67.9</td><td><b>−6.1</b></td><td>−0.08</td></tr>
+              <tr><th scope="row">300M</th><td>97.6 / 97.4</td><td>94.1 / 92.9</td><td>79.9 / 76.8</td><td>−3.1</td><td>−0.01</td></tr>
+              <tr><th scope="row">520M</th><td>96.5 / 96.7</td><td>94.7 / 96.2</td><td>81.0 / 78.0</td><td>−3.0</td><td>−0.47</td></tr>
+              <tr><th scope="row">1.2B</th><td>97.0 / 98.0</td><td>93.8 / 97.6</td><td>84.7 / 88.1</td><td>+3.4</td><td>−0.47</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <details class="data" id="paired">
+        <summary>Paired analysis · 7,474 of 8,192 Seen parents solved by both optimizers</summary>
+        <p class="note">Shared uses the same parents for both optimizers. Own uses the parents each optimizer solves. Both rates average over four blocks. The paired gap is negative in 30 of 32 blocks.</p>
         <div class="tablewrap">
           <table class="t">
-            <caption>VarTrace after one epoch (AdamW / Muon, %) and interaction at equal fit</caption>
-            <thead><tr><th>Scale</th><th>Train</th><th>Seen</th><th>Rebind</th><th>Gap</th><th>Int.</th><th>Int. at equal fit [95% CI]</th></tr></thead>
+            <caption><span>VarTrace · Rebind scores on solved Seen parents</span></caption>
+            <thead><tr><th scope="col">Setting</th><th scope="col">Shared parents</th><th scope="col">Shared</th><th scope="col">Paired [95% CI]</th><th scope="col">Own</th><th scope="col">Own gap [95% CI]</th></tr></thead>
             <tbody>
-              <tr><td class="grp" colspan="7">AdamW source</td></tr>
-              <tr><td>130M</td><td>94.6 / 95.5</td><td>90.1 / 92.8</td><td>17.2 / 14.1</td><td>&minus;3.1</td><td>&minus;0.55</td><td><b>&minus;0.363</b> [&minus;0.657, &minus;0.053]</td></tr>
-              <tr><td>300M</td><td>97.3 / 97.1</td><td>92.8 / 94.1</td><td>29.7 / 21.0</td><td><b>&minus;8.7</b></td><td><b>&minus;0.69</b></td><td><b>&minus;0.418</b> [&minus;0.796, &minus;0.017]</td></tr>
-              <tr><td>520M</td><td>97.9 / 98.0</td><td>94.3 / 95.9</td><td>35.8 / 22.3</td><td><b>&minus;13.5</b></td><td><b>&minus;1.04</b></td><td>&minus;0.444 [&minus;0.875, +0.052]</td></tr>
-              <tr><td>1.2B</td><td>99.1 / 98.6</td><td>97.3 / 96.6</td><td>62.3 / 49.5</td><td><b>&minus;12.9</b></td><td>&minus;0.34</td><td>&minus;0.201 [&minus;0.544, +0.084]</td></tr>
-              <tr><td class="grp" colspan="7">Muon source</td></tr>
-              <tr><td>130M</td><td>97.0 / 97.0</td><td>92.4 / 91.5</td><td>27.7 / 12.6</td><td><b>&minus;15.1</b></td><td><b>&minus;0.88</b></td><td><b>&minus;0.731</b> [&minus;1.179, &minus;0.349]</td></tr>
-              <tr><td>300M</td><td>97.9 / 97.6</td><td>93.4 / 95.4</td><td>39.8 / 25.7</td><td><b>&minus;14.1</b></td><td><b>&minus;1.12</b></td><td><b>&minus;0.645</b> [&minus;0.999, &minus;0.278]</td></tr>
-              <tr><td>520M</td><td>99.0 / 97.9</td><td>94.6 / 95.8</td><td>49.3 / 34.3</td><td><b>&minus;15.0</b></td><td><b>&minus;0.84</b></td><td><b>&minus;0.365</b> [&minus;0.733, &minus;0.072]</td></tr>
-              <tr><td>1.2B</td><td>98.8 / 98.9</td><td>97.6 / 97.0</td><td>79.6 / 47.0</td><td><b>&minus;32.6</b></td><td>&minus;1.07</td><td><b>&minus;0.381</b> [&minus;0.669, &minus;0.103]</td></tr>
+              <tr><th scope="row">AdamW 130M</th><td>887 / 1024</td><td>18.1 / 14.7</td><td>−3.3 <small>[−9.3, +2.5]</small></td><td>18.0 / 14.7</td><td>−3.4 <small>[−8.9, +2.1]</small></td></tr>
+              <tr><th scope="row">AdamW 300M</th><td>929 / 1024</td><td>31.2 / 21.9</td><td><b>−9.3</b> <small>[−14.1, −4.7]</small></td><td>31.1 / 21.7</td><td><b>−9.4</b> <small>[−14.1, −5.0]</small></td></tr>
+              <tr><th scope="row">AdamW 520M</th><td>943 / 1024</td><td>37.0 / 22.8</td><td><b>−14.2</b> <small>[−21.7, −7.2]</small></td><td>36.8 / 22.7</td><td><b>−14.1</b> <small>[−21.2, −7.2]</small></td></tr>
+              <tr><th scope="row">AdamW 1.2B</th><td>971 / 1024</td><td>63.2 / 50.1</td><td><b>−13.1</b> <small>[−20.0, −6.3]</small></td><td>62.9 / 49.9</td><td><b>−12.9</b> <small>[−20.0, −6.0]</small></td></tr>
+              <tr><th scope="row">Muon 130M</th><td>896 / 1024</td><td>29.5 / 13.2</td><td><b>−16.2</b> <small>[−23.6, −9.3]</small></td><td>29.2 / 13.1</td><td><b>−16.1</b> <small>[−23.3, −9.2]</small></td></tr>
+              <tr><th scope="row">Muon 300M</th><td>929 / 1024</td><td>41.4 / 26.2</td><td><b>−15.2</b> <small>[−21.9, −8.6]</small></td><td>41.4 / 26.0</td><td><b>−15.4</b> <small>[−22.1, −8.8]</small></td></tr>
+              <tr><th scope="row">Muon 520M</th><td>944 / 1024</td><td>50.8 / 35.2</td><td><b>−15.6</b> <small>[−21.9, −9.6]</small></td><td>50.5 / 34.8</td><td><b>−15.7</b> <small>[−21.8, −9.8]</small></td></tr>
+              <tr><th scope="row">Muon 1.2B</th><td>975 / 1024</td><td>80.8 / 47.7</td><td><b>−33.1</b> <small>[−42.2, −24.6]</small></td><td>80.5 / 47.7</td><td><b>−32.9</b> <small>[−41.9, −24.3]</small></td></tr>
             </tbody>
           </table>
         </div>
-        <div class="tablewrap" style="margin-top:18px">
-          <table class="t">
-            <caption>iGSM, after one epoch (AdamW / Muon, %)</caption>
-            <thead><tr><th>Scale</th><th>Seen</th><th>Rebind</th><th>Gap</th><th>Int.</th></tr></thead>
-            <tbody>
-              <tr><td class="grp" colspan="5">AdamW source</td></tr>
-              <tr><td>130M</td><td>92.8 / 93.0</td><td>66.5 / 60.2</td><td>&minus;6.2</td><td>&minus;0.39</td></tr>
-              <tr><td>300M</td><td>93.4 / 93.7</td><td>70.6 / 66.3</td><td>&minus;4.4</td><td>&minus;0.14</td></tr>
-              <tr><td>520M</td><td>95.6 / 93.3</td><td>83.6 / 74.7</td><td><b>&minus;9.0</b></td><td>&minus;0.10</td></tr>
-              <tr><td>1.2B</td><td>95.7 / 95.4</td><td>88.0 / 71.2</td><td><b>&minus;16.8</b></td><td><b>&minus;1.13</b></td></tr>
-              <tr><td class="grp" colspan="5">Muon source</td></tr>
-              <tr><td>130M</td><td>92.0 / 90.5</td><td>73.9 / 67.9</td><td><b>&minus;6.1</b></td><td>&minus;0.08</td></tr>
-              <tr><td>300M</td><td>94.1 / 92.9</td><td>79.9 / 76.8</td><td>&minus;3.1</td><td>&minus;0.01</td></tr>
-              <tr><td>520M</td><td>94.7 / 96.2</td><td>81.0 / 78.0</td><td>&minus;3.0</td><td>&minus;0.47</td></tr>
-              <tr><td>1.2B</td><td>93.8 / 97.6</td><td>84.7 / 88.1</td><td>+3.4</td><td>&minus;0.47</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p style="margin-top:10px">The gap is the Rebind accuracy of Muon minus AdamW in percentage points. The interaction (Int.) is the same optimizer contrast on the log-odds scale for Rebind minus that for Seen. <b>Bold</b> estimates have a 95% bootstrap interval over families and blocks that excludes zero.</p>
-        <p>For equal fit, we interpolate Seen and Rebind accuracy in log loss where each optimizer first crosses a reference negative log-likelihood of 0.01 on the most frequent Train tier. The <a href="https://github.com/WenbinWang12/RebindEval/tree/main/analysis/vartrace_equal_fit_reading_20261217/">corrected calculation</a> uses rates on a 0&ndash;1 scale, 256 Seen and 768 Rebind problems, and the loss curves for the selected learning rates. The one-epoch results are unchanged.</p>
+        <p class="note"><a href="data/paired.csv" download>All 20 paired comparisons with intervals (CSV)</a> · <a href="data/vartrace.csv" download>All tiers and scoring rules (CSV)</a></p>
       </details>
     </figure>
 
     <div class="after-chart">
       <div class="box card">
-        <h3>Every tier, every scoring</h3>
-        <p>Split by how often a family appears in training (10,240 down to 32 times), and rescored with exact match or the final answer alone, all 48 VarTrace gaps are negative. Frequent and rare families both show it.</p>
+        <h3>Every tier and scoring rule</h3>
+        <p>For the eight original checkpoints, all 48 gaps across four frequency tiers and two alternative scoring rules are negative. The paired gap is negative in all eight settings, with seven intervals below zero.</p>
       </div>
       <div class="box card">
         <h3>At equal fit</h3>
-        <p>When the loss on the most frequent Train tier first reaches 0.01, the rebinding interaction is negative in all eight VarTrace settings. The <a href="https://github.com/WenbinWang12/RebindEval/tree/main/analysis/vartrace_equal_fit_reading_20261217/">corrected 95% intervals</a> lie below zero in six.</p>
+        <p>All eight interactions are negative at a reference loss of 0.01. The <a href="https://github.com/WenbinWang12/RebindEval/tree/main/analysis/vartrace_equal_fit_reading_20261217/">corrected calculation</a> gives six intervals below zero. Table 1 reports one with the earlier calculation. Both sets of values appear above.</p>
       </div>
       <div class="box card">
-        <h3>Smaller on iGSM</h3>
-        <p>Where most names keep roles they held in training, Muon is below AdamW on Rebind in seven of eight settings, by 3.0 to 16.8 points; the interval excludes zero in three. iGSM agrees with VarTrace in direction while its size stays uncertain.</p>
+        <h3>Smaller gaps on iGSM</h3>
+        <p>Muon trails in seven settings by 3.0 to 16.8 points and leads by 3.4 at 1.2B from the Muon source. Three gap intervals exclude zero. All interactions are negative, with one interval below zero.</p>
       </div>
     </div>
 
     <div id="public-models">
       <div class="prose">
-        <span class="kicker">Exploratory extension</span>
+        <span class="kicker">Table 1 · Public models</span>
         <h2>VarTrace on 12 public base models</h2>
-        <p>We fine-tuned each model, from 135M to 7B, with AdamW and with Muon. We selected each optimizer&rsquo;s learning rate separately on the first training block and reused it on a second block with the same test problems.</p>
-        <p><b>After one epoch</b>, Train and Seen accuracies stayed within three points in 22 of 24 paired blocks. Muon scored lower on Rebind in 22 blocks and on average for all 12 models. The mean gaps ranged from &minus;16.99 points on OSP-1.4B to &minus;0.26 on OLMo 3 7B. Nine gaps had 95% intervals below zero. The interaction was negative for eight models, with an interval below zero only for LittleLearner-1.3B.</p>
-        <p><b>At equal fit</b>, the mean Rebind gap and interaction were negative for all 12 models. The 95% intervals fell below zero for 11 gaps and two interactions, those of SmolLM2-360M and TinyLlama-1.1B. We replayed all 48 runs at the selected learning rates. Each reached a reference loss of 0.01 on the 64 Train problems from the four most frequent families.</p>
+        <p>We fine-tune each checkpoint, from 135M to 7B, with both optimizers. Each optimizer keeps the learning rate selected on the first block for the second block. The AdamW group includes OLMo-3-7B, pretrained with SkipStepAdamW. Across the two blocks, average Train scores differ by at most 1.8 points and Seen scores by at most 2.7.</p>
+        <p><b>After one epoch</b>, Muon scores lower on Rebind in 22 of 24 blocks and on average for every model. Gaps range from −17.0 points on OSP-1.4B to −0.3 on OLMo-3-7B. For both Gap and Paired, nine intervals lie below zero. The interaction is negative for eight models, with an interval below zero only for LittleLearner-1.3B.</p>
+        <p><b>At equal fit</b>, all 48 replays reach a reference loss of 0.01. All twelve interactions are negative. Two intervals lie below zero, for SmolLM2-360M and TinyLlama-1.1B.</p>
       </div>
       <figure class="card fig">
         <div class="chart-head">
           <div class="seg" role="group" aria-label="Training comparison" hidden>
             <button type="button" aria-controls="public-epoch" aria-pressed="true">One epoch</button>
+            <button type="button" aria-controls="public-paired" aria-pressed="false">Paired</button>
             <button type="button" aria-controls="public-fit" aria-pressed="false">Equal fit</button>
           </div>
           <span class="legend">Valid derivations (%) &middot; AdamW / Muon</span>
         </div>
+        <span class="scroll-hint">Scroll the table sideways for all columns.</span>
         <div class="tablewrap" id="public-epoch">
           <table class="t">
-            <caption><span>After one epoch on VarTrace</span></caption>
-            <thead><tr><th>Checkpoint</th><th>Train</th><th>Seen</th><th>Rebind</th><th>Gap (pp) [95% CI]</th><th>Interaction [95% CI]</th></tr></thead>
+            <caption><span>Table 1 · After one epoch and interaction at equal fit</span></caption>
+            <thead><tr><th scope="col">Checkpoint</th><th scope="col">Train</th><th scope="col">Seen</th><th scope="col">Rebind</th><th scope="col">Gap</th><th scope="col">Paired</th><th scope="col">Int.</th><th scope="col">Equal fit</th></tr></thead>
             <tbody>
-              <tr><th scope="rowgroup" colspan="6"><span>AdamW pretraining</span></th></tr>
-              <tr><th scope="row">SmolLM2-135M</th><td>95.12 / 96.88</td><td>92.38 / 91.80</td><td>32.10 / 22.98</td><td><b>&minus;9.11</b> <small>[&minus;16.21, &minus;2.47]</small></td><td>&minus;0.310 <small>[&minus;0.907, +0.494]</small></td></tr>
-              <tr><th scope="row">SmolLM2-360M</th><td>99.02 / 97.85</td><td>95.31 / 96.48</td><td>67.64 / 59.77</td><td><b>&minus;7.88</b> <small>[&minus;14.71, &minus;1.69]</small></td><td>&minus;0.563 <small>[&minus;1.545, +0.313]</small></td></tr>
-              <tr><th scope="row">SmolLM2-1.7B</th><td>98.83 / 97.66</td><td>98.24 / 98.05</td><td>91.99 / 85.42</td><td><b>&minus;6.58</b> <small>[&minus;12.50, &minus;2.21]</small></td><td>&minus;0.623 <small>[&minus;2.369, +0.770]</small></td></tr>
-              <tr><th scope="row">SmolLM3-3B</th><td>99.80 / 99.61</td><td>99.61 / 99.02</td><td>97.59 / 96.29</td><td>&minus;1.30 <small>[&minus;3.26, +0.78]</small></td><td>+0.363 <small>[&minus;1.456, +2.415]</small></td></tr>
-              <tr><th scope="row">OLMo-2-0425-1B</th><td>99.61 / 99.61</td><td>99.02 / 98.63</td><td>88.87 / 79.82</td><td><b>&minus;9.05</b> <small>[&minus;14.58, &minus;3.58]</small></td><td>+0.106 <small>[&minus;1.034, +1.481]</small></td></tr>
-              <tr><th scope="row">TinyLlama-1.1B</th><td>99.41 / 99.41</td><td>97.85 / 96.09</td><td>60.16 / 43.88</td><td><b>&minus;16.28</b> <small>[&minus;29.82, &minus;5.47]</small></td><td>&minus;0.209 <small>[&minus;1.809, +1.225]</small></td></tr>
-              <tr><th scope="row">Qwen-1.8B</th><td>99.61 / 99.41</td><td>97.85 / 97.46</td><td>77.41 / 70.38</td><td>&minus;7.03 <small>[&minus;20.31, +5.21]</small></td><td>&minus;0.483 <small>[&minus;2.629, +1.273]</small></td></tr>
-              <tr><th scope="row">Qwen-7B</th><td>99.80 / 100.00</td><td>99.22 / 99.02</td><td>95.38 / 89.65</td><td><b>&minus;5.73</b> <small>[&minus;11.46, &minus;0.52]</small></td><td>&minus;0.694 <small>[&minus;1.805, +0.391]</small></td></tr>
+              <tr><th scope="rowgroup" colspan="8"><span>AdamW pretraining</span></th></tr>
+              <tr><th scope="row">SmolLM2-135M</th><td>95.1 / 96.9</td><td>92.4 / 91.8</td><td>32.1 / 23.0</td><td><b>−9.1</b></td><td><b>−10.0</b></td><td>−0.31</td><td>−0.21</td></tr>
+              <tr><th scope="row">SmolLM2-360M</th><td>99.0 / 97.9</td><td>95.3 / 96.5</td><td>67.6 / 59.8</td><td><b>−7.9</b></td><td><b>−8.1</b></td><td>−0.56</td><td><b>−0.37</b></td></tr>
+              <tr><th scope="row">OLMo-2-1B</th><td>99.6 / 99.6</td><td>99.0 / 98.6</td><td>88.9 / 79.8</td><td><b>−9.0</b></td><td><b>−9.0</b></td><td>+0.11</td><td>−0.07</td></tr>
+              <tr><th scope="row">TinyLlama-1.1B</th><td>99.4 / 99.4</td><td>97.9 / 96.1</td><td>60.2 / 43.9</td><td><b>−16.3</b></td><td><b>−16.5</b></td><td>−0.21</td><td><b>−0.31</b></td></tr>
+              <tr><th scope="row">SmolLM2-1.7B</th><td>98.8 / 97.7</td><td>98.2 / 98.0</td><td>92.0 / 85.4</td><td><b>−6.6</b></td><td><b>−6.7</b></td><td>−0.62</td><td>−0.03</td></tr>
+              <tr><th scope="row">Qwen-1.8B</th><td>99.6 / 99.4</td><td>97.9 / 97.5</td><td>77.4 / 70.4</td><td>−7.0</td><td>−6.7</td><td>−0.48</td><td>−0.09</td></tr>
+              <tr><th scope="row">SmolLM3-3B</th><td>99.8 / 99.6</td><td>99.6 / 99.0</td><td>97.6 / 96.3</td><td>−1.3</td><td>−1.3</td><td>+0.36</td><td>−0.16</td></tr>
+              <tr><th scope="row">Qwen-7B</th><td>99.8 / 100.0</td><td>99.2 / 99.0</td><td>95.4 / 89.6</td><td><b>−5.7</b></td><td><b>−5.4</b></td><td>−0.69</td><td>−0.17</td></tr>
+              <tr><th scope="row">OLMo-3-7B</th><td>99.6 / 99.4</td><td>100.0 / 100.0</td><td>98.8 / 98.6</td><td>−0.3</td><td>−0.3</td><td>−0.55</td><td>−0.15</td></tr>
             </tbody>
             <tbody>
-              <tr><th scope="rowgroup" colspan="6"><span>SkipStepAdamW pretraining</span></th></tr>
-              <tr><th scope="row">OLMo 3 7B</th><td>99.61 / 99.41</td><td>100.00 / 100.00</td><td>98.83 / 98.57</td><td>&minus;0.26 <small>[&minus;1.30, +1.56]</small></td><td>&minus;0.550 <small>[&minus;1.902, +0.639]</small></td></tr>
+              <tr><th scope="rowgroup" colspan="8"><span>Muon pretraining</span></th></tr>
+              <tr><th scope="row">LittleLearner-1.3B</th><td>98.4 / 98.8</td><td>95.9 / 97.5</td><td>55.5 / 39.0</td><td><b>−16.5</b></td><td><b>−16.8</b></td><td><b>−1.22</b></td><td>−0.28</td></tr>
+              <tr><th scope="row">OSP-1.4B</th><td>97.9 / 98.4</td><td>97.9 / 95.1</td><td>57.0 / 40.0</td><td><b>−17.0</b></td><td><b>−16.7</b></td><td>+0.83</td><td>−0.24</td></tr>
+              <tr><th scope="row">LittleLearner-5B</th><td>99.8 / 99.0</td><td>99.2 / 97.3</td><td>74.0 / 59.1</td><td><b>−14.9</b></td><td><b>−15.1</b></td><td>+0.44</td><td>−0.16</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tablewrap" id="public-paired">
+          <table class="t">
+            <caption><span>Rebind on the partners of solved Seen problems</span></caption>
+            <thead><tr><th scope="col">Setting</th><th scope="col">Shared parents</th><th scope="col">Shared</th><th scope="col">Paired [95% CI]</th><th scope="col">Own</th><th scope="col">Own gap [95% CI]</th></tr></thead>
+            <tbody>
+              <tr><th scope="rowgroup" colspan="6"><span>AdamW pretraining</span></th></tr>
+              <tr><th scope="row">SmolLM2-135M</th><td>453 / 512</td><td>34.1 / 24.1</td><td><b>−10.0</b> <small>[−17.1, −3.5]</small></td><td>33.4 / 23.8</td><td><b>−9.6</b> <small>[−16.5, −3.2]</small></td></tr>
+              <tr><th scope="row">SmolLM2-360M</th><td>478 / 512</td><td>69.5 / 61.4</td><td><b>−8.1</b> <small>[−15.0, −2.0]</small></td><td>69.4 / 60.5</td><td><b>−8.8</b> <small>[−15.3, −2.5]</small></td></tr>
+              <tr><th scope="row">OLMo-2-1B</th><td>501 / 512</td><td>88.9 / 79.9</td><td><b>−9.0</b> <small>[−14.6, −3.4]</small></td><td>88.9 / 79.9</td><td><b>−8.9</b> <small>[−14.5, −3.4]</small></td></tr>
+              <tr><th scope="row">TinyLlama-1.1B</th><td>481 / 512</td><td>61.0 / 44.6</td><td><b>−16.5</b> <small>[−30.9, −5.4]</small></td><td>60.4 / 44.4</td><td><b>−16.0</b> <small>[−29.9, −5.4]</small></td></tr>
+              <tr><th scope="row">SmolLM2-1.7B</th><td>495 / 512</td><td>92.4 / 85.8</td><td><b>−6.7</b> <small>[−12.6, −2.2]</small></td><td>92.4 / 85.8</td><td><b>−6.6</b> <small>[−12.7, −2.1]</small></td></tr>
+              <tr><th scope="row">Qwen-1.8B</th><td>489 / 512</td><td>78.1 / 71.4</td><td>−6.7 <small>[−20.1, +5.8]</small></td><td>77.4 / 71.6</td><td>−5.9 <small>[−18.1, +6.2]</small></td></tr>
+              <tr><th scope="row">SmolLM3-3B</th><td>506 / 512</td><td>97.6 / 96.3</td><td>−1.3 <small>[−3.3, +0.8]</small></td><td>97.6 / 96.3</td><td>−1.3 <small>[−3.3, +0.7]</small></td></tr>
+              <tr><th scope="row">Qwen-7B</th><td>505 / 512</td><td>95.3 / 89.9</td><td><b>−5.4</b> <small>[−10.8, −0.4]</small></td><td>95.3 / 89.9</td><td><b>−5.4</b> <small>[−10.8, −0.4]</small></td></tr>
+              <tr><th scope="row">OLMo-3-7B</th><td>512 / 512</td><td>98.8 / 98.6</td><td>−0.3 <small>[−1.3, +1.6]</small></td><td>98.8 / 98.6</td><td>−0.3 <small>[−1.3, +1.6]</small></td></tr>
             </tbody>
             <tbody>
               <tr><th scope="rowgroup" colspan="6"><span>Muon pretraining</span></th></tr>
-              <tr><th scope="row">OSP-1.4B (100B)</th><td>97.85 / 98.44</td><td>97.85 / 95.12</td><td>57.03 / 40.04</td><td><b>&minus;16.99</b> <small>[&minus;29.10, &minus;7.55]</small></td><td>+0.826 <small>[&minus;0.775, +2.515]</small></td></tr>
-              <tr><th scope="row">LittleLearner-1.3B</th><td>98.44 / 98.83</td><td>95.90 / 97.46</td><td>55.47 / 39.00</td><td><b>&minus;16.47</b> <small>[&minus;25.26, &minus;8.07]</small></td><td><b>&minus;1.225</b> <small>[&minus;2.775, &minus;0.335]</small></td></tr>
-              <tr><th scope="row">LittleLearner-5B</th><td>99.80 / 99.02</td><td>99.22 / 97.27</td><td>74.02 / 59.11</td><td><b>&minus;14.91</b> <small>[&minus;27.73, &minus;1.69]</small></td><td>+0.443 <small>[&minus;0.835, +2.286]</small></td></tr>
+              <tr><th scope="row">LittleLearner-1.3B</th><td>483 / 512</td><td>56.2 / 39.4</td><td><b>−16.8</b> <small>[−25.2, −8.6]</small></td><td>56.1 / 39.3</td><td><b>−16.7</b> <small>[−25.2, −8.2]</small></td></tr>
+              <tr><th scope="row">OSP-1.4B</th><td>481 / 512</td><td>57.6 / 40.9</td><td><b>−16.7</b> <small>[−29.3, −6.7]</small></td><td>57.6 / 40.9</td><td><b>−16.6</b> <small>[−29.2, −6.9]</small></td></tr>
+              <tr><th scope="row">LittleLearner-5B</th><td>495 / 512</td><td>75.2 / 60.2</td><td><b>−15.1</b> <small>[−28.3, −1.7]</small></td><td>74.3 / 60.1</td><td><b>−14.3</b> <small>[−27.4, −0.4]</small></td></tr>
             </tbody>
           </table>
         </div>
         <div class="tablewrap" id="public-fit">
           <table class="t">
-            <caption><span>At equal fit on VarTrace</span></caption>
-            <thead><tr><th>Checkpoint</th><th>Seen</th><th>Rebind</th><th>Gap (pp) [95% CI]</th><th>Interaction [95% CI]</th></tr></thead>
+            <caption><span>At equal fit · Detailed estimates from the 48 replays</span></caption>
+            <thead><tr><th scope="col">Checkpoint</th><th scope="col">Seen</th><th scope="col">Rebind</th><th scope="col">Gap [95% CI]</th><th scope="col">Interaction [95% CI]</th></tr></thead>
             <tbody>
               <tr><th scope="rowgroup" colspan="5"><span>AdamW pretraining</span></th></tr>
               <tr><th scope="row">SmolLM2-135M</th><td>49.01 / 40.33</td><td>17.60 / 11.04</td><td><b>&minus;6.56</b> <small>[&minus;11.19, &minus;2.52]</small></td><td>&minus;0.205 <small>[&minus;0.579, +0.138]</small></td></tr>
               <tr><th scope="row">SmolLM2-360M</th><td>42.29 / 39.87</td><td>30.72 / 21.78</td><td>&minus;8.94 <small>[&minus;18.52, +0.60]</small></td><td><b>&minus;0.368</b> <small>[&minus;0.686, &minus;0.071]</small></td></tr>
-              <tr><th scope="row">SmolLM2-1.7B</th><td>51.73 / 44.47</td><td>45.47 / 37.75</td><td><b>&minus;7.72</b> <small>[&minus;14.02, &minus;1.12]</small></td><td>&minus;0.031 <small>[&minus;0.231, +0.183]</small></td></tr>
-              <tr><th scope="row">SmolLM3-3B</th><td>68.45 / 54.05</td><td>65.95 / 47.20</td><td><b>&minus;18.75</b> <small>[&minus;26.50, &minus;11.45]</small></td><td>&minus;0.164 <small>[&minus;0.382, +0.032]</small></td></tr>
-              <tr><th scope="row">OLMo-2-0425-1B</th><td>56.54 / 49.42</td><td>43.02 / 34.70</td><td><b>&minus;8.32</b> <small>[&minus;12.59, &minus;3.96]</small></td><td>&minus;0.070 <small>[&minus;0.364, +0.252]</small></td></tr>
+              <tr><th scope="row">OLMo-2-1B</th><td>56.54 / 49.42</td><td>43.02 / 34.70</td><td><b>&minus;8.32</b> <small>[&minus;12.59, &minus;3.96]</small></td><td>&minus;0.070 <small>[&minus;0.364, +0.252]</small></td></tr>
               <tr><th scope="row">TinyLlama-1.1B</th><td>47.64 / 38.30</td><td>29.89 / 17.58</td><td><b>&minus;12.30</b> <small>[&minus;19.27, &minus;5.75]</small></td><td><b>&minus;0.313</b> <small>[&minus;0.609, &minus;0.025]</small></td></tr>
+              <tr><th scope="row">SmolLM2-1.7B</th><td>51.73 / 44.47</td><td>45.47 / 37.75</td><td><b>&minus;7.72</b> <small>[&minus;14.02, &minus;1.12]</small></td><td>&minus;0.031 <small>[&minus;0.231, +0.183]</small></td></tr>
               <tr><th scope="row">Qwen-1.8B</th><td>49.20 / 39.19</td><td>38.66 / 27.71</td><td><b>&minus;10.95</b> <small>[&minus;15.45, &minus;7.00]</small></td><td>&minus;0.093 <small>[&minus;0.364, +0.176]</small></td></tr>
+              <tr><th scope="row">SmolLM3-3B</th><td>68.45 / 54.05</td><td>65.95 / 47.20</td><td><b>&minus;18.75</b> <small>[&minus;26.50, &minus;11.45]</small></td><td>&minus;0.164 <small>[&minus;0.382, +0.032]</small></td></tr>
               <tr><th scope="row">Qwen-7B</th><td>73.15 / 45.87</td><td>67.86 / 36.12</td><td><b>&minus;31.75</b> <small>[&minus;44.15, &minus;20.57]</small></td><td>&minus;0.172 <small>[&minus;0.539, +0.211]</small></td></tr>
-            </tbody>
-            <tbody>
-              <tr><th scope="rowgroup" colspan="5"><span>SkipStepAdamW pretraining</span></th></tr>
-              <tr><th scope="row">OLMo 3 7B</th><td>71.78 / 60.84</td><td>70.64 / 56.16</td><td><b>&minus;14.47</b> <small>[&minus;20.21, &minus;8.45]</small></td><td>&minus;0.146 <small>[&minus;0.327, +0.053]</small></td></tr>
+              <tr><th scope="row">OLMo-3-7B</th><td>71.78 / 60.84</td><td>70.64 / 56.16</td><td><b>&minus;14.47</b> <small>[&minus;20.21, &minus;8.45]</small></td><td>&minus;0.146 <small>[&minus;0.327, +0.053]</small></td></tr>
             </tbody>
             <tbody>
               <tr><th scope="rowgroup" colspan="5"><span>Muon pretraining</span></th></tr>
-              <tr><th scope="row">OSP-1.4B (100B)</th><td>44.96 / 33.43</td><td>27.29 / 15.27</td><td><b>&minus;12.02</b> <small>[&minus;21.36, &minus;2.28]</small></td><td>&minus;0.239 <small>[&minus;0.525, +0.070]</small></td></tr>
               <tr><th scope="row">LittleLearner-1.3B</th><td>42.44 / 32.28</td><td>23.70 / 13.29</td><td><b>&minus;10.41</b> <small>[&minus;16.45, &minus;5.15]</small></td><td>&minus;0.284 <small>[&minus;0.745, +0.255]</small></td></tr>
+              <tr><th scope="row">OSP-1.4B</th><td>44.96 / 33.43</td><td>27.29 / 15.27</td><td><b>&minus;12.02</b> <small>[&minus;21.36, &minus;2.28]</small></td><td>&minus;0.239 <small>[&minus;0.525, +0.070]</small></td></tr>
               <tr><th scope="row">LittleLearner-5B</th><td>43.70 / 38.33</td><td>33.11 / 25.34</td><td><b>&minus;7.77</b> <small>[&minus;13.73, &minus;2.37]</small></td><td>&minus;0.164 <small>[&minus;0.366, +0.056]</small></td></tr>
             </tbody>
           </table>
         </div>
         <figcaption>
-          <p>The gap is Muon minus AdamW on Rebind in percentage points, computed from unrounded accuracies. The interaction subtracts the optimizer difference on Seen from that on Rebind, both in log odds. <b>Bold</b> estimates have a 95% interval that excludes zero.</p>
+          <p><b>Paired</b> uses the 5,879 of 6,144 Seen parent observations that both optimizers solve. <b>Own</b> conditions on each optimizer’s own successes. Gaps are Muon minus AdamW in points. Int. is the Rebind difference in log odds minus the Seen difference. Bold marks 95% intervals excluding zero.</p>
           <p>We resampled 16 families and two blocks in 10,000 paired draws, holding the rates and loss crossings fixed. Two blocks give limited information about variation across runs. The intervals have no adjustment for multiple comparisons.</p>
-          <p><a href="https://github.com/WenbinWang12/RebindEval/tree/main/analysis/open_weight_vartrace_12_reading_20261217/">Protocol and analysis</a> &middot; <a href="https://github.com/WenbinWang12/RebindEval/blob/main/analysis/open_weight_vartrace_12_reading_20261217/table1_open.csv">Full table (CSV)</a> &middot; <a href="https://github.com/WenbinWang12/RebindEval/blob/main/analysis/open_weight_vartrace_12_reading_20261217/equal_fit.png">Equal-fit figure</a> &middot; <a href="https://huggingface.co/datasets/WUrbane/rebindeval-results/resolve/main/OPEN_WEIGHT_VARTRACE_12_20261217.zip">Evaluation records (ZIP)</a></p>
+          <p><a href="https://github.com/WenbinWang12/RebindEval/tree/main/analysis/open_weight_vartrace_12_reading_20261217/">Protocol and analysis</a> &middot; <a href="https://github.com/WenbinWang12/RebindEval/blob/main/analysis/open_weight_vartrace_12_reading_20261217/table1_open.csv">Public-model statistics (CSV)</a> · <a href="data/paired.csv" download>Paired results (CSV)</a> · <a href="data/vartrace.csv" download>Table 1 (CSV)</a> &middot; <a href="https://github.com/WenbinWang12/RebindEval/blob/main/analysis/open_weight_vartrace_12_reading_20261217/equal_fit.png">Equal-fit figure</a> &middot; <a href="https://huggingface.co/datasets/WUrbane/rebindeval-results/resolve/main/OPEN_WEIGHT_VARTRACE_12_20261217.zip">Evaluation records (ZIP)</a></p>
         </figcaption>
       </figure>
     </div>
   </div>
 </section>
 
+<!-- ============ Controls ============ -->
+<section id="controls" class="alt">
+  <div class="wrap">
+    <div class="prose">
+      <span class="kicker">Table 3 · VarTrace controls</span>
+      <h2>What changes the gap at 300M?</h2>
+      <p>Starting from the AdamW-pretrained checkpoint, we first give names more roles in training. Then we test whether the gap persists when the optimizers move the weights by similar amounts. The tables report AdamW / Muon accuracies in percent and gaps in percentage points.</p>
+    </div>
+    <figure class="card fig">
+      <h3>More varied training roles</h3>
+      <a class="zoom" href="assets/reassignment.png"><img class="plate" loading="lazy" src="assets/reassignment.png" width="2140" height="850" alt="Reassigning half the training events raises Rebind accuracy from 32.0% to 88.1% for AdamW and from 20.4% to 84.4% for Muon. The smallest observed gap is at one quarter."></a>
+      <div class="tablewrap" id="reassignment">
+        <table class="t">
+            <caption><span>Two blocks · New name assignments</span></caption>
+            <thead><tr><th scope="col">Reassigned</th><th scope="col">One-role (%)</th><th scope="col">Seen</th><th scope="col">Rebind</th><th scope="col">Gap</th><th scope="col">Int.</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">0</th><td>77.6</td><td>92.4 / 95.9</td><td>32.0 / 20.4</td><td><b>−11.6</b></td><td><b>−1.25</b></td></tr>
+              <tr><th scope="row">1/8</th><td>13.6</td><td>92.0 / 91.4</td><td>76.2 / 68.7</td><td>−7.6</td><td>−0.33</td></tr>
+              <tr><th scope="row">1/4</th><td>7.2</td><td>90.8 / 91.6</td><td>83.9 / 81.8</td><td>−2.1</td><td>−0.23</td></tr>
+              <tr><th scope="row">1/2</th><td>3.4</td><td>91.2 / 92.2</td><td>88.1 / 84.4</td><td><b>−3.6</b></td><td>−0.49</td></tr>
+            </tbody>
+          </table>
+      </div>
+      <figcaption>
+        <p>We keep the test questions, schedule and learning rates fixed. No tested Rebind name–role pair enters training. As the fraction of reassigned training events rises, the share of names with one training role falls from 77.6% to 3.4%.</p>
+        <p>The prespecified change in Gap from 0 to 1/2 is <b>+7.9 points</b> (95% CI −0.2 to +18.0). The interval includes zero. The smallest gap, at 1/4, was identified after the runs. The interaction in log odds changes by +0.76 (−0.09 to +1.61) from 0 to 1/2.</p>
+      </figcaption>
+    </figure>
+    <figure class="card fig">
+      <h3>Similar changes in the weights</h3>
+      <div class="tablewrap" id="update-size">
+        <table class="t">
+            <caption><span>One block · AdamW learning rate fixed at 10⁻⁴</span></caption>
+            <thead><tr><th scope="col">Muon rate</th><th scope="col">Update (%)</th><th scope="col">Seen</th><th scope="col">Rebind</th><th scope="col">Gap</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">3 × 10⁻⁴</th><td>1.59 / 1.08</td><td>91.8 / 80.5</td><td>29.7 / 18.1</td><td><b>−11.6</b></td></tr>
+              <tr><th scope="row">5 × 10⁻⁴</th><td>1.59 / 1.66</td><td>91.8 / 89.8</td><td>29.7 / 21.0</td><td><b>−8.7</b></td></tr>
+              <tr><th scope="row">7 × 10⁻⁴</th><td>1.59 / 2.28</td><td>91.8 / 90.2</td><td>29.7 / 24.6</td><td>−5.1</td></tr>
+              <tr><th scope="row">1 × 10⁻³</th><td>1.59 / 3.18</td><td>91.8 / 96.5</td><td>29.7 / 22.0</td><td><b>−7.7</b></td></tr>
+            </tbody>
+          </table>
+      </div>
+      <figcaption>
+        <p>Update measures the parameter-weighted mean relative Frobenius displacement from pretraining over 224 hidden matrices. At the closest observed values, <b>1.59% and 1.66%</b>, Muon trails AdamW by 8.7 points on Rebind and by 9.0 on the 666 partners of 222 shared Seen problems.</p>
+        <p>Muon also trails by 2.3 points on Train and 2.0 points on Seen. One block cannot separate displacement from fit or the training path. Bold marks 95% intervals excluding zero, resampling families here and families and blocks for the reassignment experiment. <a href="data/controls.csv" download>Download both controls (CSV)</a></p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
 <!-- ============ Why ============ -->
-<section id="why" class="alt">
+<section id="why">
   <div class="wrap">
     <div class="prose">
       <span class="kicker">Analysis</span>
-      <h2>Why the gap arises</h2>
-      <p>Four explanations could produce a gap that appears only when names move. Each predicts something different, so the data can tell them apart. All four are tested on VarTrace.</p>
-    </div>
-
-    <div class="acc">
-      <div class="box card">
-        <span class="verdict no">Not supported</span>
-        <h3>Muon learns rebinding more slowly</h3>
-        <span class="if">Prediction: more epochs close the gap.</span>
-        <p>Trained for 1, 2, 4 and 8 epochs on six blocks, the gap stays negative at every scale and from both sources. At 1.2B from the Muon source it grows from &minus;28.3 points after one epoch to &minus;48.4 after eight.</p>
-      </div>
-      <div class="box card">
-        <span class="verdict no">Not supported</span>
-        <h3>The memory advantage of Muon</h3>
-        <span class="if">Prediction: Muon also memorizes facts better here.</span>
-        <p>A reduced replication confirms the published memory advantage in its own setting. Under our protocol, recall on BioFacts and TwoHop changes sign across scales and sources, while the rebinding interaction is negative in every setting. Two-hop composition never favours AdamW.</p>
-      </div>
-      <div class="box card">
-        <span class="verdict mid">Share, not module</span>
-        <h3>One particular module</h3>
-        <span class="if">Prediction: Muon on that module alone reproduces the gap.</span>
-        <p>Across 18 subsets of the hidden matrices under Muon (AdamW on the rest), Rebind accuracy falls with the share of parameters under Muon: &minus;3.2 to &minus;12.7 points per unit share from the AdamW source, &minus;10.3 to &minus;26.4 from the Muon source. Muon on Q/K and on V/O differ by at most 4.0 points.</p>
-      </div>
-      <div class="box card">
-        <span class="verdict ok">Supported</span>
-        <h3>The equal singular values of the update</h3>
-        <span class="if">Prediction: keeping the singular values restores rebinding.</span>
-        <p>Updates <i>U</i>&Sigma;<sup><i>p</i></sup><i>V</i><sup>&#8868;</sup> at equal Frobenius norm, compared at equal training loss: <i>p</i>&nbsp;=&nbsp;0 stays near Muon, and <i>p</i>&nbsp;=&nbsp;0.5 and <i>p</i>&nbsp;=&nbsp;1 lie above Muon in all six lines from 130M to 520M. From the Muon source, <i>p</i>&nbsp;=&nbsp;1 matches or exceeds AdamW at every scale.</p>
-      </div>
+      <h2>How the update rule affects rebinding</h2>
+      <p>The VarTrace gap between Muon and AdamW remains negative after 1, 2, 4 and 8 epochs at every scale and from both sources. The BioFacts and TwoHop controls show no consistent memorization advantage for Muon. We therefore vary the matrices that Muon updates and the singular values of those updates.</p>
     </div>
 
     <figure class="mech card fig">
       <div class="plate">
-        <div class="mech-legend" aria-hidden="true">
-          <span><svg viewBox="0 0 28 12"><line x1="1" y1="6" x2="27" y2="6" stroke="#84b9f3" stroke-width="2.4"/><circle cx="14" cy="6" r="3.6" fill="#84b9f3"/></svg>130M</span>
-          <span><svg viewBox="0 0 28 12"><line x1="1" y1="6" x2="27" y2="6" stroke="#338ced" stroke-width="2.4"/><circle cx="14" cy="6" r="3.6" fill="#338ced"/></svg>300M</span>
-          <span><svg viewBox="0 0 28 12"><line x1="1" y1="6" x2="27" y2="6" stroke="#1b64be" stroke-width="2.4"/><circle cx="14" cy="6" r="3.6" fill="#1b64be"/></svg>520M</span>
-          <span><svg viewBox="0 0 28 12"><line x1="1" y1="6" x2="27" y2="6" stroke="#0e3d7e" stroke-width="2.4"/><circle cx="14" cy="6" r="3.6" fill="#0e3d7e"/></svg>1.2B</span>
-          <span><svg viewBox="0 0 28 12"><line x1="1" y1="6" x2="27" y2="6" stroke="#555" stroke-width="2.4"/><circle cx="14" cy="6" r="3.6" fill="#555"/></svg>AdamW source</span>
-          <span><svg viewBox="0 0 28 12"><line x1="1" y1="6" x2="27" y2="6" stroke="#555" stroke-width="2.4" stroke-dasharray="5 3"/><circle cx="14" cy="6" r="3.3" fill="#fff" stroke="#555" stroke-width="1.8"/></svg>Muon source</span>
-        </div>
+        <img class="mech-legend" src="assets/why_legend.png" loading="lazy" width="1950" height="216" alt="Blue darkens with model scale from 130M through 300M and 520M to 1.2B. Solid lines show the AdamW source and dashed lines the Muon source.">
         <div class="mech-grid">
-          <figure><img src="assets/why_repeat.png" width="660" height="435" alt="Rebind gap of Muon minus AdamW against the number of epochs (1, 2, 4, 8): all lines stay below zero, and the 1.2B Muon-source line falls to about minus 48 points."><div>(a) More epochs</div></figure>
-          <figure><img src="assets/why_share.png" width="660" height="435" alt="Change in Rebind accuracy against the share of hidden parameters updated by Muon: every fitted line falls, most steeply at 1.2B from the Muon source."><div>(b) Muon on part of the network</div></figure>
-          <figure><img src="assets/why_spectral.png" width="660" height="435" alt="Rebind accuracy of Muon, of spectral updates with p equal to 0, 0.5 and 1, and of AdamW, at 130M to 520M: p equal to 0.5 and 1 lie above Muon in every line."><div>(c) Keeping the singular values</div></figure>
+          <figure>
+            <a class="zoom" href="assets/why_share.png"><img src="assets/why_share.png" loading="lazy" width="960" height="870" alt="The fitted relationship between Muon’s share of hidden parameters and Rebind accuracy slopes down for all eight settings."></a>
+            <div>(a) Module subsets</div>
+          </figure>
+          <figure>
+            <a class="zoom" href="assets/why_spectral.png"><img src="assets/why_spectral.png" loading="lazy" width="960" height="870" alt="At matched loss, retaining singular values with p equal to 0.5 or 1 improves Rebind accuracy over Muon in all six comparisons."></a>
+            <div>(b) Spectral updates</div>
+          </figure>
         </div>
       </div>
-      <figcaption><b>Tests of the explanations on VarTrace.</b> Line shade gives the scale and line style the pretraining source. <b>(a)</b> Rebind accuracy of Muon minus that of AdamW after 1, 2, 4 and 8 epochs, on six blocks. <b>(b)</b> Change in Rebind accuracy relative to AdamW on all hidden matrices, when Muon updates a subset of the hidden matrices and AdamW the rest; points are the 18 subsets, lines least-squares fits. <b>(c)</b> Rebind accuracy of updates <i>U</i>&Sigma;<sup><i>p</i></sup><i>V</i><sup>&#8868;</sup> next to Muon and AdamW, read where the training loss first reaches 1&times;10<sup>&minus;2</sup> (130M to 520M). The arms also differ in learning rate, so this shows that the singular values move rebinding without pinning down by how much. On iGSM from 300M to 1.2B, the arms with <i>p</i> = 0.5 and <i>p</i> = 1 lie above Muon in ten of twelve cases, but only <i>p</i> = 1 from the AdamW source has an interval above zero (at 300M and 1.2B), and after four epochs the advantage no longer holds.</figcaption>
+      <figcaption>
+        <p><b>(a) Module subsets.</b> Across 18 choices of hidden matrices, accuracy falls as Muon updates a larger share of the parameters. The fitted decrease per unit share is 3.2 to 12.7 points from the AdamW source and 10.3 to 26.4 from the Muon source.</p>
+        <p><b>(b) Spectral updates.</b> Rebind accuracy at the first 0.01 training loss crossing, using the values in Table 31. M and A denote Muon and AdamW. The updates <i>U</i>Σ<sup><i>p</i></sup><i>V</i><sup>⊤</sup> have the same Frobenius normalization. At <i>p</i> = 0.5 and 1 they score above Muon in all six comparisons shown.</p>
+        <p>From the Muon source, <i>p</i> = 1 falls at most 0.7 points short of AdamW. From the AdamW source it lies between Muon and AdamW at 130M and above AdamW at 300M and 520M. Learning rates also vary across these runs.</p>
+      </figcaption>
     </figure>
 
     <div class="theory card">
@@ -746,26 +838,47 @@ Question: What is the value of <mark>nir</mark>?</pre>
         <div>
           <span class="kicker">Theory</span>
           <h3 style="font-size:1.3rem">A model of one reasoning step</h3>
-          <p style="color:var(--ink-2)">A step reads an operand by scoring the premises of a problem with a bilinear map <i>W</i>. Two cues point to the right premise in training: a <i>match</i> signal of strength &gamma; that marks the premise defining the operand, and the <i>association</i> between the name and the role it held. In Rebind only the match is left. Trained from zero with a spectral update <i>U</i>&Sigma;<sup><i>p</i></sup><i>V</i><sup>&#8868;</sup>, <i>W</i> moves along one fixed direction, and the closed-form solution gives the Rebind margin against the premise in the operand's trained role as &Delta;<sub><i>t</i></sub>(1&nbsp;&minus;&nbsp;&kappa;<sub><i>p</i></sub>)/(1&nbsp;+&nbsp;&kappa;<sub><i>p</i></sub>), with</p>
+          <p style="color:var(--ink-2)">A step reads an operand by scoring the premises of a problem with a bilinear map <i>W</i>. Two cues point to the right premise in training: a <i>match</i> signal of strength &gamma; that marks the premise defining the operand, and the <i>association</i> between the name and the role it held. On Rebind, the old association points to a competing premise. Trained from zero with a spectral update <i>U</i>&Sigma;<sup><i>p</i></sup><i>V</i><sup>&#8868;</sup>, <i>W</i> moves along one fixed direction, and the closed-form solution gives the Rebind margin against the premise in the operand's trained role as &Delta;<sub><i>t</i></sub>(1&nbsp;&minus;&nbsp;&kappa;<sub><i>p</i></sub>)/(1&nbsp;+&nbsp;&kappa;<sub><i>p</i></sub>), with</p>
           <div class="eq" role="math" aria-label="kappa p equals beta over gamma squared times N plus one, times sigma zero over sigma one to the power one minus p">
             <span>&kappa;<sub><i>p</i></sub> =</span>
             <span class="frac"><span>&beta;</span><span>&gamma;<sup>2</sup>(<i>N</i>+1)</span></span>
             <span>(&sigma;<sub>0</sub>&thinsp;/&thinsp;&sigma;<sub>1</sub>)<sup>1&minus;<i>p</i></sup></span>
           </div>
-          <p style="color:var(--ink-2)">&sigma;<sub>0</sub> carries the match and &sigma;<sub>1</sub> the role&ndash;name associations. Because the match is the strongest gradient direction, &kappa;<sub><i>p</i></sub> is largest for Muon (<i>p</i>&nbsp;=&nbsp;0). When &kappa;<sub><i>p</i></sub>&nbsp;&gt;&nbsp;1 the step reads the operand from its old role.</p>
+          <p style="color:var(--ink-2)">&sigma;<sub>0</sub> carries the match and &sigma;<sub>1</sub> the role&ndash;name associations. When the match is the strongest gradient direction (σ<sub>0</sub> &gt; σ<sub>1</sub>), &kappa;<sub><i>p</i></sub> is largest for Muon (<i>p</i>&nbsp;=&nbsp;0). When &kappa;<sub><i>p</i></sub>&nbsp;&gt;&nbsp;1 the step reads the operand from its old role.</p>
         </div>
         <div>
           <h3>What the model predicts</h3>
           <ol>
-            <li><b>Fit and new numbers are untouched.</b> Train and Seen share one margin for every <i>p</i>; the optimizers differ only on Rebind.</li>
-            <li><b>Singular values matter.</b> Keeping more of them lowers &kappa;<sub><i>p</i></sub> and raises the Rebind margin, the order of the arms in panel (c).</li>
-            <li><b>Repetition cannot repair it.</b> More training scales the margin but leaves &kappa;<sub><i>p</i></sub> unchanged, as in panel (a).</li>
-            <li><b>Share, not module.</b> With Muon on a fraction of the matrices, &kappa; grows with that fraction whichever matrices they are, as in panel (b).</li>
-            <li><b>Errors read the old role.</b> The wrong premise with the smallest margin is the one in the operand's trained role.</li>
+            <li><b>Fit and new numbers.</b> At equal fit, Train and Seen share one margin for every <i>p</i>.</li>
+            <li><b>Singular values.</b> Keeping more of the momentum spectrum lowers κ<sub><i>p</i></sub> and raises the Rebind margin.</li>
+            <li><b>Repetition.</b> More training scales the margin but leaves κ<sub><i>p</i></sub> unchanged.</li>
+            <li><b>Parameter share.</b> With Muon on a fraction of the matrices and the gradient direction on the rest, κ grows with that fraction.</li>
+            <li><b>Old roles.</b> The strongest competitor is the premise in the operand’s trained role.</li>
           </ol>
-          <p style="color:var(--ink-2);margin-top:12px;font-size:.95rem">The same spectrum explains the memory advantage: a name-specific target lies in the small singular directions, which Muon learns as fast as the large one. That helps memorization and hurts rebinding.</p>
+          <p class="note">In this model the same update can help a name-specific memory and hurt rebinding. The model describes one read with fixed features.</p>
         </div>
       </div>
+    </div>
+
+    <div class="theory card" id="dense">
+      <span class="kicker">Dense features · Table 36</span>
+      <h3>How often does Adam fall between Muon and the gradient direction?</h3>
+      <p>We vary the widths of name features (37, 64, 128, 256) and premise features (7, 16, 32, 64), drawing 64 random bases for each of the 16 pairs. The ratio divides the mean Rebind margin against the old role by the training margin.</p>
+      <p>Adam’s ratio lies between Muon (−0.016) and the gradient direction (0.470) in <b>1,008 of 1,024</b> bases. It falls below Muon in 13, all at premise width 7. Mean simulated Rebind accuracy is 82.7% for Adam and 47.0% for Muon.</p>
+      <div class="tablewrap">
+        <table class="t">
+          <caption><span>Adam in the model of one reasoning step · 256 bases per width</span></caption>
+          <thead><tr><th scope="col">Premise width</th><th scope="col">Mean ratio</th><th scope="col">Above Muon</th><th scope="col">Between</th><th scope="col">Closer to <i>p</i> = 1</th><th scope="col">Rebind (%)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">7</th><td>0.196</td><td>243</td><td>241</td><td>109</td><td>74.3</td></tr>
+            <tr><th scope="row">16</th><td>0.265</td><td>256</td><td>255</td><td>179</td><td>83.5</td></tr>
+            <tr><th scope="row">32</th><td>0.280</td><td>256</td><td>256</td><td>212</td><td>85.8</td></tr>
+            <tr><th scope="row">64</th><td>0.287</td><td>256</td><td>256</td><td>232</td><td>87.1</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">All widths</th><td>0.257</td><td>1,011</td><td>1,008</td><td>732</td><td>82.7</td></tr></tfoot>
+        </table>
+      </div>
+      <p class="note">These counts measure variation across random feature bases in the simulation. For uniformly random frames, the theoretical result concerns expected projections at the first step only.</p>
     </div>
 
     <figure class="video">
@@ -784,35 +897,33 @@ Question: What is the value of <mark>nir</mark>?</pre>
 </section>
 
 <!-- ============ Failures ============ -->
-<section id="failures">
+<section id="failures" class="alt">
   <div class="wrap">
     <div class="prose">
       <span class="kicker">Error analysis</span>
       <h2>Where the failure occurs</h2>
-      <p>For every VarTrace Rebind problem we find the first output line that departs from a valid derivation. It may use a wrong operand name (<b>Name</b>), the right name with the value of another variable (<b>Value</b>), a wrong result (<b>Result</b>), or fail otherwise. At 1.2B, Muon has 383 additional wrong solutions from the AdamW source and 979 from the Muon source, and Name and Value errors account for 69% and 80% of them: at the largest scale most of the gap comes from reading operands. At smaller scales the picture is mixed.</p>
-      <p>When a Value error reads another variable, Muon picks one that sits in a role the operand held in training (class T) more often than chance in all eight settings, and more often than AdamW on average, as the model predicts. The excess is a few points, so the trained role explains part of the Value errors and leaves the rest open.</p>
+      <p>We classify the first error in a VarTrace derivation as a wrong operand name, a wrong operand value, a wrong result or another error. At 1.2B, name and value errors account for 264 of 383 excess errors flagged for Muon from the AdamW source (69%) and 786 of 979 from the Muon source (80%). At smaller scales the mix varies.</p>
+      <p>When Muon reads a wrong value, it picks a variable in the operand’s old training role more often than the pooled chance rate in all eight settings, by 2.5 to 10.6 points. Its rate exceeds AdamW’s by 0.5 to 7.1 points. The reverse class shows no consistent difference.</p>
     </div>
     <figure class="card fig" style="margin-top:26px">
-      <div class="plate fail">
-        <div><a class="zoom" href="assets/failure_kinds.png"><img src="assets/failure_kinds.png" width="1000" height="686" alt="Excess wrong solutions of Muon over AdamW by kind of first error, at four scales and two sources. At 1.2B, Name errors dominate the excess from the Muon source."></a><div class="sub">(a) First errors of the additional wrong solutions of Muon</div></div>
-        <div><a class="zoom" href="assets/failure_classes.png"><img src="assets/failure_classes.png" width="975" height="480" alt="Rate at which a Value error reads a variable of class T or class T2, minus chance. Muon reads class T above chance in all eight conditions; class T2 shows no consistent difference."></a><div class="sub">(b) Which variable is read in place of an operand <i>x</i></div></div>
-      </div>
-      <figcaption><b>Additional wrong solutions of Muon on VarTrace Rebind</b> (one epoch, pooled tiers, four blocks). (a) Count for Muon minus count for AdamW, by kind of first error; the label under each panel gives the total excess from the AdamW and the Muon source. (b) How often a Value error reads a variable of class T (it holds a role the operand held in training) or T2 (control: it was trained in the role the operand holds now), minus the rate of a random choice. Dots are the eight conditions, lines their mean.</figcaption>
+      <a class="zoom" href="assets/failures.png"><img class="plate" loading="lazy" src="assets/failures.png" width="1950" height="1411" alt="Excess errors by type and the rate of reading a variable in the old or reverse class relative to chance. At 1.2B, most excess errors involve reading operands."></a>
+      <figcaption><b>VarTrace after one epoch, pooled over four blocks.</b> (a) Counts from the first-error classifier, with a black tick for the net difference. The classifier misses some invalid derivations with correct final answers, so these totals differ from Table 1. (b) Old role means the variable now fills the operand’s training role. Reverse means the variable trained in the operand’s current role. The dashed lines mark the pooled chance rates across 15,810 value errors (19.7% for old role and 20.8% for reverse).</figcaption>
     </figure>
   </div>
 </section>
 
 <!-- ============ Scope ============ -->
-<section id="scope" class="alt">
+<section id="scope">
   <div class="wrap">
     <div class="prose">
       <span class="kicker">Scope</span>
       <h2>Limitations</h2>
       <ul class="scope">
         <li><b>Weaker evidence on iGSM.</b> Most iGSM names keep roles they held in training. The gap agrees with VarTrace in direction, but its interval excludes zero in three of eight settings and the interaction in one. Rebinding there also falls with the share of hidden matrices under Muon, at every scale.</li>
-        <li><b>Spectral arms.</b> The arms differ in learning rate as well as in spectrum, so the VarTrace comparison shows that the singular values move rebinding, not by how much. On iGSM from 300M to 1.2B, the arms with <i>p</i> = 0.5 and <i>p</i> = 1 lie above Muon in ten of twelve cases, but only <i>p</i> = 1 from the AdamW source has an interval above zero (at 300M and 1.2B), and after four epochs the advantage no longer holds.</li>
-        <li><b>Which pairs are new.</b> In a VarTrace variant that varies whether names keep one role in training and whether tested role&ndash;name pairs occur in training, the deficit at 130M is largest when names keep one role and the pairs are new, the condition of the main benchmark; from 300M on, no interaction interval in the variant excludes zero. An iGSM variant that withholds role&ndash;name pairs cannot separate the accounts, because both optimizers fail on withheld pairs.</li>
-        <li><b>Budget and scale.</b> The four-scale study selects hyperparameters for one epoch and averages over four to six blocks. Each pretraining source has one checkpoint per scale, up to 1.2B. The <a href="#public-models">exploratory extension</a> reaches 7B with two blocks per checkpoint. Architectures, tokenizers and pretraining data vary across these checkpoints, so the comparisons isolate the fine-tuning optimizer only within a checkpoint.</li>
+        <li><b>Spectral updates.</b> The arms differ in learning rate as well as spectrum. On iGSM, the effect is weaker beyond 130M and the advantage shrinks after four epochs. The multi-epoch comparison on VarTrace covers Muon and AdamW. The spectral variants on VarTrace use a one-epoch budget.</li>
+        <li><b>Training roles.</b> Reassignment also changes how often assignments repeat and how often names appear. The two-block comparison cannot isolate these effects.</li>
+        <li><b>Paired results.</b> The set of shared Seen parents depends on both trained models. Conditioning on those parents describes where the gap persists without identifying its cause.</li>
+        <li><b>Budget and scale.</b> The original VarTrace comparison uses four blocks per setting. The <a href="#public-models">public models</a> reach 7B with two blocks per checkpoint. Architectures, tokenizers and pretraining data vary, so we compare optimizers within each checkpoint.</li>
         <li><b>Run-to-run variation.</b> Training uses non-deterministic GPU kernels, so retraining one configuration can move the accuracy of a single model by several points. The paper compares paired blocks and reports bootstrap intervals over families and blocks.</li>
       </ul>
     </div>
@@ -820,7 +931,7 @@ Question: What is the value of <mark>nir</mark>?</pre>
 </section>
 
 <!-- ============ Resources ============ -->
-<section id="resources">
+<section id="resources" class="alt">
   <div class="wrap">
     <div class="prose">
       <span class="kicker">Release</span>
@@ -917,7 +1028,7 @@ print(tokenizer.decode(output[0, inputs["input_ids"].shape[1]:], skip_special_to
 </section>
 
 <!-- ============ Citation ============ -->
-<section id="citation" class="alt">
+<section id="citation">
   <div class="wrap">
     <div class="prose">
       <span class="kicker">Citation</span>
@@ -972,7 +1083,7 @@ print(tokenizer.decode(output[0, inputs["input_ids"].shape[1]:], skip_special_to
     });
   })();
 
-  // Keep both tables available when scripting is disabled.
+  // Keep all three tables available when scripting is disabled.
   (function () {
     var group = document.querySelector('#public-models .seg');
     var buttons = group.querySelectorAll('button');
@@ -991,21 +1102,29 @@ print(tokenizer.decode(output[0, inputs["input_ids"].shape[1]:], skip_special_to
 
   // Results chart: Seen and Rebind accuracy of both optimizers across scales (paper, Tables 1 and 2).
   (function () {
-    // Each row: scale, Train [AdamW, Muon] (VarTrace only), Seen, Rebind, Gap (Muon - AdamW on Rebind, points), interval excludes zero.
+    // Each row gives the scale, Train, Seen and Rebind score pairs, gap, significance and optional paired gap.
     var DATA = {
       vartrace: {
-        cap: '<b>VarTrace, after one epoch</b> (682 steps), valid-derivation scoring. Hollow markers: Seen (new numbers, trained names in trained roles). Filled markers: Rebind (trained names in roles they never held). The row under each axis gives the Gap, Muon − AdamW on Rebind in points; bold where the 95% bootstrap interval over families and blocks excludes zero. Hover or focus a scale for all numbers.',
-        A: [['130M', [94.6, 95.5], [90.1, 92.8], [17.2, 14.1], -3.1, false], ['300M', [97.3, 97.1], [92.8, 94.1], [29.7, 21.0], -8.7, true],
-            ['520M', [97.9, 98.0], [94.3, 95.9], [35.8, 22.3], -13.5, true], ['1.2B', [99.1, 98.6], [97.3, 96.6], [62.3, 49.5], -12.9, true]],
-        M: [['130M', [97.0, 97.0], [92.4, 91.5], [27.7, 12.6], -15.1, true], ['300M', [97.9, 97.6], [93.4, 95.4], [39.8, 25.7], -14.1, true],
-            ['520M', [99.0, 97.9], [94.6, 95.8], [49.3, 34.3], -15.0, true], ['1.2B', [98.8, 98.9], [97.6, 97.0], [79.6, 47.0], -32.6, true]]
+        cap: '<b>VarTrace after one epoch</b> (682 steps). Hollow markers show Seen accuracy and filled markers show Rebind accuracy. Gap is Muon minus AdamW on Rebind in points. Bold indicates a 95% bootstrap interval excluding zero. Hover or focus a scale to see the paired gap.',
+        A: [["130M", [94.6, 95.5], [90.1, 92.8], [17.2, 14.1], -3.1, false, -3.3],
+            ["300M", [97.3, 97.1], [92.8, 94.1], [29.7, 21.0], -8.7, true, -9.3],
+            ["520M", [97.9, 98.0], [94.3, 95.9], [35.8, 22.3], -13.5, true, -14.2],
+            ["1.2B", [99.1, 98.6], [97.3, 96.6], [62.3, 49.5], -12.9, true, -13.1]],
+        M: [["130M", [97.0, 97.0], [92.4, 91.5], [27.7, 12.6], -15.1, true, -16.2],
+            ["300M", [97.9, 97.6], [93.4, 95.4], [39.8, 25.7], -14.1, true, -15.2],
+            ["520M", [99.0, 97.9], [94.6, 95.8], [49.3, 34.3], -15.0, true, -15.6],
+            ["1.2B", [98.8, 98.9], [97.6, 97.0], [79.6, 47.0], -32.6, true, -33.1]]
       },
       igsm: {
-        cap: '<b>iGSM, after one epoch</b>, official iGSM solution check. Hollow markers: Seen; filled markers: Rebind. In iGSM most role–name pairs of a Rebind problem (93.0%) already occur in training, so rebinding is assignment-level only. The row under each axis gives the Gap, Muon − AdamW on Rebind in points; bold where the 95% bootstrap interval excludes zero.',
-        A: [['130M', null, [92.8, 93.0], [66.5, 60.2], -6.2, false], ['300M', null, [93.4, 93.7], [70.6, 66.3], -4.4, false],
-            ['520M', null, [95.6, 93.3], [83.6, 74.7], -9.0, true], ['1.2B', null, [95.7, 95.4], [88.0, 71.2], -16.8, true]],
-        M: [['130M', null, [92.0, 90.5], [73.9, 67.9], -6.1, true], ['300M', null, [94.1, 92.9], [79.9, 76.8], -3.1, false],
-            ['520M', null, [94.7, 96.2], [81.0, 78.0], -3.0, false], ['1.2B', null, [93.8, 97.6], [84.7, 88.1], 3.4, false]]
+        cap: '<b>iGSM after one epoch</b>, scored by the official solution check. Hollow markers show Seen and filled markers show Rebind. In iGSM, 93.0% of Rebind name–role pairs occur in training. Bold gaps have 95% intervals excluding zero.',
+        A: [["130M", [94.3, 94.2], [92.8, 93.0], [66.5, 60.2], -6.2, false],
+            ["300M", [94.9, 96.1], [93.4, 93.7], [70.6, 66.3], -4.4, false],
+            ["520M", [97.5, 95.9], [95.6, 93.3], [83.6, 74.7], -9.0, true],
+            ["1.2B", [97.5, 97.0], [95.7, 95.4], [88.0, 71.2], -16.8, true]],
+        M: [["130M", [95.1, 95.1], [92.0, 90.5], [73.9, 67.9], -6.1, true],
+            ["300M", [97.6, 97.4], [94.1, 92.9], [79.9, 76.8], -3.1, false],
+            ["520M", [96.5, 96.7], [94.7, 96.2], [81.0, 78.0], -3.0, false],
+            ["1.2B", [97.0, 98.0], [93.8, 97.6], [84.7, 88.1], 3.4, false]]
       }
     };
     var TITLES = { A: ['AdamW source', 'checkpoint pretrained with AdamW'], M: ['Muon source', 'checkpoint pretrained with Muon'] };
@@ -1068,7 +1187,10 @@ print(tokenizer.decode(output[0, inputs["input_ids"].shape[1]:], skip_special_to
       // Hit areas, one per scale, for hover and keyboard focus.
       rows.forEach(function (r, i) {
         var left = i ? (xs[i - 1] + xs[i]) / 2 : L, right = i < n - 1 ? (xs[i] + xs[i + 1]) / 2 : R + 4;
-        var lab = r[0] + ', ' + TITLES[src][0] + ': Seen AdamW ' + f1(r[2][0]) + ', Muon ' + f1(r[2][1]) + '; Rebind AdamW ' + f1(r[3][0]) + ', Muon ' + f1(r[3][1]) + '; Gap ' + sgn(r[4]) + ' points';
+        var lab = r[0] + ', ' + TITLES[src][0] + ', Train AdamW ' + f1(r[1][0]) + ', Muon ' + f1(r[1][1]) +
+          ', Seen AdamW ' + f1(r[2][0]) + ', Muon ' + f1(r[2][1]) + ', Rebind AdamW ' + f1(r[3][0]) +
+          ', Muon ' + f1(r[3][1]) + ', Gap ' + sgn(r[4]) + ' points';
+        if (r.length > 6) lab += ', Paired gap ' + sgn(r[6]) + ' points';
         s.push('<rect class="hit" data-i="' + i + '" x="' + left.toFixed(1) + '" y="' + (T - 10) + '" width="' + (right - left).toFixed(1) + '" height="' + (B - T + 66) + '" tabindex="0" aria-label="' + lab + '"/>');
       });
       s.push('</svg>');
@@ -1082,7 +1204,8 @@ print(tokenizer.decode(output[0, inputs["input_ids"].shape[1]:], skip_special_to
         if (r[1]) h += '<tr><td>Train</td><td>' + f1(r[1][0]) + '</td><td>' + f1(r[1][1]) + '</td></tr>';
         h += '<tr><td>Seen</td><td>' + f1(r[2][0]) + '</td><td>' + f1(r[2][1]) + '</td></tr>';
         h += '<tr><td>Rebind</td><td>' + f1(r[3][0]) + '</td><td>' + f1(r[3][1]) + '</td></tr></table>';
-        h += '<div class="g">Gap <b>' + sgn(r[4]) + '</b> points; interval ' + (r[5] ? 'excludes' : 'includes') + ' zero</div>';
+        h += '<div class="g">Gap <b>' + sgn(r[4]) + '</b> points, interval ' + (r[5] ? 'excludes' : 'includes') + ' zero</div>';
+        if (r.length > 6) h += '<div class="g">Paired gap <b>' + sgn(r[6]) + '</b> points</div>';
         tip.innerHTML = h; tip.hidden = false;
         var tw = tip.offsetWidth, left = xs[i] + 14;
         if (left + tw > W) left = xs[i] - 14 - tw;
@@ -1092,11 +1215,15 @@ print(tokenizer.decode(output[0, inputs["input_ids"].shape[1]:], skip_special_to
       function hide() { tip.hidden = true; xh.setAttribute('visibility', 'hidden'); }
       var hits = svg.querySelectorAll('.hit');
       for (var j = 0; j < hits.length; j++) {
-        hits[j].addEventListener('pointerenter', function (e) { show(+e.currentTarget.getAttribute('data-i')); });
+        hits[j].addEventListener('pointermove', function (e) { show(+e.currentTarget.getAttribute('data-i')); });
+        hits[j].addEventListener('pointerdown', function (e) { show(+e.currentTarget.getAttribute('data-i')); });
         hits[j].addEventListener('focus', function (e) { show(+e.currentTarget.getAttribute('data-i')); });
         hits[j].addEventListener('blur', hide);
       }
-      svg.addEventListener('pointerleave', hide);
+      svg.addEventListener('pointerleave', function () {
+        if (svg.contains(document.activeElement)) show(+document.activeElement.getAttribute('data-i'));
+        else hide();
+      });
     }
 
     function drawAll() {

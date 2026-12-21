@@ -115,8 +115,6 @@
       radial-gradient(50rem 22rem at 90% -10%, color-mix(in srgb, var(--muon) 11%, transparent), transparent 70%); }
     h1 { margin: 0 auto; max-width: 940px; font-size: clamp(2rem, 1.1rem + 3.3vw, 3.35rem); line-height: 1.08; font-weight: 800; letter-spacing: -.035em; }
     h1 .l2 { display: block; color: var(--ink-2); font-weight: 700; font-size: .62em; letter-spacing: -.02em; margin-top: 12px; line-height: 1.2; }
-    .authors { margin: 20px 0 0; color: var(--ink); font-size: 1.08rem; font-weight: 600; }
-    .authors span { margin: 0 .6em; color: var(--ink-3); font-weight: 400; }
     .tagline { margin: 18px auto 0; max-width: 720px; color: var(--ink-2); font-size: 1.1rem; line-height: 1.6; }
     .links { margin: 28px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
     .btn { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 999px; background: var(--btn); color: var(--btn-ink); border: 1px solid var(--btn); font-size: .94rem; font-weight: 600; line-height: 1; white-space: nowrap; transition: transform .15s ease, box-shadow .15s ease; }
@@ -389,7 +387,6 @@
 <div class="hero" id="top">
   <div class="wrap">
     <h1>Same Fit, Different Bindings:<span class="l2">Muon and AdamW Diverge on Variable Rebinding</span></h1>
-    <p class="authors">Wenbin Wang<span aria-hidden="true">&middot;</span>Lu Mi</p>
     <p class="tagline">When a familiar name takes on a new role, can a model still follow the calculation? On <b>RebindEval</b>, Muon and AdamW fine-tuning give similar accuracy on new numbers. Move the names to new roles in VarTrace, and Muon falls behind across eight original settings and twelve public models up to 7B.</p>
 
     <nav class="links" id="links" aria-label="Project links">

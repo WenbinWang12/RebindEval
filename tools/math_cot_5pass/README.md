@@ -1,0 +1,72 @@
+# Five passes over GSM8K
+
+This branch runs one experiment comparing AdamW and Muon during full fine-tuning of **SmolLM3-3B-Base**. It contains the protocol and runner. All outputs stay in a separate working directory. No results are claimed here.
+
+## Prepare one independent run per cluster
+
+Start in the repository root on Linux. Use one shared, writable filesystem per cluster with atomic directory creation. Keep the checkout fixed for the duration of a run. Use a fresh directory for each independent replication. Avoid an output directory inside a public checkout.
+
+The reference environment uses Python 3.10, PyTorch 2.5.1 with CUDA 12.1, Transformers 4.57.3 and tokenizers 0.22.1. Install a CUDA-enabled PyTorch suitable for the cluster in a dedicated environment. The verification commands below can run on a CPU with internet access. The model is pinned in [sources.py](../open_adamw_vt/sources.py). An existing verified model folder with REVISION and files.json works too.
+
+```bash
+set -euo pipefail
+export RUN="$HOME/runs/gsm8k_5pass"
+export SRC="$PWD/tools/math_cot_5pass"
+export MODEL="$RUN/models/SmolLM3-3B-Base"
+mkdir -p "$RUN"
+python -m pip install 'transformers==4.57.3' 'tokenizers==0.22.1' 'huggingface-hub==0.36.2' 'numpy<2' safetensors
+python tools/open_adamw_vt/prepare.py "$RUN/models" smol3b --curl
+python tools/open_adamw_vt/prepare.py "$RUN/models" smol3b --verify-only
+python "$SRC/mathdata.py" "$RUN/data" "$MODEL"
+python "$SRC/prepare_split.py" "$RUN/data" "$MODEL"
+```
+
+The first data command downloads [GSM8K main](https://github.com/openai/grade-school-math/tree/master/grade_school_math/data) if needed, verifies the raw files and checks token counts. The second independently reconstructs all 7,473 training-file assignments and checks [the CSV](gsm8k_split.csv). For offline nodes, transfer the verified model and both JSONL files to the cluster before launching. The shared directory must contain `data/train.jsonl` and `data/test.jsonl`.
+
+## Launch
+
+Each worker trains on a single BF16-capable GPU. Prefer 80 GB or more GPU memory, 4 CPU cores and 64–96 GiB host RAM per worker. The step-20 branch snapshot stays in host RAM. Disk outputs include per-question generation records, metrics and configurations. The runner does not retain model weights.
+
+**Scheduler allocations.** Give each worker exactly one visible GPU. Keep the scheduler's device mask. The following command runs inside one allocation and can complete the whole experiment alone. For parallel execution start several independent one-GPU workers using the same checkout, environment and RUN. Prefer one GPU model for the entire cluster. Use the local account, partition and wall-time settings. Up to six workers can share the initial grid. The first two workers run the smoke checks, and others wait at that stage.
+
+```bash
+python -u "$SRC/worker.py" "$RUN" --model "$MODEL"
+```
+
+For example, in a Slurm batch script after loading the environment and exporting the three paths above, use `srun --ntasks=1 --gpus-per-task=1 python -u "$SRC/worker.py" "$RUN" --model "$MODEL"`. Allocate one GPU per batch job. Multiple jobs can run that same command. Workers create a temporary `.coord.lock` directory to serialize job claims. If an interruption leaves a stale directory, check the recorded owner and archive the directory only after confirming that owner is gone. Keep enough wall time to finish at least one full training and evaluation path.
+
+**Shared machines without a scheduler.** Only on explicitly permitted physical GPUs, use one persistent process per card. For example, on physical GPU 4 use the following command from a detached terminal.
+
+```bash
+python -u "$SRC/worker.py" "$RUN" --model "$MODEL" --idle-gpu 4
+```
+
+This mode checks GPU utilization, memory and running compute processes for at least 60 seconds. It takes the local project lock, rechecks idleness and selects by UUID before starting a job. It leaves active jobs alone. It is unsuitable for managed allocations.
+
+## Queue and checks
+
+```bash
+python "$SRC/worker.py" "$RUN" --status
+# After all five pairs finish, regenerate the automatic report if needed.
+python "$SRC/report.py" "$RUN"
+```
+
+- The queue verifies both optimizers on short branch runs using development examples for the decoding checks. It then runs six full-length development candidates. An optimizer with a boundary winner gets one additional adjacent rate. Only the final development accuracy, then lower reference NLL and then lower learning rate determine the selected rate.
+- Training order uses seed 20261222 for tuning. The five formal pairs use seeds 20261223 through 20261227, rotating the first group from A to E. The two formal arms of each pair use the same GPU type. The queue records the code hashes, grid and seeds in `protocol.json` and the selected rates in `selected.json`.
+- Each claim creates `runs/<job>/claim.json`. Check `run.log`, `config.json`, `metrics.jsonl` and `COMPLETE.json` in that folder. A failed training process writes `FAILED.json` and pauses new claims. A killed worker may leave an incomplete claim. Verify that both worker and child have exited before archiving that job directory outside `runs/`. Diagnose the log, clear `PAUSE` after resolving the issue and restart missing workers on the unchanged protocol. A failed cell restarts from its base weights.
+- `touch "$RUN/STOP"` prevents new claims and lets active cells finish. Check for `DONE.json`, `report.md` and `report.json` for a completed run. The automatic report checks five pairs, matching schedules, all 1,319 test IDs and gold answers, point estimates and 10,000 paired bootstrap draws. For independent clusters use the first fully audited run in its entirety. Do not combine rates or seeds across clusters.
+
+## Study design
+
+Use 6,400 training problems in five groups of 1,280, 1,073 development problems and the official 1,319 test problems. The base prompt is `Question: {question}\nAnswer:\n`. Supervise the natural-language reference solution with calculator annotations removed, the final `####` answer and EOS. Weight each question equally. Score greedy completions of up to 512 tokens by the normalized final number after the last `####`. Count parse failures as errors and report loose scoring and truncation separately.
+
+The seven hidden projection matrices in each layer use the optimizer under study. Other parameters use AdamW at a peak learning rate of 3e-5. The training batch is 64 problems, with ten warmup steps and a cosine schedule to 10% over 500 updates. Use the project's existing [optimizer definitions](../open_adamw_vt/train.py). The initial rates are 3e-6, 1e-5 and 3e-5 for AdamW and 1e-4, 3e-4 and 1e-3 for Muon.
+
+| Path | Steps 1–20 | 21–40 | 41–60 | 61–80 | 81–100 | 101–500 |
+|:--|:--|:--|:--|:--|:--|:--|
+| Main, first group A | A | B | C | D | E | Four shuffled passes over all 6,400 |
+| Repeated subset | Shared A | A | A | A | A | End |
+
+The branch restores the same weights, optimizer states, step and random state. Across rotations the supervised token budget of the two 100-step paths differs by less than 0.023%. Each formal cell takes 580 updates including both paths.
+
+The primary contrast D measures the pass-5 minus pass-1 change in test accuracy under Muon minus the corresponding change under AdamW. Check the absolute changes and training NLL before interpreting a negative D as overfitting. The secondary contrast R compares the two optimizers' repeat-minus-fresh gaps at step 100. Compare repeat accuracy to step 20 as well, since an opportunity cost from fewer new questions can also produce a negative R. The short branch assesses the effect of repetition under the initial part of this schedule. It does not establish what would happen with 32,000 distinct questions.

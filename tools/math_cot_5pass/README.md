@@ -76,3 +76,22 @@ The seven hidden projection matrices in each layer use the optimizer under study
 The branch restores the same weights, optimizer states, step and random state. Across rotations the supervised token budget of the two 100-step paths differs by less than 0.023%. Each formal cell takes 580 updates including both paths.
 
 The primary contrast D measures the pass-5 minus pass-1 change in test accuracy under Muon minus the corresponding change under AdamW. Check the absolute changes and training NLL before interpreting a negative D as overfitting. The secondary contrast R compares the two optimizers' repeat-minus-fresh gaps at step 100. Compare repeat accuracy to step 20 as well, since an opportunity cost from fewer new questions can also produce a negative R. The short branch assesses the effect of repetition under the initial part of this schedule. It does not establish what would happen with 32,000 distinct questions.
+
+## Follow-up at matched training loss and compute
+
+Use a fresh directory with the same verified data and model. The replay fixes the learning rates selected by the training-loss rule above at 3e-5 for AdamW and 3e-4 for Muon. Each of the five pairs reuses the original order, 500-step schedule and microbatch size 8. The replay only runs the main path. It scores all 1,319 test items at each required checkpoint. Temporary copies of the previous probe weights stay in CPU memory.
+
+```bash
+MATCHED="${RUN}_matched"
+mkdir "$MATCHED"
+cp -a "$RUN/data" "$MATCHED/"
+# Launch one worker per allocated GPU. On shared hosts, use the idle option described above.
+python -u "$SRC/matched_worker.py" "$MATCHED" --model "$MODEL"
+python "$SRC/matched_worker.py" "$MATCHED" --status
+```
+
+- **Equal fit.** Measure mean per-question NLL on the same 640 training examples every ten steps, including initialization. At the first downward crossing of each target (0.3, 0.1, 0.03, 0.01, 0.003), score both endpoints and interpolate accuracy in log NLL. Exclude unreachable targets pairwise. An endpoint before step 100 can include unseen probe questions.
+- **Equal compute.** Use the cumulative AdamW costs at 100, 200, 300, 400 and 500 updates within each pair. Compare measured accuracy at the last update within each cap and separately interpolate between adjacent updates in cumulative FLOPs. Keep the original LR schedule at every point. These comparisons describe progress along a fixed trajectory. They do not measure performance after tuning each optimizer for a shorter horizon.
+- [Training FLOPs](compute_budget.py) count a multiply-add as two operations, include padded model matrix products, causal attention, supervised output positions and optimizer arithmetic including five Newton–Schulz iterations, and exclude evaluation. This analytical estimate omits model elementwise operations, kernel overhead and memory traffic. The same-step table holds model-only compute and examples fixed.
+
+The last worker runs [matched_report.py](matched_report.py) and writes `report.md`, `report.json` and `DONE.json`. The report retains the measured endpoints and budget residuals and uses 10,000 paired seed and question bootstrap draws. The intervals condition on the selected crossings.

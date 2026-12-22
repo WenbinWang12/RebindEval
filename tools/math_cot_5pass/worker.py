@@ -65,7 +65,7 @@ def missing(root, jobs):
             pending.append(job)
             continue
         finished = read(path)
-        steps = 3 if job["smoke"] else (500 if job["mode"] == "tune" else 580)
+        steps = 3 if job["smoke"] else (500 if job["mode"] in ("tune", "matched") else 580)
         if (any(finished[k] != v for k, v in job.items() if k != "name")
                 or finished["steps"] != steps):
             raise ValueError(f"Invalid completion record in {path}")
@@ -241,13 +241,13 @@ def idle(gpu):
     return int(memory) < 200 and int(busy) == 0 and not query(gpu, "compute-apps=pid")
 
 
-def run_one(args, kind, gpu, lock=None):
+def run_one(args, kind, gpu, lock=None, *, claim=advance, script="train.py"):
     root = args.root
-    job = advance(root, kind, gpu)
+    job = claim(root, kind, gpu)
     if not job:
         return None
     out = root / "runs" / job["name"]
-    command = [sys.executable, "-u", str(HERE / "train.py"), "--data-dir", str(root / "data"),
+    command = [sys.executable, "-u", str(HERE / script), "--data-dir", str(root / "data"),
                "--model", str(args.model), "--out-dir", str(out),
                "--microbatch", str(args.microbatch), "--eval-batch-size", str(args.eval_batch_size)]
     for key in ("mode", "optimizer", "seed", "first", "lr"):
@@ -269,7 +269,12 @@ def run_one(args, kind, gpu, lock=None):
     return job
 
 
-def watch(args):
+def formal_claimed(root):
+    stage, jobs, _ = plan(root)
+    return stage == "formal" and all((root / "runs" / j["name"]).exists() for j in jobs)
+
+
+def watch(args, *, claim=advance, script="train.py", all_claimed=formal_claimed):
     root = args.root
     card = args.idle_gpu
     since = None
@@ -296,9 +301,9 @@ def watch(args):
             continue
         if card is None:
             status("allocated")
-            if not run_one(args, kind, os.environ.get("CUDA_VISIBLE_DEVICES", "0")):
-                if plan(root)[0] == "formal" and all((root/"runs"/j["name"]).exists()
-                                                     for j in plan(root)[1]):
+            if not run_one(args, kind, os.environ.get("CUDA_VISIBLE_DEVICES", "0"),
+                           claim=claim, script=script):
+                if all_claimed(root):
                     return
                 time.sleep(10)
             continue
@@ -316,7 +321,8 @@ def watch(args):
                     fcntl.flock(fp, fcntl.LOCK_EX | fcntl.LOCK_NB)
                     if idle(card):
                         status("checking work")
-                        job = run_one(args, query(card, "gpu=name"), query(card, "gpu=uuid"), fp)
+                        job = run_one(args, query(card, "gpu=name"), query(card, "gpu=uuid"), fp,
+                                      claim=claim, script=script)
                     else:
                         since = None
         except (BlockingIOError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
@@ -324,7 +330,7 @@ def watch(args):
             status("waiting for lock or GPU query: "+str(error))
         if job:
             since = None
-            advance(root)
+            claim(root)
         if not done(root):
             time.sleep(15)
     status("finished" if (root/"DONE.json").exists() else "stopped")

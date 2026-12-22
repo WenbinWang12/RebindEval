@@ -177,7 +177,7 @@ def update(loss_for, model, opts, examples, step, peak, pad, microbatch):
                 nonpad_tokens=sum(len(ids) for ids, _ in rows))
 
 
-def run(args):
+def run(args, followup=None):
     if args.microbatch < 1 or BATCH % args.microbatch or args.eval_batch_size < 1:
         raise ValueError("microbatch must divide 64 and evaluation batch size must be positive")
     if not math.isfinite(args.lr) or args.lr <= 0:
@@ -237,6 +237,8 @@ def run(args):
                first_probe_ids=[r["id"] for r in panels["first"]],
                code_sha256={p.relative_to(HERE.parent).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
                             for p in files})
+    if followup is not None:
+        return followup(args, cfg, model, tokenizer, panels, main, opts, trainer)
     trainer.save(out / "config.json", cfg)
     results = {}
 
@@ -305,16 +307,20 @@ def run(args):
     print("Complete", out, "dev accuracy", dev["accuracy"], "dev NLL", dev["nll"], flush=True)
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+def parse_args(modes=("tune", "formal"), description=__doc__):
+    parser = argparse.ArgumentParser(description=description)
     for name in ("model", "data-dir", "out-dir"):
         parser.add_argument("--" + name, required=True, type=Path)
     parser.add_argument("--optimizer", choices=("adamw", "muon"), required=True)
     parser.add_argument("--lr", type=float, required=True)
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--first", choices=list(GROUPS), required=True)
-    parser.add_argument("--mode", choices=("tune", "formal"), required=True)
+    parser.add_argument("--mode", choices=modes, required=True)
     parser.add_argument("--microbatch", type=int, default=8)
     parser.add_argument("--eval-batch-size", type=int, default=64)
     parser.add_argument("--smoke", action="store_true")
-    run(parser.parse_args())
+    return parser.parse_args()
+
+
+if __name__ == "__main__":
+    run(parse_args())

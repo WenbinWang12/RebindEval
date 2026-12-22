@@ -51,34 +51,44 @@ class PlannerTests(unittest.TestCase):
 
     def test_last_ten_training_losses_override_dev_and_last_step(self):
         jobs = self.pending()
-        for arm, rates in {"adamw": [1e-7, 3e-7, 1e-6, 3e-6, 1e-5, 3e-5, 1e-4],
-                           "muon": [3e-6, 1e-5, 3e-5, 1e-4, 3e-4, 1e-3, 3e-3]}.items():
+        for arm, rates in {"adamw": [1e-6, 3e-6, 1e-5, 3e-5],
+                           "muon": [3e-5, 1e-4, 3e-4, 1e-3]}.items():
             self.assertEqual(sorted(lr for name, lr in jobs if name == arm), rates)
         for key, job in jobs.items():
-            if key in (("adamw", 3e-7), ("muon", 1e-3)):
+            if key in (("adamw", 3e-6), ("muon", 3e-4)):
                 self.finish(job, 0.1, first=1.0, last=0.9, dev=0.1)
             else:
                 self.finish(job, 0.2, first=0.0, last=0.1, dev=0.9)
-        self.check_formal(3e-7, 1e-3)
+        self.check_formal(3e-6, 3e-4)
+
+    def test_only_adamw_needs_an_upper_neighbor(self):
+        jobs = self.pending()
+        self.assertEqual(len(jobs), 8)
+        for key, job in jobs.items():
+            self.finish(job, 0.1 if key in (("adamw", 3e-5), ("muon", 3e-4)) else 0.2)
+        extra = self.pending()
+        self.assertEqual(set(extra), {("adamw", 1e-4)})
+        self.finish(extra["adamw", 1e-4], 0.3)
+        self.check_formal(3e-5, 3e-4)
 
     def test_ties_use_lower_rate_even_with_worse_dev(self):
         for (arm, lr), job in self.pending().items():
-            pair = {"adamw": (1e-6, 3e-6), "muon": (1e-4, 3e-4)}[arm]
+            pair = {"adamw": (3e-6, 1e-5), "muon": (1e-4, 3e-4)}[arm]
             self.finish(job, 0.2 if lr in pair else 0.4, dev=0.9 if lr == pair[1] else 0.5)
-        self.check_formal(1e-6, 1e-4)
+        self.check_formal(3e-6, 1e-4)
 
     def test_low_and_high_extensions_are_independent(self):
         for key, job in self.pending().items():
-            self.finish(job, 0.3 if key in (("adamw", 1e-7), ("muon", 3e-3)) else 0.5)
+            self.finish(job, 0.3 if key in (("adamw", 1e-6), ("muon", 1e-3)) else 0.5)
         jobs = self.pending()
-        self.assertEqual(set(jobs), {("adamw", 3e-8), ("muon", 1e-2)})
-        self.finish(jobs["adamw", 3e-8], 0.4)
-        self.assertEqual(set(self.pending()), {("muon", 1e-2)})
-        self.finish(jobs["muon", 1e-2], 0.2)
+        self.assertEqual(set(jobs), {("adamw", 3e-7), ("muon", 3e-3)})
+        self.finish(jobs["adamw", 3e-7], 0.4)
+        self.assertEqual(set(self.pending()), {("muon", 3e-3)})
+        self.finish(jobs["muon", 3e-3], 0.2)
         next_jobs = self.pending()
-        self.assertEqual(set(next_jobs), {("muon", 3e-2)})
-        self.finish(next_jobs["muon", 3e-2], 0.4)
-        self.check_formal(1e-7, 1e-2)
+        self.assertEqual(set(next_jobs), {("muon", 1e-2)})
+        self.finish(next_jobs["muon", 1e-2], 0.4)
+        self.check_formal(1e-6, 3e-3)
 
     def test_missing_and_nonfinite_train_loss_are_rejected(self):
         jobs = self.pending()

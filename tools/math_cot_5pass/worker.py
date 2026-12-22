@@ -17,11 +17,11 @@ import random
 
 HERE = Path(__file__).resolve().parent
 ARMS = ("adamw", "muon")
-# Keep the original names of candidates 0 through 4 when extending a sweep.
-RATES = dict(adamw={-2:1e-7, -1:3e-7, 0:1e-6, 1:3e-6, 2:1e-5, 3:3e-5, 4:1e-4},
-             muon={-2:3e-6, -1:1e-5, 0:3e-5, 1:1e-4, 2:3e-4, 3:1e-3, 4:3e-3})
-EXTRA = dict(adamw={-6:1e-9, -5:3e-9, -4:1e-8, -3:3e-8, 5:3e-4, 6:1e-3, 7:3e-3, 8:1e-2},
-             muon={-6:3e-8, -5:1e-7, -4:3e-7, -3:1e-6, 5:1e-2, 6:3e-2, 7:1e-1, 8:3e-1})
+# The four original training trajectories per optimizer form the initial grid.
+RATES = dict(adamw={0: 1e-6, 1: 3e-6, 2: 1e-5, 3: 3e-5},
+             muon={0: 3e-5, 1: 1e-4, 2: 3e-4, 3: 1e-3})
+EXTRA = dict(adamw={-4: 1e-8, -3: 3e-8, -2: 1e-7, -1: 3e-7, 4: 1e-4, 5: 3e-4, 6: 1e-3, 7: 3e-3},
+             muon={-4: 3e-7, -3: 1e-6, -2: 3e-6, -1: 1e-5, 4: 3e-3, 5: 1e-2, 6: 3e-2, 7: 1e-1})
 SELECTION = "minimize mean train_loss over main steps 491-500, then smaller peak LR"
 TUNE_SEED = 20261222
 HOST = socket.gethostname()
@@ -44,7 +44,7 @@ def tune(arm, i):
 
 
 def sweep():
-    return [tune(arm, i) for i in (2, 1, 3, 0, 4, -1, -2) for arm in ARMS]
+    return [tune(arm, i) for arm in ARMS for i in RATES[arm]]
 
 
 def checks():

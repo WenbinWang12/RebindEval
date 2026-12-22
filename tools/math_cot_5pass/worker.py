@@ -2,12 +2,14 @@
 import argparse
 from contextlib import contextmanager
 import fcntl
+from functools import lru_cache
 import hashlib
 import json
 import math
 import os
 from pathlib import Path
 import socket
+from statistics import fmean
 import subprocess
 import sys
 import time
@@ -15,8 +17,12 @@ import random
 
 HERE = Path(__file__).resolve().parent
 ARMS = ("adamw", "muon")
-RATES = dict(adamw=(1e-6, 3e-6, 1e-5, 3e-5, 1e-4),
-             muon=(3e-5, 1e-4, 3e-4, 1e-3, 3e-3))
+# Keep the original names of candidates 0 through 4 when extending a sweep.
+RATES = dict(adamw={-2:1e-7, -1:3e-7, 0:1e-6, 1:3e-6, 2:1e-5, 3:3e-5, 4:1e-4},
+             muon={-2:3e-6, -1:1e-5, 0:3e-5, 1:1e-4, 2:3e-4, 3:1e-3, 4:3e-3})
+EXTRA = dict(adamw={-6:1e-9, -5:3e-9, -4:1e-8, -3:3e-8, 5:3e-4, 6:1e-3, 7:3e-3, 8:1e-2},
+             muon={-6:3e-8, -5:1e-7, -4:3e-7, -3:1e-6, 5:1e-2, 6:3e-2, 7:1e-1, 8:3e-1})
+SELECTION = "minimize mean train_loss over main steps 491-500, then smaller peak LR"
 TUNE_SEED = 20261222
 HOST = socket.gethostname()
 
@@ -32,12 +38,13 @@ def write(path, record):
 
 
 def tune(arm, i):
-    return dict(name=f"tune_{arm}_{i}", mode="tune", optimizer=arm,
-                seed=TUNE_SEED, first="A", lr=RATES[arm][i], smoke=False)
+    suffix = i if i >= 0 else f"low{-i}"
+    return dict(name=f"tune_{arm}_{suffix}", mode="tune", optimizer=arm,
+                seed=TUNE_SEED, first="A", lr=(RATES[arm] | EXTRA[arm])[i], smoke=False)
 
 
 def sweep():
-    return [tune(arm, i) for i in (2, 1, 3) for arm in ARMS]
+    return [tune(arm, i) for i in (2, 1, 3, 0, 4, -1, -2) for arm in ARMS]
 
 
 def checks():
@@ -60,18 +67,57 @@ def missing(root, jobs):
         finished = read(path)
         steps = 3 if job["smoke"] else (500 if job["mode"] == "tune" else 580)
         if (any(finished[k] != v for k, v in job.items() if k != "name")
-                or finished["steps"] != steps or not 0 <= finished["dev_accuracy"] <= 1
-                or not 0 <= finished["dev_nll"] < math.inf):
+                or finished["steps"] != steps):
             raise ValueError(f"Invalid completion record in {path}")
+        if job["mode"] == "formal" and not (0 <= finished["dev_accuracy"] <= 1
+                                             and 0 <= finished["dev_nll"] < math.inf):
+            raise ValueError(f"Invalid evaluation in {path}")
     return pending
 
 
-def choose(root, jobs):
+@lru_cache(maxsize=64)
+def training_loss(path, mtime_ns, size):
+    """Cache completed logs by file version across queue polls."""
+    losses = []
+    with path.open(encoding="utf-8") as stream:
+        for step, line in enumerate(stream, 1):
+            row = json.loads(line)
+            loss = row.get("train_loss")
+            if (row.get("branch") != "main" or row.get("step") != step
+                    or type(loss) not in (int, float) or not 0 <= loss < math.inf):
+                raise ValueError(f"Invalid training record in {path} at step {step}")
+            losses.append(loss)
+    if len(losses) != 500:
+        raise ValueError(f"Expected 500 training updates in {path}")
+    return fmean(losses[-10:])
+
+
+def score(root, job):
+    path = root / "runs" / job["name"] / "metrics.jsonl"
+    stat = path.stat()
+    return training_loss(path, stat.st_mtime_ns, stat.st_size)
+
+
+def search(root, arm):
+    """Replay the search using only completed training trajectories."""
+    lo, hi = min(RATES[arm]), max(RATES[arm])
     scores = {}
-    for job in jobs:
-        result = read(root / "runs" / job["name"] / "COMPLETE.json")
-        scores[job["lr"]] = (-result["dev_accuracy"], result["dev_nll"], job["lr"])
-    return min(scores, key=scores.get)
+    while True:
+        for i in range(lo, hi + 1):
+            if i in scores:
+                continue
+            job = tune(arm, i)
+            if missing(root, [job]):
+                return job, None, scores
+            scores[i] = score(root, job)
+        # Indices strictly increase with peak LR, including the extensions.
+        best = min(scores, key=lambda i: (scores[i], i))
+        if lo < best < hi:
+            return None, tune(arm, best)["lr"], scores
+        next_i = lo - 1 if best == lo else hi + 1
+        if next_i not in EXTRA[arm]:
+            return None, None, scores
+        lo, hi = min(lo, next_i), max(hi, next_i)
 
 
 def plan(root):
@@ -79,17 +125,13 @@ def plan(root):
         todo = missing(root, jobs)
         if todo:
             return stage, todo, {}
-    extra = []
-    for arm in ARMS:
-        center = choose(root, [tune(arm, i) for i in (1, 2, 3)])
-        idx = RATES[arm].index(center)
-        if idx != 2:
-            extra.append(tune(arm, 0 if idx == 1 else 4))
-    todo = missing(root, extra)
+    results = {arm: search(root, arm) for arm in ARMS}
+    todo = [job for job, _, _ in results.values() if job]
     if todo:
         return "extend", todo, {}
-    rates = {arm: choose(root, [j for j in sweep()+extra if j["optimizer"] == arm])
-             for arm in ARMS}
+    rates = {arm: result[1] for arm, result in results.items()}
+    if None in rates.values():
+        return "unresolved", [], {}
     todo = missing(root, formal(rates))
     return ("formal" if todo else "report"), todo, rates
 
@@ -127,7 +169,8 @@ def init(root):
     (root / "logs").mkdir(exist_ok=True)
     protocol = dict(code=source_hashes(), smoke=checks(), grid=sweep(),
                     seeds={g:TUNE_SEED+1+i for i, g in enumerate("ABCDE")},
-                    boundary="one adjacent rate per optimizer if an edge wins", rates=RATES)
+                    selection=SELECTION, rates=RATES, extensions=EXTRA,
+                    boundary="extend winning edge until interior, pause if grid exhausted")
     with locked(root / ".coord.lock"):
         path = root / "protocol.json"
         if not path.exists():
@@ -146,13 +189,23 @@ def advance(root, kind=None, gpu=None):
         if done(root) or (root / "PAUSE").exists():
             return None
         stage, todo, rates = plan(root)
-        if rates and not (root / "selected.json").exists():
+        if stage == "unresolved":
+            (root / "PAUSE").touch()
+            print("Training-loss minimum still at search boundary. Formal runs blocked.", flush=True)
+            return None
+        if (root / "selected.json").exists():
+            if read(root / "selected.json") != rates or read(root / "search.json")["selected"] != rates:
+                raise ValueError("Training losses disagree with frozen rates")
+        elif rates:
+            grid = {arm: [dict(lr=tune(arm, i)["lr"], train_loss_last10_mean=loss)
+                          for i, loss in sorted(search(root, arm)[2].items())] for arm in ARMS}
+            write(root / "search.json", dict(selection=SELECTION, grid=grid, selected=rates))
             write(root / "selected.json", rates)
         if stage == "report":
             subprocess.run([sys.executable, str(HERE / "report.py"), str(root)], check=True)
             result = read(root / "report.json")
             if result["learning_rates"] != rates or result["pairs"] != 5:
-                raise ValueError("Report disagrees with the validation decisions")
+                raise ValueError("Report disagrees with the training-loss selection")
             write(root / "DONE.json", dict(time=time.time(), rates=rates, pairs=5))
             return None
         if kind is None:

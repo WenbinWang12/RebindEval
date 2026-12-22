@@ -27,7 +27,7 @@ The first data command downloads [GSM8K main](https://github.com/openai/grade-sc
 
 Each worker trains on a single BF16-capable GPU. Prefer 80 GB or more GPU memory, 4 CPU cores and 64–96 GiB host RAM per worker. The step-20 branch snapshot stays in host RAM. Disk outputs include per-question generation records, metrics and configurations. The runner does not retain model weights.
 
-**Scheduler allocations.** Give each worker exactly one visible GPU. Keep the scheduler's device mask. The following command runs inside one allocation and can complete the whole experiment alone. For parallel execution start several independent one-GPU workers using the same checkout, environment and RUN. Prefer one GPU model for the entire cluster. Use the local account, partition and wall-time settings. Up to six workers can share the initial grid. The first two workers run the smoke checks, and others wait at that stage.
+**Scheduler allocations.** Give each worker exactly one visible GPU. Keep the scheduler's device mask. The following command runs inside one allocation and can complete the whole experiment alone. For parallel execution start several independent one-GPU workers using the same checkout, environment and RUN. Prefer one GPU model for the entire cluster. Use the local account, partition and wall-time settings. Up to fourteen workers can share the initial grid. The first two workers run the smoke checks, and others wait at that stage.
 
 ```bash
 python -u "$SRC/worker.py" "$RUN" --model "$MODEL"
@@ -51,8 +51,9 @@ python "$SRC/worker.py" "$RUN" --status
 python "$SRC/report.py" "$RUN"
 ```
 
-- The queue verifies both optimizers on short branch runs using development examples for the decoding checks. It then runs six full-length development candidates. An optimizer with a boundary winner gets one additional adjacent rate. Only the final development accuracy, then lower reference NLL and then lower learning rate determine the selected rate.
-- Training order uses seed 20261222 for tuning. The five formal pairs use seeds 20261223 through 20261227, rotating the first group from A to E. The two formal arms of each pair use the same GPU type. The queue records the code hashes, grid and seeds in `protocol.json` and the selected rates in `selected.json`.
+- Two short smoke runs check the code paths using development examples. Each optimizer then gets seven full five-pass training runs on the same data order. Rank learning rates by the **lowest arithmetic mean of the logged training loss over steps 491–500**. These ten batches contain the same 640 training questions across candidates. Break exact ties by smaller learning rate. The validation and test sets have no role in learning rate selection, including decisions to expand the grid. The training probe NLL is a separate diagnostic.
+- If a minimum is at either edge, evaluate the next rate in that direction and repeat for that optimizer. Start the formal pairs only when both winning rates have a measured lower and higher neighbor. Each side allows four additional steps on the logarithmic grid in `protocol.json`. If a minimum still falls on an edge, the worker pauses with status `unresolved`. Use a new run for a wider grid.
+- Training order uses seed 20261222 for tuning. The five formal pairs use seeds 20261223 through 20261227, rotating the first group from A to E. The two formal arms of each pair use the same GPU type. The queue records the code hashes, grid and seeds in `protocol.json`, the training scores in `search.json` and the frozen rates in `selected.json`. A run created under the earlier development-based selection rule must stay in a separate directory.
 - Each claim creates `runs/<job>/claim.json`. Check `run.log`, `config.json`, `metrics.jsonl` and `COMPLETE.json` in that folder. A failed training process writes `FAILED.json` and pauses new claims. A killed worker may leave an incomplete claim. Verify that both worker and child have exited before archiving that job directory outside `runs/`. Diagnose the log, clear `PAUSE` after resolving the issue and restart missing workers on the unchanged protocol. A failed cell restarts from its base weights.
 - `touch "$RUN/STOP"` prevents new claims and lets active cells finish. Check for `DONE.json`, `report.md` and `report.json` for a completed run. The automatic report checks five pairs, matching schedules, all 1,319 test IDs and gold answers, point estimates and 10,000 paired bootstrap draws. For independent clusters use the first fully audited run in its entirety. Do not combine rates or seeds across clusters.
 
@@ -60,7 +61,12 @@ python "$SRC/report.py" "$RUN"
 
 Use 6,400 training problems in five groups of 1,280, 1,073 development problems and the official 1,319 test problems. The base prompt is `Question: {question}\nAnswer:\n`. Supervise the natural-language reference solution with calculator annotations removed, the final `####` answer and EOS. Weight each question equally. Score greedy completions of up to 512 tokens by the normalized final number after the last `####`. Count parse failures as errors and report loose scoring and truncation separately.
 
-The seven hidden projection matrices in each layer use the optimizer under study. Other parameters use AdamW at a peak learning rate of 3e-5. The training batch is 64 problems, with ten warmup steps and a cosine schedule to 10% over 500 updates. Use the project's existing [optimizer definitions](../open_adamw_vt/train.py). The initial rates are 3e-6, 1e-5 and 3e-5 for AdamW and 1e-4, 3e-4 and 1e-3 for Muon.
+The seven hidden projection matrices in each layer use the optimizer under study. Other parameters use AdamW at a peak learning rate of 3e-5. The training batch is 64 problems, with ten warmup steps and a cosine schedule to 10% over 500 updates. Use the project's existing [optimizer definitions](../open_adamw_vt/train.py).
+
+| Optimizer | Initial peak learning rates |
+|:--|:--|
+| AdamW | 1e-7, 3e-7, 1e-6, 3e-6, 1e-5, 3e-5, 1e-4 |
+| Muon | 3e-6, 1e-5, 3e-5, 1e-4, 3e-4, 1e-3, 3e-3 |
 
 | Path | Steps 1–20 | 21–40 | 41–60 | 61–80 | 81–100 | 101–500 |
 |:--|:--|:--|:--|:--|:--|:--|

@@ -127,8 +127,20 @@ def summarize(root, pairs, draws, seed):
         metrics["changes_pp"] = dict(zip(LABELS, (100 * v.mean(axis=1)).tolist()))
         details[first] = metrics
     estimates = bootstrap(np.stack(values), draws, seed)
-    return dict(pairs=pairs, test_questions=len(gold), draws=draws, bootstrap_seed=seed, learning_rates=rates,
-                estimates=estimates, by_first_group=details)
+    result = dict(pairs=pairs, test_questions=len(gold), draws=draws, bootstrap_seed=seed, learning_rates=rates,
+                  estimates=estimates, by_first_group=details)
+    if (root / "search.json").exists():
+        search = read(root / "search.json")
+        if search["selected"] != rates or read(root / "selected.json") != rates:
+            raise ValueError("Formal learning rates disagree with the frozen training sweep")
+        for arm in ARMS:
+            grid = search["grid"][arm]
+            best = min(grid, key=lambda x: (x["train_loss_last10_mean"], x["lr"]))
+            tested = [x["lr"] for x in grid]
+            if best["lr"] != rates[arm] or not min(tested) < best["lr"] < max(tested):
+                raise ValueError(f"Expected an interior training-loss minimum for {arm}")
+        result["search"] = search
+    return result
 
 
 def markdown(result):
@@ -139,8 +151,18 @@ def markdown(result):
              f"{note}{pairs} paired training seeds and {N_TEST:,} shared test questions. "
              "Accuracy uses the final numeric answer. Unparsed answers count as errors.", "",
              f"Peak learning rates were {result['learning_rates']['adamw']:g} for AdamW "
-             f"and {result['learning_rates']['muon']:g} for Muon.", "",
-             "## Changes in test accuracy", "",
+             f"and {result['learning_rates']['muon']:g} for Muon.", ""]
+    if "search" in result:
+        lines += ["## Learning rate selection", "",
+                  "Each optimizer minimizes the mean training loss over updates 491–500 of a separate "
+                  "tuning run. Ties favor the lower rate. Development and test scores have no role in selection.",
+                  "", "| Optimizer | Peak LR | Mean training loss | Selected |", "|:--|--:|--:|:--|"]
+        for arm, label in zip(ARMS, ("AdamW", "Muon")):
+            for row in result["search"]["grid"][arm]:
+                mark = "Yes" if row["lr"] == result["learning_rates"][arm] else ""
+                lines.append(f"| {label} | {row['lr']:g} | {row['train_loss_last10_mean']:.8g} | {mark} |")
+        lines.append("")
+    lines += ["## Changes in test accuracy", "",
              "| Comparison | Change (pp) | 95% interval (pp) |", "|:--|--:|--:|"]
     for key, label in LABELS.items():
         estimate = result["estimates"][key]
@@ -180,7 +202,7 @@ def markdown(result):
     mismatch = [k for k, x in details.items() if not x["same_gpu_type"]]
     if mismatch:
         lines += ["", "GPU types differed between arms for groups " + ", ".join(mismatch) + "."]
-    lines += ["", "Dev selection maximizes accuracy across passes 1–5, breaking ties by lower dev NLL "
+    lines += ["", "The retrospective best dev pass maximizes accuracy across passes 1–5, breaking ties by lower dev NLL "
               "and then earlier pass. [Per-run results](report.json) include test changes from the selected pass.", ""]
     return "\n".join(lines)
 

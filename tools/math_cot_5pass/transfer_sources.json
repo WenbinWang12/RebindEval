@@ -1,0 +1,1723 @@
+{
+  "version": 1,
+  "bases": [
+    {
+      "size": "130m",
+      "pretrain": "adamw",
+      "repo": "OptimizerStudy/adamw_130m_4",
+      "revision": "e904726c24e1d2e753a223822bd1a2d1e6c2b8a3",
+      "subfolder": "",
+      "sha256": {
+        "config.json": "5620cd9d424b5b51294c324dbc3204b205f1c888bdfe54189ab8009c092b5d08",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "7c13e62ab7c127945d8b0c26f301f8ea3b9bfdd054b2c431adf577aa827ab4d5",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "feb7ebb606d7fb96d3bee40bf30ce2b2b03136514bf68d46e9322b96b821dea0"
+      },
+      "model_bytes": 1062373160
+    },
+    {
+      "size": "130m",
+      "pretrain": "muon",
+      "repo": "OptimizerStudy/muon_130m_4",
+      "revision": "f28cd92dd492ebcba508f6ddbbd84c8314b8ed28",
+      "subfolder": "",
+      "sha256": {
+        "config.json": "7ab29fbc274a737a9450089c9b1ce1c325204668f33f0aec834918907139d52c",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "0f0fe367120fe9a9d41169e1a55796238ff2ea0bfef8e5bbb75d846e8f90ee8a",
+        "special_tokens_map.json": "849070cae53bd45439e64ce5b1ddd650a66081b1bd47895c5a58939a05055579",
+        "model.safetensors": "105824d544a3dd137e1adcbc462ccad79292675516118ce4379156ce4e8fc51f"
+      },
+      "model_bytes": 1062373160
+    },
+    {
+      "size": "300m",
+      "pretrain": "adamw",
+      "repo": "OptimizerStudy/adamw_300m_4",
+      "revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+      "subfolder": "",
+      "sha256": {
+        "config.json": "56768cc44c857f573cafed239586fd8e6132c37b313671816c13bf4aa2e38683",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "2771bc9ee637770da3f262af28ce7540adfd0f6e14507b05a96798b0543d9233"
+      },
+      "model_bytes": 1996197056
+    },
+    {
+      "size": "300m",
+      "pretrain": "muon",
+      "repo": "OptimizerStudy/muon_300m_4",
+      "revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
+      "subfolder": "",
+      "sha256": {
+        "config.json": "86d9b5f5271cb550e427665cc451c90750447eb0b4b1aa5137154213de7a2cc4",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "84d88b7df06b193530050fe1108eadf2ba25e1f0573a8acd1ac28d703a90aa65"
+      },
+      "model_bytes": 1996197056
+    },
+    {
+      "size": "520m",
+      "pretrain": "adamw",
+      "repo": "OptimizerStudy/adamw_520m_4",
+      "revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
+      "subfolder": "",
+      "sha256": {
+        "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "760fab38162aea00ab5ee6fd37a869d52d79615105759017fce5b0dcdede317b"
+      },
+      "model_bytes": 3198456520
+    },
+    {
+      "size": "520m",
+      "pretrain": "muon",
+      "repo": "OptimizerStudy/muon_520m_4",
+      "revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
+      "subfolder": "",
+      "sha256": {
+        "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "b27431afbf5b7eb472ea12e70562194b3884c7764d9d0934a26caa360d5232f5"
+      },
+      "model_bytes": 3198456520
+    },
+    {
+      "size": "1.2b",
+      "pretrain": "adamw",
+      "repo": "OptimizerStudy/adamw_1.2b_4",
+      "revision": "573d75c184a5b4f21f70ac7b1403c5ad71e6fb7c",
+      "subfolder": "",
+      "sha256": {
+        "config.json": "77b9aa7ae6c2f2bdf1d9b1e755eabae6f523c3b2d1f7377082fe7024afecf20a",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "b198e5422a3abc480cc7f1b3e0ef147d10e52212309d080c2d5bdfee5fc5cb8e"
+      },
+      "model_bytes": 6408280776
+    },
+    {
+      "size": "1.2b",
+      "pretrain": "muon",
+      "repo": "OptimizerStudy/muon_1.2b_4",
+      "revision": "4d7aac2618f2c860f6c366bb4348580645bd6c5a",
+      "subfolder": "",
+      "sha256": {
+        "config.json": "77b9aa7ae6c2f2bdf1d9b1e755eabae6f523c3b2d1f7377082fe7024afecf20a",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "e691a659c65fb15ccf493207b001f1f18fbf545e93f44c2b780c6c2d8737f4f0"
+      },
+      "model_bytes": 6408280776
+    }
+  ],
+  "sources": [
+    {
+      "task": "vartrace",
+      "size": "130m",
+      "pretrain": "adamw",
+      "optimizer": "adamw",
+      "passes": 1,
+      "step": 682,
+      "repo": "WUrbane/vartrace-multipass-130m",
+      "revision": "f673e6540007c1f47cbc5f2c42f15ee9b9cbbf8b",
+      "subfolder": "pretrain-adamw_finetune-adamw_passes-1",
+      "base_repo": "OptimizerStudy/adamw_130m_4",
+      "base_revision": "e904726c24e1d2e753a223822bd1a2d1e6c2b8a3",
+      "sha256": {
+        "config.json": "5620cd9d424b5b51294c324dbc3204b205f1c888bdfe54189ab8009c092b5d08",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "7c13e62ab7c127945d8b0c26f301f8ea3b9bfdd054b2c431adf577aa827ab4d5",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "ee352c7701c83d4c98c195828b345f47c36d3c825342d18d0e732ca35c899b6b"
+      },
+      "model_bytes": 1062373160
+    },
+    {
+      "task": "vartrace",
+      "size": "130m",
+      "pretrain": "adamw",
+      "optimizer": "adamw",
+      "passes": 2,
+      "step": 1364,
+      "repo": "WUrbane/vartrace-multipass-130m",
+      "revision": "f673e6540007c1f47cbc5f2c42f15ee9b9cbbf8b",
+      "subfolder": "pretrain-adamw_finetune-adamw_passes-2",
+      "base_repo": "OptimizerStudy/adamw_130m_4",
+      "base_revision": "e904726c24e1d2e753a223822bd1a2d1e6c2b8a3",
+      "sha256": {
+        "config.json": "5620cd9d424b5b51294c324dbc3204b205f1c888bdfe54189ab8009c092b5d08",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "7c13e62ab7c127945d8b0c26f301f8ea3b9bfdd054b2c431adf577aa827ab4d5",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "65289052e40319d7de1a704706a8452df6e2e1991e24110e17748c556a24e58c"
+      },
+      "model_bytes": 1062373160
+    },
+    {
+      "task": "vartrace",
+      "size": "130m",
+      "pretrain": "adamw",
+      "optimizer": "adamw",
+      "passes": 4,
+      "step": 2728,
+      "repo": "WUrbane/vartrace-multipass-130m",
+      "revision": "f673e6540007c1f47cbc5f2c42f15ee9b9cbbf8b",
+      "subfolder": "pretrain-adamw_finetune-adamw_passes-4",
+      "base_repo": "OptimizerStudy/adamw_130m_4",
+      "base_revision": "e904726c24e1d2e753a223822bd1a2d1e6c2b8a3",
+      "sha256": {
+        "config.json": "5620cd9d424b5b51294c324dbc3204b205f1c888bdfe54189ab8009c092b5d08",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "7c13e62ab7c127945d8b0c26f301f8ea3b9bfdd054b2c431adf577aa827ab4d5",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "6493013b25d1bb4d6fbfa7c8ac0332f01fe2855bcd4201732c00c767b05a5a78"
+      },
+      "model_bytes": 1062373160
+    },
+    {
+      "task": "vartrace",
+      "size": "130m",
+      "pretrain": "adamw",
+      "optimizer": "adamw",
+      "passes": 8,
+      "step": 5456,
+      "repo": "WUrbane/vartrace-multipass-130m",
+      "revision": "f673e6540007c1f47cbc5f2c42f15ee9b9cbbf8b",
+      "subfolder": "pretrain-adamw_finetune-adamw_passes-8",
+      "base_repo": "OptimizerStudy/adamw_130m_4",
+      "base_revision": "e904726c24e1d2e753a223822bd1a2d1e6c2b8a3",
+      "sha256": {
+        "config.json": "5620cd9d424b5b51294c324dbc3204b205f1c888bdfe54189ab8009c092b5d08",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "7c13e62ab7c127945d8b0c26f301f8ea3b9bfdd054b2c431adf577aa827ab4d5",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "e580af0ae02ddc6be2148fd7bd7f66cf534db3281b6bb6e2e4b4c2feb2e3fad2"
+      },
+      "model_bytes": 1062373160
+    },
+    {
+      "task": "vartrace",
+      "size": "130m",
+      "pretrain": "adamw",
+      "optimizer": "muon",
+      "passes": 1,
+      "step": 682,
+      "repo": "WUrbane/vartrace-multipass-130m",
+      "revision": "f673e6540007c1f47cbc5f2c42f15ee9b9cbbf8b",
+      "subfolder": "pretrain-adamw_finetune-muon_passes-1",
+      "base_repo": "OptimizerStudy/adamw_130m_4",
+      "base_revision": "e904726c24e1d2e753a223822bd1a2d1e6c2b8a3",
+      "sha256": {
+        "config.json": "5620cd9d424b5b51294c324dbc3204b205f1c888bdfe54189ab8009c092b5d08",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "7c13e62ab7c127945d8b0c26f301f8ea3b9bfdd054b2c431adf577aa827ab4d5",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "9a5361d7ad633ef3fa3ca41e8819e4efcdcc1e20b7e1714a89861b920d05c2d7"
+      },
+      "model_bytes": 1062373160
+    },
+    {
+      "task": "vartrace",
+      "size": "130m",
+      "pretrain": "adamw",
+      "optimizer": "muon",
+      "passes": 2,
+      "step": 1364,
+      "repo": "WUrbane/vartrace-multipass-130m",
+      "revision": "f673e6540007c1f47cbc5f2c42f15ee9b9cbbf8b",
+      "subfolder": "pretrain-adamw_finetune-muon_passes-2",
+      "base_repo": "OptimizerStudy/adamw_130m_4",
+      "base_revision": "e904726c24e1d2e753a223822bd1a2d1e6c2b8a3",
+      "sha256": {
+        "config.json": "5620cd9d424b5b51294c324dbc3204b205f1c888bdfe54189ab8009c092b5d08",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "7c13e62ab7c127945d8b0c26f301f8ea3b9bfdd054b2c431adf577aa827ab4d5",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "e4ab88946ca4b1c354ed96846b5d665d31630b1bcbfa5e7e39678a7a7814ef18"
+      },
+      "model_bytes": 1062373160
+    },
+    {
+      "task": "vartrace",
+      "size": "130m",
+      "pretrain": "adamw",
+      "optimizer": "muon",
+      "passes": 4,
+      "step": 2728,
+      "repo": "WUrbane/vartrace-multipass-130m",
+      "revision": "f673e6540007c1f47cbc5f2c42f15ee9b9cbbf8b",
+      "subfolder": "pretrain-adamw_finetune-muon_passes-4",
+      "base_repo": "OptimizerStudy/adamw_130m_4",
+      "base_revision": "e904726c24e1d2e753a223822bd1a2d1e6c2b8a3",
+      "sha256": {
+        "config.json": "5620cd9d424b5b51294c324dbc3204b205f1c888bdfe54189ab8009c092b5d08",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "7c13e62ab7c127945d8b0c26f301f8ea3b9bfdd054b2c431adf577aa827ab4d5",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "78a6f711a63026a644ac55afecb7e181bbea955a6eab93f6c26519252e13c595"
+      },
+      "model_bytes": 1062373160
+    },
+    {
+      "task": "vartrace",
+      "size": "130m",
+      "pretrain": "adamw",
+      "optimizer": "muon",
+      "passes": 8,
+      "step": 5456,
+      "repo": "WUrbane/vartrace-multipass-130m",
+      "revision": "f673e6540007c1f47cbc5f2c42f15ee9b9cbbf8b",
+      "subfolder": "pretrain-adamw_finetune-muon_passes-8",
+      "base_repo": "OptimizerStudy/adamw_130m_4",
+      "base_revision": "e904726c24e1d2e753a223822bd1a2d1e6c2b8a3",
+      "sha256": {
+        "config.json": "5620cd9d424b5b51294c324dbc3204b205f1c888bdfe54189ab8009c092b5d08",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "7c13e62ab7c127945d8b0c26f301f8ea3b9bfdd054b2c431adf577aa827ab4d5",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "04fb6109516a46d8b2b8045630b96fb414f8d74000d1f171cd2b9f00ef68cf27"
+      },
+      "model_bytes": 1062373160
+    },
+    {
+      "task": "vartrace",
+      "size": "130m",
+      "pretrain": "muon",
+      "optimizer": "adamw",
+      "passes": 1,
+      "step": 682,
+      "repo": "WUrbane/vartrace-multipass-130m",
+      "revision": "f673e6540007c1f47cbc5f2c42f15ee9b9cbbf8b",
+      "subfolder": "pretrain-muon_finetune-adamw_passes-1",
+      "base_repo": "OptimizerStudy/muon_130m_4",
+      "base_revision": "f28cd92dd492ebcba508f6ddbbd84c8314b8ed28",
+      "sha256": {
+        "config.json": "7ab29fbc274a737a9450089c9b1ce1c325204668f33f0aec834918907139d52c",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "0f0fe367120fe9a9d41169e1a55796238ff2ea0bfef8e5bbb75d846e8f90ee8a",
+        "special_tokens_map.json": "849070cae53bd45439e64ce5b1ddd650a66081b1bd47895c5a58939a05055579",
+        "model.safetensors": "22374645749068bbaf1dfff9fba0bcebcf33910c2824bd4eecde84fa113616b5"
+      },
+      "model_bytes": 1062373160
+    },
+    {
+      "task": "vartrace",
+      "size": "130m",
+      "pretrain": "muon",
+      "optimizer": "adamw",
+      "passes": 2,
+      "step": 1364,
+      "repo": "WUrbane/vartrace-multipass-130m",
+      "revision": "f673e6540007c1f47cbc5f2c42f15ee9b9cbbf8b",
+      "subfolder": "pretrain-muon_finetune-adamw_passes-2",
+      "base_repo": "OptimizerStudy/muon_130m_4",
+      "base_revision": "f28cd92dd492ebcba508f6ddbbd84c8314b8ed28",
+      "sha256": {
+        "config.json": "7ab29fbc274a737a9450089c9b1ce1c325204668f33f0aec834918907139d52c",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "0f0fe367120fe9a9d41169e1a55796238ff2ea0bfef8e5bbb75d846e8f90ee8a",
+        "special_tokens_map.json": "849070cae53bd45439e64ce5b1ddd650a66081b1bd47895c5a58939a05055579",
+        "model.safetensors": "d4ccd7ea4407bf456713afd2a941fd4f763da91458dac8b0fa22f7a6d6ad5cf3"
+      },
+      "model_bytes": 1062373160
+    },
+    {
+      "task": "vartrace",
+      "size": "130m",
+      "pretrain": "muon",
+      "optimizer": "adamw",
+      "passes": 4,
+      "step": 2728,
+      "repo": "WUrbane/vartrace-multipass-130m",
+      "revision": "f673e6540007c1f47cbc5f2c42f15ee9b9cbbf8b",
+      "subfolder": "pretrain-muon_finetune-adamw_passes-4",
+      "base_repo": "OptimizerStudy/muon_130m_4",
+      "base_revision": "f28cd92dd492ebcba508f6ddbbd84c8314b8ed28",
+      "sha256": {
+        "config.json": "7ab29fbc274a737a9450089c9b1ce1c325204668f33f0aec834918907139d52c",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "0f0fe367120fe9a9d41169e1a55796238ff2ea0bfef8e5bbb75d846e8f90ee8a",
+        "special_tokens_map.json": "849070cae53bd45439e64ce5b1ddd650a66081b1bd47895c5a58939a05055579",
+        "model.safetensors": "56009bc732baf811f8c2a22ae309c8ce5646d31f06d57273ce220081f245ba85"
+      },
+      "model_bytes": 1062373160
+    },
+    {
+      "task": "vartrace",
+      "size": "130m",
+      "pretrain": "muon",
+      "optimizer": "adamw",
+      "passes": 8,
+      "step": 5456,
+      "repo": "WUrbane/vartrace-multipass-130m",
+      "revision": "f673e6540007c1f47cbc5f2c42f15ee9b9cbbf8b",
+      "subfolder": "pretrain-muon_finetune-adamw_passes-8",
+      "base_repo": "OptimizerStudy/muon_130m_4",
+      "base_revision": "f28cd92dd492ebcba508f6ddbbd84c8314b8ed28",
+      "sha256": {
+        "config.json": "7ab29fbc274a737a9450089c9b1ce1c325204668f33f0aec834918907139d52c",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "0f0fe367120fe9a9d41169e1a55796238ff2ea0bfef8e5bbb75d846e8f90ee8a",
+        "special_tokens_map.json": "849070cae53bd45439e64ce5b1ddd650a66081b1bd47895c5a58939a05055579",
+        "model.safetensors": "53d0c749dee2eddd62877b2be457f58f4f13fa42d00325f053467925a2fb8178"
+      },
+      "model_bytes": 1062373160
+    },
+    {
+      "task": "vartrace",
+      "size": "130m",
+      "pretrain": "muon",
+      "optimizer": "muon",
+      "passes": 1,
+      "step": 682,
+      "repo": "WUrbane/vartrace-multipass-130m",
+      "revision": "f673e6540007c1f47cbc5f2c42f15ee9b9cbbf8b",
+      "subfolder": "pretrain-muon_finetune-muon_passes-1",
+      "base_repo": "OptimizerStudy/muon_130m_4",
+      "base_revision": "f28cd92dd492ebcba508f6ddbbd84c8314b8ed28",
+      "sha256": {
+        "config.json": "7ab29fbc274a737a9450089c9b1ce1c325204668f33f0aec834918907139d52c",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "0f0fe367120fe9a9d41169e1a55796238ff2ea0bfef8e5bbb75d846e8f90ee8a",
+        "special_tokens_map.json": "849070cae53bd45439e64ce5b1ddd650a66081b1bd47895c5a58939a05055579",
+        "model.safetensors": "16f58b1123fb61e460756621945c38dde044cd1f5a50d59f74e2a07ece708ca0"
+      },
+      "model_bytes": 1062373160
+    },
+    {
+      "task": "vartrace",
+      "size": "130m",
+      "pretrain": "muon",
+      "optimizer": "muon",
+      "passes": 2,
+      "step": 1364,
+      "repo": "WUrbane/vartrace-multipass-130m",
+      "revision": "f673e6540007c1f47cbc5f2c42f15ee9b9cbbf8b",
+      "subfolder": "pretrain-muon_finetune-muon_passes-2",
+      "base_repo": "OptimizerStudy/muon_130m_4",
+      "base_revision": "f28cd92dd492ebcba508f6ddbbd84c8314b8ed28",
+      "sha256": {
+        "config.json": "7ab29fbc274a737a9450089c9b1ce1c325204668f33f0aec834918907139d52c",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "0f0fe367120fe9a9d41169e1a55796238ff2ea0bfef8e5bbb75d846e8f90ee8a",
+        "special_tokens_map.json": "849070cae53bd45439e64ce5b1ddd650a66081b1bd47895c5a58939a05055579",
+        "model.safetensors": "b091baf38b56ab83c2892c01202d081ec0f2854d266550d6e59a3cbd7f52df50"
+      },
+      "model_bytes": 1062373160
+    },
+    {
+      "task": "vartrace",
+      "size": "130m",
+      "pretrain": "muon",
+      "optimizer": "muon",
+      "passes": 4,
+      "step": 2728,
+      "repo": "WUrbane/vartrace-multipass-130m",
+      "revision": "f673e6540007c1f47cbc5f2c42f15ee9b9cbbf8b",
+      "subfolder": "pretrain-muon_finetune-muon_passes-4",
+      "base_repo": "OptimizerStudy/muon_130m_4",
+      "base_revision": "f28cd92dd492ebcba508f6ddbbd84c8314b8ed28",
+      "sha256": {
+        "config.json": "7ab29fbc274a737a9450089c9b1ce1c325204668f33f0aec834918907139d52c",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "0f0fe367120fe9a9d41169e1a55796238ff2ea0bfef8e5bbb75d846e8f90ee8a",
+        "special_tokens_map.json": "849070cae53bd45439e64ce5b1ddd650a66081b1bd47895c5a58939a05055579",
+        "model.safetensors": "a51ab8f8ba4cc0c08b4551a64d08ae8d4f3bc4cca3978be61267682aa9fbf162"
+      },
+      "model_bytes": 1062373160
+    },
+    {
+      "task": "vartrace",
+      "size": "130m",
+      "pretrain": "muon",
+      "optimizer": "muon",
+      "passes": 8,
+      "step": 5456,
+      "repo": "WUrbane/vartrace-multipass-130m",
+      "revision": "f673e6540007c1f47cbc5f2c42f15ee9b9cbbf8b",
+      "subfolder": "pretrain-muon_finetune-muon_passes-8",
+      "base_repo": "OptimizerStudy/muon_130m_4",
+      "base_revision": "f28cd92dd492ebcba508f6ddbbd84c8314b8ed28",
+      "sha256": {
+        "config.json": "7ab29fbc274a737a9450089c9b1ce1c325204668f33f0aec834918907139d52c",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "0f0fe367120fe9a9d41169e1a55796238ff2ea0bfef8e5bbb75d846e8f90ee8a",
+        "special_tokens_map.json": "849070cae53bd45439e64ce5b1ddd650a66081b1bd47895c5a58939a05055579",
+        "model.safetensors": "3f5528280182b95adf2c805bd04edf265070d74a71db108aadebe09cfd20b394"
+      },
+      "model_bytes": 1062373160
+    },
+    {
+      "task": "vartrace",
+      "size": "300m",
+      "pretrain": "adamw",
+      "optimizer": "adamw",
+      "passes": 1,
+      "step": 682,
+      "repo": "WUrbane/vartrace-multipass-300m",
+      "revision": "dd5bb7668d376e18ff0eb5ee62574dee37675252",
+      "subfolder": "pretrain-adamw_finetune-adamw_passes-1",
+      "base_repo": "OptimizerStudy/adamw_300m_4",
+      "base_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+      "sha256": {
+        "config.json": "56768cc44c857f573cafed239586fd8e6132c37b313671816c13bf4aa2e38683",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "b0ef081a45b6a821fbe53b548f17435816c368f48074771306dce93019b0a901"
+      },
+      "model_bytes": 1996197056
+    },
+    {
+      "task": "vartrace",
+      "size": "300m",
+      "pretrain": "adamw",
+      "optimizer": "adamw",
+      "passes": 2,
+      "step": 1364,
+      "repo": "WUrbane/vartrace-multipass-300m",
+      "revision": "dd5bb7668d376e18ff0eb5ee62574dee37675252",
+      "subfolder": "pretrain-adamw_finetune-adamw_passes-2",
+      "base_repo": "OptimizerStudy/adamw_300m_4",
+      "base_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+      "sha256": {
+        "config.json": "56768cc44c857f573cafed239586fd8e6132c37b313671816c13bf4aa2e38683",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "818816a32001adbed838499a897c74bc5a67c03447eb358555f0f12b5a7c1b09"
+      },
+      "model_bytes": 1996197056
+    },
+    {
+      "task": "vartrace",
+      "size": "300m",
+      "pretrain": "adamw",
+      "optimizer": "adamw",
+      "passes": 4,
+      "step": 2728,
+      "repo": "WUrbane/vartrace-multipass-300m",
+      "revision": "dd5bb7668d376e18ff0eb5ee62574dee37675252",
+      "subfolder": "pretrain-adamw_finetune-adamw_passes-4",
+      "base_repo": "OptimizerStudy/adamw_300m_4",
+      "base_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+      "sha256": {
+        "config.json": "56768cc44c857f573cafed239586fd8e6132c37b313671816c13bf4aa2e38683",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "d6ebecd987a9e030994d4682ef63723b82eb396792b10dac0eb61e178520fd0d"
+      },
+      "model_bytes": 1996197056
+    },
+    {
+      "task": "vartrace",
+      "size": "300m",
+      "pretrain": "adamw",
+      "optimizer": "adamw",
+      "passes": 8,
+      "step": 5456,
+      "repo": "WUrbane/vartrace-multipass-300m",
+      "revision": "dd5bb7668d376e18ff0eb5ee62574dee37675252",
+      "subfolder": "pretrain-adamw_finetune-adamw_passes-8",
+      "base_repo": "OptimizerStudy/adamw_300m_4",
+      "base_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+      "sha256": {
+        "config.json": "56768cc44c857f573cafed239586fd8e6132c37b313671816c13bf4aa2e38683",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "43d36dc03b623694e9edd24d5014917a37f3a6509cfc4c40a3ae714828fbdd1b"
+      },
+      "model_bytes": 1996197056
+    },
+    {
+      "task": "vartrace",
+      "size": "300m",
+      "pretrain": "adamw",
+      "optimizer": "muon",
+      "passes": 1,
+      "step": 682,
+      "repo": "WUrbane/vartrace-multipass-300m",
+      "revision": "dd5bb7668d376e18ff0eb5ee62574dee37675252",
+      "subfolder": "pretrain-adamw_finetune-muon_passes-1",
+      "base_repo": "OptimizerStudy/adamw_300m_4",
+      "base_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+      "sha256": {
+        "config.json": "56768cc44c857f573cafed239586fd8e6132c37b313671816c13bf4aa2e38683",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "126a5ea6841e70b2594b4f257968cef58edbceb7540521bcb9aa76a9f2c7e8b5"
+      },
+      "model_bytes": 1996197056
+    },
+    {
+      "task": "vartrace",
+      "size": "300m",
+      "pretrain": "adamw",
+      "optimizer": "muon",
+      "passes": 2,
+      "step": 1364,
+      "repo": "WUrbane/vartrace-multipass-300m",
+      "revision": "dd5bb7668d376e18ff0eb5ee62574dee37675252",
+      "subfolder": "pretrain-adamw_finetune-muon_passes-2",
+      "base_repo": "OptimizerStudy/adamw_300m_4",
+      "base_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+      "sha256": {
+        "config.json": "56768cc44c857f573cafed239586fd8e6132c37b313671816c13bf4aa2e38683",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "4e6516fea5ae8e30b13800bedab03aa521a335c931d35cbd4e9fb9bf43b4066e"
+      },
+      "model_bytes": 1996197056
+    },
+    {
+      "task": "vartrace",
+      "size": "300m",
+      "pretrain": "adamw",
+      "optimizer": "muon",
+      "passes": 4,
+      "step": 2728,
+      "repo": "WUrbane/vartrace-multipass-300m",
+      "revision": "dd5bb7668d376e18ff0eb5ee62574dee37675252",
+      "subfolder": "pretrain-adamw_finetune-muon_passes-4",
+      "base_repo": "OptimizerStudy/adamw_300m_4",
+      "base_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+      "sha256": {
+        "config.json": "56768cc44c857f573cafed239586fd8e6132c37b313671816c13bf4aa2e38683",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "84401bd129102bb40db4aac753d1b9c5a14922cba0e5d1c62018b4c6af3e4d7f"
+      },
+      "model_bytes": 1996197056
+    },
+    {
+      "task": "vartrace",
+      "size": "300m",
+      "pretrain": "adamw",
+      "optimizer": "muon",
+      "passes": 8,
+      "step": 5456,
+      "repo": "WUrbane/vartrace-multipass-300m",
+      "revision": "dd5bb7668d376e18ff0eb5ee62574dee37675252",
+      "subfolder": "pretrain-adamw_finetune-muon_passes-8",
+      "base_repo": "OptimizerStudy/adamw_300m_4",
+      "base_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+      "sha256": {
+        "config.json": "56768cc44c857f573cafed239586fd8e6132c37b313671816c13bf4aa2e38683",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "66741e07dd56b480bd88e85c429c6a7117a2d2f2bfb65a440a27fa043f5deb08"
+      },
+      "model_bytes": 1996197056
+    },
+    {
+      "task": "vartrace",
+      "size": "300m",
+      "pretrain": "muon",
+      "optimizer": "adamw",
+      "passes": 1,
+      "step": 682,
+      "repo": "WUrbane/vartrace-multipass-300m",
+      "revision": "dd5bb7668d376e18ff0eb5ee62574dee37675252",
+      "subfolder": "pretrain-muon_finetune-adamw_passes-1",
+      "base_repo": "OptimizerStudy/muon_300m_4",
+      "base_revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
+      "sha256": {
+        "config.json": "86d9b5f5271cb550e427665cc451c90750447eb0b4b1aa5137154213de7a2cc4",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "93f6fcf5eb3c8a0e5886bbf939ab9587391bde2b741078e431f92257d933504e"
+      },
+      "model_bytes": 1996197056
+    },
+    {
+      "task": "vartrace",
+      "size": "300m",
+      "pretrain": "muon",
+      "optimizer": "adamw",
+      "passes": 2,
+      "step": 1364,
+      "repo": "WUrbane/vartrace-multipass-300m",
+      "revision": "dd5bb7668d376e18ff0eb5ee62574dee37675252",
+      "subfolder": "pretrain-muon_finetune-adamw_passes-2",
+      "base_repo": "OptimizerStudy/muon_300m_4",
+      "base_revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
+      "sha256": {
+        "config.json": "86d9b5f5271cb550e427665cc451c90750447eb0b4b1aa5137154213de7a2cc4",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "0aad1ba00b5e42eb20c269900a6a4d12b1089eb940bbb1bf8dd67d411c13377b"
+      },
+      "model_bytes": 1996197056
+    },
+    {
+      "task": "vartrace",
+      "size": "300m",
+      "pretrain": "muon",
+      "optimizer": "adamw",
+      "passes": 4,
+      "step": 2728,
+      "repo": "WUrbane/vartrace-multipass-300m",
+      "revision": "dd5bb7668d376e18ff0eb5ee62574dee37675252",
+      "subfolder": "pretrain-muon_finetune-adamw_passes-4",
+      "base_repo": "OptimizerStudy/muon_300m_4",
+      "base_revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
+      "sha256": {
+        "config.json": "86d9b5f5271cb550e427665cc451c90750447eb0b4b1aa5137154213de7a2cc4",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "83181089f4bc191f91306494b70b0a7b058a497045598fa5fe3ba91423cf1031"
+      },
+      "model_bytes": 1996197056
+    },
+    {
+      "task": "vartrace",
+      "size": "300m",
+      "pretrain": "muon",
+      "optimizer": "adamw",
+      "passes": 8,
+      "step": 5456,
+      "repo": "WUrbane/vartrace-multipass-300m",
+      "revision": "dd5bb7668d376e18ff0eb5ee62574dee37675252",
+      "subfolder": "pretrain-muon_finetune-adamw_passes-8",
+      "base_repo": "OptimizerStudy/muon_300m_4",
+      "base_revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
+      "sha256": {
+        "config.json": "86d9b5f5271cb550e427665cc451c90750447eb0b4b1aa5137154213de7a2cc4",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "a946d79bf91bc033af6ff7e3e52c16bca12ce211497da2fb9eb97e79c16894fd"
+      },
+      "model_bytes": 1996197056
+    },
+    {
+      "task": "vartrace",
+      "size": "300m",
+      "pretrain": "muon",
+      "optimizer": "muon",
+      "passes": 1,
+      "step": 682,
+      "repo": "WUrbane/vartrace-multipass-300m",
+      "revision": "dd5bb7668d376e18ff0eb5ee62574dee37675252",
+      "subfolder": "pretrain-muon_finetune-muon_passes-1",
+      "base_repo": "OptimizerStudy/muon_300m_4",
+      "base_revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
+      "sha256": {
+        "config.json": "86d9b5f5271cb550e427665cc451c90750447eb0b4b1aa5137154213de7a2cc4",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "2b15023ee4e4ed8ff3c69945cd5b64c277f800bfdf59b0d4c24b7191b078cf0a"
+      },
+      "model_bytes": 1996197056
+    },
+    {
+      "task": "vartrace",
+      "size": "300m",
+      "pretrain": "muon",
+      "optimizer": "muon",
+      "passes": 2,
+      "step": 1364,
+      "repo": "WUrbane/vartrace-multipass-300m",
+      "revision": "dd5bb7668d376e18ff0eb5ee62574dee37675252",
+      "subfolder": "pretrain-muon_finetune-muon_passes-2",
+      "base_repo": "OptimizerStudy/muon_300m_4",
+      "base_revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
+      "sha256": {
+        "config.json": "86d9b5f5271cb550e427665cc451c90750447eb0b4b1aa5137154213de7a2cc4",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "808b02535c9d52f7b94827e662d1aedee7b20ccec4f4be8c030e5b5334580060"
+      },
+      "model_bytes": 1996197056
+    },
+    {
+      "task": "vartrace",
+      "size": "300m",
+      "pretrain": "muon",
+      "optimizer": "muon",
+      "passes": 4,
+      "step": 2728,
+      "repo": "WUrbane/vartrace-multipass-300m",
+      "revision": "dd5bb7668d376e18ff0eb5ee62574dee37675252",
+      "subfolder": "pretrain-muon_finetune-muon_passes-4",
+      "base_repo": "OptimizerStudy/muon_300m_4",
+      "base_revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
+      "sha256": {
+        "config.json": "86d9b5f5271cb550e427665cc451c90750447eb0b4b1aa5137154213de7a2cc4",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "373b7bc30bd0641a447ba0d571b4243d1231198de7fe1e6546160d41a405ed8f"
+      },
+      "model_bytes": 1996197056
+    },
+    {
+      "task": "vartrace",
+      "size": "300m",
+      "pretrain": "muon",
+      "optimizer": "muon",
+      "passes": 8,
+      "step": 5456,
+      "repo": "WUrbane/vartrace-multipass-300m",
+      "revision": "dd5bb7668d376e18ff0eb5ee62574dee37675252",
+      "subfolder": "pretrain-muon_finetune-muon_passes-8",
+      "base_repo": "OptimizerStudy/muon_300m_4",
+      "base_revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
+      "sha256": {
+        "config.json": "86d9b5f5271cb550e427665cc451c90750447eb0b4b1aa5137154213de7a2cc4",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "e0b2ab32b448dde90524c5e623b866135dd009f86231199451a518a322d1d7a3"
+      },
+      "model_bytes": 1996197056
+    },
+    {
+      "task": "vartrace",
+      "size": "520m",
+      "pretrain": "adamw",
+      "optimizer": "adamw",
+      "passes": 1,
+      "step": 682,
+      "repo": "WUrbane/vartrace-multipass-520m",
+      "revision": "03c54911928facee657a89f764bb9724afc14fe1",
+      "subfolder": "pretrain-adamw_finetune-adamw_passes-1",
+      "base_repo": "OptimizerStudy/adamw_520m_4",
+      "base_revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
+      "sha256": {
+        "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "a273f161be0813f396af7adde1316eb96e4042134eba32372f36317e93bbb924"
+      },
+      "model_bytes": 3198456520
+    },
+    {
+      "task": "vartrace",
+      "size": "520m",
+      "pretrain": "adamw",
+      "optimizer": "adamw",
+      "passes": 2,
+      "step": 1364,
+      "repo": "WUrbane/vartrace-multipass-520m",
+      "revision": "03c54911928facee657a89f764bb9724afc14fe1",
+      "subfolder": "pretrain-adamw_finetune-adamw_passes-2",
+      "base_repo": "OptimizerStudy/adamw_520m_4",
+      "base_revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
+      "sha256": {
+        "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "4bec4ccaa82fc8f0444aa677938317d783a8a9ede348871095fe4c2d4e710500"
+      },
+      "model_bytes": 3198456520
+    },
+    {
+      "task": "vartrace",
+      "size": "520m",
+      "pretrain": "adamw",
+      "optimizer": "adamw",
+      "passes": 4,
+      "step": 2728,
+      "repo": "WUrbane/vartrace-multipass-520m",
+      "revision": "03c54911928facee657a89f764bb9724afc14fe1",
+      "subfolder": "pretrain-adamw_finetune-adamw_passes-4",
+      "base_repo": "OptimizerStudy/adamw_520m_4",
+      "base_revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
+      "sha256": {
+        "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "b3a7244abb3c12e57f08af6b684cd367b6d37f6395aecc4976f06ea272f4c484"
+      },
+      "model_bytes": 3198456520
+    },
+    {
+      "task": "vartrace",
+      "size": "520m",
+      "pretrain": "adamw",
+      "optimizer": "adamw",
+      "passes": 8,
+      "step": 5456,
+      "repo": "WUrbane/vartrace-multipass-520m",
+      "revision": "03c54911928facee657a89f764bb9724afc14fe1",
+      "subfolder": "pretrain-adamw_finetune-adamw_passes-8",
+      "base_repo": "OptimizerStudy/adamw_520m_4",
+      "base_revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
+      "sha256": {
+        "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "99fc3fc4e6d4eb78178d1602c5914da02d06fd7c95509995e37592a5aa3dfda2"
+      },
+      "model_bytes": 3198456520
+    },
+    {
+      "task": "vartrace",
+      "size": "520m",
+      "pretrain": "adamw",
+      "optimizer": "muon",
+      "passes": 1,
+      "step": 682,
+      "repo": "WUrbane/vartrace-multipass-520m",
+      "revision": "03c54911928facee657a89f764bb9724afc14fe1",
+      "subfolder": "pretrain-adamw_finetune-muon_passes-1",
+      "base_repo": "OptimizerStudy/adamw_520m_4",
+      "base_revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
+      "sha256": {
+        "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "7fbb1ca0e4dd741131db0c382031dd77bee2ced6db018cfdacf169cfaa29cd8a"
+      },
+      "model_bytes": 3198456520
+    },
+    {
+      "task": "vartrace",
+      "size": "520m",
+      "pretrain": "adamw",
+      "optimizer": "muon",
+      "passes": 2,
+      "step": 1364,
+      "repo": "WUrbane/vartrace-multipass-520m",
+      "revision": "03c54911928facee657a89f764bb9724afc14fe1",
+      "subfolder": "pretrain-adamw_finetune-muon_passes-2",
+      "base_repo": "OptimizerStudy/adamw_520m_4",
+      "base_revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
+      "sha256": {
+        "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "e98c05a2564bbe5cafb42d92ebc3c22dff90a6e7c10a1f8405bd2e1af14d127e"
+      },
+      "model_bytes": 3198456520
+    },
+    {
+      "task": "vartrace",
+      "size": "520m",
+      "pretrain": "adamw",
+      "optimizer": "muon",
+      "passes": 4,
+      "step": 2728,
+      "repo": "WUrbane/vartrace-multipass-520m",
+      "revision": "03c54911928facee657a89f764bb9724afc14fe1",
+      "subfolder": "pretrain-adamw_finetune-muon_passes-4",
+      "base_repo": "OptimizerStudy/adamw_520m_4",
+      "base_revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
+      "sha256": {
+        "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "ff1cee929bcd0c73d5211d16e9f845c0053e7d518fb8daf77449a6cd428ae5ef"
+      },
+      "model_bytes": 3198456520
+    },
+    {
+      "task": "vartrace",
+      "size": "520m",
+      "pretrain": "adamw",
+      "optimizer": "muon",
+      "passes": 8,
+      "step": 5456,
+      "repo": "WUrbane/vartrace-multipass-520m",
+      "revision": "03c54911928facee657a89f764bb9724afc14fe1",
+      "subfolder": "pretrain-adamw_finetune-muon_passes-8",
+      "base_repo": "OptimizerStudy/adamw_520m_4",
+      "base_revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
+      "sha256": {
+        "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "98664641083539824547922165c118460a5c670ca31dcf3241bfee02e451b9a5"
+      },
+      "model_bytes": 3198456520
+    },
+    {
+      "task": "vartrace",
+      "size": "520m",
+      "pretrain": "muon",
+      "optimizer": "adamw",
+      "passes": 1,
+      "step": 682,
+      "repo": "WUrbane/vartrace-multipass-520m",
+      "revision": "03c54911928facee657a89f764bb9724afc14fe1",
+      "subfolder": "pretrain-muon_finetune-adamw_passes-1",
+      "base_repo": "OptimizerStudy/muon_520m_4",
+      "base_revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
+      "sha256": {
+        "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "573b0644af4d42749cf5fd432d03a7b70856cf55a94ed528b9ac7211cd5aead7"
+      },
+      "model_bytes": 3198456520
+    },
+    {
+      "task": "vartrace",
+      "size": "520m",
+      "pretrain": "muon",
+      "optimizer": "adamw",
+      "passes": 2,
+      "step": 1364,
+      "repo": "WUrbane/vartrace-multipass-520m",
+      "revision": "03c54911928facee657a89f764bb9724afc14fe1",
+      "subfolder": "pretrain-muon_finetune-adamw_passes-2",
+      "base_repo": "OptimizerStudy/muon_520m_4",
+      "base_revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
+      "sha256": {
+        "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "42417d11d7d6bc9960a4cb3eb498886e86320d5e6e17754bea3f611acd8ca831"
+      },
+      "model_bytes": 3198456520
+    },
+    {
+      "task": "vartrace",
+      "size": "520m",
+      "pretrain": "muon",
+      "optimizer": "adamw",
+      "passes": 4,
+      "step": 2728,
+      "repo": "WUrbane/vartrace-multipass-520m",
+      "revision": "03c54911928facee657a89f764bb9724afc14fe1",
+      "subfolder": "pretrain-muon_finetune-adamw_passes-4",
+      "base_repo": "OptimizerStudy/muon_520m_4",
+      "base_revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
+      "sha256": {
+        "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "bb10081525c1cc674a08c2696c5ce9575b5d46bc48a824af06cafd89ac048bc5"
+      },
+      "model_bytes": 3198456520
+    },
+    {
+      "task": "vartrace",
+      "size": "520m",
+      "pretrain": "muon",
+      "optimizer": "adamw",
+      "passes": 8,
+      "step": 5456,
+      "repo": "WUrbane/vartrace-multipass-520m",
+      "revision": "03c54911928facee657a89f764bb9724afc14fe1",
+      "subfolder": "pretrain-muon_finetune-adamw_passes-8",
+      "base_repo": "OptimizerStudy/muon_520m_4",
+      "base_revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
+      "sha256": {
+        "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "1002fb6bfc02ab60c3ea15bbe3e670d8722e77f1f8ec736557d9ac18b7992dac"
+      },
+      "model_bytes": 3198456520
+    },
+    {
+      "task": "vartrace",
+      "size": "520m",
+      "pretrain": "muon",
+      "optimizer": "muon",
+      "passes": 1,
+      "step": 682,
+      "repo": "WUrbane/vartrace-multipass-520m",
+      "revision": "03c54911928facee657a89f764bb9724afc14fe1",
+      "subfolder": "pretrain-muon_finetune-muon_passes-1",
+      "base_repo": "OptimizerStudy/muon_520m_4",
+      "base_revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
+      "sha256": {
+        "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "990701daad9873e94acf513d184995cc759ce90ec30a96d524294b72ed3586c1"
+      },
+      "model_bytes": 3198456520
+    },
+    {
+      "task": "vartrace",
+      "size": "520m",
+      "pretrain": "muon",
+      "optimizer": "muon",
+      "passes": 2,
+      "step": 1364,
+      "repo": "WUrbane/vartrace-multipass-520m",
+      "revision": "03c54911928facee657a89f764bb9724afc14fe1",
+      "subfolder": "pretrain-muon_finetune-muon_passes-2",
+      "base_repo": "OptimizerStudy/muon_520m_4",
+      "base_revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
+      "sha256": {
+        "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "3435da69b64a0579bab8a08530e2a77fdb53072a170306adf93df51e90dd3840"
+      },
+      "model_bytes": 3198456520
+    },
+    {
+      "task": "vartrace",
+      "size": "520m",
+      "pretrain": "muon",
+      "optimizer": "muon",
+      "passes": 4,
+      "step": 2728,
+      "repo": "WUrbane/vartrace-multipass-520m",
+      "revision": "03c54911928facee657a89f764bb9724afc14fe1",
+      "subfolder": "pretrain-muon_finetune-muon_passes-4",
+      "base_repo": "OptimizerStudy/muon_520m_4",
+      "base_revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
+      "sha256": {
+        "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "ea41b037d11be7ba86c5f33fab4a78c63ffb8aafed1e09067a45a3ab8cbfa4db"
+      },
+      "model_bytes": 3198456520
+    },
+    {
+      "task": "vartrace",
+      "size": "520m",
+      "pretrain": "muon",
+      "optimizer": "muon",
+      "passes": 8,
+      "step": 5456,
+      "repo": "WUrbane/vartrace-multipass-520m",
+      "revision": "03c54911928facee657a89f764bb9724afc14fe1",
+      "subfolder": "pretrain-muon_finetune-muon_passes-8",
+      "base_repo": "OptimizerStudy/muon_520m_4",
+      "base_revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
+      "sha256": {
+        "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "e4e60fb1d598604a376d46259d623d0bcbb03a65929d6a5f927ffcb9618aab88"
+      },
+      "model_bytes": 3198456520
+    },
+    {
+      "task": "vartrace",
+      "size": "1.2b",
+      "pretrain": "adamw",
+      "optimizer": "adamw",
+      "passes": 1,
+      "step": 682,
+      "repo": "WUrbane/vartrace-multipass-1.2b",
+      "revision": "a94435a65ee7c499e9e33a107cbee6e6988303bd",
+      "subfolder": "pretrain-adamw_finetune-adamw_passes-1",
+      "base_repo": "OptimizerStudy/adamw_1.2b_4",
+      "base_revision": "573d75c184a5b4f21f70ac7b1403c5ad71e6fb7c",
+      "sha256": {
+        "config.json": "77b9aa7ae6c2f2bdf1d9b1e755eabae6f523c3b2d1f7377082fe7024afecf20a",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "506f9c461f22082cb43e44a99f7426f426806900e9e97eba62400276fc7be4ad"
+      },
+      "model_bytes": 6408280776
+    },
+    {
+      "task": "vartrace",
+      "size": "1.2b",
+      "pretrain": "adamw",
+      "optimizer": "adamw",
+      "passes": 2,
+      "step": 1364,
+      "repo": "WUrbane/vartrace-multipass-1.2b",
+      "revision": "a94435a65ee7c499e9e33a107cbee6e6988303bd",
+      "subfolder": "pretrain-adamw_finetune-adamw_passes-2",
+      "base_repo": "OptimizerStudy/adamw_1.2b_4",
+      "base_revision": "573d75c184a5b4f21f70ac7b1403c5ad71e6fb7c",
+      "sha256": {
+        "config.json": "77b9aa7ae6c2f2bdf1d9b1e755eabae6f523c3b2d1f7377082fe7024afecf20a",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "13b308f8a990422b65b0d2e71d52dfda1cc1e057fdfba92950b07ae6a20ab04e"
+      },
+      "model_bytes": 6408280776
+    },
+    {
+      "task": "vartrace",
+      "size": "1.2b",
+      "pretrain": "adamw",
+      "optimizer": "adamw",
+      "passes": 4,
+      "step": 2728,
+      "repo": "WUrbane/vartrace-multipass-1.2b",
+      "revision": "a94435a65ee7c499e9e33a107cbee6e6988303bd",
+      "subfolder": "pretrain-adamw_finetune-adamw_passes-4",
+      "base_repo": "OptimizerStudy/adamw_1.2b_4",
+      "base_revision": "573d75c184a5b4f21f70ac7b1403c5ad71e6fb7c",
+      "sha256": {
+        "config.json": "77b9aa7ae6c2f2bdf1d9b1e755eabae6f523c3b2d1f7377082fe7024afecf20a",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "4eed28712024b8bf609f72765db8f396dd563d0f08f6b5d4dc423317315c0751"
+      },
+      "model_bytes": 6408280776
+    },
+    {
+      "task": "vartrace",
+      "size": "1.2b",
+      "pretrain": "adamw",
+      "optimizer": "adamw",
+      "passes": 8,
+      "step": 5456,
+      "repo": "WUrbane/vartrace-multipass-1.2b",
+      "revision": "a94435a65ee7c499e9e33a107cbee6e6988303bd",
+      "subfolder": "pretrain-adamw_finetune-adamw_passes-8",
+      "base_repo": "OptimizerStudy/adamw_1.2b_4",
+      "base_revision": "573d75c184a5b4f21f70ac7b1403c5ad71e6fb7c",
+      "sha256": {
+        "config.json": "77b9aa7ae6c2f2bdf1d9b1e755eabae6f523c3b2d1f7377082fe7024afecf20a",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "adca1cacc24bb96f1236d07cc2b946dcd1b38146648b6dc3efc54cdbfa3a71ea"
+      },
+      "model_bytes": 6408280776
+    },
+    {
+      "task": "vartrace",
+      "size": "1.2b",
+      "pretrain": "adamw",
+      "optimizer": "muon",
+      "passes": 1,
+      "step": 682,
+      "repo": "WUrbane/vartrace-multipass-1.2b",
+      "revision": "a94435a65ee7c499e9e33a107cbee6e6988303bd",
+      "subfolder": "pretrain-adamw_finetune-muon_passes-1",
+      "base_repo": "OptimizerStudy/adamw_1.2b_4",
+      "base_revision": "573d75c184a5b4f21f70ac7b1403c5ad71e6fb7c",
+      "sha256": {
+        "config.json": "77b9aa7ae6c2f2bdf1d9b1e755eabae6f523c3b2d1f7377082fe7024afecf20a",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "58eb2e123706bd6e69830aeab0a3906003aabc0a1ec083182ecba6e235bc1528"
+      },
+      "model_bytes": 6408280776
+    },
+    {
+      "task": "vartrace",
+      "size": "1.2b",
+      "pretrain": "adamw",
+      "optimizer": "muon",
+      "passes": 2,
+      "step": 1364,
+      "repo": "WUrbane/vartrace-multipass-1.2b",
+      "revision": "a94435a65ee7c499e9e33a107cbee6e6988303bd",
+      "subfolder": "pretrain-adamw_finetune-muon_passes-2",
+      "base_repo": "OptimizerStudy/adamw_1.2b_4",
+      "base_revision": "573d75c184a5b4f21f70ac7b1403c5ad71e6fb7c",
+      "sha256": {
+        "config.json": "77b9aa7ae6c2f2bdf1d9b1e755eabae6f523c3b2d1f7377082fe7024afecf20a",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "ed225cfc00139d7d8da88ad4a2ab46d3f1fa562707e20019cc702a296ace7460"
+      },
+      "model_bytes": 6408280776
+    },
+    {
+      "task": "vartrace",
+      "size": "1.2b",
+      "pretrain": "adamw",
+      "optimizer": "muon",
+      "passes": 4,
+      "step": 2728,
+      "repo": "WUrbane/vartrace-multipass-1.2b",
+      "revision": "a94435a65ee7c499e9e33a107cbee6e6988303bd",
+      "subfolder": "pretrain-adamw_finetune-muon_passes-4",
+      "base_repo": "OptimizerStudy/adamw_1.2b_4",
+      "base_revision": "573d75c184a5b4f21f70ac7b1403c5ad71e6fb7c",
+      "sha256": {
+        "config.json": "77b9aa7ae6c2f2bdf1d9b1e755eabae6f523c3b2d1f7377082fe7024afecf20a",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "b07aff9b3c3bf414cf726c8377755a6de16561008a1ae714767a310345e87601"
+      },
+      "model_bytes": 6408280776
+    },
+    {
+      "task": "vartrace",
+      "size": "1.2b",
+      "pretrain": "adamw",
+      "optimizer": "muon",
+      "passes": 8,
+      "step": 5456,
+      "repo": "WUrbane/vartrace-multipass-1.2b",
+      "revision": "a94435a65ee7c499e9e33a107cbee6e6988303bd",
+      "subfolder": "pretrain-adamw_finetune-muon_passes-8",
+      "base_repo": "OptimizerStudy/adamw_1.2b_4",
+      "base_revision": "573d75c184a5b4f21f70ac7b1403c5ad71e6fb7c",
+      "sha256": {
+        "config.json": "77b9aa7ae6c2f2bdf1d9b1e755eabae6f523c3b2d1f7377082fe7024afecf20a",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "cc7243c46aad10c0b92f7d9228600465e3c6afcd16e204d528cacca91f832059"
+      },
+      "model_bytes": 6408280776
+    },
+    {
+      "task": "vartrace",
+      "size": "1.2b",
+      "pretrain": "muon",
+      "optimizer": "adamw",
+      "passes": 1,
+      "step": 682,
+      "repo": "WUrbane/vartrace-multipass-1.2b",
+      "revision": "a94435a65ee7c499e9e33a107cbee6e6988303bd",
+      "subfolder": "pretrain-muon_finetune-adamw_passes-1",
+      "base_repo": "OptimizerStudy/muon_1.2b_4",
+      "base_revision": "4d7aac2618f2c860f6c366bb4348580645bd6c5a",
+      "sha256": {
+        "config.json": "77b9aa7ae6c2f2bdf1d9b1e755eabae6f523c3b2d1f7377082fe7024afecf20a",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "1898ebb7b1060b79045785773c22024d639948e2b61a993132a6a7092913bb57"
+      },
+      "model_bytes": 6408280776
+    },
+    {
+      "task": "vartrace",
+      "size": "1.2b",
+      "pretrain": "muon",
+      "optimizer": "adamw",
+      "passes": 2,
+      "step": 1364,
+      "repo": "WUrbane/vartrace-multipass-1.2b",
+      "revision": "a94435a65ee7c499e9e33a107cbee6e6988303bd",
+      "subfolder": "pretrain-muon_finetune-adamw_passes-2",
+      "base_repo": "OptimizerStudy/muon_1.2b_4",
+      "base_revision": "4d7aac2618f2c860f6c366bb4348580645bd6c5a",
+      "sha256": {
+        "config.json": "77b9aa7ae6c2f2bdf1d9b1e755eabae6f523c3b2d1f7377082fe7024afecf20a",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "5e6c5133dab1127ff79fbd1ec4a862f9d9b0f1cf390a3ef050586417778b72e2"
+      },
+      "model_bytes": 6408280776
+    },
+    {
+      "task": "vartrace",
+      "size": "1.2b",
+      "pretrain": "muon",
+      "optimizer": "adamw",
+      "passes": 4,
+      "step": 2728,
+      "repo": "WUrbane/vartrace-multipass-1.2b",
+      "revision": "a94435a65ee7c499e9e33a107cbee6e6988303bd",
+      "subfolder": "pretrain-muon_finetune-adamw_passes-4",
+      "base_repo": "OptimizerStudy/muon_1.2b_4",
+      "base_revision": "4d7aac2618f2c860f6c366bb4348580645bd6c5a",
+      "sha256": {
+        "config.json": "77b9aa7ae6c2f2bdf1d9b1e755eabae6f523c3b2d1f7377082fe7024afecf20a",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "cb078b92abf3b932d397c70bd7aac2024df0291f6808cd6be2697c3d553e7abe"
+      },
+      "model_bytes": 6408280776
+    },
+    {
+      "task": "vartrace",
+      "size": "1.2b",
+      "pretrain": "muon",
+      "optimizer": "adamw",
+      "passes": 8,
+      "step": 5456,
+      "repo": "WUrbane/vartrace-multipass-1.2b",
+      "revision": "a94435a65ee7c499e9e33a107cbee6e6988303bd",
+      "subfolder": "pretrain-muon_finetune-adamw_passes-8",
+      "base_repo": "OptimizerStudy/muon_1.2b_4",
+      "base_revision": "4d7aac2618f2c860f6c366bb4348580645bd6c5a",
+      "sha256": {
+        "config.json": "77b9aa7ae6c2f2bdf1d9b1e755eabae6f523c3b2d1f7377082fe7024afecf20a",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "c7be0c1869f3ecb4019514669da387529fcd37b74f1d89f87421b27736a636a9"
+      },
+      "model_bytes": 6408280776
+    },
+    {
+      "task": "vartrace",
+      "size": "1.2b",
+      "pretrain": "muon",
+      "optimizer": "muon",
+      "passes": 1,
+      "step": 682,
+      "repo": "WUrbane/vartrace-multipass-1.2b",
+      "revision": "a94435a65ee7c499e9e33a107cbee6e6988303bd",
+      "subfolder": "pretrain-muon_finetune-muon_passes-1",
+      "base_repo": "OptimizerStudy/muon_1.2b_4",
+      "base_revision": "4d7aac2618f2c860f6c366bb4348580645bd6c5a",
+      "sha256": {
+        "config.json": "77b9aa7ae6c2f2bdf1d9b1e755eabae6f523c3b2d1f7377082fe7024afecf20a",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "654af9e1912159a7f688c1f9528f0475d8d171062a6222dc9ce9588db459a43e"
+      },
+      "model_bytes": 6408280776
+    },
+    {
+      "task": "vartrace",
+      "size": "1.2b",
+      "pretrain": "muon",
+      "optimizer": "muon",
+      "passes": 2,
+      "step": 1364,
+      "repo": "WUrbane/vartrace-multipass-1.2b",
+      "revision": "a94435a65ee7c499e9e33a107cbee6e6988303bd",
+      "subfolder": "pretrain-muon_finetune-muon_passes-2",
+      "base_repo": "OptimizerStudy/muon_1.2b_4",
+      "base_revision": "4d7aac2618f2c860f6c366bb4348580645bd6c5a",
+      "sha256": {
+        "config.json": "77b9aa7ae6c2f2bdf1d9b1e755eabae6f523c3b2d1f7377082fe7024afecf20a",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "da6fe9e370f1de98f35e8305723ac452371a8edaef7464e5d5c20bd74b093f8f"
+      },
+      "model_bytes": 6408280776
+    },
+    {
+      "task": "vartrace",
+      "size": "1.2b",
+      "pretrain": "muon",
+      "optimizer": "muon",
+      "passes": 4,
+      "step": 2728,
+      "repo": "WUrbane/vartrace-multipass-1.2b",
+      "revision": "a94435a65ee7c499e9e33a107cbee6e6988303bd",
+      "subfolder": "pretrain-muon_finetune-muon_passes-4",
+      "base_repo": "OptimizerStudy/muon_1.2b_4",
+      "base_revision": "4d7aac2618f2c860f6c366bb4348580645bd6c5a",
+      "sha256": {
+        "config.json": "77b9aa7ae6c2f2bdf1d9b1e755eabae6f523c3b2d1f7377082fe7024afecf20a",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "25c14e384ec17e8bcfd057a3d543a6e958bc8575ec49ff101be4f4b2d57d1b86"
+      },
+      "model_bytes": 6408280776
+    },
+    {
+      "task": "vartrace",
+      "size": "1.2b",
+      "pretrain": "muon",
+      "optimizer": "muon",
+      "passes": 8,
+      "step": 5456,
+      "repo": "WUrbane/vartrace-multipass-1.2b",
+      "revision": "a94435a65ee7c499e9e33a107cbee6e6988303bd",
+      "subfolder": "pretrain-muon_finetune-muon_passes-8",
+      "base_repo": "OptimizerStudy/muon_1.2b_4",
+      "base_revision": "4d7aac2618f2c860f6c366bb4348580645bd6c5a",
+      "sha256": {
+        "config.json": "77b9aa7ae6c2f2bdf1d9b1e755eabae6f523c3b2d1f7377082fe7024afecf20a",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "fc361e7cc48e699793e9d5c6c30893789a375b075339e9c9a6d9890e7b43fd1c"
+      },
+      "model_bytes": 6408280776
+    },
+    {
+      "task": "igsm",
+      "size": "300m",
+      "pretrain": "adamw",
+      "optimizer": "adamw",
+      "passes": 1,
+      "step": 682,
+      "repo": "WUrbane/igsm-finetune-300m",
+      "revision": "443f027c76f7cf20be9cb498c5e01b38010617db",
+      "subfolder": "rrsurf-v5300m-A-adamw-lr3e-4-k0-o23",
+      "base_repo": "OptimizerStudy/adamw_300m_4",
+      "base_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+      "sha256": {
+        "config.json": "56768cc44c857f573cafed239586fd8e6132c37b313671816c13bf4aa2e38683",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "889bd666dd11971ae3cbeeac5420d99efe5d2657c29d28c9751e2da55b6b8207"
+      },
+      "model_bytes": 1996197056
+    },
+    {
+      "task": "igsm",
+      "size": "300m",
+      "pretrain": "adamw",
+      "optimizer": "muon",
+      "passes": 1,
+      "step": 682,
+      "repo": "WUrbane/igsm-finetune-300m",
+      "revision": "443f027c76f7cf20be9cb498c5e01b38010617db",
+      "subfolder": "rrsurf-v5300m-A-muon-lr1e-3-k0-o23",
+      "base_repo": "OptimizerStudy/adamw_300m_4",
+      "base_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+      "sha256": {
+        "config.json": "56768cc44c857f573cafed239586fd8e6132c37b313671816c13bf4aa2e38683",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "8cd1256d259b8bd456a415cb0510d2cd3846323ec3acfc8a1effb0b76ec6a756"
+      },
+      "model_bytes": 1996197056
+    },
+    {
+      "task": "igsm",
+      "size": "300m",
+      "pretrain": "muon",
+      "optimizer": "adamw",
+      "passes": 1,
+      "step": 682,
+      "repo": "WUrbane/igsm-finetune-300m",
+      "revision": "443f027c76f7cf20be9cb498c5e01b38010617db",
+      "subfolder": "rrsurf-v5300m-M-adamw-lr1e-5-k0-o23",
+      "base_repo": "OptimizerStudy/muon_300m_4",
+      "base_revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
+      "sha256": {
+        "config.json": "86d9b5f5271cb550e427665cc451c90750447eb0b4b1aa5137154213de7a2cc4",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "a787eeaa37373305cdb4b291e26dbedb00873a2d2acd40434a2151a7278a40e5"
+      },
+      "model_bytes": 1996197056
+    },
+    {
+      "task": "igsm",
+      "size": "300m",
+      "pretrain": "muon",
+      "optimizer": "muon",
+      "passes": 1,
+      "step": 682,
+      "repo": "WUrbane/igsm-finetune-300m",
+      "revision": "443f027c76f7cf20be9cb498c5e01b38010617db",
+      "subfolder": "rrsurf-v5300m-M-muon-lr1e-4-k0-o23",
+      "base_repo": "OptimizerStudy/muon_300m_4",
+      "base_revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
+      "sha256": {
+        "config.json": "86d9b5f5271cb550e427665cc451c90750447eb0b4b1aa5137154213de7a2cc4",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "8b0e405123d7490a2764c4b6f03515bbfb2530dd22189c0d912c91d38a09c08c"
+      },
+      "model_bytes": 1996197056
+    },
+    {
+      "task": "igsm",
+      "size": "520m",
+      "pretrain": "adamw",
+      "optimizer": "adamw",
+      "passes": 1,
+      "step": 682,
+      "repo": "WUrbane/igsm-finetune-520m",
+      "revision": "e8b9c39b47277e307e22d73e4a4cf163a19d2cde",
+      "subfolder": "rrsurf-v5520m-A-adamw-lr3e-5-k0-o23",
+      "base_repo": "OptimizerStudy/adamw_520m_4",
+      "base_revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
+      "sha256": {
+        "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "2781aba1a7cfc88b44df9d1e10b255d7dada8514eb7a971b00db64c44fdb9aa2"
+      },
+      "model_bytes": 3198456520
+    },
+    {
+      "task": "igsm",
+      "size": "520m",
+      "pretrain": "adamw",
+      "optimizer": "muon",
+      "passes": 1,
+      "step": 682,
+      "repo": "WUrbane/igsm-finetune-520m",
+      "revision": "e8b9c39b47277e307e22d73e4a4cf163a19d2cde",
+      "subfolder": "rrsurf-v5520m-A-muon-lr1e-3-k0-o23",
+      "base_repo": "OptimizerStudy/adamw_520m_4",
+      "base_revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
+      "sha256": {
+        "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "dfe7946f295ed585293083f1d3c6bc68580c9f36c5e7c1f241cd861a572081d6"
+      },
+      "model_bytes": 3198456520
+    },
+    {
+      "task": "igsm",
+      "size": "520m",
+      "pretrain": "muon",
+      "optimizer": "adamw",
+      "passes": 1,
+      "step": 682,
+      "repo": "WUrbane/igsm-finetune-520m",
+      "revision": "e8b9c39b47277e307e22d73e4a4cf163a19d2cde",
+      "subfolder": "rrsurf-v5520m-M-adamw-lr1e-5-k0-o23",
+      "base_repo": "OptimizerStudy/muon_520m_4",
+      "base_revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
+      "sha256": {
+        "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "5689d6995b27991dc06b299758338e29aa016ed1eee1053b4eafdbdff67c9b64"
+      },
+      "model_bytes": 3198456520
+    },
+    {
+      "task": "igsm",
+      "size": "520m",
+      "pretrain": "muon",
+      "optimizer": "muon",
+      "passes": 1,
+      "step": 682,
+      "repo": "WUrbane/igsm-finetune-520m",
+      "revision": "e8b9c39b47277e307e22d73e4a4cf163a19d2cde",
+      "subfolder": "rrsurf-v5520m-M-muon-lr3e-4-k0-o23",
+      "base_repo": "OptimizerStudy/muon_520m_4",
+      "base_revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
+      "sha256": {
+        "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "544d267c87d50560e6497a855d1a4a25c9afd2c21593a2e2bb1d04257fa2c2ea"
+      },
+      "model_bytes": 3198456520
+    },
+    {
+      "task": "igsm",
+      "size": "1.2b",
+      "pretrain": "adamw",
+      "optimizer": "adamw",
+      "passes": 1,
+      "step": 682,
+      "repo": "WUrbane/igsm-finetune-1.2b",
+      "revision": "8a0fbc059ec938e8dafc09293843060e4d9d6e1d",
+      "subfolder": "rrsurf-v51p2b-A-adamw-lr3e-5-k0-o23",
+      "base_repo": "OptimizerStudy/adamw_1.2b_4",
+      "base_revision": "573d75c184a5b4f21f70ac7b1403c5ad71e6fb7c",
+      "sha256": {
+        "config.json": "77b9aa7ae6c2f2bdf1d9b1e755eabae6f523c3b2d1f7377082fe7024afecf20a",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "850c6e12ddfea87c5d4110bea6d59beefd27dac0d7035336e2ec0f8b17fd1f79"
+      },
+      "model_bytes": 6408280776
+    },
+    {
+      "task": "igsm",
+      "size": "1.2b",
+      "pretrain": "adamw",
+      "optimizer": "muon",
+      "passes": 1,
+      "step": 682,
+      "repo": "WUrbane/igsm-finetune-1.2b",
+      "revision": "8a0fbc059ec938e8dafc09293843060e4d9d6e1d",
+      "subfolder": "rrsurf-v51p2b-A-muon-lr1e-3-k0-o23",
+      "base_repo": "OptimizerStudy/adamw_1.2b_4",
+      "base_revision": "573d75c184a5b4f21f70ac7b1403c5ad71e6fb7c",
+      "sha256": {
+        "config.json": "77b9aa7ae6c2f2bdf1d9b1e755eabae6f523c3b2d1f7377082fe7024afecf20a",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "39ec2642b5f123d8cf93f98a83a44fbe0366a2e85acefd6bc86429f498fc0b2f"
+      },
+      "model_bytes": 6408280776
+    },
+    {
+      "task": "igsm",
+      "size": "1.2b",
+      "pretrain": "muon",
+      "optimizer": "adamw",
+      "passes": 1,
+      "step": 682,
+      "repo": "WUrbane/igsm-finetune-1.2b",
+      "revision": "8a0fbc059ec938e8dafc09293843060e4d9d6e1d",
+      "subfolder": "rrsurf-v51p2b-M-adamw-lr1e-5-k0-o23",
+      "base_repo": "OptimizerStudy/muon_1.2b_4",
+      "base_revision": "4d7aac2618f2c860f6c366bb4348580645bd6c5a",
+      "sha256": {
+        "config.json": "77b9aa7ae6c2f2bdf1d9b1e755eabae6f523c3b2d1f7377082fe7024afecf20a",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "ec2208f324a5f5c80bb1be0a3b82a92220ec05d8189b67b65510b48174c43249"
+      },
+      "model_bytes": 6408280776
+    },
+    {
+      "task": "igsm",
+      "size": "1.2b",
+      "pretrain": "muon",
+      "optimizer": "muon",
+      "passes": 1,
+      "step": 682,
+      "repo": "WUrbane/igsm-finetune-1.2b",
+      "revision": "8a0fbc059ec938e8dafc09293843060e4d9d6e1d",
+      "subfolder": "rrsurf-v51p2b-M-muon-lr1e-4-k0-o23",
+      "base_repo": "OptimizerStudy/muon_1.2b_4",
+      "base_revision": "4d7aac2618f2c860f6c366bb4348580645bd6c5a",
+      "sha256": {
+        "config.json": "77b9aa7ae6c2f2bdf1d9b1e755eabae6f523c3b2d1f7377082fe7024afecf20a",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793",
+        "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+        "model.safetensors": "e99eda83d892ad6c9c5bff2862885048821968409f4b3895b5f624fc44c461a0"
+      },
+      "model_bytes": 6408280776
+    }
+  ]
+}

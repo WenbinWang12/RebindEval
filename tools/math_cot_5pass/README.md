@@ -1,6 +1,8 @@
 # Five passes over GSM8K
 
-This branch runs one experiment comparing AdamW and Muon during full fine-tuning of **SmolLM3-3B-Base**. It contains the protocol and runner. All outputs stay in a separate working directory. No results are claimed here.
+For the **direct GSM8K pass@k evaluation of VarTrace and iGSM checkpoints**, use the [eight-GPU transfer guide](TRANSFER.md). It includes the SmolLM3 replay and both released checkpoint series.
+
+The experiments below compare AdamW and Muon during full GSM8K fine-tuning of **SmolLM3-3B-Base**. All outputs stay in a separate working directory.
 
 ## Prepare one independent run per cluster
 

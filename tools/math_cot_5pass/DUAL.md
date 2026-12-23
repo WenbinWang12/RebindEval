@@ -30,7 +30,29 @@ Preparation verifies the [SmolLM3-3B-Base](transfer_replay.py) revision and file
 
 Confirm all 18 CPU tests pass without skips and look for `PREFLIGHT_OK` and `PREPARED`. These checks use real inputs, a real tokenizer, simulated training updates and eight concurrent simulated workers. Preparation never claims a GPU.
 
-## Launch a persistent job
+## Existing Gemini allocation with eight H100s and 256 GiB of RAM
+
+The submission method is up to the cluster. An existing allocation may be used directly if the platform allows training in that session. A new scheduler job ID is optional in this case. If the allocation only permits development, keep the prepared directory and pass the launch command to an authorized operator. A background process cannot extend or change the allocation.
+
+The RAM guidance above allows for two concurrent model snapshots per worker in the formal stage. Calibration skips these snapshots. The [Gemini launcher](dual_gemini.py) uses all eight allocated H100s for the first eight calibration trajectories in an empty queue. After they finish, it runs the remaining calibration, any boundary extensions and all 60 formal trajectories with at most four workers at once. This changes concurrency only. Actual host and device memory usage still needs to be checked on the node.
+
+Use the original `RUN`, the original Python environment and this updated checkout. The prepared launcher, training sources, data hashes and learning-rate rule from `6f47685` remain unchanged. Skip preparation for an existing verified run. First make sure no other job or worker is using the directory. Confirm the session's time limit, CPU and memory limits, and exclusive access to the eight visible H100s. Keep the current GPU mask.
+
+```bash
+set -euo pipefail
+export AUX="$PWD/tools/math_cot_5pass/dual_aux.py"
+export GEMINI="$PWD/tools/math_cot_5pass/dual_gemini.py"
+export OMP_NUM_THREADS=4 RAYON_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=4
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+python -Bu "$GEMINI" "${RUN:?Set RUN to the already prepared directory}" --check
+python -Bu "$GEMINI" "$RUN" --parallel 4 2>&1 | tee -a "$RUN/launch.log"
+```
+
+Run the second command in the platform's supported job or session manager. Keep it attached to the authorized allocation. Report its instance or job ID, launcher PID, absolute run path and expiration. Confirm distinct claims, active GPU processes and increasing step counts before reporting that training has started. Track peak host memory against the allocation's effective limit. For a planned shutdown, use the STOP procedure below early enough to finish current trajectories. A restart with completed work goes straight to the reduced worker count. A run with interrupted claims requires recovery first.
+
+Use only one launcher on a given run. The standard launcher below is for a separate allocation with room for eight simultaneous formal trajectories.
+
+## Standard eight-worker launch
 
 Submit through the local scheduler with eight identical full H100s visible on one node. Export the paths and thread settings from preparation inside the job, activate the same environment and keep the scheduler's GPU mask. Run this once per allocation.
 

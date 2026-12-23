@@ -1,5 +1,7 @@
 # Five passes over GSM8K
 
+For the **paired dual-query GSM8K Rebind experiment**, follow the [eight-H100 launch guide](DUAL.md). It covers train-loss calibration, rotated exposures, uniform controls and matched compute.
+
 For the **direct GSM8K pass@k evaluation of VarTrace and iGSM checkpoints**, use the [eight-GPU transfer guide](TRANSFER.md). It includes the SmolLM3 replay and both released checkpoint series.
 
 The experiments below compare AdamW and Muon during full GSM8K fine-tuning of **SmolLM3-3B-Base**. All outputs stay in a separate working directory.

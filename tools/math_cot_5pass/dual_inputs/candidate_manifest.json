@@ -1,0 +1,50 @@
+{
+  "archive": "GSM8K dual-query design, not a checkpoint or training launch",
+  "sources": 16,
+  "train_rows": 4096,
+  "test_parents": 256,
+  "eval_decodes_per_format": 2048,
+  "orders": 15,
+  "events": 32000,
+  "paired_queries": 5456,
+  "background": 21088,
+  "tiers_per_pair": [
+    1280,
+    64,
+    16,
+    4
+  ],
+  "tiers_per_question": [
+    2560,
+    128,
+    32,
+    8
+  ],
+  "inputs": {
+    "build_candidate.py": "126a97ea01287196dce794827b10e5e844a518522a7217a74c24361af68667ec",
+    "frequency_design.py": "026b0ce7a41305e39949714e63e9eb5bf37cd0f6d68be3481b47c3f12690b21c",
+    "build.py": "8caaada891adad3f6ac857c3d1c04b169c62961c2ed321aff25c7bd3a0054dc6",
+    "dual.py": "3d904744a9111f2b770bb2f1bb4d28d961cc6da7974e299b7171b6bf25160cf2",
+    "protocol.json": "0f70f57a2ef6850c88feef8210eb4bad992f98f65fe1da2d869b78e939bb2967"
+  },
+  "files": {
+    "train_bank.jsonl": "41d3a4f071997d0727068c187366fb8b9c51fc8fe81b90a8426593c2118f16c2",
+    "eval.jsonl": "20da7a770d702ad6ff114185c0c0905d0e1df47ce94b3ff7927cca2095e166bb",
+    "families.jsonl": "800d3f30415e299ff0c2e93b653149596370ab3e41cc9104085c1e7137045459",
+    "orders/20261223_r0.txt": "fb8a2b8078c7df812de63ba96d1207a38aba0707bb11c02fe5537e3564a83fea",
+    "orders/20261223_r1.txt": "b280617f06723b44dac3f3a405caabb245459b2ceda3dcccb0e96f7780b7ff5b",
+    "orders/20261223_r2.txt": "c655feec18f766545017f8228d014191d51fe9ac89ec888a4811e1023010d05f",
+    "orders/20261223_r3.txt": "00b43d40d563e1513242012322d4d9bff861fdbc905caf68d49b967969bf94e2",
+    "orders/20261223_uniform.txt": "c81c3517f84a29d9b28b62d824019ae8c88de72e5bac1e52050e1b1d0ca33657",
+    "orders/20261224_r0.txt": "9aa66f960ce03fbb926d4bc5dfb303eba08909b57216c6acfceb651fc6f2d189",
+    "orders/20261224_r1.txt": "0b319991d6a54f903562a0455e413815a500a224395a2c6c7b0268cc4d6f13c6",
+    "orders/20261224_r2.txt": "5b30adae2223a984ac57dd90d747872ac5a35f00a6ca4e5b09727e764bbb590f",
+    "orders/20261224_r3.txt": "cc24fa06ea04610683339b6c9a16b9fa2dc8a1fa3d4198c737e7578856420c16",
+    "orders/20261224_uniform.txt": "2116b09c15b89cc3d785498b9f2fb78252b3507c9064c4456bc3effd3d7e4589",
+    "orders/20261225_r0.txt": "970029a1b4e397e6d65b44835c785feb1d1c778f22c2a5094577cc5f82d77c80",
+    "orders/20261225_r1.txt": "8a174cad4ac2ff5f459ba1a036158ccb8e215674c7b89c8aa9f7ebe3431c42ac",
+    "orders/20261225_r2.txt": "b0c1af032fb9755d57e4c6579dacdf0c4894f4c12b6a70de11c496e4dbd3e55c",
+    "orders/20261225_r3.txt": "035a92855266ed31a04b13f928c0940198959f6a4fea247f6826b7336d7c3ea1",
+    "orders/20261225_uniform.txt": "acf8b358d98c8487179c9583e6f22dcf9a9c4467b401654df6b53cdc684cc94a"
+  }
+}

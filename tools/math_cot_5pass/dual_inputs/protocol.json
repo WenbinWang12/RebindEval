@@ -1,0 +1,118 @@
+{
+  "version": "gsm8k-dual-v2",
+  "revision": "d78a42f79198603e614095753484a04c10c2b940",
+  "code": {
+    "math_cot_5pass/dual_plan.py": "3d84fdcb491efe10e09fbb2320f37cfd19f9ca98fbfb5e78cd1504d9d706f006",
+    "math_cot_5pass/dual_data.py": "985fd436b742cb0c8a47670d878fc9026599f8c2718f61387dc2a77b4018f70a",
+    "math_cot_5pass/dual_worker.py": "7cd632750daf355321d95b2e843fcb89a2d623991ccbd467c9e45b95ccbd61df",
+    "math_cot_5pass/dual_stats.py": "f86ffeef252ab4580b9b5f06ee8282a64cd79a2c08f77406b22bcfafb99cea92",
+    "math_cot_5pass/dual_train.py": "d22fd9a732df12b747818de5e0b46165a23a94723e870d75ac2066ba1152bcae",
+    "math_cot_5pass/dual_report.py": "19c6e1bd65997c98489b5f145e88cae563a9c995754b170b1617d15921202084",
+    "math_cot_5pass/frequency_design.py": "026b0ce7a41305e39949714e63e9eb5bf37cd0f6d68be3481b47c3f12690b21c",
+    "math_cot_5pass/frequency_parents.py": "0d45fa3577f57465083fb630fc8a683b8c656bbf17264947e0966504619e8fe4",
+    "math_cot_5pass/frequency_worker.py": "4ccb501175d318bc277b0a1c19f53995d8205e2676a5037feb291585db3b3826",
+    "math_cot_5pass/train.py": "7016f15a5ec42741b22ee7d46cdbe0029bbd67d37d8b9d412c3f4b61d5fa4dd9",
+    "math_cot_5pass/evaluation.py": "c466ab707fc3117466ae9d3c75109f4daa4bf2d99a227ed749e917cc95d5d300",
+    "math_cot_5pass/mathdata.py": "1828be038fcb0bb772793d6f7ca89d129736ff5aebe4465b318a85cd52d010a1",
+    "math_cot_5pass/matched_plan.py": "1ba32e38f1c8b44cc4a6ff588cc66ca14726312219eaff5df13b37f4be12013b",
+    "math_cot_5pass/compute_budget.py": "196df7d969940a033086b580c4b5802e933edc0e7191b0106a9e004598591414",
+    "math_cot_5pass/worker.py": "f6e0c28a1d6499d13415ad8d40b0ef9508764ebe84910e50626e6bfe28236597",
+    "math_cot_5pass/gsm8k_split.csv": "578c95fb9bd524331344bff5f1fcab2bad5250ca94e4f2040cc4f62bd5c2ed05",
+    "open_adamw_vt/train.py": "9e6719aa6dfd1d761333356840b71efefb583337118b7e507a1646d9d096bac3",
+    "open_adamw_vt/sources.py": "1a2ffadf70f4f2cffabd7511b02fbcdb03a0008e70d24dd52a7ce0c7e7da4009",
+    "open_adamw_vt/data.py": "18ea8cbd5484aad6d9cb2e2f9fe311e540b7f22e6d5bafd0aa9ea45233ef70f7",
+    "open_adamw_vt/probes.py": "67ebc6dcbbf48d14f91e89d972c2f34765c6cf16349273b3e4a33f0471a32e14",
+    "e4f_code/vartrace/reuse/optim.py": "16f1647d395440648c403b5dd4ee99c9f18a0b839bbc10bb9f6dd53b31be615b",
+    "analysis/vt_rescore.py": "7019dec413f847b267fad2824c5b766b84f847567f8dbfc65a80b7acd01bc43d",
+    "e4f_code/vartrace/vt_generate.py": "b470b5b335fbaed5110f86f75585d9ff2ecbf7059e5c1206f53d9dff1617de45",
+    "e4f_code/vartrace/vt_task.py": "3c8c7367093f1a2d841fbeedef7622331629d6b2ac4b49d32aecf23103567de8"
+  },
+  "data": {
+    "candidate_dual.zip": "41b213ef638d4a884a728b9c0cf2465a41226ef31da12939b64ae6bd2f2a6c6b",
+    "candidate_manifest.json": "1e4bba369a08198715245c6a80b0997d80f957d90a536d476bddda3f3504a4d3",
+    "train.jsonl": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+    "test.jsonl": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14"
+  },
+  "arms": [
+    "adamw",
+    "muon"
+  ],
+  "formats": [
+    "natural",
+    "equations"
+  ],
+  "seeds": [
+    20261223,
+    20261224,
+    20261225
+  ],
+  "conditions": [
+    "r0",
+    "r1",
+    "r2",
+    "r3",
+    "uniform"
+  ],
+  "calibration_seed": 20261226,
+  "calibration_order": "reshuffle of r0_20261223",
+  "selection": "minimum mean training loss over steps 491-500, ties to lower main LR; extend one endpoint only if it wins",
+  "initial_grid": {
+    "adamw": [
+      1e-05,
+      3e-05,
+      0.0001
+    ],
+    "muon": [
+      0.0001,
+      0.0003,
+      0.001
+    ]
+  },
+  "search_bounds": {
+    "adamw": [
+      1e-08,
+      3e-08,
+      1e-07,
+      3e-07,
+      1e-06,
+      3e-06,
+      1e-05,
+      3e-05,
+      0.0001,
+      0.0003,
+      0.001,
+      0.003
+    ],
+    "muon": [
+      3e-07,
+      1e-06,
+      3e-06,
+      1e-05,
+      3e-05,
+      0.0001,
+      0.0003,
+      0.001,
+      0.003,
+      0.01,
+      0.03,
+      0.1
+    ]
+  },
+  "aux_lr": 3e-05,
+  "steps": 500,
+  "batch": 64,
+  "microbatch": 4,
+  "eval_batch_size": 32,
+  "formal_runs": 60,
+  "target_queries": 10912,
+  "background": 21088,
+  "primary": "Step 500 trained-name joint accuracy log-odds interaction, all four rotations, per format and natural minus equations",
+  "secondary": "Uniform, frequency, new names, exact traces, foil and single accuracy; official GSM8K accuracy; common training FLOPs and first fit crossing",
+  "fit": {
+    "target": 0.01,
+    "probe": "640 fixed event positions sampled from this training order",
+    "stride": 10
+  },
+  "flops": "minimum of the two formats' step-500 AdamW estimated training FLOPs within each seed and condition",
+  "bootstrap": "paired training orders and stratified families, 10000 draws"
+}

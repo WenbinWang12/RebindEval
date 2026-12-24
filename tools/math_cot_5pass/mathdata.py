@@ -39,21 +39,31 @@ def fields(row):
     return prompt, answer
 
 
-def load_data(tokenizer, data_dir):
+def load_data(tokenizer, data_dir, *, include_dev=True, include_test=True):
     if tokenizer.eos_token != "<|end_of_text|>":
-        raise ValueError("Expected the base SmolLM3 tokenizer")
+        raise ValueError("Expected the protocol EOS token")
     split = list(csv.DictReader(verified(HERE / "gsm8k_split.csv").decode().splitlines()))
-    panels = {name: [] for name in (*"ABCDE", "dev", "test")}
+    panels = {name: [] for name in "ABCDE"}
+    if include_dev:
+        panels["dev"] = []
+    if include_test:
+        panels["test"] = []
     for name, n in (("train", 7473), ("test", 1319)):
+        if name == "test" and not include_test:
+            continue
         raw = verified(Path(data_dir) / f"{name}.jsonl")
-        pairs = [fields(json.loads(line)) for line in raw.splitlines()]
-        if len(pairs) != n:
+        lines = raw.splitlines()
+        if len(lines) != n:
             raise ValueError(f"Unexpected {name} size")
+        indices = [i for i in range(n) if name == "test" or include_dev or split[i]["split"] != "dev"]
+        pairs = [fields(json.loads(lines[i])) for i in indices]
         prompts, answers = zip(*pairs)
+
         def encode(texts):
             return tokenizer(list(texts), add_special_tokens=False, padding=False,
                              truncation=False, return_attention_mask=False)["input_ids"]
-        for i, (p, y) in enumerate(zip(encode(prompts), encode(answers), strict=True)):
+
+        for i, p, y, answer in zip(indices, encode(prompts), encode(answers), answers, strict=True):
             y.append(tokenizer.eos_token_id)
             panel = "test"
             if name == "train":
@@ -63,8 +73,13 @@ def load_data(tokenizer, data_dir):
                     ("train_index_0based", "prompt_tokens", "target_tokens_incl_eos")):
                     raise ValueError(f"Token count mismatch at {i}")
             panels[panel].append(dict(id=f"{name}-{i}", ids=p+y, start=len(p),
-                                      answer=answers[i].split("####")[-1].strip()))
-    if [len(rows) for rows in panels.values()] != [1280]*5 + [1073, 1319]:
+                                      answer=answer.split("####")[-1].strip()))
+    expected = {g: 1280 for g in "ABCDE"}
+    if include_dev:
+        expected["dev"] = 1073
+    if include_test:
+        expected["test"] = 1319
+    if {name: len(rows) for name, rows in panels.items()} != expected:
         raise ValueError("Unexpected split sizes")
     return panels
 

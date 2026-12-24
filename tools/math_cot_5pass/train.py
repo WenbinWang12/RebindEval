@@ -1,4 +1,4 @@
-"""SmolLM3 full SFT on GSM8K, with a paired repeat branch in formal runs."""
+"""Full GSM8K SFT for the original SmolLM3 study and pinned Table 1 bases."""
 import argparse
 import gc
 import hashlib
@@ -178,6 +178,14 @@ def update(loss_for, model, opts, examples, step, peak, pad, microbatch):
 
 
 def run(args, followup=None):
+    if getattr(args, "table1", False):
+        if followup is not None:
+            raise ValueError("Table 1 uses its own five-pass trajectory")
+        if __package__:
+            from . import table1_train
+        else:
+            import table1_train
+        return table1_train.run(args, sys.modules[__name__])
     if args.microbatch < 1 or BATCH % args.microbatch or args.eval_batch_size < 1:
         raise ValueError("microbatch must divide 64 and evaluation batch size must be positive")
     if not math.isfinite(args.lr) or args.lr <= 0:
@@ -319,7 +327,23 @@ def parse_args(modes=("tune", "formal"), description=__doc__):
     parser.add_argument("--microbatch", type=int, default=8)
     parser.add_argument("--eval-batch-size", type=int, default=64)
     parser.add_argument("--smoke", action="store_true")
-    return parser.parse_args()
+    if modes == ("tune", "formal"):
+        table1 = parser.add_argument_group("Pinned Table 1 bases")
+        table1.add_argument("--table1", action="store_true", default=argparse.SUPPRESS)
+        table1.add_argument("--base-size", choices=("130m", "300m", "520m", "1.2b"), default=argparse.SUPPRESS)
+        table1.add_argument("--pretrain-source", choices=("adamw", "muon"), default=argparse.SUPPRESS)
+        table1.add_argument("--model-manifest", type=Path, default=argparse.SUPPRESS)
+        table1.add_argument("--steps", type=int, default=argparse.SUPPRESS)
+        table1.add_argument("--evaluate-only", action="store_true", default=argparse.SUPPRESS)
+    args = parser.parse_args()
+    options = dict(base_size=None, pretrain_source=None, model_manifest=None, steps=None, evaluate_only=False)
+    if getattr(args, "table1", False):
+        for key, default in options.items():
+            if not hasattr(args, key):
+                setattr(args, key, default)
+    elif any(hasattr(args, key) for key in options):
+        parser.error("Table 1 options require --table1")
+    return args
 
 
 if __name__ == "__main__":

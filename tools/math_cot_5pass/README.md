@@ -99,3 +99,19 @@ python "$SRC/matched_worker.py" "$MATCHED" --status
 - [Training FLOPs](compute_budget.py) count a multiply-add as two operations, include padded model matrix products, causal attention, supervised output positions and optimizer arithmetic including five Newton–Schulz iterations, and exclude evaluation. This analytical estimate omits model elementwise operations, kernel overhead and memory traffic. The same-step table holds model-only compute and examples fixed.
 
 The last worker runs [matched_report.py](matched_report.py) and writes `report.md`, `report.json` and `DONE.json`. The report retains the measured endpoints and budget residuals and uses 10,000 paired seed and question bootstrap draws. The intervals condition on the selected crossings.
+
+## Table 1 pretrained bases
+
+`table1_worker.py` runs the five-pass main trajectory for all eight pinned bases listed under `bases` in `transfer_sources.json`. Pass 0 uses the original pinned weights. Each fine-tuning arm retains the remaining pass checkpoints and the extra checkpoints needed to bracket the AdamW cumulative FLOP caps. Evaluation of the frozen states runs separately and writes question-level outputs for train, train probe, dev and test.
+
+Prepare a persistent run directory with `model_manifest.json` containing one verification receipt per base and `data/train.jsonl` and `data/test.jsonl` matching `mathdata.py`. Store the pinned [VarTrace center-value design](https://github.com/WenbinWang12/RebindEval/blob/07d4e451006b5dd79606e907768fcee5753af8f2/designs_4scale/DESIGN_VT3_4SCALE.json) as `logs/DESIGN_VT3_4SCALE.json`. Keep the same frozen checkout and run directory when resuming. The controller uses the eight H100 UUIDs in the cluster's `NVIDIA_VISIBLE_DEVICES` allocation to dispatch one process per GPU.
+
+```bash
+REVISION=$(git rev-parse HEAD)
+nohup setsid python -u tools/math_cot_5pass/table1_worker.py "$RUN" --revision "$REVISION" \
+  </dev/null >"$RUN/logs/controller.log" 2>&1 &
+```
+
+The initial grid is each VarTrace center divided by 3, the center, and the center multiplied by 3. Calibration reads steps 491–500 of completed training-only runs and expands a winning boundary up to four times in that direction. Each base starts formal runs when both fine-tuning arms have locked rates. `calibration_results.json`, `selected.json`, `status.json` and `logs/gpu_jobs.jsonl` track the grid, locked rates, paired seeds and GPU assignments. Each failed command gets one automatic retry. A controller restart resumes from saved markers and preserves previous attempts. After diagnosing an exhausted job, archive the failed training directory or the evaluation failure marker and attempt counter before rerunning the controller. `STOP` lets active jobs finish and suspends new launches until that file is removed.
+
+The controller writes `report.md` and `report.json` on completion. To audit or render a snapshot during the run, use `python tools/math_cot_5pass/table1_report.py "$RUN"`.

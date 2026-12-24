@@ -1,8 +1,8 @@
-"""Analytic training FLOPs for this SmolLM3 replay, with one multiply-add = 2.
+"""Analytic training FLOPs for SmolLM3 and Llama, with one multiply-add = 2.
 
 Charge dense and causal-attention matrix products for forward, input gradients
 and weight/second-input gradients. Count padded positions in the transformer
-and only supervised positions in the tied output head, as in loss_for().
+and only supervised positions in the output head, as in loss_for().
 Charge the actual optimizer families once per global batch. Scalar arithmetic,
 division and square root each count as one operation in the optimizer estimate.
 
@@ -21,25 +21,37 @@ _NS_STEPS = 5
 
 
 def _layout(config):
-    for key, expected in _MODEL.items():
-        if type(config.get(key)) is not type(expected) or config[key] != expected:
-            raise ValueError(f"Expected SmolLM3 {key}={expected!r}")
+    kind = config.get("model_type")
+    if kind == "smollm3":
+        for key, expected in _MODEL.items():
+            if type(config.get(key)) is not type(expected) or config[key] != expected:
+                raise ValueError(f"Expected SmolLM3 {key}={expected!r}")
+    elif kind != "llama":
+        raise ValueError(f"Unsupported model type {kind!r}")
     if (config.get("attention_bias", False) or config.get("mlp_bias", False)
             or config.get("sliding_window") is not None or config.get("use_sliding_window", False)):
         raise ValueError("Expected bias-free projections with full causal attention")
+    dimensions = ("hidden_size", "intermediate_size", "num_attention_heads", "num_hidden_layers",
+                  "num_key_value_heads", "vocab_size")
+    if any(type(config.get(key)) is not int or config[key] <= 0 for key in dimensions):
+        raise ValueError("Expected positive integer model dimensions")
+    if type(config.get("tie_word_embeddings")) is not bool:
+        raise ValueError("Expected explicit weight tying configuration")
     d, layers = config["hidden_size"], config["num_hidden_layers"]
-    head_dim = d // config["num_attention_heads"]
-    if config.get("head_dim") not in (None, head_dim):
+    heads, kv_heads = config["num_attention_heads"], config["num_key_value_heads"]
+    head_dim, remainder = divmod(d, heads)
+    if remainder or heads % kv_heads or config.get("head_dim") not in (None, head_dim):
         raise ValueError("Unexpected attention head width")
-    kv = head_dim * config["num_key_value_heads"]
+    kv = head_dim * kv_heads
     # Short side first, matching the transpose in vartrace/reuse/optim.py.
     shapes = [(d, d)] * 2 + [(kv, d)] * 2 + [(d, config["intermediate_size"])] * 3
     hidden = layers * sum(m * n for m, n in shapes)
     head = d * config["vocab_size"]
-    aux = head + (2 * layers + 1) * d  # tied embedding plus all RMSNorm weights
+    embeddings_and_head = head if config["tie_word_embeddings"] else 2 * head
+    aux = embeddings_and_head + (2 * layers + 1) * d  # include all RMSNorm weights
     partition = dict(hidden_matrices=layers * len(shapes), hidden_parameters=hidden,
                      aux_parameters=aux)
-    if (hidden, aux) != (2812280832, 262817792):
+    if kind == "smollm3" and (hidden, aux) != (2812280832, 262817792):
         raise ValueError("Unexpected SmolLM3 parameter counts")
     for key, expected in partition.items():
         for source in (config, config.get("partition", {})):

@@ -1,11 +1,11 @@
 {
   "git_commit": "207aeb5736dd73f08d9ad251753343b3b28f8882",
-  "inspected_at": "2026-12-26T10:29:50+00:00",
+  "inspected_at": "2026-12-26T10:45:28+00:00",
   "counts": {
-    "completed": 15,
-    "running": 8,
+    "completed": 18,
+    "running": 7,
     "failed": 0,
-    "missing": 17
+    "missing": 15
   },
   "gpu_status": [
     {
@@ -53,14 +53,14 @@
     {
       "index": 3,
       "name": "NVIDIA H100 80GB HBM3",
-      "utilization_percent": "99",
-      "memory_used_mib": "14597",
+      "utilization_percent": "0",
+      "memory_used_mib": "2069",
       "memory_total_mib": "81559",
       "processes": [
         {
           "pid": 5001,
           "process_name": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python3.12",
-          "memory_used_mib": "14588"
+          "memory_used_mib": "2060"
         }
       ]
     },
@@ -81,14 +81,14 @@
     {
       "index": 5,
       "name": "NVIDIA H100 80GB HBM3",
-      "utilization_percent": "0",
-      "memory_used_mib": "2195",
+      "utilization_percent": "9",
+      "memory_used_mib": "42865",
       "memory_total_mib": "81559",
       "processes": [
         {
           "pid": 5006,
           "process_name": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python3.12",
-          "memory_used_mib": "2186"
+          "memory_used_mib": "42856"
         }
       ]
     },
@@ -376,7 +376,8 @@
       "pid": 4998,
       "gpu": 2,
       "started_at": "2026-12-26T10:04:44+00:00",
-      "status": "running",
+      "status": "completed",
+      "finished_at": "2026-12-26T10:33:29+00:00",
       "checkpoint": "adamw_300m_4",
       "condition": "level_2_frequency_128",
       "checkpoint_repo": "OptimizerStudy/adamw_300m_4",
@@ -386,12 +387,15 @@
       "protocol_warnings": []
     },
     {
+      "pid": 4998,
+      "gpu": 2,
+      "started_at": "2026-12-26T10:33:29+00:00",
+      "status": "running",
       "checkpoint": "adamw_300m_4",
       "condition": "level_3_frequency_32",
       "checkpoint_repo": "OptimizerStudy/adamw_300m_4",
       "checkpoint_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
       "assigned_gpu": 2,
-      "status": "missing",
       "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_3_frequency_32/adamw_300m_4",
       "protocol_warnings": []
     },
@@ -488,7 +492,8 @@
       "pid": 5004,
       "gpu": 4,
       "started_at": "2026-12-26T09:56:14+00:00",
-      "status": "running",
+      "status": "completed",
+      "finished_at": "2026-12-26T10:45:28+00:00",
       "checkpoint": "adamw_520m_4",
       "condition": "level_1_frequency_512",
       "checkpoint_repo": "OptimizerStudy/adamw_520m_4",
@@ -545,7 +550,8 @@
       "pid": 5006,
       "gpu": 5,
       "started_at": "2026-12-26T09:54:44+00:00",
-      "status": "running",
+      "status": "completed",
+      "finished_at": "2026-12-26T10:42:16+00:00",
       "checkpoint": "muon_520m_4",
       "condition": "level_1_frequency_512",
       "checkpoint_repo": "OptimizerStudy/muon_520m_4",
@@ -555,12 +561,15 @@
       "protocol_warnings": []
     },
     {
+      "pid": 5006,
+      "gpu": 5,
+      "started_at": "2026-12-26T10:42:17+00:00",
+      "status": "running",
       "checkpoint": "muon_520m_4",
       "condition": "level_2_frequency_128",
       "checkpoint_repo": "OptimizerStudy/muon_520m_4",
       "checkpoint_revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
       "assigned_gpu": 5,
-      "status": "missing",
       "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_2_frequency_128/muon_520m_4",
       "protocol_warnings": []
     },

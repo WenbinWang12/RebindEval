@@ -1,14 +1,14 @@
 # Table 1 role-gradient κ status
 
-Updated 2026-12-26T12:19:21+00:00 UTC.
+Updated 2026-12-26T12:34:51+00:00 UTC.
 
 Experiment code started from `207aeb5736dd73f08d9ad251753343b3b28f8882`.
 
 | Condition | Completed | Running | Failed | Missing |
 | --- | ---: | ---: | ---: | ---: |
-| Mixed frequency | 2 | 3 | 0 | 3 |
-| Same frequency | 25 | 3 | 0 | 4 |
-| Total | 27 | 6 | 0 | 7 |
+| Mixed frequency | 2 | 4 | 0 | 2 |
+| Same frequency | 26 | 2 | 0 | 4 |
+| Total | 28 | 6 | 0 | 6 |
 
 Missing tasks have not started or have no recorded attempt.
 
@@ -20,8 +20,8 @@ Missing tasks have not started or have no recorded attempt.
 | 1 | — | — | 0% | 0 |
 | 2 | 4998 | 4998 | 0% | 7635 |
 | 3 | 5001 | 5001 | 0% | 7635 |
-| 4 | 5004 | 5004 | 0% | 2195 |
-| 5 | 5006 | 5006 | 10% | 42849 |
+| 4 | 5004 | 5004 | 9% | 42849 |
+| 5 | 5006 | 5006 | 9% | 42849 |
 | 6 | 5010 | 5010 | 0% | 2445 |
 | 7 | 5012 | 5012 | 0% | 2445 |
 

@@ -1,304 +1,624 @@
 {
-  "inspected_at": "2026-12-26T08:51:07+00:00",
-  "hostname": "ff71ebeb3f754d7975612bd4c7eda4c6-taskrole1-0",
-  "message": "no new experiment result found",
-  "scope": "Statuses reflect the inspected node and accessible storage. The job status on other nodes could not be queried.",
+  "git_commit": "207aeb5736dd73f08d9ad251753343b3b28f8882",
+  "inspected_at": "2026-12-26T09:08:08+00:00",
   "counts": {
     "completed": 0,
-    "running": 0,
+    "running": 8,
     "failed": 0,
-    "missing": 40
+    "missing": 32
+  },
+  "gpu_status": [
+    {
+      "index": 0,
+      "name": "NVIDIA H100 80GB HBM3",
+      "utilization_percent": "15",
+      "memory_used_mib": "11815",
+      "memory_total_mib": "81559",
+      "processes": [
+        {
+          "pid": 4994,
+          "process_name": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python3.12",
+          "memory_used_mib": "11806"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "name": "NVIDIA H100 80GB HBM3",
+      "utilization_percent": "9",
+      "memory_used_mib": "11815",
+      "memory_total_mib": "81559",
+      "processes": [
+        {
+          "pid": 4996,
+          "process_name": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python3.12",
+          "memory_used_mib": "11806"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "name": "NVIDIA H100 80GB HBM3",
+      "utilization_percent": "9",
+      "memory_used_mib": "24995",
+      "memory_total_mib": "81559",
+      "processes": [
+        {
+          "pid": 4998,
+          "process_name": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python3.12",
+          "memory_used_mib": "24986"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "name": "NVIDIA H100 80GB HBM3",
+      "utilization_percent": "7",
+      "memory_used_mib": "24995",
+      "memory_total_mib": "81559",
+      "processes": [
+        {
+          "pid": 5001,
+          "process_name": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python3.12",
+          "memory_used_mib": "24986"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "name": "NVIDIA H100 80GB HBM3",
+      "utilization_percent": "39",
+      "memory_used_mib": "42361",
+      "memory_total_mib": "81559",
+      "processes": [
+        {
+          "pid": 5004,
+          "process_name": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python3.12",
+          "memory_used_mib": "42352"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "name": "NVIDIA H100 80GB HBM3",
+      "utilization_percent": "10",
+      "memory_used_mib": "42361",
+      "memory_total_mib": "81559",
+      "processes": [
+        {
+          "pid": 5006,
+          "process_name": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python3.12",
+          "memory_used_mib": "42352"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "name": "NVIDIA H100 80GB HBM3",
+      "utilization_percent": "62",
+      "memory_used_mib": "53903",
+      "memory_total_mib": "81559",
+      "processes": [
+        {
+          "pid": 5010,
+          "process_name": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python3.12",
+          "memory_used_mib": "53894"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "name": "NVIDIA H100 80GB HBM3",
+      "utilization_percent": "95",
+      "memory_used_mib": "53905",
+      "memory_total_mib": "81559",
+      "processes": [
+        {
+          "pid": 5012,
+          "process_name": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python3.12",
+          "memory_used_mib": "53896"
+        }
+      ]
+    }
+  ],
+  "workers": {
+    "0": {
+      "pid": 4994,
+      "gpu": 0,
+      "started_at": "2026-12-26T09:06:57+00:00",
+      "command": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python3.12 /gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/run_queue.py worker --gpu 0",
+      "stdout": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/worker-0.stdout.log",
+      "stderr": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/worker-0.stderr.log"
+    },
+    "1": {
+      "pid": 4996,
+      "gpu": 1,
+      "started_at": "2026-12-26T09:06:57+00:00",
+      "command": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python3.12 /gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/run_queue.py worker --gpu 1",
+      "stdout": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/worker-1.stdout.log",
+      "stderr": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/worker-1.stderr.log"
+    },
+    "2": {
+      "pid": 4998,
+      "gpu": 2,
+      "started_at": "2026-12-26T09:06:57+00:00",
+      "command": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python3.12 /gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/run_queue.py worker --gpu 2",
+      "stdout": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/worker-2.stdout.log",
+      "stderr": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/worker-2.stderr.log"
+    },
+    "3": {
+      "pid": 5001,
+      "gpu": 3,
+      "started_at": "2026-12-26T09:06:57+00:00",
+      "command": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python3.12 /gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/run_queue.py worker --gpu 3",
+      "stdout": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/worker-3.stdout.log",
+      "stderr": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/worker-3.stderr.log"
+    },
+    "4": {
+      "pid": 5004,
+      "gpu": 4,
+      "started_at": "2026-12-26T09:06:57+00:00",
+      "command": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python3.12 /gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/run_queue.py worker --gpu 4",
+      "stdout": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/worker-4.stdout.log",
+      "stderr": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/worker-4.stderr.log"
+    },
+    "5": {
+      "pid": 5006,
+      "gpu": 5,
+      "started_at": "2026-12-26T09:06:57+00:00",
+      "command": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python3.12 /gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/run_queue.py worker --gpu 5",
+      "stdout": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/worker-5.stdout.log",
+      "stderr": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/worker-5.stderr.log"
+    },
+    "6": {
+      "pid": 5010,
+      "gpu": 6,
+      "started_at": "2026-12-26T09:06:57+00:00",
+      "command": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python3.12 /gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/run_queue.py worker --gpu 6",
+      "stdout": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/worker-6.stdout.log",
+      "stderr": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/worker-6.stderr.log"
+    },
+    "7": {
+      "pid": 5012,
+      "gpu": 7,
+      "started_at": "2026-12-26T09:06:57+00:00",
+      "command": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python3.12 /gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/run_queue.py worker --gpu 7",
+      "stdout": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/worker-7.stdout.log",
+      "stderr": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/worker-7.stderr.log"
+    }
+  },
+  "smoke_test": {
+    "status": "completed",
+    "pid": 4752,
+    "started_at": "2026-12-26T09:06:11+00:00",
+    "output": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/smoke-34c6e0aa39e4",
+    "finished_at": "2026-12-26T09:06:39+00:00"
   },
   "all_40_logical_tasks_complete": false,
-  "scheduler_and_session_commands": {
-    "squeue": "unavailable",
-    "sacct": "unavailable",
-    "tmux": "unavailable",
-    "screen": "unavailable"
-  },
-  "local_matching_experiment_processes": [],
-  "source_queue_status_files": [],
-  "source_run_logs": [],
   "jobs": [
     {
       "checkpoint": "adamw_130m_4",
-      "condition": "mixed_frequency",
+      "condition": "mixed_first512",
       "checkpoint_repo": "OptimizerStudy/adamw_130m_4",
       "checkpoint_revision": "e904726c24e1d2e753a223822bd1a2d1e6c2b8a3",
-      "status": "missing"
+      "assigned_gpu": 0,
+      "status": "missing",
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/mixed_first512/adamw_130m_4",
+      "protocol_warnings": []
     },
     {
-      "checkpoint": "muon_130m_4",
-      "condition": "mixed_frequency",
-      "checkpoint_repo": "OptimizerStudy/muon_130m_4",
-      "checkpoint_revision": "f28cd92dd492ebcba508f6ddbbd84c8314b8ed28",
-      "status": "missing"
-    },
-    {
-      "checkpoint": "adamw_300m_4",
-      "condition": "mixed_frequency",
-      "checkpoint_repo": "OptimizerStudy/adamw_300m_4",
-      "checkpoint_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
-      "status": "missing"
-    },
-    {
-      "checkpoint": "muon_300m_4",
-      "condition": "mixed_frequency",
-      "checkpoint_repo": "OptimizerStudy/muon_300m_4",
-      "checkpoint_revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
-      "status": "missing"
-    },
-    {
-      "checkpoint": "adamw_520m_4",
-      "condition": "mixed_frequency",
-      "checkpoint_repo": "OptimizerStudy/adamw_520m_4",
-      "checkpoint_revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
-      "status": "missing"
-    },
-    {
-      "checkpoint": "muon_520m_4",
-      "condition": "mixed_frequency",
-      "checkpoint_repo": "OptimizerStudy/muon_520m_4",
-      "checkpoint_revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
-      "status": "missing"
-    },
-    {
-      "checkpoint": "adamw_1p2b_4",
-      "condition": "mixed_frequency",
-      "checkpoint_repo": "OptimizerStudy/adamw_1.2b_4",
-      "checkpoint_revision": "573d75c184a5b4f21f70ac7b1403c5ad71e6fb7c",
-      "status": "missing"
-    },
-    {
-      "checkpoint": "muon_1p2b_4",
-      "condition": "mixed_frequency",
-      "checkpoint_repo": "OptimizerStudy/muon_1.2b_4",
-      "checkpoint_revision": "4d7aac2618f2c860f6c366bb4348580645bd6c5a",
-      "status": "missing"
-    },
-    {
+      "pid": 4994,
+      "gpu": 0,
+      "started_at": "2026-12-26T09:06:57+00:00",
+      "status": "running",
       "checkpoint": "adamw_130m_4",
       "condition": "level_0_frequency_10240",
       "checkpoint_repo": "OptimizerStudy/adamw_130m_4",
       "checkpoint_revision": "e904726c24e1d2e753a223822bd1a2d1e6c2b8a3",
-      "status": "missing"
-    },
-    {
-      "checkpoint": "muon_130m_4",
-      "condition": "level_0_frequency_10240",
-      "checkpoint_repo": "OptimizerStudy/muon_130m_4",
-      "checkpoint_revision": "f28cd92dd492ebcba508f6ddbbd84c8314b8ed28",
-      "status": "missing"
-    },
-    {
-      "checkpoint": "adamw_300m_4",
-      "condition": "level_0_frequency_10240",
-      "checkpoint_repo": "OptimizerStudy/adamw_300m_4",
-      "checkpoint_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
-      "status": "missing"
-    },
-    {
-      "checkpoint": "muon_300m_4",
-      "condition": "level_0_frequency_10240",
-      "checkpoint_repo": "OptimizerStudy/muon_300m_4",
-      "checkpoint_revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
-      "status": "missing"
-    },
-    {
-      "checkpoint": "adamw_520m_4",
-      "condition": "level_0_frequency_10240",
-      "checkpoint_repo": "OptimizerStudy/adamw_520m_4",
-      "checkpoint_revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
-      "status": "missing"
-    },
-    {
-      "checkpoint": "muon_520m_4",
-      "condition": "level_0_frequency_10240",
-      "checkpoint_repo": "OptimizerStudy/muon_520m_4",
-      "checkpoint_revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
-      "status": "missing"
-    },
-    {
-      "checkpoint": "adamw_1p2b_4",
-      "condition": "level_0_frequency_10240",
-      "checkpoint_repo": "OptimizerStudy/adamw_1.2b_4",
-      "checkpoint_revision": "573d75c184a5b4f21f70ac7b1403c5ad71e6fb7c",
-      "status": "missing"
-    },
-    {
-      "checkpoint": "muon_1p2b_4",
-      "condition": "level_0_frequency_10240",
-      "checkpoint_repo": "OptimizerStudy/muon_1.2b_4",
-      "checkpoint_revision": "4d7aac2618f2c860f6c366bb4348580645bd6c5a",
-      "status": "missing"
+      "assigned_gpu": 0,
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_0_frequency_10240/adamw_130m_4",
+      "protocol_warnings": []
     },
     {
       "checkpoint": "adamw_130m_4",
       "condition": "level_1_frequency_512",
       "checkpoint_repo": "OptimizerStudy/adamw_130m_4",
       "checkpoint_revision": "e904726c24e1d2e753a223822bd1a2d1e6c2b8a3",
-      "status": "missing"
-    },
-    {
-      "checkpoint": "muon_130m_4",
-      "condition": "level_1_frequency_512",
-      "checkpoint_repo": "OptimizerStudy/muon_130m_4",
-      "checkpoint_revision": "f28cd92dd492ebcba508f6ddbbd84c8314b8ed28",
-      "status": "missing"
-    },
-    {
-      "checkpoint": "adamw_300m_4",
-      "condition": "level_1_frequency_512",
-      "checkpoint_repo": "OptimizerStudy/adamw_300m_4",
-      "checkpoint_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
-      "status": "missing"
-    },
-    {
-      "checkpoint": "muon_300m_4",
-      "condition": "level_1_frequency_512",
-      "checkpoint_repo": "OptimizerStudy/muon_300m_4",
-      "checkpoint_revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
-      "status": "missing"
-    },
-    {
-      "checkpoint": "adamw_520m_4",
-      "condition": "level_1_frequency_512",
-      "checkpoint_repo": "OptimizerStudy/adamw_520m_4",
-      "checkpoint_revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
-      "status": "missing"
-    },
-    {
-      "checkpoint": "muon_520m_4",
-      "condition": "level_1_frequency_512",
-      "checkpoint_repo": "OptimizerStudy/muon_520m_4",
-      "checkpoint_revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
-      "status": "missing"
-    },
-    {
-      "checkpoint": "adamw_1p2b_4",
-      "condition": "level_1_frequency_512",
-      "checkpoint_repo": "OptimizerStudy/adamw_1.2b_4",
-      "checkpoint_revision": "573d75c184a5b4f21f70ac7b1403c5ad71e6fb7c",
-      "status": "missing"
-    },
-    {
-      "checkpoint": "muon_1p2b_4",
-      "condition": "level_1_frequency_512",
-      "checkpoint_repo": "OptimizerStudy/muon_1.2b_4",
-      "checkpoint_revision": "4d7aac2618f2c860f6c366bb4348580645bd6c5a",
-      "status": "missing"
+      "assigned_gpu": 0,
+      "status": "missing",
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_1_frequency_512/adamw_130m_4",
+      "protocol_warnings": []
     },
     {
       "checkpoint": "adamw_130m_4",
       "condition": "level_2_frequency_128",
       "checkpoint_repo": "OptimizerStudy/adamw_130m_4",
       "checkpoint_revision": "e904726c24e1d2e753a223822bd1a2d1e6c2b8a3",
-      "status": "missing"
-    },
-    {
-      "checkpoint": "muon_130m_4",
-      "condition": "level_2_frequency_128",
-      "checkpoint_repo": "OptimizerStudy/muon_130m_4",
-      "checkpoint_revision": "f28cd92dd492ebcba508f6ddbbd84c8314b8ed28",
-      "status": "missing"
-    },
-    {
-      "checkpoint": "adamw_300m_4",
-      "condition": "level_2_frequency_128",
-      "checkpoint_repo": "OptimizerStudy/adamw_300m_4",
-      "checkpoint_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
-      "status": "missing"
-    },
-    {
-      "checkpoint": "muon_300m_4",
-      "condition": "level_2_frequency_128",
-      "checkpoint_repo": "OptimizerStudy/muon_300m_4",
-      "checkpoint_revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
-      "status": "missing"
-    },
-    {
-      "checkpoint": "adamw_520m_4",
-      "condition": "level_2_frequency_128",
-      "checkpoint_repo": "OptimizerStudy/adamw_520m_4",
-      "checkpoint_revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
-      "status": "missing"
-    },
-    {
-      "checkpoint": "muon_520m_4",
-      "condition": "level_2_frequency_128",
-      "checkpoint_repo": "OptimizerStudy/muon_520m_4",
-      "checkpoint_revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
-      "status": "missing"
-    },
-    {
-      "checkpoint": "adamw_1p2b_4",
-      "condition": "level_2_frequency_128",
-      "checkpoint_repo": "OptimizerStudy/adamw_1.2b_4",
-      "checkpoint_revision": "573d75c184a5b4f21f70ac7b1403c5ad71e6fb7c",
-      "status": "missing"
-    },
-    {
-      "checkpoint": "muon_1p2b_4",
-      "condition": "level_2_frequency_128",
-      "checkpoint_repo": "OptimizerStudy/muon_1.2b_4",
-      "checkpoint_revision": "4d7aac2618f2c860f6c366bb4348580645bd6c5a",
-      "status": "missing"
+      "assigned_gpu": 0,
+      "status": "missing",
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_2_frequency_128/adamw_130m_4",
+      "protocol_warnings": []
     },
     {
       "checkpoint": "adamw_130m_4",
       "condition": "level_3_frequency_32",
       "checkpoint_repo": "OptimizerStudy/adamw_130m_4",
       "checkpoint_revision": "e904726c24e1d2e753a223822bd1a2d1e6c2b8a3",
-      "status": "missing"
+      "assigned_gpu": 0,
+      "status": "missing",
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_3_frequency_32/adamw_130m_4",
+      "protocol_warnings": []
+    },
+    {
+      "checkpoint": "muon_130m_4",
+      "condition": "mixed_first512",
+      "checkpoint_repo": "OptimizerStudy/muon_130m_4",
+      "checkpoint_revision": "f28cd92dd492ebcba508f6ddbbd84c8314b8ed28",
+      "assigned_gpu": 1,
+      "status": "missing",
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/mixed_first512/muon_130m_4",
+      "protocol_warnings": []
+    },
+    {
+      "pid": 4996,
+      "gpu": 1,
+      "started_at": "2026-12-26T09:06:57+00:00",
+      "status": "running",
+      "checkpoint": "muon_130m_4",
+      "condition": "level_0_frequency_10240",
+      "checkpoint_repo": "OptimizerStudy/muon_130m_4",
+      "checkpoint_revision": "f28cd92dd492ebcba508f6ddbbd84c8314b8ed28",
+      "assigned_gpu": 1,
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_0_frequency_10240/muon_130m_4",
+      "protocol_warnings": []
+    },
+    {
+      "checkpoint": "muon_130m_4",
+      "condition": "level_1_frequency_512",
+      "checkpoint_repo": "OptimizerStudy/muon_130m_4",
+      "checkpoint_revision": "f28cd92dd492ebcba508f6ddbbd84c8314b8ed28",
+      "assigned_gpu": 1,
+      "status": "missing",
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_1_frequency_512/muon_130m_4",
+      "protocol_warnings": []
+    },
+    {
+      "checkpoint": "muon_130m_4",
+      "condition": "level_2_frequency_128",
+      "checkpoint_repo": "OptimizerStudy/muon_130m_4",
+      "checkpoint_revision": "f28cd92dd492ebcba508f6ddbbd84c8314b8ed28",
+      "assigned_gpu": 1,
+      "status": "missing",
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_2_frequency_128/muon_130m_4",
+      "protocol_warnings": []
     },
     {
       "checkpoint": "muon_130m_4",
       "condition": "level_3_frequency_32",
       "checkpoint_repo": "OptimizerStudy/muon_130m_4",
       "checkpoint_revision": "f28cd92dd492ebcba508f6ddbbd84c8314b8ed28",
-      "status": "missing"
+      "assigned_gpu": 1,
+      "status": "missing",
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_3_frequency_32/muon_130m_4",
+      "protocol_warnings": []
+    },
+    {
+      "checkpoint": "adamw_300m_4",
+      "condition": "mixed_first512",
+      "checkpoint_repo": "OptimizerStudy/adamw_300m_4",
+      "checkpoint_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+      "assigned_gpu": 2,
+      "status": "missing",
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/mixed_first512/adamw_300m_4",
+      "protocol_warnings": []
+    },
+    {
+      "pid": 4998,
+      "gpu": 2,
+      "started_at": "2026-12-26T09:06:57+00:00",
+      "status": "running",
+      "checkpoint": "adamw_300m_4",
+      "condition": "level_0_frequency_10240",
+      "checkpoint_repo": "OptimizerStudy/adamw_300m_4",
+      "checkpoint_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+      "assigned_gpu": 2,
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_0_frequency_10240/adamw_300m_4",
+      "protocol_warnings": []
+    },
+    {
+      "checkpoint": "adamw_300m_4",
+      "condition": "level_1_frequency_512",
+      "checkpoint_repo": "OptimizerStudy/adamw_300m_4",
+      "checkpoint_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+      "assigned_gpu": 2,
+      "status": "missing",
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_1_frequency_512/adamw_300m_4",
+      "protocol_warnings": []
+    },
+    {
+      "checkpoint": "adamw_300m_4",
+      "condition": "level_2_frequency_128",
+      "checkpoint_repo": "OptimizerStudy/adamw_300m_4",
+      "checkpoint_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+      "assigned_gpu": 2,
+      "status": "missing",
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_2_frequency_128/adamw_300m_4",
+      "protocol_warnings": []
     },
     {
       "checkpoint": "adamw_300m_4",
       "condition": "level_3_frequency_32",
       "checkpoint_repo": "OptimizerStudy/adamw_300m_4",
       "checkpoint_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
-      "status": "missing"
+      "assigned_gpu": 2,
+      "status": "missing",
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_3_frequency_32/adamw_300m_4",
+      "protocol_warnings": []
+    },
+    {
+      "checkpoint": "muon_300m_4",
+      "condition": "mixed_first512",
+      "checkpoint_repo": "OptimizerStudy/muon_300m_4",
+      "checkpoint_revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
+      "assigned_gpu": 3,
+      "status": "missing",
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/mixed_first512/muon_300m_4",
+      "protocol_warnings": []
+    },
+    {
+      "pid": 5001,
+      "gpu": 3,
+      "started_at": "2026-12-26T09:06:57+00:00",
+      "status": "running",
+      "checkpoint": "muon_300m_4",
+      "condition": "level_0_frequency_10240",
+      "checkpoint_repo": "OptimizerStudy/muon_300m_4",
+      "checkpoint_revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
+      "assigned_gpu": 3,
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_0_frequency_10240/muon_300m_4",
+      "protocol_warnings": []
+    },
+    {
+      "checkpoint": "muon_300m_4",
+      "condition": "level_1_frequency_512",
+      "checkpoint_repo": "OptimizerStudy/muon_300m_4",
+      "checkpoint_revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
+      "assigned_gpu": 3,
+      "status": "missing",
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_1_frequency_512/muon_300m_4",
+      "protocol_warnings": []
+    },
+    {
+      "checkpoint": "muon_300m_4",
+      "condition": "level_2_frequency_128",
+      "checkpoint_repo": "OptimizerStudy/muon_300m_4",
+      "checkpoint_revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
+      "assigned_gpu": 3,
+      "status": "missing",
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_2_frequency_128/muon_300m_4",
+      "protocol_warnings": []
     },
     {
       "checkpoint": "muon_300m_4",
       "condition": "level_3_frequency_32",
       "checkpoint_repo": "OptimizerStudy/muon_300m_4",
       "checkpoint_revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
-      "status": "missing"
+      "assigned_gpu": 3,
+      "status": "missing",
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_3_frequency_32/muon_300m_4",
+      "protocol_warnings": []
+    },
+    {
+      "checkpoint": "adamw_520m_4",
+      "condition": "mixed_first512",
+      "checkpoint_repo": "OptimizerStudy/adamw_520m_4",
+      "checkpoint_revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
+      "assigned_gpu": 4,
+      "status": "missing",
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/mixed_first512/adamw_520m_4",
+      "protocol_warnings": []
+    },
+    {
+      "pid": 5004,
+      "gpu": 4,
+      "started_at": "2026-12-26T09:06:57+00:00",
+      "status": "running",
+      "checkpoint": "adamw_520m_4",
+      "condition": "level_0_frequency_10240",
+      "checkpoint_repo": "OptimizerStudy/adamw_520m_4",
+      "checkpoint_revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
+      "assigned_gpu": 4,
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_0_frequency_10240/adamw_520m_4",
+      "protocol_warnings": []
+    },
+    {
+      "checkpoint": "adamw_520m_4",
+      "condition": "level_1_frequency_512",
+      "checkpoint_repo": "OptimizerStudy/adamw_520m_4",
+      "checkpoint_revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
+      "assigned_gpu": 4,
+      "status": "missing",
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_1_frequency_512/adamw_520m_4",
+      "protocol_warnings": []
+    },
+    {
+      "checkpoint": "adamw_520m_4",
+      "condition": "level_2_frequency_128",
+      "checkpoint_repo": "OptimizerStudy/adamw_520m_4",
+      "checkpoint_revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
+      "assigned_gpu": 4,
+      "status": "missing",
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_2_frequency_128/adamw_520m_4",
+      "protocol_warnings": []
     },
     {
       "checkpoint": "adamw_520m_4",
       "condition": "level_3_frequency_32",
       "checkpoint_repo": "OptimizerStudy/adamw_520m_4",
       "checkpoint_revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
-      "status": "missing"
+      "assigned_gpu": 4,
+      "status": "missing",
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_3_frequency_32/adamw_520m_4",
+      "protocol_warnings": []
+    },
+    {
+      "checkpoint": "muon_520m_4",
+      "condition": "mixed_first512",
+      "checkpoint_repo": "OptimizerStudy/muon_520m_4",
+      "checkpoint_revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
+      "assigned_gpu": 5,
+      "status": "missing",
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/mixed_first512/muon_520m_4",
+      "protocol_warnings": []
+    },
+    {
+      "pid": 5006,
+      "gpu": 5,
+      "started_at": "2026-12-26T09:06:57+00:00",
+      "status": "running",
+      "checkpoint": "muon_520m_4",
+      "condition": "level_0_frequency_10240",
+      "checkpoint_repo": "OptimizerStudy/muon_520m_4",
+      "checkpoint_revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
+      "assigned_gpu": 5,
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_0_frequency_10240/muon_520m_4",
+      "protocol_warnings": []
+    },
+    {
+      "checkpoint": "muon_520m_4",
+      "condition": "level_1_frequency_512",
+      "checkpoint_repo": "OptimizerStudy/muon_520m_4",
+      "checkpoint_revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
+      "assigned_gpu": 5,
+      "status": "missing",
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_1_frequency_512/muon_520m_4",
+      "protocol_warnings": []
+    },
+    {
+      "checkpoint": "muon_520m_4",
+      "condition": "level_2_frequency_128",
+      "checkpoint_repo": "OptimizerStudy/muon_520m_4",
+      "checkpoint_revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
+      "assigned_gpu": 5,
+      "status": "missing",
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_2_frequency_128/muon_520m_4",
+      "protocol_warnings": []
     },
     {
       "checkpoint": "muon_520m_4",
       "condition": "level_3_frequency_32",
       "checkpoint_repo": "OptimizerStudy/muon_520m_4",
       "checkpoint_revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
-      "status": "missing"
+      "assigned_gpu": 5,
+      "status": "missing",
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_3_frequency_32/muon_520m_4",
+      "protocol_warnings": []
+    },
+    {
+      "checkpoint": "adamw_1p2b_4",
+      "condition": "mixed_first512",
+      "checkpoint_repo": "OptimizerStudy/adamw_1.2b_4",
+      "checkpoint_revision": "573d75c184a5b4f21f70ac7b1403c5ad71e6fb7c",
+      "assigned_gpu": 6,
+      "status": "missing",
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/mixed_first512/adamw_1p2b_4",
+      "protocol_warnings": []
+    },
+    {
+      "pid": 5010,
+      "gpu": 6,
+      "started_at": "2026-12-26T09:06:57+00:00",
+      "status": "running",
+      "checkpoint": "adamw_1p2b_4",
+      "condition": "level_0_frequency_10240",
+      "checkpoint_repo": "OptimizerStudy/adamw_1.2b_4",
+      "checkpoint_revision": "573d75c184a5b4f21f70ac7b1403c5ad71e6fb7c",
+      "assigned_gpu": 6,
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_0_frequency_10240/adamw_1p2b_4",
+      "protocol_warnings": []
+    },
+    {
+      "checkpoint": "adamw_1p2b_4",
+      "condition": "level_1_frequency_512",
+      "checkpoint_repo": "OptimizerStudy/adamw_1.2b_4",
+      "checkpoint_revision": "573d75c184a5b4f21f70ac7b1403c5ad71e6fb7c",
+      "assigned_gpu": 6,
+      "status": "missing",
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_1_frequency_512/adamw_1p2b_4",
+      "protocol_warnings": []
+    },
+    {
+      "checkpoint": "adamw_1p2b_4",
+      "condition": "level_2_frequency_128",
+      "checkpoint_repo": "OptimizerStudy/adamw_1.2b_4",
+      "checkpoint_revision": "573d75c184a5b4f21f70ac7b1403c5ad71e6fb7c",
+      "assigned_gpu": 6,
+      "status": "missing",
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_2_frequency_128/adamw_1p2b_4",
+      "protocol_warnings": []
     },
     {
       "checkpoint": "adamw_1p2b_4",
       "condition": "level_3_frequency_32",
       "checkpoint_repo": "OptimizerStudy/adamw_1.2b_4",
       "checkpoint_revision": "573d75c184a5b4f21f70ac7b1403c5ad71e6fb7c",
-      "status": "missing"
+      "assigned_gpu": 6,
+      "status": "missing",
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_3_frequency_32/adamw_1p2b_4",
+      "protocol_warnings": []
+    },
+    {
+      "checkpoint": "muon_1p2b_4",
+      "condition": "mixed_first512",
+      "checkpoint_repo": "OptimizerStudy/muon_1.2b_4",
+      "checkpoint_revision": "4d7aac2618f2c860f6c366bb4348580645bd6c5a",
+      "assigned_gpu": 7,
+      "status": "missing",
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/mixed_first512/muon_1p2b_4",
+      "protocol_warnings": []
+    },
+    {
+      "pid": 5012,
+      "gpu": 7,
+      "started_at": "2026-12-26T09:06:57+00:00",
+      "status": "running",
+      "checkpoint": "muon_1p2b_4",
+      "condition": "level_0_frequency_10240",
+      "checkpoint_repo": "OptimizerStudy/muon_1.2b_4",
+      "checkpoint_revision": "4d7aac2618f2c860f6c366bb4348580645bd6c5a",
+      "assigned_gpu": 7,
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_0_frequency_10240/muon_1p2b_4",
+      "protocol_warnings": []
+    },
+    {
+      "checkpoint": "muon_1p2b_4",
+      "condition": "level_1_frequency_512",
+      "checkpoint_repo": "OptimizerStudy/muon_1.2b_4",
+      "checkpoint_revision": "4d7aac2618f2c860f6c366bb4348580645bd6c5a",
+      "assigned_gpu": 7,
+      "status": "missing",
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_1_frequency_512/muon_1p2b_4",
+      "protocol_warnings": []
+    },
+    {
+      "checkpoint": "muon_1p2b_4",
+      "condition": "level_2_frequency_128",
+      "checkpoint_repo": "OptimizerStudy/muon_1.2b_4",
+      "checkpoint_revision": "4d7aac2618f2c860f6c366bb4348580645bd6c5a",
+      "assigned_gpu": 7,
+      "status": "missing",
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_2_frequency_128/muon_1p2b_4",
+      "protocol_warnings": []
     },
     {
       "checkpoint": "muon_1p2b_4",
       "condition": "level_3_frequency_32",
       "checkpoint_repo": "OptimizerStudy/muon_1.2b_4",
       "checkpoint_revision": "4d7aac2618f2c860f6c366bb4348580645bd6c5a",
-      "status": "missing"
+      "assigned_gpu": 7,
+      "status": "missing",
+      "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_3_frequency_32/muon_1p2b_4",
+      "protocol_warnings": []
     }
   ]
 }

@@ -1,1 +1,1 @@
-checkpoint,condition,n_decomposition,n_update,family_count,rotation_count,direction,estimand,kappa_hat,ci_low,ci_high,failed_bootstrap_replicates,gram_condition,protocol_warning
+checkpoint,condition,n_decomposition,n_update,family_count,rotation_count,direction,estimand,fit,kappa_hat,ci_low,ci_high,failed_bootstrap_replicates,question_ci_low,question_ci_high,question_failed_bootstrap_replicates,gram_condition,noise_coefficient,protocol_warning

@@ -1,11 +1,11 @@
 {
   "git_commit": "207aeb5736dd73f08d9ad251753343b3b28f8882",
-  "inspected_at": "2026-12-26T11:31:49+00:00",
+  "inspected_at": "2026-12-26T11:47:22+00:00",
   "counts": {
-    "completed": 23,
+    "completed": 24,
     "running": 8,
     "failed": 0,
-    "missing": 9
+    "missing": 8
   },
   "gpu_status": [
     {
@@ -81,14 +81,14 @@
     {
       "index": 5,
       "name": "NVIDIA H100 80GB HBM3",
-      "utilization_percent": "9",
-      "memory_used_mib": "42385",
+      "utilization_percent": "0",
+      "memory_used_mib": "2195",
       "memory_total_mib": "81559",
       "processes": [
         {
           "pid": 5006,
           "process_name": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python3.12",
-          "memory_used_mib": "42376"
+          "memory_used_mib": "2186"
         }
       ]
     },
@@ -514,7 +514,8 @@
       "pid": 5004,
       "gpu": 4,
       "started_at": "2026-12-26T10:45:28+00:00",
-      "status": "running",
+      "status": "completed",
+      "finished_at": "2026-12-26T11:35:19+00:00",
       "checkpoint": "adamw_520m_4",
       "condition": "level_2_frequency_128",
       "checkpoint_repo": "OptimizerStudy/adamw_520m_4",
@@ -524,12 +525,15 @@
       "protocol_warnings": []
     },
     {
+      "pid": 5004,
+      "gpu": 4,
+      "started_at": "2026-12-26T11:35:19+00:00",
+      "status": "running",
       "checkpoint": "adamw_520m_4",
       "condition": "level_3_frequency_32",
       "checkpoint_repo": "OptimizerStudy/adamw_520m_4",
       "checkpoint_revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
       "assigned_gpu": 4,
-      "status": "missing",
       "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_3_frequency_32/adamw_520m_4",
       "protocol_warnings": []
     },

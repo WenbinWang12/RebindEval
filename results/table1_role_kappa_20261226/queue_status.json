@@ -1,66 +1,66 @@
 {
   "git_commit": "207aeb5736dd73f08d9ad251753343b3b28f8882",
-  "inspected_at": "2026-12-26T10:06:17+00:00",
+  "inspected_at": "2026-12-26T10:29:50+00:00",
   "counts": {
-    "completed": 14,
+    "completed": 15,
     "running": 8,
     "failed": 0,
-    "missing": 18
+    "missing": 17
   },
   "gpu_status": [
     {
       "index": 0,
       "name": "NVIDIA H100 80GB HBM3",
-      "utilization_percent": "32",
-      "memory_used_mib": "11895",
+      "utilization_percent": "0",
+      "memory_used_mib": "7511",
       "memory_total_mib": "81559",
       "processes": [
         {
           "pid": 4994,
           "process_name": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python3.12",
-          "memory_used_mib": "11886"
+          "memory_used_mib": "7502"
         }
       ]
     },
     {
       "index": 1,
       "name": "NVIDIA H100 80GB HBM3",
-      "utilization_percent": "15",
-      "memory_used_mib": "11895",
+      "utilization_percent": "0",
+      "memory_used_mib": "7511",
       "memory_total_mib": "81559",
       "processes": [
         {
           "pid": 4996,
           "process_name": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python3.12",
-          "memory_used_mib": "11886"
+          "memory_used_mib": "7502"
         }
       ]
     },
     {
       "index": 2,
       "name": "NVIDIA H100 80GB HBM3",
-      "utilization_percent": "9",
-      "memory_used_mib": "24951",
+      "utilization_percent": "0",
+      "memory_used_mib": "2069",
       "memory_total_mib": "81559",
       "processes": [
         {
           "pid": 4998,
           "process_name": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python3.12",
-          "memory_used_mib": "24942"
+          "memory_used_mib": "2060"
         }
       ]
     },
     {
       "index": 3,
       "name": "NVIDIA H100 80GB HBM3",
-      "utilization_percent": "0",
-      "memory_used_mib": "2069",
+      "utilization_percent": "99",
+      "memory_used_mib": "14597",
       "memory_total_mib": "81559",
       "processes": [
         {
           "pid": 5001,
           "process_name": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python3.12",
-          "memory_used_mib": "2060"
+          "memory_used_mib": "14588"
         }
       ]
     },
@@ -437,7 +437,8 @@
       "pid": 5001,
       "gpu": 3,
       "started_at": "2026-12-26T10:02:10+00:00",
-      "status": "running",
+      "status": "completed",
+      "finished_at": "2026-12-26T10:29:26+00:00",
       "checkpoint": "muon_300m_4",
       "condition": "level_2_frequency_128",
       "checkpoint_repo": "OptimizerStudy/muon_300m_4",
@@ -447,12 +448,15 @@
       "protocol_warnings": []
     },
     {
+      "pid": 5001,
+      "gpu": 3,
+      "started_at": "2026-12-26T10:29:26+00:00",
+      "status": "running",
       "checkpoint": "muon_300m_4",
       "condition": "level_3_frequency_32",
       "checkpoint_repo": "OptimizerStudy/muon_300m_4",
       "checkpoint_revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
       "assigned_gpu": 3,
-      "status": "missing",
       "result_directory": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_3_frequency_32/muon_300m_4",
       "protocol_warnings": []
     },

@@ -1,0 +1,304 @@
+{
+  "inspected_at": "2026-12-26T08:51:07+00:00",
+  "hostname": "ff71ebeb3f754d7975612bd4c7eda4c6-taskrole1-0",
+  "message": "no new experiment result found",
+  "scope": "Statuses reflect the inspected node and accessible storage. The job status on other nodes could not be queried.",
+  "counts": {
+    "completed": 0,
+    "running": 0,
+    "failed": 0,
+    "missing": 40
+  },
+  "all_40_logical_tasks_complete": false,
+  "scheduler_and_session_commands": {
+    "squeue": "unavailable",
+    "sacct": "unavailable",
+    "tmux": "unavailable",
+    "screen": "unavailable"
+  },
+  "local_matching_experiment_processes": [],
+  "source_queue_status_files": [],
+  "source_run_logs": [],
+  "jobs": [
+    {
+      "checkpoint": "adamw_130m_4",
+      "condition": "mixed_frequency",
+      "checkpoint_repo": "OptimizerStudy/adamw_130m_4",
+      "checkpoint_revision": "e904726c24e1d2e753a223822bd1a2d1e6c2b8a3",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "muon_130m_4",
+      "condition": "mixed_frequency",
+      "checkpoint_repo": "OptimizerStudy/muon_130m_4",
+      "checkpoint_revision": "f28cd92dd492ebcba508f6ddbbd84c8314b8ed28",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "adamw_300m_4",
+      "condition": "mixed_frequency",
+      "checkpoint_repo": "OptimizerStudy/adamw_300m_4",
+      "checkpoint_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "muon_300m_4",
+      "condition": "mixed_frequency",
+      "checkpoint_repo": "OptimizerStudy/muon_300m_4",
+      "checkpoint_revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "adamw_520m_4",
+      "condition": "mixed_frequency",
+      "checkpoint_repo": "OptimizerStudy/adamw_520m_4",
+      "checkpoint_revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "muon_520m_4",
+      "condition": "mixed_frequency",
+      "checkpoint_repo": "OptimizerStudy/muon_520m_4",
+      "checkpoint_revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "adamw_1p2b_4",
+      "condition": "mixed_frequency",
+      "checkpoint_repo": "OptimizerStudy/adamw_1.2b_4",
+      "checkpoint_revision": "573d75c184a5b4f21f70ac7b1403c5ad71e6fb7c",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "muon_1p2b_4",
+      "condition": "mixed_frequency",
+      "checkpoint_repo": "OptimizerStudy/muon_1.2b_4",
+      "checkpoint_revision": "4d7aac2618f2c860f6c366bb4348580645bd6c5a",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "adamw_130m_4",
+      "condition": "level_0_frequency_10240",
+      "checkpoint_repo": "OptimizerStudy/adamw_130m_4",
+      "checkpoint_revision": "e904726c24e1d2e753a223822bd1a2d1e6c2b8a3",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "muon_130m_4",
+      "condition": "level_0_frequency_10240",
+      "checkpoint_repo": "OptimizerStudy/muon_130m_4",
+      "checkpoint_revision": "f28cd92dd492ebcba508f6ddbbd84c8314b8ed28",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "adamw_300m_4",
+      "condition": "level_0_frequency_10240",
+      "checkpoint_repo": "OptimizerStudy/adamw_300m_4",
+      "checkpoint_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "muon_300m_4",
+      "condition": "level_0_frequency_10240",
+      "checkpoint_repo": "OptimizerStudy/muon_300m_4",
+      "checkpoint_revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "adamw_520m_4",
+      "condition": "level_0_frequency_10240",
+      "checkpoint_repo": "OptimizerStudy/adamw_520m_4",
+      "checkpoint_revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "muon_520m_4",
+      "condition": "level_0_frequency_10240",
+      "checkpoint_repo": "OptimizerStudy/muon_520m_4",
+      "checkpoint_revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "adamw_1p2b_4",
+      "condition": "level_0_frequency_10240",
+      "checkpoint_repo": "OptimizerStudy/adamw_1.2b_4",
+      "checkpoint_revision": "573d75c184a5b4f21f70ac7b1403c5ad71e6fb7c",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "muon_1p2b_4",
+      "condition": "level_0_frequency_10240",
+      "checkpoint_repo": "OptimizerStudy/muon_1.2b_4",
+      "checkpoint_revision": "4d7aac2618f2c860f6c366bb4348580645bd6c5a",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "adamw_130m_4",
+      "condition": "level_1_frequency_512",
+      "checkpoint_repo": "OptimizerStudy/adamw_130m_4",
+      "checkpoint_revision": "e904726c24e1d2e753a223822bd1a2d1e6c2b8a3",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "muon_130m_4",
+      "condition": "level_1_frequency_512",
+      "checkpoint_repo": "OptimizerStudy/muon_130m_4",
+      "checkpoint_revision": "f28cd92dd492ebcba508f6ddbbd84c8314b8ed28",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "adamw_300m_4",
+      "condition": "level_1_frequency_512",
+      "checkpoint_repo": "OptimizerStudy/adamw_300m_4",
+      "checkpoint_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "muon_300m_4",
+      "condition": "level_1_frequency_512",
+      "checkpoint_repo": "OptimizerStudy/muon_300m_4",
+      "checkpoint_revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "adamw_520m_4",
+      "condition": "level_1_frequency_512",
+      "checkpoint_repo": "OptimizerStudy/adamw_520m_4",
+      "checkpoint_revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "muon_520m_4",
+      "condition": "level_1_frequency_512",
+      "checkpoint_repo": "OptimizerStudy/muon_520m_4",
+      "checkpoint_revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "adamw_1p2b_4",
+      "condition": "level_1_frequency_512",
+      "checkpoint_repo": "OptimizerStudy/adamw_1.2b_4",
+      "checkpoint_revision": "573d75c184a5b4f21f70ac7b1403c5ad71e6fb7c",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "muon_1p2b_4",
+      "condition": "level_1_frequency_512",
+      "checkpoint_repo": "OptimizerStudy/muon_1.2b_4",
+      "checkpoint_revision": "4d7aac2618f2c860f6c366bb4348580645bd6c5a",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "adamw_130m_4",
+      "condition": "level_2_frequency_128",
+      "checkpoint_repo": "OptimizerStudy/adamw_130m_4",
+      "checkpoint_revision": "e904726c24e1d2e753a223822bd1a2d1e6c2b8a3",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "muon_130m_4",
+      "condition": "level_2_frequency_128",
+      "checkpoint_repo": "OptimizerStudy/muon_130m_4",
+      "checkpoint_revision": "f28cd92dd492ebcba508f6ddbbd84c8314b8ed28",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "adamw_300m_4",
+      "condition": "level_2_frequency_128",
+      "checkpoint_repo": "OptimizerStudy/adamw_300m_4",
+      "checkpoint_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "muon_300m_4",
+      "condition": "level_2_frequency_128",
+      "checkpoint_repo": "OptimizerStudy/muon_300m_4",
+      "checkpoint_revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "adamw_520m_4",
+      "condition": "level_2_frequency_128",
+      "checkpoint_repo": "OptimizerStudy/adamw_520m_4",
+      "checkpoint_revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "muon_520m_4",
+      "condition": "level_2_frequency_128",
+      "checkpoint_repo": "OptimizerStudy/muon_520m_4",
+      "checkpoint_revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "adamw_1p2b_4",
+      "condition": "level_2_frequency_128",
+      "checkpoint_repo": "OptimizerStudy/adamw_1.2b_4",
+      "checkpoint_revision": "573d75c184a5b4f21f70ac7b1403c5ad71e6fb7c",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "muon_1p2b_4",
+      "condition": "level_2_frequency_128",
+      "checkpoint_repo": "OptimizerStudy/muon_1.2b_4",
+      "checkpoint_revision": "4d7aac2618f2c860f6c366bb4348580645bd6c5a",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "adamw_130m_4",
+      "condition": "level_3_frequency_32",
+      "checkpoint_repo": "OptimizerStudy/adamw_130m_4",
+      "checkpoint_revision": "e904726c24e1d2e753a223822bd1a2d1e6c2b8a3",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "muon_130m_4",
+      "condition": "level_3_frequency_32",
+      "checkpoint_repo": "OptimizerStudy/muon_130m_4",
+      "checkpoint_revision": "f28cd92dd492ebcba508f6ddbbd84c8314b8ed28",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "adamw_300m_4",
+      "condition": "level_3_frequency_32",
+      "checkpoint_repo": "OptimizerStudy/adamw_300m_4",
+      "checkpoint_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "muon_300m_4",
+      "condition": "level_3_frequency_32",
+      "checkpoint_repo": "OptimizerStudy/muon_300m_4",
+      "checkpoint_revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "adamw_520m_4",
+      "condition": "level_3_frequency_32",
+      "checkpoint_repo": "OptimizerStudy/adamw_520m_4",
+      "checkpoint_revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "muon_520m_4",
+      "condition": "level_3_frequency_32",
+      "checkpoint_repo": "OptimizerStudy/muon_520m_4",
+      "checkpoint_revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "adamw_1p2b_4",
+      "condition": "level_3_frequency_32",
+      "checkpoint_repo": "OptimizerStudy/adamw_1.2b_4",
+      "checkpoint_revision": "573d75c184a5b4f21f70ac7b1403c5ad71e6fb7c",
+      "status": "missing"
+    },
+    {
+      "checkpoint": "muon_1p2b_4",
+      "condition": "level_3_frequency_32",
+      "checkpoint_repo": "OptimizerStudy/muon_1.2b_4",
+      "checkpoint_revision": "4d7aac2618f2c860f6c366bb4348580645bd6c5a",
+      "status": "missing"
+    }
+  ]
+}

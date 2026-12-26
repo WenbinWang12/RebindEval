@@ -1,5 +1,5 @@
 {
-  "observed_at": "2026-12-26T12:03:52+00:00",
+  "observed_at": "2026-12-26T12:19:21+00:00",
   "smoke_test": {
     "status": "completed",
     "pid": 4752,
@@ -8,14 +8,6 @@
     "finished_at": "2026-12-26T09:06:39+00:00"
   },
   "workers": {
-    "0": {
-      "pid": 4994,
-      "gpu": 0,
-      "started_at": "2026-12-26T09:06:57+00:00",
-      "command": "/gemini/user/private/RebindEval-assets/envs/rebind-h100x/bin/python3.12 /gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/run_queue.py worker --gpu 0",
-      "stdout": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/worker-0.stdout.log",
-      "stderr": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/worker-0.stderr.log"
-    },
     "2": {
       "pid": 4998,
       "gpu": 2,
@@ -66,6 +58,24 @@
     }
   },
   "tasks": [
+    {
+      "checkpoint": "adamw_130m_4",
+      "condition": "mixed_first512",
+      "status": "completed",
+      "manifest": "completed",
+      "run.log": {
+        "path": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/mixed_first512/adamw_130m_4/run.log",
+        "sha256": "c083e5f4da3c360264af1b41c6ae37f589bcc0142af1cef707313af53f2da803"
+      },
+      "command.txt": {
+        "path": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/mixed_first512/adamw_130m_4/command.txt",
+        "sha256": "0e3c1465b2c440c2cf3a6ddd1641c96bacdd5353c258fc6c62ff5e57c6737e66"
+      },
+      "SHA256SUMS": {
+        "path": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/mixed_first512/adamw_130m_4/SHA256SUMS",
+        "sha256": "381c769e16096780b594a0d01dbecea272f31bb08f8fed4930dfab784c6bed06"
+      }
+    },
     {
       "checkpoint": "adamw_130m_4",
       "condition": "level_0_frequency_10240",
@@ -478,6 +488,24 @@
       "SHA256SUMS": {
         "path": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_2_frequency_128/muon_520m_4/SHA256SUMS",
         "sha256": "22a9e3f2835b05bfcbbde3b1ddb0f0b7a711e2cdc7f431d1a3e36bb37e43c565"
+      }
+    },
+    {
+      "checkpoint": "muon_520m_4",
+      "condition": "level_3_frequency_32",
+      "status": "completed",
+      "manifest": "completed",
+      "run.log": {
+        "path": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_3_frequency_32/muon_520m_4/run.log",
+        "sha256": "8b30aadac0e9576dc909d4b2b00b495ad75524caead7e4bac41cd8fbb3101012"
+      },
+      "command.txt": {
+        "path": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_3_frequency_32/muon_520m_4/command.txt",
+        "sha256": "3ece0b67695d1a1a49f37d5650b7508b25859083fcfd15f5364eea88ec6c8c80"
+      },
+      "SHA256SUMS": {
+        "path": "/gemini/user/private/RebindEval-runs/table1-role-kappa-20261226/repository/results/table1_role_kappa_20261226/same_frequency/level_3_frequency_32/muon_520m_4/SHA256SUMS",
+        "sha256": "72859c2bb1dd98ab25c5bb55f1b12b7f39a5cb3252b19dfe9df8bedb9d0696b0"
       }
     },
     {

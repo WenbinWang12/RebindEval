@@ -3,13 +3,14 @@ from __future__ import annotations
 
 import argparse
 import fcntl
+import math
 from pathlib import Path
 import subprocess
 import sys
 import time
 import zipfile
 
-from . import lr_control as control, lr_eval, lr_report, lr_verify, sources
+from . import lr_control as control, lr_eval, lr_report, lr_verify, report, sources
 
 TERMINAL = ("complete", "failed")
 
@@ -65,9 +66,48 @@ def project(root, status, gpu):
 
 
 def audit_checkpoints(root, target):
-    result = {}
-    for arm in control.ARMS:
+    frozen = control.load(root / "experiment_manifest.json")
+    result, streams = {}, {}
+    for arm, treatment in control.ARMS.items():
         arm_dir = root / "arms" / arm
+        completed = arm_dir / "run_manifest.json"
+        receipt = control.load(completed) if completed.is_file() else None
+        if receipt is not None:
+            recipe = receipt["recipe"]
+            expected = {
+                **frozen["training"],
+                "rotation": treatment["rotation"],
+                "main_lr": float(treatment["lr"]),
+                "spectral_power": float(treatment["power"]),
+                "evaluation_steps": list(control.EVAL_STEPS),
+                "base": frozen["base"],
+            }
+            schedule = f"schedules/schedule_k{treatment['rotation']}_s{control.ORDER_SEED}.jsonl"
+            expected["schedule_sha256"] = frozen["fixed_data_sha256"][schedule]
+            if receipt["status"] != "pass" or receipt["arm"] != arm or any(
+                recipe[key] != value for key, value in expected.items()
+            ):
+                raise ValueError(f"Completion receipt changed the registered treatment: {arm}")
+            actual = receipt["actual_consumption"]
+            if (
+                actual["committed_events"] != frozen["training"]["steps"] * 64
+                or sources.sha(arm_dir / "actual_consumption.jsonl") != actual["sha256"]
+            ):
+                raise ValueError(f"Incomplete or inconsistent consumption ledger: {arm}")
+            stream = actual["actual_stream_sha256"]
+            if streams.setdefault(treatment["rotation"], stream) != stream:
+                raise ValueError(f"Training streams differ in rotation {treatment['rotation']}")
+            rows = lr_report.read_lines(arm_dir / "metrics.jsonl")
+            if len(rows) != frozen["training"]["steps"]:
+                raise ValueError(f"Incorrect count of training metrics: {arm}")
+            for index, row in enumerate(rows):
+                scale = ((index + 1) / 48 if index < 48 else
+                         0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * (index - 48) / (682 - 48))))
+                if row["step"] != index + 1 or any(
+                    not math.isclose(row[field], scale * recipe[field], rel_tol=1e-12, abs_tol=1e-15)
+                    for field in ("main_lr", "aux_lr")
+                ):
+                    raise ValueError(f"Actual learning-rate sequence differs: {arm}/{index + 1}")
         entries = {}
         for step in control.EVAL_STEPS:
             path = arm_dir / f"step-{step:04d}"
@@ -75,13 +115,16 @@ def audit_checkpoints(root, target):
                 digest = lr_eval.checkpoint_digest(path, step)
                 evaluation = arm_dir / "eval" / f"step-{step:04d}.json.gz"
                 if evaluation.is_file():
-                    from . import report
                     if report.load(evaluation)["checkpoint_sha256"] != digest:
                         raise ValueError(f"Weight and evaluation hashes differ: {arm}/{step}")
                 entries[str(step)] = {"sha256": digest, "evaluated": evaluation.is_file()}
+        if receipt is not None and {
+            str(checkpoint["step"]): checkpoint["sha256"] for checkpoint in receipt["checkpoints"]
+        } != {step: record["sha256"] for step, record in entries.items()}:
+            raise ValueError(f"Saved weights differ from completed training receipt: {arm}")
         result[arm] = entries
     control.save(target, result)
-    return sum(len(records) for records in result.values())
+    return sum(len(records) for records in result.values()), streams
 
 
 def archive(root, dest):
@@ -125,11 +168,12 @@ def main():
         status = wait_for_queue(root)
         project(root, status, args.gpu)
         control.publish(root, status, "Record Spectral LR control projection status", False)
-        n_checkpoints = audit_checkpoints(root, control.RESULTS / "checkpoint_hashes.json")
+        n_checkpoints, streams = audit_checkpoints(root, control.RESULTS / "checkpoint_hashes.json")
         prior = control.REPO / "results/spectral_delta_kappa_20261227/raw/300m-adamw.json.gz"
         summary = lr_report.render(root, control.RESULTS, prior)
         audit = lr_verify.verify(control.RESULTS)
         audit["checkpoint_weights_rehashed"] = n_checkpoints
+        audit["rotation_consumption_sha256"] = {str(key): value for key, value in streams.items()}
         control.save(control.RESULTS / "verification.json", audit)
         print(summary["completion"], audit, flush=True)
 

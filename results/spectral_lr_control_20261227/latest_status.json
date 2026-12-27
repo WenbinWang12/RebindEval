@@ -1,42 +1,104 @@
 {
   "baseline": {
-    "attempts": [],
-    "phase": "pending"
+    "attempts": [
+      {
+        "ended_utc": "2026-12-27T23:37:43+00:00",
+        "exit_code": 0,
+        "log": "baseline.eval.1.log",
+        "pid": 5734,
+        "stage": "eval",
+        "started_utc": "2026-12-27T23:35:08+00:00",
+        "status": "complete"
+      }
+    ],
+    "gpu": null,
+    "phase": "complete",
+    "stage": "eval"
   },
   "jobs": {
     "k0-o23_lr1e-3_p0": {
       "attempts": [
         {
+          "ended_utc": "2026-12-27T23:14:57+00:00",
+          "exit_code": 0,
           "log": "k0-o23_lr1e-3_p0.train.1.log",
           "pid": 4630,
           "stage": "train",
           "started_utc": "2026-12-27T20:51:09+00:00",
-          "status": "running"
+          "status": "complete"
+        },
+        {
+          "ended_utc": "2026-12-27T23:35:08+00:00",
+          "exit_code": 0,
+          "log": "k0-o23_lr1e-3_p0.eval.2.log",
+          "pid": 5486,
+          "stage": "eval",
+          "started_utc": "2026-12-27T23:14:57+00:00",
+          "status": "complete"
         }
       ],
-      "gpu": 2,
-      "phase": "running",
-      "stage": "train"
+      "gpu": null,
+      "phase": "complete",
+      "stage": "eval"
     },
     "k0-o23_lr1e-3_p0.5": {
       "attempts": [
         {
+          "ended_utc": "2026-12-27T23:03:20+00:00",
+          "exit_code": -9,
           "log": "k0-o23_lr1e-3_p0.5.train.1.log",
           "pid": 4676,
           "stage": "train",
           "started_utc": "2026-12-27T20:54:24+00:00",
-          "status": "running"
+          "status": "failed"
+        },
+        {
+          "ended_utc": "2026-12-27T23:16:52+00:00",
+          "exit_code": 0,
+          "log": "k0-o23_lr1e-3_p0.5.train.2.log",
+          "pid": 5408,
+          "stage": "train",
+          "started_utc": "2026-12-27T23:03:20+00:00",
+          "status": "complete"
+        },
+        {
+          "ended_utc": "2026-12-27T23:37:58+00:00",
+          "exit_code": 0,
+          "log": "k0-o23_lr1e-3_p0.5.eval.3.log",
+          "pid": 5528,
+          "stage": "eval",
+          "started_utc": "2026-12-27T23:16:52+00:00",
+          "status": "complete"
         }
       ],
-      "gpu": 0,
-      "phase": "running",
-      "stage": "train"
+      "gpu": null,
+      "phase": "complete",
+      "stage": "eval"
     },
     "k0-o23_lr1e-3_p1": {
-      "attempts": [],
+      "attempts": [
+        {
+          "ended_utc": "2026-12-27T23:16:42+00:00",
+          "exit_code": 0,
+          "log": "k0-o23_lr1e-3_p1.train.1.log",
+          "pid": 4717,
+          "stage": "train",
+          "started_utc": "2026-12-27T20:55:10+00:00",
+          "status": "complete"
+        },
+        {
+          "ended_utc": "2026-12-27T23:38:13+00:00",
+          "exit_code": 0,
+          "log": "k0-o23_lr1e-3_p1.eval.2.log",
+          "pid": 5511,
+          "stage": "eval",
+          "started_utc": "2026-12-27T23:16:42+00:00",
+          "status": "complete"
+        }
+      ],
       "gpu": null,
-      "phase": "pending",
-      "stage": null
+      "phase": "complete",
+      "stage": "eval"
     },
     "k0-o23_lr1e-4_p0": {
       "attempts": [
@@ -313,7 +375,8 @@
   "published_batches": [
     1,
     2,
-    3
+    3,
+    4
   ],
-  "updated_utc": "2026-12-27T20:54:54+00:00"
+  "updated_utc": "2026-12-27T23:38:13+00:00"
 }

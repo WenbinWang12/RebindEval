@@ -51,6 +51,7 @@
         }
       ],
       "gpu": 0,
+      "latest_saved_step": 100,
       "phase": "running",
       "stage": "train"
     },
@@ -65,6 +66,7 @@
         }
       ],
       "gpu": 1,
+      "latest_saved_step": 100,
       "phase": "running",
       "stage": "train"
     },
@@ -79,6 +81,7 @@
         }
       ],
       "gpu": 2,
+      "latest_saved_step": 100,
       "phase": "running",
       "stage": "train"
     },
@@ -106,5 +109,5 @@
     "phase": "pending"
   },
   "published_batches": [],
-  "updated_utc": "2026-12-27T10:44:03+00:00"
+  "updated_utc": "2026-12-27T11:03:33+00:00"
 }

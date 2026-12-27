@@ -1,6 +1,6 @@
 # VarTrace Spectral 固定学习率实验进度
 
-更新时间 2026-12-27T23:38:13+00:00 UTC。
+更新时间 2026-12-27T23:44:35+00:00 UTC。
 
 | 批次 | 训练单元 | 状态 | 阶段 |
 |---|---|---|---|
@@ -17,4 +17,4 @@
 | 4 | k0-o23_lr1e-3_p0.5 | complete | eval |
 | 4 | k0-o23_lr1e-3_p1 | complete | eval |
 
-基座评测 complete。实际更新投影 pending。
+基座评测 complete。实际更新投影 complete。

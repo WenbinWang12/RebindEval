@@ -369,8 +369,20 @@
     }
   },
   "projection": {
-    "attempts": [],
-    "phase": "pending"
+    "attempts": [
+      {
+        "ended_utc": "2026-12-27T23:44:35+00:00",
+        "exit_code": 0,
+        "log": "all-finished.projection.1.log",
+        "pid": 5862,
+        "stage": "projection",
+        "started_utc": "2026-12-27T23:38:54+00:00",
+        "status": "complete"
+      }
+    ],
+    "gpu": null,
+    "phase": "complete",
+    "stage": "projection"
   },
   "published_batches": [
     1,
@@ -378,5 +390,5 @@
     3,
     4
   ],
-  "updated_utc": "2026-12-27T23:38:13+00:00"
+  "updated_utc": "2026-12-27T23:44:35+00:00"
 }

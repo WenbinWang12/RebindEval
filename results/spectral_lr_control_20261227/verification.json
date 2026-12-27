@@ -1,0 +1,16 @@
+{
+  "bootstrap_draws": 20000,
+  "checked_final_training_norms": 12,
+  "checkpoint_weights_rehashed": 120,
+  "contrast_rows_checked": 582,
+  "crossed": 11,
+  "evaluated": 12,
+  "machine_independent_inputs": true,
+  "projected": 12,
+  "rotation_consumption_sha256": {
+    "0": "17bd3c3ae1fa3237403699cf65ebf424df967fe1c235540b25e9f68779d77109",
+    "2": "292759f3dcd92e95bda72c923624db7c4a0e76e2362158a9c7eee54177635a66"
+  },
+  "status": "pass",
+  "tolerance": 1e-10
+}

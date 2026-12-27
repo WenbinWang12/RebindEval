@@ -1,0 +1,14 @@
+{
+  "archives": {
+    "MuonPaperData_20261125_igsm_main_jsonl_a100_part1.zip": "bc3f6f148ddc8afbe50f7cfdfeb5c8a4a845b58cf7e2ff9d31f47d1151727e95",
+    "MuonPaperData_20261125_igsm_main_jsonl_h100h200_part1.zip": "7afb4ac8c8e22ad4d90d815f2e8dbf9a046399796104b9a544eb73494a77ea9f"
+  },
+  "probes": {
+    "M": "3b1e95278127e6dbce6430010e3a3a3386eebc087d3ccbce6c8b3ca8dd4378be",
+    "G1": "e63d9e5fb77253537fe3b622af2b8a49e5f4ac603ebe60644cd81663e1c4108d",
+    "G2": "4759fec91b0af0076ca859e331c639768bcfb842a23ccc842889e15da9a2bddd"
+  },
+  "draws": 10000,
+  "seed": 20261227,
+  "rows": 91392
+}

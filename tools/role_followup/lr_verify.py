@@ -123,6 +123,7 @@ def verify(results):
     equal_fit = {row["arm"]: row for row in load_csv(results / "equal_fit.csv")}
     curves = load_csv(results / "training_curves.csv")
     counts = Counter(row["arm"] for row in curves)
+    final_rows = {row["arm"]: row for row in curves if int(row["step"]) == 682}
     expected_arms = {f"k{r}-o23_lr{lr}_p{p}" for r, lrs in ((0, ("1e-4", "3e-4", "1e-3")), (2, ("3e-4",)))
                      for lr in lrs for p in ("0", "0.5", "1")}
     if set(per_arm) != expected_arms or set(equal_fit) != expected_arms or set(inputs["arms"]) != expected_arms:
@@ -155,6 +156,10 @@ def verify(results):
             norm = raw["update_norms"][arm]
             close(recorded["update_norm"], norm, f"{arm}:norm")
             close(recorded["relative_update_norm"], norm / raw["base_norm"], f"{arm}:relative norm")
+            if arm in final_rows:
+                training_norm = float(final_rows[arm]["hidden_cumulative_displacement_norm"])
+                if not math.isclose(norm, training_norm, rel_tol=2e-6, abs_tol=1e-8):
+                    raise ValueError(f"Final logged hidden displacement differs from projection for {arm}")
             if "682" in epochs and raw["endpoint_sha256"][arm] != epochs["682"]["checkpoint_sha256"]:
                 raise ValueError(f"Different evaluation and projection endpoints for {arm}")
 
@@ -206,7 +211,9 @@ def verify(results):
         close(row["hi95"], quantiles[1], metric)
         close(row["failed_draws"], 20_000 - len(finite) if values is not None else None, metric)
         n_checks += 1
-    result = dict(status="pass", tolerance=TOLERANCE, evaluated=len(fixed), projected=len(projs),
+    result = dict(status="pass", tolerance=TOLERANCE, evaluated=len(fixed),
+                  projected=sum(bool(np.isfinite(estimate["kappa_two"][0])) for estimate in projs.values()),
+                  checked_final_training_norms=len(set(final_rows) & set(projs)),
                   crossed=len(equal), contrast_rows_checked=n_checks, bootstrap_draws=20_000,
                   machine_independent_inputs=True)
     if result["projected"] != summary["completion"]["projected"]:

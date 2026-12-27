@@ -1,0 +1,415 @@
+{
+  "arms": {
+    "k0-o23_lr1e-3_p0": {
+      "attempt_count": 0,
+      "batch": 4,
+      "checkpoint_receipts": [],
+      "completed_training_manifest": false,
+      "evaluations": {},
+      "gpu": null,
+      "gpu_compute_pid": null,
+      "last_training_metric": null,
+      "latest_step": 0,
+      "logs": {},
+      "median_seconds_per_step": null,
+      "phase": "pending",
+      "stage": null
+    },
+    "k0-o23_lr1e-3_p0.5": {
+      "attempt_count": 0,
+      "batch": 4,
+      "checkpoint_receipts": [],
+      "completed_training_manifest": false,
+      "evaluations": {},
+      "gpu": null,
+      "gpu_compute_pid": null,
+      "last_training_metric": null,
+      "latest_step": 0,
+      "logs": {},
+      "median_seconds_per_step": null,
+      "phase": "pending",
+      "stage": null
+    },
+    "k0-o23_lr1e-3_p1": {
+      "attempt_count": 0,
+      "batch": 4,
+      "checkpoint_receipts": [],
+      "completed_training_manifest": false,
+      "evaluations": {},
+      "gpu": null,
+      "gpu_compute_pid": null,
+      "last_training_metric": null,
+      "latest_step": 0,
+      "logs": {},
+      "median_seconds_per_step": null,
+      "phase": "pending",
+      "stage": null
+    },
+    "k0-o23_lr1e-4_p0": {
+      "attempt_count": 0,
+      "batch": 3,
+      "checkpoint_receipts": [],
+      "completed_training_manifest": false,
+      "evaluations": {},
+      "gpu": null,
+      "gpu_compute_pid": null,
+      "last_training_metric": null,
+      "latest_step": 0,
+      "logs": {},
+      "median_seconds_per_step": null,
+      "phase": "pending",
+      "stage": null
+    },
+    "k0-o23_lr1e-4_p0.5": {
+      "attempt_count": 0,
+      "batch": 3,
+      "checkpoint_receipts": [],
+      "completed_training_manifest": false,
+      "evaluations": {},
+      "gpu": null,
+      "gpu_compute_pid": null,
+      "last_training_metric": null,
+      "latest_step": 0,
+      "logs": {},
+      "median_seconds_per_step": null,
+      "phase": "pending",
+      "stage": null
+    },
+    "k0-o23_lr1e-4_p1": {
+      "attempt_count": 0,
+      "batch": 3,
+      "checkpoint_receipts": [],
+      "completed_training_manifest": false,
+      "evaluations": {},
+      "gpu": null,
+      "gpu_compute_pid": null,
+      "last_training_metric": null,
+      "latest_step": 0,
+      "logs": {},
+      "median_seconds_per_step": null,
+      "phase": "pending",
+      "stage": null
+    },
+    "k0-o23_lr3e-4_p0": {
+      "attempt_count": 2,
+      "batch": 1,
+      "checkpoint_receipts": [
+        {
+          "dtype": "float32",
+          "sha256": "857d448ec8367095466c9ca4b9398d4f950e955c3d7d07ebbb72e50e43f5cf96",
+          "step": 20
+        },
+        {
+          "dtype": "float32",
+          "sha256": "0a3b41434ba0ec68f8b1fb5c0e9108bf93db3fa725ca0ca7e6fbc6e7cfbc5bf5",
+          "step": 30
+        },
+        {
+          "dtype": "float32",
+          "sha256": "ff34f8be14235896f163002bb34a0ff78eed8c59cbca7df4d62eeccb66cc88d7",
+          "step": 45
+        },
+        {
+          "dtype": "float32",
+          "sha256": "36a06c86fec19920cb4936b7337fc9b6242d819b43a543a5839f80edb72dab4f",
+          "step": 70
+        },
+        {
+          "dtype": "float32",
+          "sha256": "eb3e63dc8ee560e51de78d238aa39c2287f722a0608140cbed5ae2aca2b6848c",
+          "step": 100
+        },
+        {
+          "dtype": "float32",
+          "sha256": "6c493b9032d9f15c2d5b721b4314982c7013de949d89d6f11cde65919f46ed42",
+          "step": 150
+        },
+        {
+          "dtype": "float32",
+          "sha256": "bcb8bfd597382457a43c0d359f9f3c21bf607572beebcd7b732102e4f9c90375",
+          "step": 220
+        },
+        {
+          "dtype": "float32",
+          "sha256": "461931f060b58d942fbadbb54601ac80f89fbadd53589e14522cbc217e238367",
+          "step": 320
+        }
+      ],
+      "completed_training_manifest": false,
+      "evaluations": {},
+      "gpu": 0,
+      "gpu_compute_pid": 1519,
+      "last_training_metric": {
+        "aux_lr": 1.1041667375777925e-05,
+        "clip_applied": false,
+        "cumulative_displacement_norm": 23.050445738357414,
+        "cumulative_path_norm": 57.753427552578515,
+        "grad_norm": 0.058069974184036255,
+        "hidden_cumulative_displacement_norm": 21.643109249504423,
+        "hidden_update_norm": 0.0624191355537212,
+        "main_lr": 0.00011041667375777923,
+        "seconds": 11.999211244285107,
+        "step": 450,
+        "target_tokens": 4559,
+        "train_loss": 0.0006910181314196961,
+        "update_norm": 0.06247293393949208
+      },
+      "latest_step": 450,
+      "logs": {
+        "k0-o23_lr3e-4_p0.train.1.log": {
+          "bytes": 205486,
+          "explicit_error_markers": 0
+        },
+        "k0-o23_lr3e-4_p0.train.2.log": {
+          "bytes": 4836,
+          "explicit_error_markers": 0
+        }
+      },
+      "median_seconds_per_step": 12.003173967823386,
+      "phase": "running",
+      "stage": "train"
+    },
+    "k0-o23_lr3e-4_p0.5": {
+      "attempt_count": 2,
+      "batch": 1,
+      "checkpoint_receipts": [
+        {
+          "dtype": "float32",
+          "sha256": "adf7a6ee54c14550f9d0a4f3d1c81a6b9d49b8107be064b6aa4e69d10e8d946b",
+          "step": 20
+        },
+        {
+          "dtype": "float32",
+          "sha256": "a82946d7be76f0ca7e84058133419b822e79b281838e880368820670b7ca44ed",
+          "step": 30
+        },
+        {
+          "dtype": "float32",
+          "sha256": "fb62506e21629a00bb7f1b7509edb52a72598449639a28e3a0a8f48743001a4f",
+          "step": 45
+        },
+        {
+          "dtype": "float32",
+          "sha256": "73d01aab70864ebb3cfe9fc27b271435685318d47336cddd7cd7929983f0f256",
+          "step": 70
+        },
+        {
+          "dtype": "float32",
+          "sha256": "ee47b61d9d96f22d66b214c72235508ba8fcc05cb7e4b4fe17137c299c3ad305",
+          "step": 100
+        },
+        {
+          "dtype": "float32",
+          "sha256": "87880c0dfe7d062d4ce43a7633f4e2a5a968976bb7256fcf14be20c057ae4663",
+          "step": 150
+        },
+        {
+          "dtype": "float32",
+          "sha256": "6e8d140e74dda1f57bcd6d292b0703aa77417fecb2d22eec2328c48391dd9688",
+          "step": 220
+        },
+        {
+          "dtype": "float32",
+          "sha256": "cf80b9d0f7067804a57feb748ec9f2e219d7d0e6c7eec51f897d34cea260ddf3",
+          "step": 320
+        }
+      ],
+      "completed_training_manifest": false,
+      "evaluations": {},
+      "gpu": 1,
+      "gpu_compute_pid": 1522,
+      "last_training_metric": {
+        "aux_lr": 1.1041667375777925e-05,
+        "clip_applied": false,
+        "cumulative_displacement_norm": 21.163249498681473,
+        "cumulative_path_norm": 56.56173393041705,
+        "grad_norm": 0.00736689567565918,
+        "hidden_cumulative_displacement_norm": 20.73077252434593,
+        "hidden_update_norm": 0.06241422057169438,
+        "main_lr": 0.00011041667375777923,
+        "seconds": 12.152978260070086,
+        "step": 450,
+        "target_tokens": 4559,
+        "train_loss": 0.00015052235903567635,
+        "update_norm": 0.062473865669389124
+      },
+      "latest_step": 450,
+      "logs": {
+        "k0-o23_lr3e-4_p0.5.train.1.log": {
+          "bytes": 205675,
+          "explicit_error_markers": 0
+        },
+        "k0-o23_lr3e-4_p0.5.train.2.log": {
+          "bytes": 4843,
+          "explicit_error_markers": 0
+        }
+      },
+      "median_seconds_per_step": 12.025208972394466,
+      "phase": "running",
+      "stage": "train"
+    },
+    "k0-o23_lr3e-4_p1": {
+      "attempt_count": 2,
+      "batch": 1,
+      "checkpoint_receipts": [
+        {
+          "dtype": "float32",
+          "sha256": "51a6e475ad062a56edc0f3884334b97858c1da888e0f48e4f0942ba93f06d5ca",
+          "step": 20
+        },
+        {
+          "dtype": "float32",
+          "sha256": "e647fed0d01a5270308278c4e4b9976dc07b294b747b160d815d1fe8395dc85a",
+          "step": 30
+        },
+        {
+          "dtype": "float32",
+          "sha256": "6d2e6a54d58e09c60816db3134023bea95c19049945b3f222a07f47af96571e3",
+          "step": 45
+        },
+        {
+          "dtype": "float32",
+          "sha256": "de725a56ff0c10306e84819543310af00ed9a8cf9e950f72d7030f0e809b1b29",
+          "step": 70
+        },
+        {
+          "dtype": "float32",
+          "sha256": "38ba63e14092d2b2db0628669db10005c0ded4ebb3428122c21e03db0061ee6f",
+          "step": 100
+        },
+        {
+          "dtype": "float32",
+          "sha256": "715e530f1b4d4b5b61fa4cd500fb181fcb92822633b80a56407eb6ddf70ca380",
+          "step": 150
+        },
+        {
+          "dtype": "float32",
+          "sha256": "93ac3dc2fc3eeb5849f2c374065f596e81995bd6272e953c08796faef2ea1b33",
+          "step": 220
+        },
+        {
+          "dtype": "float32",
+          "sha256": "85a2bdbd29e5fc3566bffd55c511bac40317f1b352c1a80d5afd2f462e485dd9",
+          "step": 320
+        }
+      ],
+      "completed_training_manifest": false,
+      "evaluations": {},
+      "gpu": 2,
+      "gpu_compute_pid": 1525,
+      "last_training_metric": {
+        "aux_lr": 1.1041667375777925e-05,
+        "clip_applied": false,
+        "cumulative_displacement_norm": 18.438095301247987,
+        "cumulative_path_norm": 56.55541466686095,
+        "grad_norm": 0.05710477754473686,
+        "hidden_cumulative_displacement_norm": 17.87045566799758,
+        "hidden_update_norm": 0.062412079024927604,
+        "main_lr": 0.00011041667375777923,
+        "seconds": 12.128892119973898,
+        "step": 450,
+        "target_tokens": 4559,
+        "train_loss": 0.0014075068520469358,
+        "update_norm": 0.0624826726461642
+      },
+      "latest_step": 450,
+      "logs": {
+        "k0-o23_lr3e-4_p1.train.1.log": {
+          "bytes": 205778,
+          "explicit_error_markers": 0
+        },
+        "k0-o23_lr3e-4_p1.train.2.log": {
+          "bytes": 4853,
+          "explicit_error_markers": 0
+        }
+      },
+      "median_seconds_per_step": 12.06061141192913,
+      "phase": "running",
+      "stage": "train"
+    },
+    "k2-o23_lr3e-4_p0": {
+      "attempt_count": 0,
+      "batch": 2,
+      "checkpoint_receipts": [],
+      "completed_training_manifest": false,
+      "evaluations": {},
+      "gpu": null,
+      "gpu_compute_pid": null,
+      "last_training_metric": null,
+      "latest_step": 0,
+      "logs": {},
+      "median_seconds_per_step": null,
+      "phase": "pending",
+      "stage": null
+    },
+    "k2-o23_lr3e-4_p0.5": {
+      "attempt_count": 0,
+      "batch": 2,
+      "checkpoint_receipts": [],
+      "completed_training_manifest": false,
+      "evaluations": {},
+      "gpu": null,
+      "gpu_compute_pid": null,
+      "last_training_metric": null,
+      "latest_step": 0,
+      "logs": {},
+      "median_seconds_per_step": null,
+      "phase": "pending",
+      "stage": null
+    },
+    "k2-o23_lr3e-4_p1": {
+      "attempt_count": 0,
+      "batch": 2,
+      "checkpoint_receipts": [],
+      "completed_training_manifest": false,
+      "evaluations": {},
+      "gpu": null,
+      "gpu_compute_pid": null,
+      "last_training_metric": null,
+      "latest_step": 0,
+      "logs": {},
+      "median_seconds_per_step": null,
+      "phase": "pending",
+      "stage": null
+    }
+  },
+  "baseline_evaluation_complete": false,
+  "eta": {
+    "assumptions": "three H100s, measured 12 s/step, smoke evaluation roughly 100 s/checkpoint, no interruption",
+    "experiment_hours": "approximately 9\u201310 from observation",
+    "first_batch_training_minutes": "approximately 48"
+  },
+  "eval_checkpoints_complete": 0,
+  "eval_checkpoints_total": 120,
+  "gpu_observations": [
+    {
+      "index": 0,
+      "memory_mib": 28411,
+      "utilization_pct": 99
+    },
+    {
+      "index": 1,
+      "memory_mib": 28411,
+      "utilization_pct": 99
+    },
+    {
+      "index": 2,
+      "memory_mib": 28411,
+      "utilization_pct": 98
+    }
+  ],
+  "interrupted_last_logged_step": 448,
+  "interruption_reason": "No explicit worker error marker; old worker and supervisor processes no longer existed",
+  "observed_utc": "2026-12-27T14:14:44+00:00",
+  "original_workers": [
+    10430,
+    10433,
+    10436
+  ],
+  "projection_complete": false,
+  "resumed_durable_step": 440,
+  "scheduler_restored": true,
+  "supervisor_pid": 1516,
+  "total_arms": 12,
+  "training_complete": 0
+}

@@ -1,0 +1,158 @@
+{
+  "analysis": {
+    "bootstrap_draws": 20000,
+    "equal_fit_gold_m_nll": 0.01,
+    "family_seed": 20261227,
+    "preregistration": "tools/role_followup/SPECTRAL_LR_ANALYSIS.md"
+  },
+  "arms": {
+    "k0-o23_lr1e-3_p0": {
+      "batch": 4,
+      "lr": "1e-3",
+      "power": "0",
+      "primary": false,
+      "rotation": 0
+    },
+    "k0-o23_lr1e-3_p0.5": {
+      "batch": 4,
+      "lr": "1e-3",
+      "power": "0.5",
+      "primary": false,
+      "rotation": 0
+    },
+    "k0-o23_lr1e-3_p1": {
+      "batch": 4,
+      "lr": "1e-3",
+      "power": "1",
+      "primary": false,
+      "rotation": 0
+    },
+    "k0-o23_lr1e-4_p0": {
+      "batch": 3,
+      "lr": "1e-4",
+      "power": "0",
+      "primary": false,
+      "rotation": 0
+    },
+    "k0-o23_lr1e-4_p0.5": {
+      "batch": 3,
+      "lr": "1e-4",
+      "power": "0.5",
+      "primary": false,
+      "rotation": 0
+    },
+    "k0-o23_lr1e-4_p1": {
+      "batch": 3,
+      "lr": "1e-4",
+      "power": "1",
+      "primary": false,
+      "rotation": 0
+    },
+    "k0-o23_lr3e-4_p0": {
+      "batch": 1,
+      "lr": "3e-4",
+      "power": "0",
+      "primary": true,
+      "rotation": 0
+    },
+    "k0-o23_lr3e-4_p0.5": {
+      "batch": 1,
+      "lr": "3e-4",
+      "power": "0.5",
+      "primary": true,
+      "rotation": 0
+    },
+    "k0-o23_lr3e-4_p1": {
+      "batch": 1,
+      "lr": "3e-4",
+      "power": "1",
+      "primary": true,
+      "rotation": 0
+    },
+    "k2-o23_lr3e-4_p0": {
+      "batch": 2,
+      "lr": "3e-4",
+      "power": "0",
+      "primary": true,
+      "rotation": 2
+    },
+    "k2-o23_lr3e-4_p0.5": {
+      "batch": 2,
+      "lr": "3e-4",
+      "power": "0.5",
+      "primary": true,
+      "rotation": 2
+    },
+    "k2-o23_lr3e-4_p1": {
+      "batch": 2,
+      "lr": "3e-4",
+      "power": "1",
+      "primary": true,
+      "rotation": 2
+    }
+  },
+  "base": {
+    "repo": "OptimizerStudy/adamw_300m_4",
+    "revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+    "sha256": {
+      "config.json": "56768cc44c857f573cafed239586fd8e6132c37b313671816c13bf4aa2e38683",
+      "model.safetensors": "2771bc9ee637770da3f262af28ce7540adfd0f6e14507b05a96798b0543d9233",
+      "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+      "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+      "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+    },
+    "subfolder": ""
+  },
+  "eval_steps": [
+    20,
+    30,
+    45,
+    70,
+    100,
+    150,
+    220,
+    320,
+    460,
+    682
+  ],
+  "fixed_data_sha256": {
+    "eval_plan.json": "26cce4160ab5ca05c2ae6d343dd11d3e82adf7ed785e907f058984c8434b63d3",
+    "probe_G1.jsonl": "808f2ed1115d7528f2c3cd0a4c231d4dd21666d75954f48b4729d895ea82bec5",
+    "probe_G2.jsonl": "e7913e5564734889ed7a67855e7477eb31583b131e83d7831dafd5290a89b5cf",
+    "probe_M.jsonl": "e97d157237718c55d4a05cd8e4b8d305a80c8128c76efbd35c0b30133cfd34ff",
+    "schedules/schedule_k0_s20261021.jsonl": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+    "schedules/schedule_k0_s20261023.jsonl": "d7ae7a4d41f1a2455e3e71b3f234772c4114d66d81d813682cf511139121960a",
+    "schedules/schedule_k2_s20261023.jsonl": "15d4e14a42138176820bbfbb1e49e3386f130a82c4798fa7696d13dc0d97918a",
+    "train.jsonl": "62c52831a086666c6bc04c20c60ebacb541c821cff9777aa9aacb00b752fef03"
+  },
+  "original_file_sha256": {
+    "tools/e4f_code/vartrace/reuse/optim_e4c.py": "a144ebaeeac6256eb05c87c11846509c15a128279ba00f672c606eae9f120fdd",
+    "tools/e4f_code/vartrace/train_surface.py": "2a7b5081fc7ec1dc54108973dc595a8417bfeeba5833791497383003e9f8bd1f",
+    "tools/e4f_code/vartrace/vt_generate.py": "b470b5b335fbaed5110f86f75585d9ff2ecbf7059e5c1206f53d9dff1617de45",
+    "tools/role_followup/delta.py": "550402bfb0cf578c4000daf14bf3e11bc6edd0cb9f154a0d2c7f782493995a99",
+    "tools/role_followup/score.py": "96ee3c0f007de97966b7a62e6a2b9d16e7d15daad012bf926cc21b4ddf838247",
+    "tools/role_followup/spectral_delta.py": "b9bc846431786fcda488b442c32d77faeec247a0326463e7e9677e8ddba3763a"
+  },
+  "start_commit": "14d0ddb888dff54180470870c01d0b458a0207c4",
+  "step_counts": {
+    "schedules/schedule_k0_s20261023.jsonl": 682,
+    "schedules/schedule_k2_s20261023.jsonl": 682
+  },
+  "training": {
+    "aux_lr": 3e-05,
+    "beta": 0.95,
+    "global_batch_size": 64,
+    "gradient_clip": 1.0,
+    "matmul_precision": "tf32",
+    "microbatch_size": 8,
+    "nesterov": true,
+    "optimizer": "spectral",
+    "order_seed": 20261023,
+    "schedule_total_steps": 682,
+    "spectral_anneal_steps": 0,
+    "steps": 682,
+    "training_seed": 20261022,
+    "warmup_steps": 48,
+    "weight_decay": 0
+  }
+}

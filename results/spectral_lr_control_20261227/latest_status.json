@@ -1,0 +1,86 @@
+{
+  "baseline": {
+    "attempts": [],
+    "phase": "pending"
+  },
+  "jobs": {
+    "k0-o23_lr1e-3_p0": {
+      "attempts": [],
+      "gpu": null,
+      "phase": "pending",
+      "stage": null
+    },
+    "k0-o23_lr1e-3_p0.5": {
+      "attempts": [],
+      "gpu": null,
+      "phase": "pending",
+      "stage": null
+    },
+    "k0-o23_lr1e-3_p1": {
+      "attempts": [],
+      "gpu": null,
+      "phase": "pending",
+      "stage": null
+    },
+    "k0-o23_lr1e-4_p0": {
+      "attempts": [],
+      "gpu": null,
+      "phase": "pending",
+      "stage": null
+    },
+    "k0-o23_lr1e-4_p0.5": {
+      "attempts": [],
+      "gpu": null,
+      "phase": "pending",
+      "stage": null
+    },
+    "k0-o23_lr1e-4_p1": {
+      "attempts": [],
+      "gpu": null,
+      "phase": "pending",
+      "stage": null
+    },
+    "k0-o23_lr3e-4_p0": {
+      "attempts": [],
+      "gpu": null,
+      "phase": "pending",
+      "stage": null
+    },
+    "k0-o23_lr3e-4_p0.5": {
+      "attempts": [],
+      "gpu": null,
+      "phase": "pending",
+      "stage": null
+    },
+    "k0-o23_lr3e-4_p1": {
+      "attempts": [],
+      "gpu": null,
+      "phase": "pending",
+      "stage": null
+    },
+    "k2-o23_lr3e-4_p0": {
+      "attempts": [],
+      "gpu": null,
+      "phase": "pending",
+      "stage": null
+    },
+    "k2-o23_lr3e-4_p0.5": {
+      "attempts": [],
+      "gpu": null,
+      "phase": "pending",
+      "stage": null
+    },
+    "k2-o23_lr3e-4_p1": {
+      "attempts": [],
+      "gpu": null,
+      "phase": "pending",
+      "stage": null
+    }
+  },
+  "projection": {
+    "attempts": [],
+    "phase": "pending"
+  },
+  "published_batches": [],
+  "updated_utc": "2026-12-27T10:38:34+00:00"
+}

@@ -1,12 +1,12 @@
 # VarTrace Spectral 固定学习率实验进度
 
-更新时间 2026-12-27T10:38:34+00:00 UTC。
+更新时间 2026-12-27T10:44:03+00:00 UTC。
 
 | 批次 | 训练单元 | 状态 | 阶段 |
 |---|---|---|---|
-| 1 | k0-o23_lr3e-4_p0 | pending |  |
-| 1 | k0-o23_lr3e-4_p0.5 | pending |  |
-| 1 | k0-o23_lr3e-4_p1 | pending |  |
+| 1 | k0-o23_lr3e-4_p0 | running | train |
+| 1 | k0-o23_lr3e-4_p0.5 | running | train |
+| 1 | k0-o23_lr3e-4_p1 | running | train |
 | 2 | k2-o23_lr3e-4_p0 | pending |  |
 | 2 | k2-o23_lr3e-4_p0.5 | pending |  |
 | 2 | k2-o23_lr3e-4_p1 | pending |  |

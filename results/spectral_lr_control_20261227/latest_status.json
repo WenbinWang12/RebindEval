@@ -23,22 +23,46 @@
       "stage": null
     },
     "k0-o23_lr1e-4_p0": {
-      "attempts": [],
-      "gpu": null,
-      "phase": "pending",
-      "stage": null
+      "attempts": [
+        {
+          "log": "k0-o23_lr1e-4_p0.train.1.log",
+          "pid": 3512,
+          "stage": "train",
+          "started_utc": "2026-12-27T18:03:57+00:00",
+          "status": "running"
+        }
+      ],
+      "gpu": 2,
+      "phase": "running",
+      "stage": "train"
     },
     "k0-o23_lr1e-4_p0.5": {
-      "attempts": [],
-      "gpu": null,
-      "phase": "pending",
-      "stage": null
+      "attempts": [
+        {
+          "log": "k0-o23_lr1e-4_p0.5.train.1.log",
+          "pid": 3567,
+          "stage": "train",
+          "started_utc": "2026-12-27T18:07:47+00:00",
+          "status": "running"
+        }
+      ],
+      "gpu": 0,
+      "phase": "running",
+      "stage": "train"
     },
     "k0-o23_lr1e-4_p1": {
-      "attempts": [],
-      "gpu": null,
-      "phase": "pending",
-      "stage": null
+      "attempts": [
+        {
+          "log": "k0-o23_lr1e-4_p1.train.1.log",
+          "pid": 3600,
+          "stage": "train",
+          "started_utc": "2026-12-27T18:09:57+00:00",
+          "status": "running"
+        }
+      ],
+      "gpu": 1,
+      "phase": "running",
+      "stage": "train"
     },
     "k0-o23_lr3e-4_p0": {
       "attempts": [
@@ -142,44 +166,86 @@
     "k2-o23_lr3e-4_p0": {
       "attempts": [
         {
+          "ended_utc": "2026-12-27T17:34:00+00:00",
+          "exit_code": -9,
           "log": "k2-o23_lr3e-4_p0.train.1.log",
           "pid": 2418,
           "stage": "train",
           "started_utc": "2026-12-27T15:22:14+00:00",
-          "status": "running"
+          "status": "failed"
+        },
+        {
+          "ended_utc": "2026-12-27T17:47:31+00:00",
+          "exit_code": 0,
+          "log": "k2-o23_lr3e-4_p0.train.2.log",
+          "pid": 3200,
+          "stage": "train",
+          "started_utc": "2026-12-27T17:34:00+00:00",
+          "status": "complete"
+        },
+        {
+          "ended_utc": "2026-12-27T18:09:57+00:00",
+          "exit_code": 0,
+          "log": "k2-o23_lr3e-4_p0.eval.3.log",
+          "pid": 3289,
+          "stage": "eval",
+          "started_utc": "2026-12-27T17:47:31+00:00",
+          "status": "complete"
         }
       ],
-      "gpu": 1,
-      "phase": "running",
-      "stage": "train"
+      "gpu": null,
+      "phase": "complete",
+      "stage": "eval"
     },
     "k2-o23_lr3e-4_p0.5": {
       "attempts": [
         {
+          "ended_utc": "2026-12-27T17:47:36+00:00",
+          "exit_code": 0,
           "log": "k2-o23_lr3e-4_p0.5.train.1.log",
           "pid": 2456,
           "stage": "train",
           "started_utc": "2026-12-27T15:24:29+00:00",
-          "status": "running"
+          "status": "complete"
+        },
+        {
+          "ended_utc": "2026-12-27T18:03:57+00:00",
+          "exit_code": 0,
+          "log": "k2-o23_lr3e-4_p0.5.eval.2.log",
+          "pid": 3301,
+          "stage": "eval",
+          "started_utc": "2026-12-27T17:47:36+00:00",
+          "status": "complete"
         }
       ],
-      "gpu": 2,
-      "phase": "running",
-      "stage": "train"
+      "gpu": null,
+      "phase": "complete",
+      "stage": "eval"
     },
     "k2-o23_lr3e-4_p1": {
       "attempts": [
         {
+          "ended_utc": "2026-12-27T17:50:16+00:00",
+          "exit_code": 0,
           "log": "k2-o23_lr3e-4_p1.train.1.log",
           "pid": 2487,
           "stage": "train",
           "started_utc": "2026-12-27T15:26:25+00:00",
-          "status": "running"
+          "status": "complete"
+        },
+        {
+          "ended_utc": "2026-12-27T18:07:47+00:00",
+          "exit_code": 0,
+          "log": "k2-o23_lr3e-4_p1.eval.2.log",
+          "pid": 3337,
+          "stage": "eval",
+          "started_utc": "2026-12-27T17:50:16+00:00",
+          "status": "complete"
         }
       ],
-      "gpu": 0,
-      "phase": "running",
-      "stage": "train"
+      "gpu": null,
+      "phase": "complete",
+      "stage": "eval"
     }
   },
   "projection": {
@@ -187,7 +253,8 @@
     "phase": "pending"
   },
   "published_batches": [
-    1
+    1,
+    2
   ],
-  "updated_utc": "2026-12-27T15:26:25+00:00"
+  "updated_utc": "2026-12-27T18:09:57+00:00"
 }

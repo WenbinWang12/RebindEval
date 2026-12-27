@@ -1,0 +1,65 @@
+{
+  "code": {
+    "e4f_code/vartrace/vt_generate.py": "b470b5b335fbaed5110f86f75585d9ff2ecbf7059e5c1206f53d9dff1617de45",
+    "e4f_code/vartrace/vt_task.py": "3c8c7367093f1a2d841fbeedef7622331629d6b2ac4b49d32aecf23103567de8",
+    "math_cot_5pass/transfer_sources.json": "fcb10c7509aa8b82050a9321a126a7f9b7dce1617f0b14c5209196e2e33fb295",
+    "role_followup/delta.py": "550402bfb0cf578c4000daf14bf3e11bc6edd0cb9f154a0d2c7f782493995a99",
+    "role_followup/panel.py": "6214921a47253552191390322951d7dbc3343c620f8d6aff8e7de205633ec0e2",
+    "role_followup/run.py": "79f060bceca3945790a8ca8f8871b1d0fd4d5f83d02f5547e3bac8a9107f308d",
+    "role_followup/sources.py": "55189d8698084041a0c1dbd466174049a933b22f94e8650ed7f4757535a65913",
+    "role_followup/spectral_delta.py": "b9bc846431786fcda488b442c32d77faeec247a0326463e7e9677e8ddba3763a",
+    "role_followup/spectral_run.py": "4ad70ac1823faef903b4506fa244f58617283e5cd02494a235d76c2a73e0ca71",
+    "role_gradient_decomp_20261225.py": "619016c877897d30187614944d3b470ca73cde137bd3b846a9c10b6d6e6d40b9"
+  },
+  "groups": [
+    "130m-adamw",
+    "130m-muon",
+    "300m-adamw",
+    "300m-muon",
+    "520m-adamw",
+    "520m-muon"
+  ],
+  "panel_files": {
+    "eval_plan.json": "26cce4160ab5ca05c2ae6d343dd11d3e82adf7ed785e907f058984c8434b63d3",
+    "probe_G1.jsonl": "808f2ed1115d7528f2c3cd0a4c231d4dd21666d75954f48b4729d895ea82bec5",
+    "probe_G2.jsonl": "e7913e5564734889ed7a67855e7477eb31583b131e83d7831dafd5290a89b5cf",
+    "probe_M.jsonl": "e97d157237718c55d4a05cd8e4b8d305a80c8128c76efbd35c0b30133cfd34ff",
+    "schedules/schedule_k0_s20261021.jsonl": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+    "train.jsonl": "62c52831a086666c6bc04c20c60ebacb541c821cff9777aa9aacb00b752fef03"
+  },
+  "panel_sha256": "1673305e3228f891182bed013d9813b343c568742cbb4bf7b6fd6cd0dc17e169",
+  "powers": {
+    "spectral_p0": 0.0,
+    "spectral_p05": 0.5,
+    "spectral_p1": 1.0
+  },
+  "protocol_sha256": "d2f1b7243bee61a08ef8a603766ad1b9e5d7657da33fcd74d9de161ce4b19753",
+  "revisions": {
+    "1.2b": "c7c2d771505b1a04118aca93f6efc7a6b81d0a44",
+    "130m": "ca0b7ac00556347e03d1aef7872f2ffad58ba956",
+    "300m": "287662e660c9042c1b5d7117ed7d4d3327266531",
+    "520m": "897dfe579d3cec832778e7af4aa00403eea6fcc0"
+  },
+  "settings": {
+    "attention": "eager",
+    "block": "k0-o21",
+    "dtype": "float32",
+    "experiment": "VarTrace E4F",
+    "families": 16,
+    "hidden_matrices": 224,
+    "order_seed": 20261021,
+    "probe": "M",
+    "questions": 256,
+    "questions_per_family": 16,
+    "rotation": 0,
+    "spectral_anneal_steps": 0,
+    "step": 682,
+    "tf32": false
+  },
+  "spectral_arms": [
+    "spectral_p0",
+    "spectral_p05",
+    "spectral_p1"
+  ],
+  "tokenizer_sha256": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b"
+}

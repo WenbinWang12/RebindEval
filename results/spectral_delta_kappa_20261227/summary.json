@@ -1,0 +1,4066 @@
+{
+  "checkpoint_receipts": {
+    "130m-adamw": {
+      "base": {
+        "repo": "OptimizerStudy/adamw_130m_4",
+        "revision": "e904726c24e1d2e753a223822bd1a2d1e6c2b8a3",
+        "sha256": {
+          "config.json": "5620cd9d424b5b51294c324dbc3204b205f1c888bdfe54189ab8009c092b5d08",
+          "model.safetensors": "feb7ebb606d7fb96d3bee40bf30ce2b2b03136514bf68d46e9322b96b821dea0",
+          "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+          "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+          "tokenizer_config.json": "7c13e62ab7c127945d8b0c26f301f8ea3b9bfdd054b2c431adf577aa827ab4d5"
+        },
+        "subfolder": ""
+      },
+      "spectral_p0": {
+        "base_revision": "unknown",
+        "cell": {
+          "arm": "spectral_p0",
+          "aux_lr": 3e-05,
+          "eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ],
+          "id": "e4f-vt-130m-A-spectral_p0-k0-o21",
+          "main_lr": 0.001,
+          "matmul_precision": "fp32",
+          "mechanism_family": "spectral",
+          "optimizer": "spectral",
+          "order_seed": 20261021,
+          "rotation": 0,
+          "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+          "schedule_total_steps": 682,
+          "size": "130m",
+          "source": "A",
+          "spectral_anneal_steps": 0,
+          "spectral_power": 0.0,
+          "steps": 682,
+          "unit": "A-k0-o21",
+          "worker_eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ]
+        },
+        "repo": "WUrbane/vartrace-optimizer-arms-130m",
+        "revision": "ca0b7ac00556347e03d1aef7872f2ffad58ba956",
+        "sha256": {
+          "config.json": "5620cd9d424b5b51294c324dbc3204b205f1c888bdfe54189ab8009c092b5d08",
+          "model.safetensors": "c552a81da949d70d4f32a4c4358eae45209b20a4071fff845b8b689b72723f01",
+          "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+          "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+          "tokenizer_config.json": "7c13e62ab7c127945d8b0c26f301f8ea3b9bfdd054b2c431adf577aa827ab4d5"
+        },
+        "subfolder": "pretrain-adamw_arm-spectral_p0"
+      },
+      "spectral_p05": {
+        "base_revision": "unknown",
+        "cell": {
+          "arm": "spectral_p05",
+          "aux_lr": 3e-05,
+          "eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ],
+          "id": "e4f-vt-130m-A-spectral_p05-k0-o21",
+          "main_lr": 0.0003,
+          "matmul_precision": "fp32",
+          "mechanism_family": "spectral",
+          "optimizer": "spectral",
+          "order_seed": 20261021,
+          "rotation": 0,
+          "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+          "schedule_total_steps": 682,
+          "size": "130m",
+          "source": "A",
+          "spectral_anneal_steps": 0,
+          "spectral_power": 0.5,
+          "steps": 682,
+          "unit": "A-k0-o21",
+          "worker_eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ]
+        },
+        "repo": "WUrbane/vartrace-optimizer-arms-130m",
+        "revision": "ca0b7ac00556347e03d1aef7872f2ffad58ba956",
+        "sha256": {
+          "config.json": "5620cd9d424b5b51294c324dbc3204b205f1c888bdfe54189ab8009c092b5d08",
+          "model.safetensors": "c885a7711ee333091d3b94aca38f72442d823a2eb71e4963c535c66a2511635b",
+          "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+          "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+          "tokenizer_config.json": "7c13e62ab7c127945d8b0c26f301f8ea3b9bfdd054b2c431adf577aa827ab4d5"
+        },
+        "subfolder": "pretrain-adamw_arm-spectral_p05"
+      },
+      "spectral_p1": {
+        "base_revision": "unknown",
+        "cell": {
+          "arm": "spectral_p1",
+          "aux_lr": 3e-05,
+          "eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ],
+          "id": "e4f-vt-130m-A-spectral_p1-k0-o21",
+          "main_lr": 0.0003,
+          "matmul_precision": "fp32",
+          "mechanism_family": "spectral",
+          "optimizer": "spectral",
+          "order_seed": 20261021,
+          "rotation": 0,
+          "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+          "schedule_total_steps": 682,
+          "size": "130m",
+          "source": "A",
+          "spectral_anneal_steps": 0,
+          "spectral_power": 1.0,
+          "steps": 682,
+          "unit": "A-k0-o21",
+          "worker_eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ]
+        },
+        "repo": "WUrbane/vartrace-optimizer-arms-130m",
+        "revision": "ca0b7ac00556347e03d1aef7872f2ffad58ba956",
+        "sha256": {
+          "config.json": "5620cd9d424b5b51294c324dbc3204b205f1c888bdfe54189ab8009c092b5d08",
+          "model.safetensors": "d4c09f7d3c02da5aee9e654d6b77e5b68eeb2a1f08a2201b98d54c551fbfc936",
+          "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+          "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+          "tokenizer_config.json": "7c13e62ab7c127945d8b0c26f301f8ea3b9bfdd054b2c431adf577aa827ab4d5"
+        },
+        "subfolder": "pretrain-adamw_arm-spectral_p1"
+      }
+    },
+    "130m-muon": {
+      "base": {
+        "repo": "OptimizerStudy/muon_130m_4",
+        "revision": "f28cd92dd492ebcba508f6ddbbd84c8314b8ed28",
+        "sha256": {
+          "config.json": "7ab29fbc274a737a9450089c9b1ce1c325204668f33f0aec834918907139d52c",
+          "model.safetensors": "105824d544a3dd137e1adcbc462ccad79292675516118ce4379156ce4e8fc51f",
+          "special_tokens_map.json": "849070cae53bd45439e64ce5b1ddd650a66081b1bd47895c5a58939a05055579",
+          "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+          "tokenizer_config.json": "0f0fe367120fe9a9d41169e1a55796238ff2ea0bfef8e5bbb75d846e8f90ee8a"
+        },
+        "subfolder": ""
+      },
+      "spectral_p0": {
+        "base_revision": "unknown",
+        "cell": {
+          "arm": "spectral_p0",
+          "aux_lr": 3e-05,
+          "eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ],
+          "id": "e4f-vt-130m-M-spectral_p0-k0-o21",
+          "main_lr": 0.0003,
+          "matmul_precision": "fp32",
+          "mechanism_family": "spectral",
+          "optimizer": "spectral",
+          "order_seed": 20261021,
+          "rotation": 0,
+          "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+          "schedule_total_steps": 682,
+          "size": "130m",
+          "source": "M",
+          "spectral_anneal_steps": 0,
+          "spectral_power": 0.0,
+          "steps": 682,
+          "unit": "M-k0-o21",
+          "worker_eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ]
+        },
+        "repo": "WUrbane/vartrace-optimizer-arms-130m",
+        "revision": "ca0b7ac00556347e03d1aef7872f2ffad58ba956",
+        "sha256": {
+          "config.json": "7ab29fbc274a737a9450089c9b1ce1c325204668f33f0aec834918907139d52c",
+          "model.safetensors": "1f7dff455c6341da459c6ec49c34824c3118659780f7824fe5b89fc471b20fc8",
+          "special_tokens_map.json": "849070cae53bd45439e64ce5b1ddd650a66081b1bd47895c5a58939a05055579",
+          "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+          "tokenizer_config.json": "0f0fe367120fe9a9d41169e1a55796238ff2ea0bfef8e5bbb75d846e8f90ee8a"
+        },
+        "subfolder": "pretrain-muon_arm-spectral_p0"
+      },
+      "spectral_p05": {
+        "base_revision": "unknown",
+        "cell": {
+          "arm": "spectral_p05",
+          "aux_lr": 3e-05,
+          "eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ],
+          "id": "e4f-vt-130m-M-spectral_p05-k0-o21",
+          "main_lr": 0.0001,
+          "matmul_precision": "fp32",
+          "mechanism_family": "spectral",
+          "optimizer": "spectral",
+          "order_seed": 20261021,
+          "rotation": 0,
+          "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+          "schedule_total_steps": 682,
+          "size": "130m",
+          "source": "M",
+          "spectral_anneal_steps": 0,
+          "spectral_power": 0.5,
+          "steps": 682,
+          "unit": "M-k0-o21",
+          "worker_eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ]
+        },
+        "repo": "WUrbane/vartrace-optimizer-arms-130m",
+        "revision": "ca0b7ac00556347e03d1aef7872f2ffad58ba956",
+        "sha256": {
+          "config.json": "7ab29fbc274a737a9450089c9b1ce1c325204668f33f0aec834918907139d52c",
+          "model.safetensors": "77c43aac131c63411c57cad2ff507418a7033e0377e7099be3fe607029316b39",
+          "special_tokens_map.json": "849070cae53bd45439e64ce5b1ddd650a66081b1bd47895c5a58939a05055579",
+          "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+          "tokenizer_config.json": "0f0fe367120fe9a9d41169e1a55796238ff2ea0bfef8e5bbb75d846e8f90ee8a"
+        },
+        "subfolder": "pretrain-muon_arm-spectral_p05"
+      },
+      "spectral_p1": {
+        "base_revision": "unknown",
+        "cell": {
+          "arm": "spectral_p1",
+          "aux_lr": 3e-05,
+          "eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ],
+          "id": "e4f-vt-130m-M-spectral_p1-k0-o21",
+          "main_lr": 0.0001,
+          "matmul_precision": "fp32",
+          "mechanism_family": "spectral",
+          "optimizer": "spectral",
+          "order_seed": 20261021,
+          "rotation": 0,
+          "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+          "schedule_total_steps": 682,
+          "size": "130m",
+          "source": "M",
+          "spectral_anneal_steps": 0,
+          "spectral_power": 1.0,
+          "steps": 682,
+          "unit": "M-k0-o21",
+          "worker_eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ]
+        },
+        "repo": "WUrbane/vartrace-optimizer-arms-130m",
+        "revision": "ca0b7ac00556347e03d1aef7872f2ffad58ba956",
+        "sha256": {
+          "config.json": "7ab29fbc274a737a9450089c9b1ce1c325204668f33f0aec834918907139d52c",
+          "model.safetensors": "5807cb215100a3f2e96f160e8ba1e01a4d613675725d2e993ee2a56dd832efcf",
+          "special_tokens_map.json": "849070cae53bd45439e64ce5b1ddd650a66081b1bd47895c5a58939a05055579",
+          "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+          "tokenizer_config.json": "0f0fe367120fe9a9d41169e1a55796238ff2ea0bfef8e5bbb75d846e8f90ee8a"
+        },
+        "subfolder": "pretrain-muon_arm-spectral_p1"
+      }
+    },
+    "300m-adamw": {
+      "all": {
+        "base_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+        "cell": {
+          "arm": "all",
+          "aux_lr": 3e-05,
+          "eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ],
+          "id": "e4f-vt-300m-A-all-k0-o21",
+          "main_lr": 0.001,
+          "matmul_precision": "tf32",
+          "mechanism_family": "component",
+          "muon_share": 1.0,
+          "optimizer": "muon",
+          "order_seed": 20261021,
+          "rotation": 0,
+          "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+          "schedule_total_steps": 682,
+          "size": "300m",
+          "source": "A",
+          "steps": 682,
+          "unit": "A-k0-o21",
+          "worker_eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ]
+        },
+        "repo": "WUrbane/vartrace-optimizer-arms-300m",
+        "revision": "287662e660c9042c1b5d7117ed7d4d3327266531",
+        "sha256": {
+          "config.json": "56768cc44c857f573cafed239586fd8e6132c37b313671816c13bf4aa2e38683",
+          "model.safetensors": "633922aca891d3b22aa77008cab7c31788de8a2f43c083b86d1e3fbb20a8fdff",
+          "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+          "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+          "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+        },
+        "subfolder": "pretrain-adamw_arm-all"
+      },
+      "base": {
+        "repo": "OptimizerStudy/adamw_300m_4",
+        "revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+        "sha256": {
+          "config.json": "56768cc44c857f573cafed239586fd8e6132c37b313671816c13bf4aa2e38683",
+          "model.safetensors": "2771bc9ee637770da3f262af28ce7540adfd0f6e14507b05a96798b0543d9233",
+          "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+          "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+          "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+        },
+        "subfolder": ""
+      },
+      "none": {
+        "base_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+        "cell": {
+          "arm": "none",
+          "aux_lr": 3e-05,
+          "eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ],
+          "id": "e4f-vt-300m-A-none-k0-o21",
+          "main_lr": 0.0001,
+          "matmul_precision": "tf32",
+          "mechanism_family": "component",
+          "muon_share": 0.0,
+          "optimizer": "adamw",
+          "order_seed": 20261021,
+          "rotation": 0,
+          "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+          "schedule_total_steps": 682,
+          "size": "300m",
+          "source": "A",
+          "steps": 682,
+          "unit": "A-k0-o21",
+          "worker_eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ]
+        },
+        "repo": "WUrbane/vartrace-optimizer-arms-300m",
+        "revision": "287662e660c9042c1b5d7117ed7d4d3327266531",
+        "sha256": {
+          "config.json": "56768cc44c857f573cafed239586fd8e6132c37b313671816c13bf4aa2e38683",
+          "model.safetensors": "7d8603103fbc79a28d244323a9559568bdd9d9a35cab96cd8e90ba4a0aa3671c",
+          "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+          "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+          "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+        },
+        "subfolder": "pretrain-adamw_arm-none"
+      },
+      "spectral_p0": {
+        "base_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+        "cell": {
+          "arm": "spectral_p0",
+          "aux_lr": 3e-05,
+          "eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ],
+          "id": "e4f-vt-300m-A-spectral_p0-k0-o21",
+          "main_lr": 0.001,
+          "matmul_precision": "tf32",
+          "mechanism_family": "spectral",
+          "optimizer": "spectral",
+          "order_seed": 20261021,
+          "rotation": 0,
+          "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+          "schedule_total_steps": 682,
+          "size": "300m",
+          "source": "A",
+          "spectral_anneal_steps": 0,
+          "spectral_power": 0.0,
+          "steps": 682,
+          "unit": "A-k0-o21",
+          "worker_eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ]
+        },
+        "repo": "WUrbane/vartrace-optimizer-arms-300m",
+        "revision": "287662e660c9042c1b5d7117ed7d4d3327266531",
+        "sha256": {
+          "config.json": "56768cc44c857f573cafed239586fd8e6132c37b313671816c13bf4aa2e38683",
+          "model.safetensors": "c6b443542951344bf000ed05461fcc4a19418d3fd5413e4ae23a0aa708225941",
+          "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+          "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+          "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+        },
+        "subfolder": "pretrain-adamw_arm-spectral_p0"
+      },
+      "spectral_p05": {
+        "base_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+        "cell": {
+          "arm": "spectral_p05",
+          "aux_lr": 3e-05,
+          "eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ],
+          "id": "e4f-vt-300m-A-spectral_p05-k0-o21",
+          "main_lr": 0.0001,
+          "matmul_precision": "tf32",
+          "mechanism_family": "spectral",
+          "optimizer": "spectral",
+          "order_seed": 20261021,
+          "rotation": 0,
+          "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+          "schedule_total_steps": 682,
+          "size": "300m",
+          "source": "A",
+          "spectral_anneal_steps": 0,
+          "spectral_power": 0.5,
+          "steps": 682,
+          "unit": "A-k0-o21",
+          "worker_eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ]
+        },
+        "repo": "WUrbane/vartrace-optimizer-arms-300m",
+        "revision": "287662e660c9042c1b5d7117ed7d4d3327266531",
+        "sha256": {
+          "config.json": "56768cc44c857f573cafed239586fd8e6132c37b313671816c13bf4aa2e38683",
+          "model.safetensors": "26d61757b8a806489f0fabf7437487efc9002da761bb8e7d4af28b370af4cc3d",
+          "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+          "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+          "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+        },
+        "subfolder": "pretrain-adamw_arm-spectral_p05"
+      },
+      "spectral_p1": {
+        "base_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+        "cell": {
+          "arm": "spectral_p1",
+          "aux_lr": 3e-05,
+          "eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ],
+          "id": "e4f-vt-300m-A-spectral_p1-k0-o21",
+          "main_lr": 0.0003,
+          "matmul_precision": "tf32",
+          "mechanism_family": "spectral",
+          "optimizer": "spectral",
+          "order_seed": 20261021,
+          "rotation": 0,
+          "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+          "schedule_total_steps": 682,
+          "size": "300m",
+          "source": "A",
+          "spectral_anneal_steps": 0,
+          "spectral_power": 1.0,
+          "steps": 682,
+          "unit": "A-k0-o21",
+          "worker_eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ]
+        },
+        "repo": "WUrbane/vartrace-optimizer-arms-300m",
+        "revision": "287662e660c9042c1b5d7117ed7d4d3327266531",
+        "sha256": {
+          "config.json": "56768cc44c857f573cafed239586fd8e6132c37b313671816c13bf4aa2e38683",
+          "model.safetensors": "33ccb9a6f9080c35356e065bdce6372eb5d9f54abf87cab3885136c80f95735a",
+          "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+          "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+          "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+        },
+        "subfolder": "pretrain-adamw_arm-spectral_p1"
+      }
+    },
+    "300m-muon": {
+      "base": {
+        "repo": "OptimizerStudy/muon_300m_4",
+        "revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
+        "sha256": {
+          "config.json": "86d9b5f5271cb550e427665cc451c90750447eb0b4b1aa5137154213de7a2cc4",
+          "model.safetensors": "84d88b7df06b193530050fe1108eadf2ba25e1f0573a8acd1ac28d703a90aa65",
+          "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+          "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+          "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+        },
+        "subfolder": ""
+      },
+      "spectral_p0": {
+        "base_revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
+        "cell": {
+          "arm": "spectral_p0",
+          "aux_lr": 3e-05,
+          "eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ],
+          "id": "e4f-vt-300m-M-spectral_p0-k0-o21",
+          "main_lr": 0.0003,
+          "matmul_precision": "tf32",
+          "mechanism_family": "spectral",
+          "optimizer": "spectral",
+          "order_seed": 20261021,
+          "rotation": 0,
+          "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+          "schedule_total_steps": 682,
+          "size": "300m",
+          "source": "M",
+          "spectral_anneal_steps": 0,
+          "spectral_power": 0.0,
+          "steps": 682,
+          "unit": "M-k0-o21",
+          "worker_eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ]
+        },
+        "repo": "WUrbane/vartrace-optimizer-arms-300m",
+        "revision": "287662e660c9042c1b5d7117ed7d4d3327266531",
+        "sha256": {
+          "config.json": "86d9b5f5271cb550e427665cc451c90750447eb0b4b1aa5137154213de7a2cc4",
+          "model.safetensors": "f923bc4ee36432744f0cf3654c2d0c2afc8b5b0960f7f43141c5e16810b388e1",
+          "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+          "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+          "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+        },
+        "subfolder": "pretrain-muon_arm-spectral_p0"
+      },
+      "spectral_p05": {
+        "base_revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
+        "cell": {
+          "arm": "spectral_p05",
+          "aux_lr": 3e-05,
+          "eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ],
+          "id": "e4f-vt-300m-M-spectral_p05-k0-o21",
+          "main_lr": 3e-05,
+          "matmul_precision": "tf32",
+          "mechanism_family": "spectral",
+          "optimizer": "spectral",
+          "order_seed": 20261021,
+          "rotation": 0,
+          "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+          "schedule_total_steps": 682,
+          "size": "300m",
+          "source": "M",
+          "spectral_anneal_steps": 0,
+          "spectral_power": 0.5,
+          "steps": 682,
+          "unit": "M-k0-o21",
+          "worker_eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ]
+        },
+        "repo": "WUrbane/vartrace-optimizer-arms-300m",
+        "revision": "287662e660c9042c1b5d7117ed7d4d3327266531",
+        "sha256": {
+          "config.json": "86d9b5f5271cb550e427665cc451c90750447eb0b4b1aa5137154213de7a2cc4",
+          "model.safetensors": "6507cd27f729177d2058cc1e3a1a90eb3e820cacfa341b2f7292a0ec0a4003f6",
+          "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+          "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+          "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+        },
+        "subfolder": "pretrain-muon_arm-spectral_p05"
+      },
+      "spectral_p1": {
+        "base_revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
+        "cell": {
+          "arm": "spectral_p1",
+          "aux_lr": 3e-05,
+          "eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ],
+          "id": "e4f-vt-300m-M-spectral_p1-k0-o21",
+          "main_lr": 3e-05,
+          "matmul_precision": "tf32",
+          "mechanism_family": "spectral",
+          "optimizer": "spectral",
+          "order_seed": 20261021,
+          "rotation": 0,
+          "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+          "schedule_total_steps": 682,
+          "size": "300m",
+          "source": "M",
+          "spectral_anneal_steps": 0,
+          "spectral_power": 1.0,
+          "steps": 682,
+          "unit": "M-k0-o21",
+          "worker_eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ]
+        },
+        "repo": "WUrbane/vartrace-optimizer-arms-300m",
+        "revision": "287662e660c9042c1b5d7117ed7d4d3327266531",
+        "sha256": {
+          "config.json": "86d9b5f5271cb550e427665cc451c90750447eb0b4b1aa5137154213de7a2cc4",
+          "model.safetensors": "3bd209f445feb59fce838c4a94fd1d7d8703863f4a0f719dd7f74c36da7934f5",
+          "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+          "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+          "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+        },
+        "subfolder": "pretrain-muon_arm-spectral_p1"
+      }
+    },
+    "520m-adamw": {
+      "base": {
+        "repo": "OptimizerStudy/adamw_520m_4",
+        "revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
+        "sha256": {
+          "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+          "model.safetensors": "760fab38162aea00ab5ee6fd37a869d52d79615105759017fce5b0dcdede317b",
+          "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+          "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+          "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+        },
+        "subfolder": ""
+      },
+      "spectral_p0": {
+        "base_revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
+        "cell": {
+          "arm": "spectral_p0",
+          "aux_lr": 3e-05,
+          "eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ],
+          "id": "e4f-vt-520m-A-spectral_p0-k0-o21",
+          "main_lr": 0.001,
+          "matmul_precision": "tf32",
+          "mechanism_family": "spectral",
+          "optimizer": "spectral",
+          "order_seed": 20261021,
+          "rotation": 0,
+          "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+          "schedule_total_steps": 682,
+          "size": "520m",
+          "source": "A",
+          "spectral_anneal_steps": 0,
+          "spectral_power": 0.0,
+          "steps": 682,
+          "unit": "A-k0-o21",
+          "worker_eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ]
+        },
+        "repo": "WUrbane/vartrace-optimizer-arms-520m",
+        "revision": "897dfe579d3cec832778e7af4aa00403eea6fcc0",
+        "sha256": {
+          "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+          "model.safetensors": "2addfc0939f64c3460a682a3e6a5ab814ead30c22100d5e73a21c8369125bd28",
+          "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+          "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+          "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+        },
+        "subfolder": "pretrain-adamw_arm-spectral_p0"
+      },
+      "spectral_p05": {
+        "base_revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
+        "cell": {
+          "arm": "spectral_p05",
+          "aux_lr": 3e-05,
+          "eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ],
+          "id": "e4f-vt-520m-A-spectral_p05-k0-o21",
+          "main_lr": 0.0001,
+          "matmul_precision": "tf32",
+          "mechanism_family": "spectral",
+          "optimizer": "spectral",
+          "order_seed": 20261021,
+          "rotation": 0,
+          "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+          "schedule_total_steps": 682,
+          "size": "520m",
+          "source": "A",
+          "spectral_anneal_steps": 0,
+          "spectral_power": 0.5,
+          "steps": 682,
+          "unit": "A-k0-o21",
+          "worker_eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ]
+        },
+        "repo": "WUrbane/vartrace-optimizer-arms-520m",
+        "revision": "897dfe579d3cec832778e7af4aa00403eea6fcc0",
+        "sha256": {
+          "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+          "model.safetensors": "c4f58d1f1a70dd96905be293aef9084f6a8083caaa365b56f496fe69c9e64cc2",
+          "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+          "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+          "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+        },
+        "subfolder": "pretrain-adamw_arm-spectral_p05"
+      },
+      "spectral_p1": {
+        "base_revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
+        "cell": {
+          "arm": "spectral_p1",
+          "aux_lr": 3e-05,
+          "eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ],
+          "id": "e4f-vt-520m-A-spectral_p1-k0-o21",
+          "main_lr": 0.0001,
+          "matmul_precision": "tf32",
+          "mechanism_family": "spectral",
+          "optimizer": "spectral",
+          "order_seed": 20261021,
+          "rotation": 0,
+          "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+          "schedule_total_steps": 682,
+          "size": "520m",
+          "source": "A",
+          "spectral_anneal_steps": 0,
+          "spectral_power": 1.0,
+          "steps": 682,
+          "unit": "A-k0-o21",
+          "worker_eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ]
+        },
+        "repo": "WUrbane/vartrace-optimizer-arms-520m",
+        "revision": "897dfe579d3cec832778e7af4aa00403eea6fcc0",
+        "sha256": {
+          "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+          "model.safetensors": "da196dd6dd45917421ede24e5af5f1b247de5863fad25d173331af45edb4c48c",
+          "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+          "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+          "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+        },
+        "subfolder": "pretrain-adamw_arm-spectral_p1"
+      }
+    },
+    "520m-muon": {
+      "base": {
+        "repo": "OptimizerStudy/muon_520m_4",
+        "revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
+        "sha256": {
+          "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+          "model.safetensors": "b27431afbf5b7eb472ea12e70562194b3884c7764d9d0934a26caa360d5232f5",
+          "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+          "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+          "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+        },
+        "subfolder": ""
+      },
+      "spectral_p0": {
+        "base_revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
+        "cell": {
+          "arm": "spectral_p0",
+          "aux_lr": 3e-05,
+          "eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ],
+          "id": "e4f-vt-520m-M-spectral_p0-k0-o21",
+          "main_lr": 0.0001,
+          "matmul_precision": "tf32",
+          "mechanism_family": "spectral",
+          "optimizer": "spectral",
+          "order_seed": 20261021,
+          "rotation": 0,
+          "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+          "schedule_total_steps": 682,
+          "size": "520m",
+          "source": "M",
+          "spectral_anneal_steps": 0,
+          "spectral_power": 0.0,
+          "steps": 682,
+          "unit": "M-k0-o21",
+          "worker_eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ]
+        },
+        "repo": "WUrbane/vartrace-optimizer-arms-520m",
+        "revision": "897dfe579d3cec832778e7af4aa00403eea6fcc0",
+        "sha256": {
+          "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+          "model.safetensors": "e1eae4b31f03eb8f575b0645946ed2c0fb47f064bc0ca1cebc207ea303244b2a",
+          "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+          "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+          "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+        },
+        "subfolder": "pretrain-muon_arm-spectral_p0"
+      },
+      "spectral_p05": {
+        "base_revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
+        "cell": {
+          "arm": "spectral_p05",
+          "aux_lr": 3e-05,
+          "eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ],
+          "id": "e4f-vt-520m-M-spectral_p05-k0-o21",
+          "main_lr": 3e-05,
+          "matmul_precision": "tf32",
+          "mechanism_family": "spectral",
+          "optimizer": "spectral",
+          "order_seed": 20261021,
+          "rotation": 0,
+          "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+          "schedule_total_steps": 682,
+          "size": "520m",
+          "source": "M",
+          "spectral_anneal_steps": 0,
+          "spectral_power": 0.5,
+          "steps": 682,
+          "unit": "M-k0-o21",
+          "worker_eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ]
+        },
+        "repo": "WUrbane/vartrace-optimizer-arms-520m",
+        "revision": "897dfe579d3cec832778e7af4aa00403eea6fcc0",
+        "sha256": {
+          "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+          "model.safetensors": "567c2702477b3abdd21d83b52b016964b6aec4cdeea6fcd760e87ce7c00ed8df",
+          "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+          "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+          "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+        },
+        "subfolder": "pretrain-muon_arm-spectral_p05"
+      },
+      "spectral_p1": {
+        "base_revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
+        "cell": {
+          "arm": "spectral_p1",
+          "aux_lr": 3e-05,
+          "eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ],
+          "id": "e4f-vt-520m-M-spectral_p1-k0-o21",
+          "main_lr": 3e-05,
+          "matmul_precision": "tf32",
+          "mechanism_family": "spectral",
+          "optimizer": "spectral",
+          "order_seed": 20261021,
+          "rotation": 0,
+          "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+          "schedule_total_steps": 682,
+          "size": "520m",
+          "source": "M",
+          "spectral_anneal_steps": 0,
+          "spectral_power": 1.0,
+          "steps": 682,
+          "unit": "M-k0-o21",
+          "worker_eval_steps": [
+            20,
+            30,
+            45,
+            70,
+            100,
+            150,
+            220,
+            320,
+            460,
+            682
+          ]
+        },
+        "repo": "WUrbane/vartrace-optimizer-arms-520m",
+        "revision": "897dfe579d3cec832778e7af4aa00403eea6fcc0",
+        "sha256": {
+          "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+          "model.safetensors": "4b3743f80d97ef5d498d59b60bc4b3bcf58cc39d2b6b3fb1e2e317fa9f8be57d",
+          "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+          "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+          "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+        },
+        "subfolder": "pretrain-muon_arm-spectral_p1"
+      }
+    }
+  },
+  "cohorts": {
+    "exploratory": [
+      "130m-adamw",
+      "130m-muon"
+    ],
+    "formal": [
+      "300m-adamw",
+      "300m-muon",
+      "520m-adamw",
+      "520m-muon"
+    ]
+  },
+  "experiment": "VarTrace Spectral actual-update kappa decomposition",
+  "g2_accuracy_monotonic_groups": {
+    "count": 6,
+    "groups": [
+      "130m-adamw",
+      "130m-muon",
+      "300m-adamw",
+      "300m-muon",
+      "520m-adamw",
+      "520m-muon"
+    ],
+    "n": 6
+  },
+  "g2_mean_accuracy_pct": {
+    "spectral_p0": 17.078993055555557,
+    "spectral_p05": 29.79600694444444,
+    "spectral_p1": 33.22482638888889
+  },
+  "g2_rebind": {
+    "130m-adamw": {
+      "spectral_p0": {
+        "accuracy": 0.10546875,
+        "denominator": 768,
+        "valid_count": 81
+      },
+      "spectral_p05": {
+        "accuracy": 0.12109375,
+        "denominator": 768,
+        "valid_count": 93
+      },
+      "spectral_p1": {
+        "accuracy": 0.13671875,
+        "denominator": 768,
+        "valid_count": 105
+      }
+    },
+    "130m-muon": {
+      "spectral_p0": {
+        "accuracy": 0.1328125,
+        "denominator": 768,
+        "valid_count": 102
+      },
+      "spectral_p05": {
+        "accuracy": 0.24739583333333334,
+        "denominator": 768,
+        "valid_count": 190
+      },
+      "spectral_p1": {
+        "accuracy": 0.27734375,
+        "denominator": 768,
+        "valid_count": 213
+      }
+    },
+    "300m-adamw": {
+      "spectral_p0": {
+        "accuracy": 0.19921875,
+        "denominator": 768,
+        "valid_count": 153
+      },
+      "spectral_p05": {
+        "accuracy": 0.23697916666666666,
+        "denominator": 768,
+        "valid_count": 182
+      },
+      "spectral_p1": {
+        "accuracy": 0.2630208333333333,
+        "denominator": 768,
+        "valid_count": 202
+      }
+    },
+    "300m-muon": {
+      "spectral_p0": {
+        "accuracy": 0.19140625,
+        "denominator": 768,
+        "valid_count": 147
+      },
+      "spectral_p05": {
+        "accuracy": 0.33984375,
+        "denominator": 768,
+        "valid_count": 261
+      },
+      "spectral_p1": {
+        "accuracy": 0.3606770833333333,
+        "denominator": 768,
+        "valid_count": 277
+      }
+    },
+    "520m-adamw": {
+      "spectral_p0": {
+        "accuracy": 0.16015625,
+        "denominator": 768,
+        "valid_count": 123
+      },
+      "spectral_p05": {
+        "accuracy": 0.3567708333333333,
+        "denominator": 768,
+        "valid_count": 274
+      },
+      "spectral_p1": {
+        "accuracy": 0.4348958333333333,
+        "denominator": 768,
+        "valid_count": 334
+      }
+    },
+    "520m-muon": {
+      "spectral_p0": {
+        "accuracy": 0.23567708333333334,
+        "denominator": 768,
+        "valid_count": 181
+      },
+      "spectral_p05": {
+        "accuracy": 0.4856770833333333,
+        "denominator": 768,
+        "valid_count": 373
+      },
+      "spectral_p1": {
+        "accuracy": 0.5208333333333334,
+        "denominator": 768,
+        "valid_count": 400
+      }
+    }
+  },
+  "groups": {
+    "130m-adamw": {
+      "base_revision_known": false,
+      "checkpoint_receipts": {
+        "base": {
+          "repo": "OptimizerStudy/adamw_130m_4",
+          "revision": "e904726c24e1d2e753a223822bd1a2d1e6c2b8a3",
+          "sha256": {
+            "config.json": "5620cd9d424b5b51294c324dbc3204b205f1c888bdfe54189ab8009c092b5d08",
+            "model.safetensors": "feb7ebb606d7fb96d3bee40bf30ce2b2b03136514bf68d46e9322b96b821dea0",
+            "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+            "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+            "tokenizer_config.json": "7c13e62ab7c127945d8b0c26f301f8ea3b9bfdd054b2c431adf577aa827ab4d5"
+          },
+          "subfolder": ""
+        },
+        "spectral_p0": {
+          "base_revision": "unknown",
+          "cell": {
+            "arm": "spectral_p0",
+            "aux_lr": 3e-05,
+            "eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ],
+            "id": "e4f-vt-130m-A-spectral_p0-k0-o21",
+            "main_lr": 0.001,
+            "matmul_precision": "fp32",
+            "mechanism_family": "spectral",
+            "optimizer": "spectral",
+            "order_seed": 20261021,
+            "rotation": 0,
+            "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+            "schedule_total_steps": 682,
+            "size": "130m",
+            "source": "A",
+            "spectral_anneal_steps": 0,
+            "spectral_power": 0.0,
+            "steps": 682,
+            "unit": "A-k0-o21",
+            "worker_eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ]
+          },
+          "repo": "WUrbane/vartrace-optimizer-arms-130m",
+          "revision": "ca0b7ac00556347e03d1aef7872f2ffad58ba956",
+          "sha256": {
+            "config.json": "5620cd9d424b5b51294c324dbc3204b205f1c888bdfe54189ab8009c092b5d08",
+            "model.safetensors": "c552a81da949d70d4f32a4c4358eae45209b20a4071fff845b8b689b72723f01",
+            "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+            "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+            "tokenizer_config.json": "7c13e62ab7c127945d8b0c26f301f8ea3b9bfdd054b2c431adf577aa827ab4d5"
+          },
+          "subfolder": "pretrain-adamw_arm-spectral_p0"
+        },
+        "spectral_p05": {
+          "base_revision": "unknown",
+          "cell": {
+            "arm": "spectral_p05",
+            "aux_lr": 3e-05,
+            "eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ],
+            "id": "e4f-vt-130m-A-spectral_p05-k0-o21",
+            "main_lr": 0.0003,
+            "matmul_precision": "fp32",
+            "mechanism_family": "spectral",
+            "optimizer": "spectral",
+            "order_seed": 20261021,
+            "rotation": 0,
+            "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+            "schedule_total_steps": 682,
+            "size": "130m",
+            "source": "A",
+            "spectral_anneal_steps": 0,
+            "spectral_power": 0.5,
+            "steps": 682,
+            "unit": "A-k0-o21",
+            "worker_eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ]
+          },
+          "repo": "WUrbane/vartrace-optimizer-arms-130m",
+          "revision": "ca0b7ac00556347e03d1aef7872f2ffad58ba956",
+          "sha256": {
+            "config.json": "5620cd9d424b5b51294c324dbc3204b205f1c888bdfe54189ab8009c092b5d08",
+            "model.safetensors": "c885a7711ee333091d3b94aca38f72442d823a2eb71e4963c535c66a2511635b",
+            "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+            "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+            "tokenizer_config.json": "7c13e62ab7c127945d8b0c26f301f8ea3b9bfdd054b2c431adf577aa827ab4d5"
+          },
+          "subfolder": "pretrain-adamw_arm-spectral_p05"
+        },
+        "spectral_p1": {
+          "base_revision": "unknown",
+          "cell": {
+            "arm": "spectral_p1",
+            "aux_lr": 3e-05,
+            "eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ],
+            "id": "e4f-vt-130m-A-spectral_p1-k0-o21",
+            "main_lr": 0.0003,
+            "matmul_precision": "fp32",
+            "mechanism_family": "spectral",
+            "optimizer": "spectral",
+            "order_seed": 20261021,
+            "rotation": 0,
+            "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+            "schedule_total_steps": 682,
+            "size": "130m",
+            "source": "A",
+            "spectral_anneal_steps": 0,
+            "spectral_power": 1.0,
+            "steps": 682,
+            "unit": "A-k0-o21",
+            "worker_eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ]
+          },
+          "repo": "WUrbane/vartrace-optimizer-arms-130m",
+          "revision": "ca0b7ac00556347e03d1aef7872f2ffad58ba956",
+          "sha256": {
+            "config.json": "5620cd9d424b5b51294c324dbc3204b205f1c888bdfe54189ab8009c092b5d08",
+            "model.safetensors": "d4c09f7d3c02da5aee9e654d6b77e5b68eeb2a1f08a2201b98d54c551fbfc936",
+            "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+            "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+            "tokenizer_config.json": "7c13e62ab7c127945d8b0c26f301f8ea3b9bfdd054b2c431adf577aa827ab4d5"
+          },
+          "subfolder": "pretrain-adamw_arm-spectral_p1"
+        }
+      },
+      "cohort": "\u63a2\u7d22\u6027",
+      "family_counts": {
+        "vt00": 16,
+        "vt01": 16,
+        "vt02": 16,
+        "vt03": 16,
+        "vt04": 16,
+        "vt05": 16,
+        "vt06": 16,
+        "vt07": 16,
+        "vt08": 16,
+        "vt09": 16,
+        "vt10": 16,
+        "vt11": 16,
+        "vt12": 16,
+        "vt13": 16,
+        "vt14": 16,
+        "vt15": 16
+      },
+      "fits": {
+        "three_component_with_noise": {
+          "arms": {
+            "spectral_p0": {
+              "g": 0.4624625677312897,
+              "h": 0.1780993775568645,
+              "h_over_g": 0.3851109040685597,
+              "kappa": 0.3851109040685597,
+              "kappa_ci95": [
+                0.35148264970553,
+                0.42039998278111756
+              ],
+              "noise_coefficient": -0.0021991466654182282
+            },
+            "spectral_p05": {
+              "g": 0.3414080710877623,
+              "h": 0.12538830241840146,
+              "h_over_g": 0.3672681258498109,
+              "kappa": 0.3672681258498109,
+              "kappa_ci95": [
+                0.33653734938158725,
+                0.3982043562699678
+              ],
+              "noise_coefficient": -0.0018234909451399393
+            },
+            "spectral_p1": {
+              "g": 0.37202816476371925,
+              "h": 0.13452058233345604,
+              "h_over_g": 0.3615870922538677,
+              "kappa": 0.3615870922538677,
+              "kappa_ci95": [
+                0.3332208203388526,
+                0.3901451705288563
+              ],
+              "noise_coefficient": -0.0020497707771603936
+            }
+          },
+          "contrasts": {
+            "p05_minus_p1": {
+              "ci95": [
+                0.0008503164638523367,
+                0.011070633691103698
+              ],
+              "estimate": 0.005681033595943186
+            },
+            "p0_minus_p05": {
+              "ci95": [
+                0.009423380615256743,
+                0.028023541884811477
+              ],
+              "estimate": 0.0178427782187488
+            },
+            "p0_minus_p1": {
+              "ci95": [
+                0.012030864737571357,
+                0.03751045237297162
+              ],
+              "estimate": 0.023523811814691986
+            }
+          },
+          "failed_bootstrap_draws": 0,
+          "gram_condition": 1.9906901244893267,
+          "strictly_monotone_decreasing": true
+        },
+        "two_component": {
+          "arms": {
+            "spectral_p0": {
+              "g": 0.46242995795227726,
+              "h": 0.1781089790549356,
+              "h_over_g": 0.3851588245788272,
+              "kappa": 0.3851588245788272,
+              "kappa_ci95": [
+                0.35152304709311316,
+                0.4204421510761476
+              ],
+              "noise_coefficient": null
+            },
+            "spectral_p05": {
+              "g": 0.3413810316739354,
+              "h": 0.12539626379954433,
+              "h_over_g": 0.3673205367757941,
+              "kappa": 0.3673205367757941,
+              "kappa_ci95": [
+                0.33662886509335255,
+                0.39823164135678746
+              ],
+              "noise_coefficient": null
+            },
+            "spectral_p1": {
+              "g": 0.3719977699869085,
+              "h": 0.13452953165478718,
+              "h_over_g": 0.3616406938663143,
+              "kappa": 0.3616406938663143,
+              "kappa_ci95": [
+                0.33328867965429115,
+                0.39018672690479617
+              ],
+              "noise_coefficient": null
+            }
+          },
+          "contrasts": {
+            "p05_minus_p1": {
+              "ci95": [
+                0.0008465427055825884,
+                0.011075692368920805
+              ],
+              "estimate": 0.005679842909479815
+            },
+            "p0_minus_p05": {
+              "ci95": [
+                0.009414325915620556,
+                0.028028333756401524
+              ],
+              "estimate": 0.017838287803033093
+            },
+            "p0_minus_p1": {
+              "ci95": [
+                0.012027788042100722,
+                0.03751267861346684
+              ],
+              "estimate": 0.023518130712512908
+            }
+          },
+          "failed_bootstrap_draws": 0,
+          "gram_condition": 1.9893384313297018,
+          "strictly_monotone_decreasing": true
+        }
+      },
+      "independent_refit_check": {
+        "checked": true,
+        "max_abs_difference": 0.0
+      },
+      "n_questions": 256,
+      "update_norms": {
+        "spectral_p0": 54.7163533111246,
+        "spectral_p05": 17.63253231104848,
+        "spectral_p1": 15.435496644289868
+      }
+    },
+    "130m-muon": {
+      "base_revision_known": false,
+      "checkpoint_receipts": {
+        "base": {
+          "repo": "OptimizerStudy/muon_130m_4",
+          "revision": "f28cd92dd492ebcba508f6ddbbd84c8314b8ed28",
+          "sha256": {
+            "config.json": "7ab29fbc274a737a9450089c9b1ce1c325204668f33f0aec834918907139d52c",
+            "model.safetensors": "105824d544a3dd137e1adcbc462ccad79292675516118ce4379156ce4e8fc51f",
+            "special_tokens_map.json": "849070cae53bd45439e64ce5b1ddd650a66081b1bd47895c5a58939a05055579",
+            "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+            "tokenizer_config.json": "0f0fe367120fe9a9d41169e1a55796238ff2ea0bfef8e5bbb75d846e8f90ee8a"
+          },
+          "subfolder": ""
+        },
+        "spectral_p0": {
+          "base_revision": "unknown",
+          "cell": {
+            "arm": "spectral_p0",
+            "aux_lr": 3e-05,
+            "eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ],
+            "id": "e4f-vt-130m-M-spectral_p0-k0-o21",
+            "main_lr": 0.0003,
+            "matmul_precision": "fp32",
+            "mechanism_family": "spectral",
+            "optimizer": "spectral",
+            "order_seed": 20261021,
+            "rotation": 0,
+            "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+            "schedule_total_steps": 682,
+            "size": "130m",
+            "source": "M",
+            "spectral_anneal_steps": 0,
+            "spectral_power": 0.0,
+            "steps": 682,
+            "unit": "M-k0-o21",
+            "worker_eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ]
+          },
+          "repo": "WUrbane/vartrace-optimizer-arms-130m",
+          "revision": "ca0b7ac00556347e03d1aef7872f2ffad58ba956",
+          "sha256": {
+            "config.json": "7ab29fbc274a737a9450089c9b1ce1c325204668f33f0aec834918907139d52c",
+            "model.safetensors": "1f7dff455c6341da459c6ec49c34824c3118659780f7824fe5b89fc471b20fc8",
+            "special_tokens_map.json": "849070cae53bd45439e64ce5b1ddd650a66081b1bd47895c5a58939a05055579",
+            "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+            "tokenizer_config.json": "0f0fe367120fe9a9d41169e1a55796238ff2ea0bfef8e5bbb75d846e8f90ee8a"
+          },
+          "subfolder": "pretrain-muon_arm-spectral_p0"
+        },
+        "spectral_p05": {
+          "base_revision": "unknown",
+          "cell": {
+            "arm": "spectral_p05",
+            "aux_lr": 3e-05,
+            "eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ],
+            "id": "e4f-vt-130m-M-spectral_p05-k0-o21",
+            "main_lr": 0.0001,
+            "matmul_precision": "fp32",
+            "mechanism_family": "spectral",
+            "optimizer": "spectral",
+            "order_seed": 20261021,
+            "rotation": 0,
+            "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+            "schedule_total_steps": 682,
+            "size": "130m",
+            "source": "M",
+            "spectral_anneal_steps": 0,
+            "spectral_power": 0.5,
+            "steps": 682,
+            "unit": "M-k0-o21",
+            "worker_eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ]
+          },
+          "repo": "WUrbane/vartrace-optimizer-arms-130m",
+          "revision": "ca0b7ac00556347e03d1aef7872f2ffad58ba956",
+          "sha256": {
+            "config.json": "7ab29fbc274a737a9450089c9b1ce1c325204668f33f0aec834918907139d52c",
+            "model.safetensors": "77c43aac131c63411c57cad2ff507418a7033e0377e7099be3fe607029316b39",
+            "special_tokens_map.json": "849070cae53bd45439e64ce5b1ddd650a66081b1bd47895c5a58939a05055579",
+            "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+            "tokenizer_config.json": "0f0fe367120fe9a9d41169e1a55796238ff2ea0bfef8e5bbb75d846e8f90ee8a"
+          },
+          "subfolder": "pretrain-muon_arm-spectral_p05"
+        },
+        "spectral_p1": {
+          "base_revision": "unknown",
+          "cell": {
+            "arm": "spectral_p1",
+            "aux_lr": 3e-05,
+            "eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ],
+            "id": "e4f-vt-130m-M-spectral_p1-k0-o21",
+            "main_lr": 0.0001,
+            "matmul_precision": "fp32",
+            "mechanism_family": "spectral",
+            "optimizer": "spectral",
+            "order_seed": 20261021,
+            "rotation": 0,
+            "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+            "schedule_total_steps": 682,
+            "size": "130m",
+            "source": "M",
+            "spectral_anneal_steps": 0,
+            "spectral_power": 1.0,
+            "steps": 682,
+            "unit": "M-k0-o21",
+            "worker_eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ]
+          },
+          "repo": "WUrbane/vartrace-optimizer-arms-130m",
+          "revision": "ca0b7ac00556347e03d1aef7872f2ffad58ba956",
+          "sha256": {
+            "config.json": "7ab29fbc274a737a9450089c9b1ce1c325204668f33f0aec834918907139d52c",
+            "model.safetensors": "5807cb215100a3f2e96f160e8ba1e01a4d613675725d2e993ee2a56dd832efcf",
+            "special_tokens_map.json": "849070cae53bd45439e64ce5b1ddd650a66081b1bd47895c5a58939a05055579",
+            "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+            "tokenizer_config.json": "0f0fe367120fe9a9d41169e1a55796238ff2ea0bfef8e5bbb75d846e8f90ee8a"
+          },
+          "subfolder": "pretrain-muon_arm-spectral_p1"
+        }
+      },
+      "cohort": "\u63a2\u7d22\u6027",
+      "family_counts": {
+        "vt00": 16,
+        "vt01": 16,
+        "vt02": 16,
+        "vt03": 16,
+        "vt04": 16,
+        "vt05": 16,
+        "vt06": 16,
+        "vt07": 16,
+        "vt08": 16,
+        "vt09": 16,
+        "vt10": 16,
+        "vt11": 16,
+        "vt12": 16,
+        "vt13": 16,
+        "vt14": 16,
+        "vt15": 16
+      },
+      "fits": {
+        "three_component_with_noise": {
+          "arms": {
+            "spectral_p0": {
+              "g": 0.03856825486561144,
+              "h": 0.015025404209949857,
+              "h_over_g": 0.3895795716530316,
+              "kappa": 0.3895795716530316,
+              "kappa_ci95": [
+                0.36035480046903046,
+                0.4186546797075198
+              ],
+              "noise_coefficient": 0.0003114056913500652
+            },
+            "spectral_p05": {
+              "g": 0.030963006964732823,
+              "h": 0.0116935641648317,
+              "h_over_g": 0.37766242077685763,
+              "kappa": 0.37766242077685763,
+              "kappa_ci95": [
+                0.351668468109539,
+                0.4028025319847558
+              ],
+              "noise_coefficient": 0.00023348698145023711
+            },
+            "spectral_p1": {
+              "g": 0.03129329911290598,
+              "h": 0.011628360034613235,
+              "h_over_g": 0.3715926528762021,
+              "kappa": 0.3715926528762021,
+              "kappa_ci95": [
+                0.3468081997550078,
+                0.39536835921533453
+              ],
+              "noise_coefficient": 0.0002627727427713216
+            }
+          },
+          "contrasts": {
+            "p05_minus_p1": {
+              "ci95": [
+                0.0020980156152185653,
+                0.010527946359812409
+              ],
+              "estimate": 0.006069767900655554
+            },
+            "p0_minus_p05": {
+              "ci95": [
+                0.006021943369515691,
+                0.018427770880547076
+              ],
+              "estimate": 0.011917150876173954
+            },
+            "p0_minus_p1": {
+              "ci95": [
+                0.008913921388934166,
+                0.028316643634797158
+              ],
+              "estimate": 0.017986918776829508
+            }
+          },
+          "failed_bootstrap_draws": 0,
+          "gram_condition": 2.0302375761374356,
+          "strictly_monotone_decreasing": true
+        },
+        "two_component": {
+          "arms": {
+            "spectral_p0": {
+              "g": 0.03856585494328515,
+              "h": 0.015026102084169504,
+              "h_over_g": 0.38962191052854533,
+              "kappa": 0.38962191052854533,
+              "kappa_ci95": [
+                0.36038585294457826,
+                0.41878587830847896
+              ],
+              "noise_coefficient": null
+            },
+            "spectral_p05": {
+              "g": 0.030961207541551912,
+              "h": 0.01169408741970309,
+              "h_over_g": 0.377701270339953,
+              "kappa": 0.377701270339953,
+              "kappa_ci95": [
+                0.3516654773457947,
+                0.40291182323220665
+              ],
+              "noise_coefficient": null
+            },
+            "spectral_p1": {
+              "g": 0.0312912739920118,
+              "h": 0.011628948920198503,
+              "h_over_g": 0.371635521237237,
+              "kappa": 0.371635521237237,
+              "kappa_ci95": [
+                0.3468078410816006,
+                0.39546368322634473
+              ],
+              "noise_coefficient": null
+            }
+          },
+          "contrasts": {
+            "p05_minus_p1": {
+              "ci95": [
+                0.0020942816757281687,
+                0.010527736732162335
+              ],
+              "estimate": 0.0060657491027160115
+            },
+            "p0_minus_p05": {
+              "ci95": [
+                0.006019183121830578,
+                0.018410361092223933
+              ],
+              "estimate": 0.011920640188592346
+            },
+            "p0_minus_p1": {
+              "ci95": [
+                0.00892932492314777,
+                0.028308313486340362
+              ],
+              "estimate": 0.017986389291308358
+            }
+          },
+          "failed_bootstrap_draws": 0,
+          "gram_condition": 2.0298625482241524,
+          "strictly_monotone_decreasing": true
+        }
+      },
+      "independent_refit_check": {
+        "checked": true,
+        "max_abs_difference": 0.0
+      },
+      "n_questions": 256,
+      "update_norms": {
+        "spectral_p0": 16.206820049183168,
+        "spectral_p05": 5.728676453591594,
+        "spectral_p1": 4.869918108650508
+      }
+    },
+    "300m-adamw": {
+      "base_revision_known": true,
+      "checkpoint_receipts": {
+        "all": {
+          "base_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+          "cell": {
+            "arm": "all",
+            "aux_lr": 3e-05,
+            "eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ],
+            "id": "e4f-vt-300m-A-all-k0-o21",
+            "main_lr": 0.001,
+            "matmul_precision": "tf32",
+            "mechanism_family": "component",
+            "muon_share": 1.0,
+            "optimizer": "muon",
+            "order_seed": 20261021,
+            "rotation": 0,
+            "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+            "schedule_total_steps": 682,
+            "size": "300m",
+            "source": "A",
+            "steps": 682,
+            "unit": "A-k0-o21",
+            "worker_eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ]
+          },
+          "repo": "WUrbane/vartrace-optimizer-arms-300m",
+          "revision": "287662e660c9042c1b5d7117ed7d4d3327266531",
+          "sha256": {
+            "config.json": "56768cc44c857f573cafed239586fd8e6132c37b313671816c13bf4aa2e38683",
+            "model.safetensors": "633922aca891d3b22aa77008cab7c31788de8a2f43c083b86d1e3fbb20a8fdff",
+            "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+            "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+            "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+          },
+          "subfolder": "pretrain-adamw_arm-all"
+        },
+        "base": {
+          "repo": "OptimizerStudy/adamw_300m_4",
+          "revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+          "sha256": {
+            "config.json": "56768cc44c857f573cafed239586fd8e6132c37b313671816c13bf4aa2e38683",
+            "model.safetensors": "2771bc9ee637770da3f262af28ce7540adfd0f6e14507b05a96798b0543d9233",
+            "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+            "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+            "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+          },
+          "subfolder": ""
+        },
+        "none": {
+          "base_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+          "cell": {
+            "arm": "none",
+            "aux_lr": 3e-05,
+            "eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ],
+            "id": "e4f-vt-300m-A-none-k0-o21",
+            "main_lr": 0.0001,
+            "matmul_precision": "tf32",
+            "mechanism_family": "component",
+            "muon_share": 0.0,
+            "optimizer": "adamw",
+            "order_seed": 20261021,
+            "rotation": 0,
+            "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+            "schedule_total_steps": 682,
+            "size": "300m",
+            "source": "A",
+            "steps": 682,
+            "unit": "A-k0-o21",
+            "worker_eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ]
+          },
+          "repo": "WUrbane/vartrace-optimizer-arms-300m",
+          "revision": "287662e660c9042c1b5d7117ed7d4d3327266531",
+          "sha256": {
+            "config.json": "56768cc44c857f573cafed239586fd8e6132c37b313671816c13bf4aa2e38683",
+            "model.safetensors": "7d8603103fbc79a28d244323a9559568bdd9d9a35cab96cd8e90ba4a0aa3671c",
+            "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+            "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+            "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+          },
+          "subfolder": "pretrain-adamw_arm-none"
+        },
+        "spectral_p0": {
+          "base_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+          "cell": {
+            "arm": "spectral_p0",
+            "aux_lr": 3e-05,
+            "eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ],
+            "id": "e4f-vt-300m-A-spectral_p0-k0-o21",
+            "main_lr": 0.001,
+            "matmul_precision": "tf32",
+            "mechanism_family": "spectral",
+            "optimizer": "spectral",
+            "order_seed": 20261021,
+            "rotation": 0,
+            "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+            "schedule_total_steps": 682,
+            "size": "300m",
+            "source": "A",
+            "spectral_anneal_steps": 0,
+            "spectral_power": 0.0,
+            "steps": 682,
+            "unit": "A-k0-o21",
+            "worker_eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ]
+          },
+          "repo": "WUrbane/vartrace-optimizer-arms-300m",
+          "revision": "287662e660c9042c1b5d7117ed7d4d3327266531",
+          "sha256": {
+            "config.json": "56768cc44c857f573cafed239586fd8e6132c37b313671816c13bf4aa2e38683",
+            "model.safetensors": "c6b443542951344bf000ed05461fcc4a19418d3fd5413e4ae23a0aa708225941",
+            "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+            "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+            "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+          },
+          "subfolder": "pretrain-adamw_arm-spectral_p0"
+        },
+        "spectral_p05": {
+          "base_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+          "cell": {
+            "arm": "spectral_p05",
+            "aux_lr": 3e-05,
+            "eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ],
+            "id": "e4f-vt-300m-A-spectral_p05-k0-o21",
+            "main_lr": 0.0001,
+            "matmul_precision": "tf32",
+            "mechanism_family": "spectral",
+            "optimizer": "spectral",
+            "order_seed": 20261021,
+            "rotation": 0,
+            "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+            "schedule_total_steps": 682,
+            "size": "300m",
+            "source": "A",
+            "spectral_anneal_steps": 0,
+            "spectral_power": 0.5,
+            "steps": 682,
+            "unit": "A-k0-o21",
+            "worker_eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ]
+          },
+          "repo": "WUrbane/vartrace-optimizer-arms-300m",
+          "revision": "287662e660c9042c1b5d7117ed7d4d3327266531",
+          "sha256": {
+            "config.json": "56768cc44c857f573cafed239586fd8e6132c37b313671816c13bf4aa2e38683",
+            "model.safetensors": "26d61757b8a806489f0fabf7437487efc9002da761bb8e7d4af28b370af4cc3d",
+            "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+            "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+            "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+          },
+          "subfolder": "pretrain-adamw_arm-spectral_p05"
+        },
+        "spectral_p1": {
+          "base_revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+          "cell": {
+            "arm": "spectral_p1",
+            "aux_lr": 3e-05,
+            "eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ],
+            "id": "e4f-vt-300m-A-spectral_p1-k0-o21",
+            "main_lr": 0.0003,
+            "matmul_precision": "tf32",
+            "mechanism_family": "spectral",
+            "optimizer": "spectral",
+            "order_seed": 20261021,
+            "rotation": 0,
+            "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+            "schedule_total_steps": 682,
+            "size": "300m",
+            "source": "A",
+            "spectral_anneal_steps": 0,
+            "spectral_power": 1.0,
+            "steps": 682,
+            "unit": "A-k0-o21",
+            "worker_eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ]
+          },
+          "repo": "WUrbane/vartrace-optimizer-arms-300m",
+          "revision": "287662e660c9042c1b5d7117ed7d4d3327266531",
+          "sha256": {
+            "config.json": "56768cc44c857f573cafed239586fd8e6132c37b313671816c13bf4aa2e38683",
+            "model.safetensors": "33ccb9a6f9080c35356e065bdce6372eb5d9f54abf87cab3885136c80f95735a",
+            "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+            "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+            "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+          },
+          "subfolder": "pretrain-adamw_arm-spectral_p1"
+        }
+      },
+      "cohort": "\u6b63\u5f0f",
+      "family_counts": {
+        "vt00": 16,
+        "vt01": 16,
+        "vt02": 16,
+        "vt03": 16,
+        "vt04": 16,
+        "vt05": 16,
+        "vt06": 16,
+        "vt07": 16,
+        "vt08": 16,
+        "vt09": 16,
+        "vt10": 16,
+        "vt11": 16,
+        "vt12": 16,
+        "vt13": 16,
+        "vt14": 16,
+        "vt15": 16
+      },
+      "fits": {
+        "three_component_with_noise": {
+          "arms": {
+            "spectral_p0": {
+              "g": 0.5521135895399875,
+              "h": 0.22011191922839043,
+              "h_over_g": 0.3986714389909951,
+              "kappa": 0.3986714389909951,
+              "kappa_ci95": [
+                0.37362474307264665,
+                0.4235742861760377
+              ],
+              "noise_coefficient": 0.005666100960685841
+            },
+            "spectral_p05": {
+              "g": 0.18885992534897175,
+              "h": 0.0729067191009287,
+              "h_over_g": 0.3860359415382224,
+              "kappa": 0.3860359415382224,
+              "kappa_ci95": [
+                0.36528021766531366,
+                0.40545869310534294
+              ],
+              "noise_coefficient": 0.0017316394980907818
+            },
+            "spectral_p1": {
+              "g": 0.4951239494238955,
+              "h": 0.1876076014837537,
+              "h_over_g": 0.3789103752748088,
+              "kappa": 0.3789103752748088,
+              "kappa_ci95": [
+                0.35962496180663756,
+                0.39681795854789637
+              ],
+              "noise_coefficient": 0.005551747552168032
+            }
+          },
+          "contrasts": {
+            "p05_minus_p1": {
+              "ci95": [
+                0.002160444149297042,
+                0.012340185802292906
+              ],
+              "estimate": 0.007125566263413596
+            },
+            "p0_minus_p05": {
+              "ci95": [
+                0.004453013428959915,
+                0.0216359881607221
+              ],
+              "estimate": 0.012635497452772704
+            },
+            "p0_minus_p1": {
+              "ci95": [
+                0.008301698440680336,
+                0.032618025475388314
+              ],
+              "estimate": 0.0197610637161863
+            }
+          },
+          "failed_bootstrap_draws": 0,
+          "gram_condition": 2.0389395212861916,
+          "strictly_monotone_decreasing": true
+        },
+        "two_component": {
+          "arms": {
+            "spectral_p0": {
+              "g": 0.5520891454709146,
+              "h": 0.22011204266162218,
+              "h_over_g": 0.3986893139764115,
+              "kappa": 0.3986893139764115,
+              "kappa_ci95": [
+                0.3736412640318187,
+                0.4236338228070692
+              ],
+              "noise_coefficient": null
+            },
+            "spectral_p05": {
+              "g": 0.18885245490045793,
+              "h": 0.07290675682384627,
+              "h_over_g": 0.38605141173449203,
+              "kappa": 0.38605141173449203,
+              "kappa_ci95": [
+                0.3652988756086945,
+                0.405519956438174
+              ],
+              "noise_coefficient": null
+            },
+            "spectral_p1": {
+              "g": 0.49509999868571014,
+              "h": 0.1876077224258525,
+              "h_over_g": 0.378928949553373,
+              "kappa": 0.378928949553373,
+              "kappa_ci95": [
+                0.35957410762294506,
+                0.3969300994822016
+              ],
+              "noise_coefficient": null
+            }
+          },
+          "contrasts": {
+            "p05_minus_p1": {
+              "ci95": [
+                0.002149072178776547,
+                0.012340606865199173
+              ],
+              "estimate": 0.00712246218111906
+            },
+            "p0_minus_p05": {
+              "ci95": [
+                0.0044593572937574434,
+                0.021636968320749975
+              ],
+              "estimate": 0.012637902241919463
+            },
+            "p0_minus_p1": {
+              "ci95": [
+                0.008295833614123768,
+                0.03262164516928136
+              ],
+              "estimate": 0.019760364423038523
+            }
+          },
+          "failed_bootstrap_draws": 0,
+          "gram_condition": 2.0388220945470663,
+          "strictly_monotone_decreasing": true
+        }
+      },
+      "independent_refit_check": {
+        "checked": true,
+        "max_abs_difference": 0.0
+      },
+      "n_questions": 256,
+      "update_norms": {
+        "spectral_p0": 68.09726095404878,
+        "spectral_p05": 8.250587300236212,
+        "spectral_p1": 18.308144678037486
+      }
+    },
+    "300m-muon": {
+      "base_revision_known": true,
+      "checkpoint_receipts": {
+        "base": {
+          "repo": "OptimizerStudy/muon_300m_4",
+          "revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
+          "sha256": {
+            "config.json": "86d9b5f5271cb550e427665cc451c90750447eb0b4b1aa5137154213de7a2cc4",
+            "model.safetensors": "84d88b7df06b193530050fe1108eadf2ba25e1f0573a8acd1ac28d703a90aa65",
+            "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+            "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+            "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+          },
+          "subfolder": ""
+        },
+        "spectral_p0": {
+          "base_revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
+          "cell": {
+            "arm": "spectral_p0",
+            "aux_lr": 3e-05,
+            "eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ],
+            "id": "e4f-vt-300m-M-spectral_p0-k0-o21",
+            "main_lr": 0.0003,
+            "matmul_precision": "tf32",
+            "mechanism_family": "spectral",
+            "optimizer": "spectral",
+            "order_seed": 20261021,
+            "rotation": 0,
+            "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+            "schedule_total_steps": 682,
+            "size": "300m",
+            "source": "M",
+            "spectral_anneal_steps": 0,
+            "spectral_power": 0.0,
+            "steps": 682,
+            "unit": "M-k0-o21",
+            "worker_eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ]
+          },
+          "repo": "WUrbane/vartrace-optimizer-arms-300m",
+          "revision": "287662e660c9042c1b5d7117ed7d4d3327266531",
+          "sha256": {
+            "config.json": "86d9b5f5271cb550e427665cc451c90750447eb0b4b1aa5137154213de7a2cc4",
+            "model.safetensors": "f923bc4ee36432744f0cf3654c2d0c2afc8b5b0960f7f43141c5e16810b388e1",
+            "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+            "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+            "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+          },
+          "subfolder": "pretrain-muon_arm-spectral_p0"
+        },
+        "spectral_p05": {
+          "base_revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
+          "cell": {
+            "arm": "spectral_p05",
+            "aux_lr": 3e-05,
+            "eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ],
+            "id": "e4f-vt-300m-M-spectral_p05-k0-o21",
+            "main_lr": 3e-05,
+            "matmul_precision": "tf32",
+            "mechanism_family": "spectral",
+            "optimizer": "spectral",
+            "order_seed": 20261021,
+            "rotation": 0,
+            "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+            "schedule_total_steps": 682,
+            "size": "300m",
+            "source": "M",
+            "spectral_anneal_steps": 0,
+            "spectral_power": 0.5,
+            "steps": 682,
+            "unit": "M-k0-o21",
+            "worker_eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ]
+          },
+          "repo": "WUrbane/vartrace-optimizer-arms-300m",
+          "revision": "287662e660c9042c1b5d7117ed7d4d3327266531",
+          "sha256": {
+            "config.json": "86d9b5f5271cb550e427665cc451c90750447eb0b4b1aa5137154213de7a2cc4",
+            "model.safetensors": "6507cd27f729177d2058cc1e3a1a90eb3e820cacfa341b2f7292a0ec0a4003f6",
+            "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+            "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+            "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+          },
+          "subfolder": "pretrain-muon_arm-spectral_p05"
+        },
+        "spectral_p1": {
+          "base_revision": "d876956fc69e17d4d1966445c4b39f4e7eb1e912",
+          "cell": {
+            "arm": "spectral_p1",
+            "aux_lr": 3e-05,
+            "eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ],
+            "id": "e4f-vt-300m-M-spectral_p1-k0-o21",
+            "main_lr": 3e-05,
+            "matmul_precision": "tf32",
+            "mechanism_family": "spectral",
+            "optimizer": "spectral",
+            "order_seed": 20261021,
+            "rotation": 0,
+            "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+            "schedule_total_steps": 682,
+            "size": "300m",
+            "source": "M",
+            "spectral_anneal_steps": 0,
+            "spectral_power": 1.0,
+            "steps": 682,
+            "unit": "M-k0-o21",
+            "worker_eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ]
+          },
+          "repo": "WUrbane/vartrace-optimizer-arms-300m",
+          "revision": "287662e660c9042c1b5d7117ed7d4d3327266531",
+          "sha256": {
+            "config.json": "86d9b5f5271cb550e427665cc451c90750447eb0b4b1aa5137154213de7a2cc4",
+            "model.safetensors": "3bd209f445feb59fce838c4a94fd1d7d8703863f4a0f719dd7f74c36da7934f5",
+            "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+            "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+            "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+          },
+          "subfolder": "pretrain-muon_arm-spectral_p1"
+        }
+      },
+      "cohort": "\u6b63\u5f0f",
+      "family_counts": {
+        "vt00": 16,
+        "vt01": 16,
+        "vt02": 16,
+        "vt03": 16,
+        "vt04": 16,
+        "vt05": 16,
+        "vt06": 16,
+        "vt07": 16,
+        "vt08": 16,
+        "vt09": 16,
+        "vt10": 16,
+        "vt11": 16,
+        "vt12": 16,
+        "vt13": 16,
+        "vt14": 16,
+        "vt15": 16
+      },
+      "fits": {
+        "three_component_with_noise": {
+          "arms": {
+            "spectral_p0": {
+              "g": 0.01854754777032959,
+              "h": 0.007556745153640439,
+              "h_over_g": 0.4074255662912443,
+              "kappa": 0.4074255662912443,
+              "kappa_ci95": [
+                0.3802164080181362,
+                0.43526327432350315
+              ],
+              "noise_coefficient": 6.573977867623955e-05
+            },
+            "spectral_p05": {
+              "g": 0.006367912654342857,
+              "h": 0.0025098316372542634,
+              "h_over_g": 0.3941372587047942,
+              "kappa": 0.3941372587047942,
+              "kappa_ci95": [
+                0.36684104194328165,
+                0.4203114874056053
+              ],
+              "noise_coefficient": 1.91174168695081e-05
+            },
+            "spectral_p1": {
+              "g": 0.006743672393620724,
+              "h": 0.002600782678818673,
+              "h_over_g": 0.3856626667213137,
+              "kappa": 0.3856626667213137,
+              "kappa_ci95": [
+                0.3598649982638879,
+                0.41089935690601037
+              ],
+              "noise_coefficient": 3.220542837401192e-06
+            }
+          },
+          "contrasts": {
+            "p05_minus_p1": {
+              "ci95": [
+                0.0038920790660096584,
+                0.013693891824924401
+              ],
+              "estimate": 0.008474591983480495
+            },
+            "p0_minus_p05": {
+              "ci95": [
+                0.005256003233960594,
+                0.02264860112330934
+              ],
+              "estimate": 0.01328830758645011
+            },
+            "p0_minus_p1": {
+              "ci95": [
+                0.01105620069622585,
+                0.035027805321999506
+              ],
+              "estimate": 0.021762899569930605
+            }
+          },
+          "failed_bootstrap_draws": 0,
+          "gram_condition": 2.161393053780018,
+          "strictly_monotone_decreasing": true
+        },
+        "two_component": {
+          "arms": {
+            "spectral_p0": {
+              "g": 0.018547623946696637,
+              "h": 0.007556495137545215,
+              "h_over_g": 0.40741041328320865,
+              "kappa": 0.40741041328320865,
+              "kappa_ci95": [
+                0.380208193596626,
+                0.4352617691341774
+              ],
+              "noise_coefficient": null
+            },
+            "spectral_p05": {
+              "g": 0.00636793480676554,
+              "h": 0.0025097589314737948,
+              "h_over_g": 0.3941244701197835,
+              "kappa": 0.3941244701197835,
+              "kappa_ci95": [
+                0.36680345315350504,
+                0.42032701243122456
+              ],
+              "noise_coefficient": null
+            },
+            "spectral_p1": {
+              "g": 0.006743676125444259,
+              "h": 0.0026007704307162162,
+              "h_over_g": 0.38566063706757314,
+              "kappa": 0.38566063706757314,
+              "kappa_ci95": [
+                0.35983995361317966,
+                0.41091109126404174
+              ],
+              "noise_coefficient": null
+            }
+          },
+          "contrasts": {
+            "p05_minus_p1": {
+              "ci95": [
+                0.0038928494292572004,
+                0.013681423187085293
+              ],
+              "estimate": 0.008463833052210379
+            },
+            "p0_minus_p05": {
+              "ci95": [
+                0.005253352559088907,
+                0.022633919865480114
+              ],
+              "estimate": 0.013285943163425129
+            },
+            "p0_minus_p1": {
+              "ci95": [
+                0.011068231806023959,
+                0.03502874238853535
+              ],
+              "estimate": 0.021749776215635508
+            }
+          },
+          "failed_bootstrap_draws": 0,
+          "gram_condition": 2.161288292972799,
+          "strictly_monotone_decreasing": true
+        }
+      },
+      "independent_refit_check": {
+        "checked": true,
+        "max_abs_difference": 0.0
+      },
+      "n_questions": 256,
+      "update_norms": {
+        "spectral_p0": 19.31369241564055,
+        "spectral_p05": 2.1885403431684396,
+        "spectral_p1": 1.8388417754871211
+      }
+    },
+    "520m-adamw": {
+      "base_revision_known": true,
+      "checkpoint_receipts": {
+        "base": {
+          "repo": "OptimizerStudy/adamw_520m_4",
+          "revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
+          "sha256": {
+            "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+            "model.safetensors": "760fab38162aea00ab5ee6fd37a869d52d79615105759017fce5b0dcdede317b",
+            "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+            "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+            "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+          },
+          "subfolder": ""
+        },
+        "spectral_p0": {
+          "base_revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
+          "cell": {
+            "arm": "spectral_p0",
+            "aux_lr": 3e-05,
+            "eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ],
+            "id": "e4f-vt-520m-A-spectral_p0-k0-o21",
+            "main_lr": 0.001,
+            "matmul_precision": "tf32",
+            "mechanism_family": "spectral",
+            "optimizer": "spectral",
+            "order_seed": 20261021,
+            "rotation": 0,
+            "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+            "schedule_total_steps": 682,
+            "size": "520m",
+            "source": "A",
+            "spectral_anneal_steps": 0,
+            "spectral_power": 0.0,
+            "steps": 682,
+            "unit": "A-k0-o21",
+            "worker_eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ]
+          },
+          "repo": "WUrbane/vartrace-optimizer-arms-520m",
+          "revision": "897dfe579d3cec832778e7af4aa00403eea6fcc0",
+          "sha256": {
+            "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+            "model.safetensors": "2addfc0939f64c3460a682a3e6a5ab814ead30c22100d5e73a21c8369125bd28",
+            "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+            "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+            "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+          },
+          "subfolder": "pretrain-adamw_arm-spectral_p0"
+        },
+        "spectral_p05": {
+          "base_revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
+          "cell": {
+            "arm": "spectral_p05",
+            "aux_lr": 3e-05,
+            "eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ],
+            "id": "e4f-vt-520m-A-spectral_p05-k0-o21",
+            "main_lr": 0.0001,
+            "matmul_precision": "tf32",
+            "mechanism_family": "spectral",
+            "optimizer": "spectral",
+            "order_seed": 20261021,
+            "rotation": 0,
+            "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+            "schedule_total_steps": 682,
+            "size": "520m",
+            "source": "A",
+            "spectral_anneal_steps": 0,
+            "spectral_power": 0.5,
+            "steps": 682,
+            "unit": "A-k0-o21",
+            "worker_eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ]
+          },
+          "repo": "WUrbane/vartrace-optimizer-arms-520m",
+          "revision": "897dfe579d3cec832778e7af4aa00403eea6fcc0",
+          "sha256": {
+            "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+            "model.safetensors": "c4f58d1f1a70dd96905be293aef9084f6a8083caaa365b56f496fe69c9e64cc2",
+            "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+            "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+            "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+          },
+          "subfolder": "pretrain-adamw_arm-spectral_p05"
+        },
+        "spectral_p1": {
+          "base_revision": "7e6e842fee2efdcfbc48ac59e8c155dacb637f91",
+          "cell": {
+            "arm": "spectral_p1",
+            "aux_lr": 3e-05,
+            "eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ],
+            "id": "e4f-vt-520m-A-spectral_p1-k0-o21",
+            "main_lr": 0.0001,
+            "matmul_precision": "tf32",
+            "mechanism_family": "spectral",
+            "optimizer": "spectral",
+            "order_seed": 20261021,
+            "rotation": 0,
+            "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+            "schedule_total_steps": 682,
+            "size": "520m",
+            "source": "A",
+            "spectral_anneal_steps": 0,
+            "spectral_power": 1.0,
+            "steps": 682,
+            "unit": "A-k0-o21",
+            "worker_eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ]
+          },
+          "repo": "WUrbane/vartrace-optimizer-arms-520m",
+          "revision": "897dfe579d3cec832778e7af4aa00403eea6fcc0",
+          "sha256": {
+            "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+            "model.safetensors": "da196dd6dd45917421ede24e5af5f1b247de5863fad25d173331af45edb4c48c",
+            "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+            "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+            "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+          },
+          "subfolder": "pretrain-adamw_arm-spectral_p1"
+        }
+      },
+      "cohort": "\u6b63\u5f0f",
+      "family_counts": {
+        "vt00": 16,
+        "vt01": 16,
+        "vt02": 16,
+        "vt03": 16,
+        "vt04": 16,
+        "vt05": 16,
+        "vt06": 16,
+        "vt07": 16,
+        "vt08": 16,
+        "vt09": 16,
+        "vt10": 16,
+        "vt11": 16,
+        "vt12": 16,
+        "vt13": 16,
+        "vt14": 16,
+        "vt15": 16
+      },
+      "fits": {
+        "three_component_with_noise": {
+          "arms": {
+            "spectral_p0": {
+              "g": 0.3982266127135085,
+              "h": 0.16503325814108563,
+              "h_over_g": 0.4144204653138377,
+              "kappa": 0.4144204653138377,
+              "kappa_ci95": [
+                0.38153532231058546,
+                0.45176475903430946
+              ],
+              "noise_coefficient": 0.0032109726447975442
+            },
+            "spectral_p05": {
+              "g": 0.13910459911143674,
+              "h": 0.055449193565415195,
+              "h_over_g": 0.3986150991384176,
+              "kappa": 0.3986150991384176,
+              "kappa_ci95": [
+                0.3714139523823486,
+                0.4278342213790144
+              ],
+              "noise_coefficient": 0.0007638339398749646
+            },
+            "spectral_p1": {
+              "g": 0.1535948193646182,
+              "h": 0.05976333849755659,
+              "h_over_g": 0.38909735852278077,
+              "kappa": 0.38909735852278077,
+              "kappa_ci95": [
+                0.364428411932092,
+                0.41481105128272683
+              ],
+              "noise_coefficient": 0.0005587938380740702
+            }
+          },
+          "contrasts": {
+            "p05_minus_p1": {
+              "ci95": [
+                0.003312899675768839,
+                0.016486894327474327
+              ],
+              "estimate": 0.009517740615636816
+            },
+            "p0_minus_p05": {
+              "ci95": [
+                0.006817635933056528,
+                0.02633086769047501
+              ],
+              "estimate": 0.01580536617542011
+            },
+            "p0_minus_p1": {
+              "ci95": [
+                0.011216002274585694,
+                0.041842131813286186
+              ],
+              "estimate": 0.025323106791056926
+            }
+          },
+          "failed_bootstrap_draws": 0,
+          "gram_condition": 2.1318080761117644,
+          "strictly_monotone_decreasing": true
+        },
+        "two_component": {
+          "arms": {
+            "spectral_p0": {
+              "g": 0.3982240888071349,
+              "h": 0.16502681953415543,
+              "h_over_g": 0.4144069235703119,
+              "kappa": 0.4144069235703119,
+              "kappa_ci95": [
+                0.3815598621214366,
+                0.4516438569997872
+              ],
+              "noise_coefficient": null
+            },
+            "spectral_p05": {
+              "g": 0.13910399871848342,
+              "h": 0.05544766193402408,
+              "h_over_g": 0.39860580892601244,
+              "kappa": 0.39860580892601244,
+              "kappa_ci95": [
+                0.3714189601191709,
+                0.4278244698928816
+              ],
+              "noise_coefficient": null
+            },
+            "spectral_p1": {
+              "g": 0.15359438013841312,
+              "h": 0.059762218010316004,
+              "h_over_g": 0.3890911760994164,
+              "kappa": 0.3890911760994164,
+              "kappa_ci95": [
+                0.36441845329405576,
+                0.4147761471082041
+              ],
+              "noise_coefficient": null
+            }
+          },
+          "contrasts": {
+            "p05_minus_p1": {
+              "ci95": [
+                0.0033077022599345084,
+                0.016484719536139412
+              ],
+              "estimate": 0.009514632826596037
+            },
+            "p0_minus_p05": {
+              "ci95": [
+                0.006807542861041994,
+                0.02631381624203784
+              ],
+              "estimate": 0.015801114644299452
+            },
+            "p0_minus_p1": {
+              "ci95": [
+                0.011223362400617718,
+                0.04181737524600798
+              ],
+              "estimate": 0.02531574747089549
+            }
+          },
+          "failed_bootstrap_draws": 0,
+          "gram_condition": 2.1317761067406984,
+          "strictly_monotone_decreasing": true
+        }
+      },
+      "independent_refit_check": {
+        "checked": true,
+        "max_abs_difference": 0.0
+      },
+      "n_questions": 256,
+      "update_norms": {
+        "spectral_p0": 78.06063193963885,
+        "spectral_p05": 8.67628634604313,
+        "spectral_p1": 7.360776099692897
+      }
+    },
+    "520m-muon": {
+      "base_revision_known": true,
+      "checkpoint_receipts": {
+        "base": {
+          "repo": "OptimizerStudy/muon_520m_4",
+          "revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
+          "sha256": {
+            "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+            "model.safetensors": "b27431afbf5b7eb472ea12e70562194b3884c7764d9d0934a26caa360d5232f5",
+            "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+            "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+            "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+          },
+          "subfolder": ""
+        },
+        "spectral_p0": {
+          "base_revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
+          "cell": {
+            "arm": "spectral_p0",
+            "aux_lr": 3e-05,
+            "eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ],
+            "id": "e4f-vt-520m-M-spectral_p0-k0-o21",
+            "main_lr": 0.0001,
+            "matmul_precision": "tf32",
+            "mechanism_family": "spectral",
+            "optimizer": "spectral",
+            "order_seed": 20261021,
+            "rotation": 0,
+            "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+            "schedule_total_steps": 682,
+            "size": "520m",
+            "source": "M",
+            "spectral_anneal_steps": 0,
+            "spectral_power": 0.0,
+            "steps": 682,
+            "unit": "M-k0-o21",
+            "worker_eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ]
+          },
+          "repo": "WUrbane/vartrace-optimizer-arms-520m",
+          "revision": "897dfe579d3cec832778e7af4aa00403eea6fcc0",
+          "sha256": {
+            "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+            "model.safetensors": "e1eae4b31f03eb8f575b0645946ed2c0fb47f064bc0ca1cebc207ea303244b2a",
+            "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+            "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+            "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+          },
+          "subfolder": "pretrain-muon_arm-spectral_p0"
+        },
+        "spectral_p05": {
+          "base_revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
+          "cell": {
+            "arm": "spectral_p05",
+            "aux_lr": 3e-05,
+            "eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ],
+            "id": "e4f-vt-520m-M-spectral_p05-k0-o21",
+            "main_lr": 3e-05,
+            "matmul_precision": "tf32",
+            "mechanism_family": "spectral",
+            "optimizer": "spectral",
+            "order_seed": 20261021,
+            "rotation": 0,
+            "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+            "schedule_total_steps": 682,
+            "size": "520m",
+            "source": "M",
+            "spectral_anneal_steps": 0,
+            "spectral_power": 0.5,
+            "steps": 682,
+            "unit": "M-k0-o21",
+            "worker_eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ]
+          },
+          "repo": "WUrbane/vartrace-optimizer-arms-520m",
+          "revision": "897dfe579d3cec832778e7af4aa00403eea6fcc0",
+          "sha256": {
+            "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+            "model.safetensors": "567c2702477b3abdd21d83b52b016964b6aec4cdeea6fcd760e87ce7c00ed8df",
+            "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+            "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+            "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+          },
+          "subfolder": "pretrain-muon_arm-spectral_p05"
+        },
+        "spectral_p1": {
+          "base_revision": "a30dc82601fb751f6066aacc32c2860695d7d531",
+          "cell": {
+            "arm": "spectral_p1",
+            "aux_lr": 3e-05,
+            "eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ],
+            "id": "e4f-vt-520m-M-spectral_p1-k0-o21",
+            "main_lr": 3e-05,
+            "matmul_precision": "tf32",
+            "mechanism_family": "spectral",
+            "optimizer": "spectral",
+            "order_seed": 20261021,
+            "rotation": 0,
+            "schedule_sha256": "7832b23b7d44528690868634b713dac46029d975cc6568fe00b42b5859c825b8",
+            "schedule_total_steps": 682,
+            "size": "520m",
+            "source": "M",
+            "spectral_anneal_steps": 0,
+            "spectral_power": 1.0,
+            "steps": 682,
+            "unit": "M-k0-o21",
+            "worker_eval_steps": [
+              20,
+              30,
+              45,
+              70,
+              100,
+              150,
+              220,
+              320,
+              460,
+              682
+            ]
+          },
+          "repo": "WUrbane/vartrace-optimizer-arms-520m",
+          "revision": "897dfe579d3cec832778e7af4aa00403eea6fcc0",
+          "sha256": {
+            "config.json": "45310799597d5b42f03d5ae3fd5d6ac111efb13a4e0a0dd82fbad234e6b1ff76",
+            "model.safetensors": "4b3743f80d97ef5d498d59b60bc4b3bcf58cc39d2b6b3fb1e2e317fa9f8be57d",
+            "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+            "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+            "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+          },
+          "subfolder": "pretrain-muon_arm-spectral_p1"
+        }
+      },
+      "cohort": "\u6b63\u5f0f",
+      "family_counts": {
+        "vt00": 16,
+        "vt01": 16,
+        "vt02": 16,
+        "vt03": 16,
+        "vt04": 16,
+        "vt05": 16,
+        "vt06": 16,
+        "vt07": 16,
+        "vt08": 16,
+        "vt09": 16,
+        "vt10": 16,
+        "vt11": 16,
+        "vt12": 16,
+        "vt13": 16,
+        "vt14": 16,
+        "vt15": 16
+      },
+      "fits": {
+        "three_component_with_noise": {
+          "arms": {
+            "spectral_p0": {
+              "g": 0.005857226181438139,
+              "h": 0.0024637044193525828,
+              "h_over_g": 0.4206264779666855,
+              "kappa": 0.4206264779666855,
+              "kappa_ci95": [
+                0.38785593550399616,
+                0.455778165033586
+              ],
+              "noise_coefficient": 7.198949783625241e-05
+            },
+            "spectral_p05": {
+              "g": 0.005416475849894549,
+              "h": 0.002170517623519515,
+              "h_over_g": 0.4007250625075291,
+              "kappa": 0.4007250625075291,
+              "kappa_ci95": [
+                0.3746649960194278,
+                0.4287482131173458
+              ],
+              "noise_coefficient": 6.036438396145799e-05
+            },
+            "spectral_p1": {
+              "g": 0.005840480438566361,
+              "h": 0.0022846969217009184,
+              "h_over_g": 0.3911830449108967,
+              "kappa": 0.3911830449108967,
+              "kappa_ci95": [
+                0.36657096138678574,
+                0.41763767757357373
+              ],
+              "noise_coefficient": 7.190470691738304e-05
+            }
+          },
+          "contrasts": {
+            "p05_minus_p1": {
+              "ci95": [
+                0.004232738610783076,
+                0.014894612557194655
+              ],
+              "estimate": 0.009542017596632368
+            },
+            "p0_minus_p05": {
+              "ci95": [
+                0.0074739563703641,
+                0.03321455710760512
+              ],
+              "estimate": 0.019901415459156413
+            },
+            "p0_minus_p1": {
+              "ci95": [
+                0.013772485576064591,
+                0.04652704424082968
+              ],
+              "estimate": 0.02944343305578878
+            }
+          },
+          "failed_bootstrap_draws": 0,
+          "gram_condition": 2.161198038667386,
+          "strictly_monotone_decreasing": true
+        },
+        "two_component": {
+          "arms": {
+            "spectral_p0": {
+              "g": 0.00585692686501159,
+              "h": 0.0024639331326048093,
+              "h_over_g": 0.42068702399614705,
+              "kappa": 0.42068702399614705,
+              "kappa_ci95": [
+                0.3879518011049173,
+                0.45584881943948785
+              ],
+              "noise_coefficient": null
+            },
+            "spectral_p05": {
+              "g": 0.005416224868123024,
+              "h": 0.0021707094033622614,
+              "h_over_g": 0.40077904005387316,
+              "kappa": 0.40077904005387316,
+              "kappa_ci95": [
+                0.37471081744893275,
+                0.42882926678617644
+              ],
+              "noise_coefficient": null
+            },
+            "spectral_p1": {
+              "g": 0.005840181474681719,
+              "h": 0.002284925365569312,
+              "h_over_g": 0.3912421857907826,
+              "kappa": 0.3912421857907826,
+              "kappa_ci95": [
+                0.36661981197354393,
+                0.4176925492524195
+              ],
+              "noise_coefficient": null
+            }
+          },
+          "contrasts": {
+            "p05_minus_p1": {
+              "ci95": [
+                0.004225240822138902,
+                0.014890080652743238
+              ],
+              "estimate": 0.009536854263090533
+            },
+            "p0_minus_p05": {
+              "ci95": [
+                0.007488420163074491,
+                0.03320679947172264
+              ],
+              "estimate": 0.019907983942273888
+            },
+            "p0_minus_p1": {
+              "ci95": [
+                0.013809606740747162,
+                0.04649529938050049
+              ],
+              "estimate": 0.02944483820536442
+            }
+          },
+          "failed_bootstrap_draws": 0,
+          "gram_condition": 2.1610461670703796,
+          "strictly_monotone_decreasing": true
+        }
+      },
+      "independent_refit_check": {
+        "checked": true,
+        "max_abs_difference": 0.0
+      },
+      "n_questions": 256,
+      "update_norms": {
+        "spectral_p0": 7.732479780808496,
+        "spectral_p05": 2.35939805938492,
+        "spectral_p1": 1.932823346952437
+      }
+    }
+  },
+  "legacy_two_arm_validation": {
+    "expected_three_component": 0.00582866,
+    "expected_two_component": 0.00582939,
+    "passed": true,
+    "three_component_delta_kappa": 0.005828664978125453,
+    "tolerance": 0.0001,
+    "two_component_delta_kappa": 0.005829388258648038
+  },
+  "monotonic_counts": {
+    "all_groups": {
+      "three_component_with_noise": {
+        "count": 6,
+        "n": 6,
+        "strictly_decreasing_groups": [
+          "130m-adamw",
+          "130m-muon",
+          "300m-adamw",
+          "300m-muon",
+          "520m-adamw",
+          "520m-muon"
+        ]
+      },
+      "two_component": {
+        "count": 6,
+        "n": 6,
+        "strictly_decreasing_groups": [
+          "130m-adamw",
+          "130m-muon",
+          "300m-adamw",
+          "300m-muon",
+          "520m-adamw",
+          "520m-muon"
+        ]
+      }
+    },
+    "exploratory": {
+      "three_component_with_noise": {
+        "count": 2,
+        "n": 2,
+        "strictly_decreasing_groups": [
+          "130m-adamw",
+          "130m-muon"
+        ]
+      },
+      "two_component": {
+        "count": 2,
+        "n": 2,
+        "strictly_decreasing_groups": [
+          "130m-adamw",
+          "130m-muon"
+        ]
+      }
+    },
+    "formal": {
+      "three_component_with_noise": {
+        "count": 4,
+        "n": 4,
+        "strictly_decreasing_groups": [
+          "300m-adamw",
+          "300m-muon",
+          "520m-adamw",
+          "520m-muon"
+        ]
+      },
+      "two_component": {
+        "count": 4,
+        "n": 4,
+        "strictly_decreasing_groups": [
+          "300m-adamw",
+          "300m-muon",
+          "520m-adamw",
+          "520m-muon"
+        ]
+      }
+    }
+  },
+  "paired_contrasts": [
+    {
+      "ci95_lower": 0.012027788042100722,
+      "ci95_upper": 0.03751267861346684,
+      "cohort": "\u63a2\u7d22\u6027",
+      "contrast": "p0_minus_p1",
+      "contrast_label": "\u03ba(p=0)\u2212\u03ba(p=1)",
+      "difference": 0.023518130712512908,
+      "failed_bootstrap_draws": 0,
+      "fit": "two_component",
+      "fit_label": "\u53cc\u5206\u91cf",
+      "gram_condition": 1.9893384313297018,
+      "group": "130m-adamw"
+    },
+    {
+      "ci95_lower": 0.009414325915620556,
+      "ci95_upper": 0.028028333756401524,
+      "cohort": "\u63a2\u7d22\u6027",
+      "contrast": "p0_minus_p05",
+      "contrast_label": "\u03ba(p=0)\u2212\u03ba(p=0.5)",
+      "difference": 0.017838287803033093,
+      "failed_bootstrap_draws": 0,
+      "fit": "two_component",
+      "fit_label": "\u53cc\u5206\u91cf",
+      "gram_condition": 1.9893384313297018,
+      "group": "130m-adamw"
+    },
+    {
+      "ci95_lower": 0.0008465427055825884,
+      "ci95_upper": 0.011075692368920805,
+      "cohort": "\u63a2\u7d22\u6027",
+      "contrast": "p05_minus_p1",
+      "contrast_label": "\u03ba(p=0.5)\u2212\u03ba(p=1)",
+      "difference": 0.005679842909479815,
+      "failed_bootstrap_draws": 0,
+      "fit": "two_component",
+      "fit_label": "\u53cc\u5206\u91cf",
+      "gram_condition": 1.9893384313297018,
+      "group": "130m-adamw"
+    },
+    {
+      "ci95_lower": 0.012030864737571357,
+      "ci95_upper": 0.03751045237297162,
+      "cohort": "\u63a2\u7d22\u6027",
+      "contrast": "p0_minus_p1",
+      "contrast_label": "\u03ba(p=0)\u2212\u03ba(p=1)",
+      "difference": 0.023523811814691986,
+      "failed_bootstrap_draws": 0,
+      "fit": "three_component_with_noise",
+      "fit_label": "\u52a0\u5165\u566a\u58f0\u5206\u91cf",
+      "gram_condition": 1.9906901244893267,
+      "group": "130m-adamw"
+    },
+    {
+      "ci95_lower": 0.009423380615256743,
+      "ci95_upper": 0.028023541884811477,
+      "cohort": "\u63a2\u7d22\u6027",
+      "contrast": "p0_minus_p05",
+      "contrast_label": "\u03ba(p=0)\u2212\u03ba(p=0.5)",
+      "difference": 0.0178427782187488,
+      "failed_bootstrap_draws": 0,
+      "fit": "three_component_with_noise",
+      "fit_label": "\u52a0\u5165\u566a\u58f0\u5206\u91cf",
+      "gram_condition": 1.9906901244893267,
+      "group": "130m-adamw"
+    },
+    {
+      "ci95_lower": 0.0008503164638523367,
+      "ci95_upper": 0.011070633691103698,
+      "cohort": "\u63a2\u7d22\u6027",
+      "contrast": "p05_minus_p1",
+      "contrast_label": "\u03ba(p=0.5)\u2212\u03ba(p=1)",
+      "difference": 0.005681033595943186,
+      "failed_bootstrap_draws": 0,
+      "fit": "three_component_with_noise",
+      "fit_label": "\u52a0\u5165\u566a\u58f0\u5206\u91cf",
+      "gram_condition": 1.9906901244893267,
+      "group": "130m-adamw"
+    },
+    {
+      "ci95_lower": 0.00892932492314777,
+      "ci95_upper": 0.028308313486340362,
+      "cohort": "\u63a2\u7d22\u6027",
+      "contrast": "p0_minus_p1",
+      "contrast_label": "\u03ba(p=0)\u2212\u03ba(p=1)",
+      "difference": 0.017986389291308358,
+      "failed_bootstrap_draws": 0,
+      "fit": "two_component",
+      "fit_label": "\u53cc\u5206\u91cf",
+      "gram_condition": 2.0298625482241524,
+      "group": "130m-muon"
+    },
+    {
+      "ci95_lower": 0.006019183121830578,
+      "ci95_upper": 0.018410361092223933,
+      "cohort": "\u63a2\u7d22\u6027",
+      "contrast": "p0_minus_p05",
+      "contrast_label": "\u03ba(p=0)\u2212\u03ba(p=0.5)",
+      "difference": 0.011920640188592346,
+      "failed_bootstrap_draws": 0,
+      "fit": "two_component",
+      "fit_label": "\u53cc\u5206\u91cf",
+      "gram_condition": 2.0298625482241524,
+      "group": "130m-muon"
+    },
+    {
+      "ci95_lower": 0.0020942816757281687,
+      "ci95_upper": 0.010527736732162335,
+      "cohort": "\u63a2\u7d22\u6027",
+      "contrast": "p05_minus_p1",
+      "contrast_label": "\u03ba(p=0.5)\u2212\u03ba(p=1)",
+      "difference": 0.0060657491027160115,
+      "failed_bootstrap_draws": 0,
+      "fit": "two_component",
+      "fit_label": "\u53cc\u5206\u91cf",
+      "gram_condition": 2.0298625482241524,
+      "group": "130m-muon"
+    },
+    {
+      "ci95_lower": 0.008913921388934166,
+      "ci95_upper": 0.028316643634797158,
+      "cohort": "\u63a2\u7d22\u6027",
+      "contrast": "p0_minus_p1",
+      "contrast_label": "\u03ba(p=0)\u2212\u03ba(p=1)",
+      "difference": 0.017986918776829508,
+      "failed_bootstrap_draws": 0,
+      "fit": "three_component_with_noise",
+      "fit_label": "\u52a0\u5165\u566a\u58f0\u5206\u91cf",
+      "gram_condition": 2.0302375761374356,
+      "group": "130m-muon"
+    },
+    {
+      "ci95_lower": 0.006021943369515691,
+      "ci95_upper": 0.018427770880547076,
+      "cohort": "\u63a2\u7d22\u6027",
+      "contrast": "p0_minus_p05",
+      "contrast_label": "\u03ba(p=0)\u2212\u03ba(p=0.5)",
+      "difference": 0.011917150876173954,
+      "failed_bootstrap_draws": 0,
+      "fit": "three_component_with_noise",
+      "fit_label": "\u52a0\u5165\u566a\u58f0\u5206\u91cf",
+      "gram_condition": 2.0302375761374356,
+      "group": "130m-muon"
+    },
+    {
+      "ci95_lower": 0.0020980156152185653,
+      "ci95_upper": 0.010527946359812409,
+      "cohort": "\u63a2\u7d22\u6027",
+      "contrast": "p05_minus_p1",
+      "contrast_label": "\u03ba(p=0.5)\u2212\u03ba(p=1)",
+      "difference": 0.006069767900655554,
+      "failed_bootstrap_draws": 0,
+      "fit": "three_component_with_noise",
+      "fit_label": "\u52a0\u5165\u566a\u58f0\u5206\u91cf",
+      "gram_condition": 2.0302375761374356,
+      "group": "130m-muon"
+    },
+    {
+      "ci95_lower": 0.008295833614123768,
+      "ci95_upper": 0.03262164516928136,
+      "cohort": "\u6b63\u5f0f",
+      "contrast": "p0_minus_p1",
+      "contrast_label": "\u03ba(p=0)\u2212\u03ba(p=1)",
+      "difference": 0.019760364423038523,
+      "failed_bootstrap_draws": 0,
+      "fit": "two_component",
+      "fit_label": "\u53cc\u5206\u91cf",
+      "gram_condition": 2.0388220945470663,
+      "group": "300m-adamw"
+    },
+    {
+      "ci95_lower": 0.0044593572937574434,
+      "ci95_upper": 0.021636968320749975,
+      "cohort": "\u6b63\u5f0f",
+      "contrast": "p0_minus_p05",
+      "contrast_label": "\u03ba(p=0)\u2212\u03ba(p=0.5)",
+      "difference": 0.012637902241919463,
+      "failed_bootstrap_draws": 0,
+      "fit": "two_component",
+      "fit_label": "\u53cc\u5206\u91cf",
+      "gram_condition": 2.0388220945470663,
+      "group": "300m-adamw"
+    },
+    {
+      "ci95_lower": 0.002149072178776547,
+      "ci95_upper": 0.012340606865199173,
+      "cohort": "\u6b63\u5f0f",
+      "contrast": "p05_minus_p1",
+      "contrast_label": "\u03ba(p=0.5)\u2212\u03ba(p=1)",
+      "difference": 0.00712246218111906,
+      "failed_bootstrap_draws": 0,
+      "fit": "two_component",
+      "fit_label": "\u53cc\u5206\u91cf",
+      "gram_condition": 2.0388220945470663,
+      "group": "300m-adamw"
+    },
+    {
+      "ci95_lower": 0.008301698440680336,
+      "ci95_upper": 0.032618025475388314,
+      "cohort": "\u6b63\u5f0f",
+      "contrast": "p0_minus_p1",
+      "contrast_label": "\u03ba(p=0)\u2212\u03ba(p=1)",
+      "difference": 0.0197610637161863,
+      "failed_bootstrap_draws": 0,
+      "fit": "three_component_with_noise",
+      "fit_label": "\u52a0\u5165\u566a\u58f0\u5206\u91cf",
+      "gram_condition": 2.0389395212861916,
+      "group": "300m-adamw"
+    },
+    {
+      "ci95_lower": 0.004453013428959915,
+      "ci95_upper": 0.0216359881607221,
+      "cohort": "\u6b63\u5f0f",
+      "contrast": "p0_minus_p05",
+      "contrast_label": "\u03ba(p=0)\u2212\u03ba(p=0.5)",
+      "difference": 0.012635497452772704,
+      "failed_bootstrap_draws": 0,
+      "fit": "three_component_with_noise",
+      "fit_label": "\u52a0\u5165\u566a\u58f0\u5206\u91cf",
+      "gram_condition": 2.0389395212861916,
+      "group": "300m-adamw"
+    },
+    {
+      "ci95_lower": 0.002160444149297042,
+      "ci95_upper": 0.012340185802292906,
+      "cohort": "\u6b63\u5f0f",
+      "contrast": "p05_minus_p1",
+      "contrast_label": "\u03ba(p=0.5)\u2212\u03ba(p=1)",
+      "difference": 0.007125566263413596,
+      "failed_bootstrap_draws": 0,
+      "fit": "three_component_with_noise",
+      "fit_label": "\u52a0\u5165\u566a\u58f0\u5206\u91cf",
+      "gram_condition": 2.0389395212861916,
+      "group": "300m-adamw"
+    },
+    {
+      "ci95_lower": 0.011068231806023959,
+      "ci95_upper": 0.03502874238853535,
+      "cohort": "\u6b63\u5f0f",
+      "contrast": "p0_minus_p1",
+      "contrast_label": "\u03ba(p=0)\u2212\u03ba(p=1)",
+      "difference": 0.021749776215635508,
+      "failed_bootstrap_draws": 0,
+      "fit": "two_component",
+      "fit_label": "\u53cc\u5206\u91cf",
+      "gram_condition": 2.161288292972799,
+      "group": "300m-muon"
+    },
+    {
+      "ci95_lower": 0.005253352559088907,
+      "ci95_upper": 0.022633919865480114,
+      "cohort": "\u6b63\u5f0f",
+      "contrast": "p0_minus_p05",
+      "contrast_label": "\u03ba(p=0)\u2212\u03ba(p=0.5)",
+      "difference": 0.013285943163425129,
+      "failed_bootstrap_draws": 0,
+      "fit": "two_component",
+      "fit_label": "\u53cc\u5206\u91cf",
+      "gram_condition": 2.161288292972799,
+      "group": "300m-muon"
+    },
+    {
+      "ci95_lower": 0.0038928494292572004,
+      "ci95_upper": 0.013681423187085293,
+      "cohort": "\u6b63\u5f0f",
+      "contrast": "p05_minus_p1",
+      "contrast_label": "\u03ba(p=0.5)\u2212\u03ba(p=1)",
+      "difference": 0.008463833052210379,
+      "failed_bootstrap_draws": 0,
+      "fit": "two_component",
+      "fit_label": "\u53cc\u5206\u91cf",
+      "gram_condition": 2.161288292972799,
+      "group": "300m-muon"
+    },
+    {
+      "ci95_lower": 0.01105620069622585,
+      "ci95_upper": 0.035027805321999506,
+      "cohort": "\u6b63\u5f0f",
+      "contrast": "p0_minus_p1",
+      "contrast_label": "\u03ba(p=0)\u2212\u03ba(p=1)",
+      "difference": 0.021762899569930605,
+      "failed_bootstrap_draws": 0,
+      "fit": "three_component_with_noise",
+      "fit_label": "\u52a0\u5165\u566a\u58f0\u5206\u91cf",
+      "gram_condition": 2.161393053780018,
+      "group": "300m-muon"
+    },
+    {
+      "ci95_lower": 0.005256003233960594,
+      "ci95_upper": 0.02264860112330934,
+      "cohort": "\u6b63\u5f0f",
+      "contrast": "p0_minus_p05",
+      "contrast_label": "\u03ba(p=0)\u2212\u03ba(p=0.5)",
+      "difference": 0.01328830758645011,
+      "failed_bootstrap_draws": 0,
+      "fit": "three_component_with_noise",
+      "fit_label": "\u52a0\u5165\u566a\u58f0\u5206\u91cf",
+      "gram_condition": 2.161393053780018,
+      "group": "300m-muon"
+    },
+    {
+      "ci95_lower": 0.0038920790660096584,
+      "ci95_upper": 0.013693891824924401,
+      "cohort": "\u6b63\u5f0f",
+      "contrast": "p05_minus_p1",
+      "contrast_label": "\u03ba(p=0.5)\u2212\u03ba(p=1)",
+      "difference": 0.008474591983480495,
+      "failed_bootstrap_draws": 0,
+      "fit": "three_component_with_noise",
+      "fit_label": "\u52a0\u5165\u566a\u58f0\u5206\u91cf",
+      "gram_condition": 2.161393053780018,
+      "group": "300m-muon"
+    },
+    {
+      "ci95_lower": 0.011223362400617718,
+      "ci95_upper": 0.04181737524600798,
+      "cohort": "\u6b63\u5f0f",
+      "contrast": "p0_minus_p1",
+      "contrast_label": "\u03ba(p=0)\u2212\u03ba(p=1)",
+      "difference": 0.02531574747089549,
+      "failed_bootstrap_draws": 0,
+      "fit": "two_component",
+      "fit_label": "\u53cc\u5206\u91cf",
+      "gram_condition": 2.1317761067406984,
+      "group": "520m-adamw"
+    },
+    {
+      "ci95_lower": 0.006807542861041994,
+      "ci95_upper": 0.02631381624203784,
+      "cohort": "\u6b63\u5f0f",
+      "contrast": "p0_minus_p05",
+      "contrast_label": "\u03ba(p=0)\u2212\u03ba(p=0.5)",
+      "difference": 0.015801114644299452,
+      "failed_bootstrap_draws": 0,
+      "fit": "two_component",
+      "fit_label": "\u53cc\u5206\u91cf",
+      "gram_condition": 2.1317761067406984,
+      "group": "520m-adamw"
+    },
+    {
+      "ci95_lower": 0.0033077022599345084,
+      "ci95_upper": 0.016484719536139412,
+      "cohort": "\u6b63\u5f0f",
+      "contrast": "p05_minus_p1",
+      "contrast_label": "\u03ba(p=0.5)\u2212\u03ba(p=1)",
+      "difference": 0.009514632826596037,
+      "failed_bootstrap_draws": 0,
+      "fit": "two_component",
+      "fit_label": "\u53cc\u5206\u91cf",
+      "gram_condition": 2.1317761067406984,
+      "group": "520m-adamw"
+    },
+    {
+      "ci95_lower": 0.011216002274585694,
+      "ci95_upper": 0.041842131813286186,
+      "cohort": "\u6b63\u5f0f",
+      "contrast": "p0_minus_p1",
+      "contrast_label": "\u03ba(p=0)\u2212\u03ba(p=1)",
+      "difference": 0.025323106791056926,
+      "failed_bootstrap_draws": 0,
+      "fit": "three_component_with_noise",
+      "fit_label": "\u52a0\u5165\u566a\u58f0\u5206\u91cf",
+      "gram_condition": 2.1318080761117644,
+      "group": "520m-adamw"
+    },
+    {
+      "ci95_lower": 0.006817635933056528,
+      "ci95_upper": 0.02633086769047501,
+      "cohort": "\u6b63\u5f0f",
+      "contrast": "p0_minus_p05",
+      "contrast_label": "\u03ba(p=0)\u2212\u03ba(p=0.5)",
+      "difference": 0.01580536617542011,
+      "failed_bootstrap_draws": 0,
+      "fit": "three_component_with_noise",
+      "fit_label": "\u52a0\u5165\u566a\u58f0\u5206\u91cf",
+      "gram_condition": 2.1318080761117644,
+      "group": "520m-adamw"
+    },
+    {
+      "ci95_lower": 0.003312899675768839,
+      "ci95_upper": 0.016486894327474327,
+      "cohort": "\u6b63\u5f0f",
+      "contrast": "p05_minus_p1",
+      "contrast_label": "\u03ba(p=0.5)\u2212\u03ba(p=1)",
+      "difference": 0.009517740615636816,
+      "failed_bootstrap_draws": 0,
+      "fit": "three_component_with_noise",
+      "fit_label": "\u52a0\u5165\u566a\u58f0\u5206\u91cf",
+      "gram_condition": 2.1318080761117644,
+      "group": "520m-adamw"
+    },
+    {
+      "ci95_lower": 0.013809606740747162,
+      "ci95_upper": 0.04649529938050049,
+      "cohort": "\u6b63\u5f0f",
+      "contrast": "p0_minus_p1",
+      "contrast_label": "\u03ba(p=0)\u2212\u03ba(p=1)",
+      "difference": 0.02944483820536442,
+      "failed_bootstrap_draws": 0,
+      "fit": "two_component",
+      "fit_label": "\u53cc\u5206\u91cf",
+      "gram_condition": 2.1610461670703796,
+      "group": "520m-muon"
+    },
+    {
+      "ci95_lower": 0.007488420163074491,
+      "ci95_upper": 0.03320679947172264,
+      "cohort": "\u6b63\u5f0f",
+      "contrast": "p0_minus_p05",
+      "contrast_label": "\u03ba(p=0)\u2212\u03ba(p=0.5)",
+      "difference": 0.019907983942273888,
+      "failed_bootstrap_draws": 0,
+      "fit": "two_component",
+      "fit_label": "\u53cc\u5206\u91cf",
+      "gram_condition": 2.1610461670703796,
+      "group": "520m-muon"
+    },
+    {
+      "ci95_lower": 0.004225240822138902,
+      "ci95_upper": 0.014890080652743238,
+      "cohort": "\u6b63\u5f0f",
+      "contrast": "p05_minus_p1",
+      "contrast_label": "\u03ba(p=0.5)\u2212\u03ba(p=1)",
+      "difference": 0.009536854263090533,
+      "failed_bootstrap_draws": 0,
+      "fit": "two_component",
+      "fit_label": "\u53cc\u5206\u91cf",
+      "gram_condition": 2.1610461670703796,
+      "group": "520m-muon"
+    },
+    {
+      "ci95_lower": 0.013772485576064591,
+      "ci95_upper": 0.04652704424082968,
+      "cohort": "\u6b63\u5f0f",
+      "contrast": "p0_minus_p1",
+      "contrast_label": "\u03ba(p=0)\u2212\u03ba(p=1)",
+      "difference": 0.02944343305578878,
+      "failed_bootstrap_draws": 0,
+      "fit": "three_component_with_noise",
+      "fit_label": "\u52a0\u5165\u566a\u58f0\u5206\u91cf",
+      "gram_condition": 2.161198038667386,
+      "group": "520m-muon"
+    },
+    {
+      "ci95_lower": 0.0074739563703641,
+      "ci95_upper": 0.03321455710760512,
+      "cohort": "\u6b63\u5f0f",
+      "contrast": "p0_minus_p05",
+      "contrast_label": "\u03ba(p=0)\u2212\u03ba(p=0.5)",
+      "difference": 0.019901415459156413,
+      "failed_bootstrap_draws": 0,
+      "fit": "three_component_with_noise",
+      "fit_label": "\u52a0\u5165\u566a\u58f0\u5206\u91cf",
+      "gram_condition": 2.161198038667386,
+      "group": "520m-muon"
+    },
+    {
+      "ci95_lower": 0.004232738610783076,
+      "ci95_upper": 0.014894612557194655,
+      "cohort": "\u6b63\u5f0f",
+      "contrast": "p05_minus_p1",
+      "contrast_label": "\u03ba(p=0.5)\u2212\u03ba(p=1)",
+      "difference": 0.009542017596632368,
+      "failed_bootstrap_draws": 0,
+      "fit": "three_component_with_noise",
+      "fit_label": "\u52a0\u5165\u566a\u58f0\u5206\u91cf",
+      "gram_condition": 2.161198038667386,
+      "group": "520m-muon"
+    }
+  ],
+  "setting": {
+    "block": "k0-o21",
+    "bootstrap_draws": 20000,
+    "bootstrap_seed": 20261227,
+    "direction": "W_base - W_end,p",
+    "families": 16,
+    "hidden_matrices": 224,
+    "order_seed": 20261021,
+    "panel": "probe_M.jsonl",
+    "questions": 256,
+    "questions_per_family": 16,
+    "rotation": 0,
+    "spectral_anneal_steps": 0,
+    "step": 682,
+    "task": "VarTrace E4F"
+  }
+}

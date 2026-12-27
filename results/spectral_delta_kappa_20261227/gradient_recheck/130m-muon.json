@@ -1,0 +1,14 @@
+{
+  "gradient_rechecks": "FP32 eager, TF32 disabled, repeated on the same fixed base and panel",
+  "group": "130m-muon",
+  "max_abs_difference": {
+    "gram": 0.0,
+    "loss": 0.0,
+    "projection": 0.0,
+    "update_norm": 0.0
+  },
+  "questions": 256,
+  "spectral_endpoints_recomputed": 3,
+  "status": "pass",
+  "tolerance": 1e-10
+}

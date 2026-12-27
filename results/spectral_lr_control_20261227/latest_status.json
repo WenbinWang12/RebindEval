@@ -51,16 +51,27 @@
           "status": "interrupted"
         },
         {
+          "ended_utc": "2026-12-27T15:03:13+00:00",
+          "exit_code": 0,
           "log": "k0-o23_lr3e-4_p0.train.2.log",
           "pid": 1519,
           "stage": "train",
           "started_utc": "2026-12-27T14:12:21+00:00",
-          "status": "running"
+          "status": "complete"
+        },
+        {
+          "ended_utc": "2026-12-27T15:26:25+00:00",
+          "exit_code": 0,
+          "log": "k0-o23_lr3e-4_p0.eval.3.log",
+          "pid": 2174,
+          "stage": "eval",
+          "started_utc": "2026-12-27T15:03:13+00:00",
+          "status": "complete"
         }
       ],
-      "gpu": 0,
-      "phase": "running",
-      "stage": "train"
+      "gpu": null,
+      "phase": "complete",
+      "stage": "eval"
     },
     "k0-o23_lr3e-4_p0.5": {
       "attempts": [
@@ -73,16 +84,27 @@
           "status": "interrupted"
         },
         {
+          "ended_utc": "2026-12-27T15:03:33+00:00",
+          "exit_code": 0,
           "log": "k0-o23_lr3e-4_p0.5.train.2.log",
           "pid": 1522,
           "stage": "train",
           "started_utc": "2026-12-27T14:12:21+00:00",
-          "status": "running"
+          "status": "complete"
+        },
+        {
+          "ended_utc": "2026-12-27T15:22:14+00:00",
+          "exit_code": 0,
+          "log": "k0-o23_lr3e-4_p0.5.eval.3.log",
+          "pid": 2192,
+          "stage": "eval",
+          "started_utc": "2026-12-27T15:03:33+00:00",
+          "status": "complete"
         }
       ],
-      "gpu": 1,
-      "phase": "running",
-      "stage": "train"
+      "gpu": null,
+      "phase": "complete",
+      "stage": "eval"
     },
     "k0-o23_lr3e-4_p1": {
       "attempts": [
@@ -95,10 +117,49 @@
           "status": "interrupted"
         },
         {
+          "ended_utc": "2026-12-27T15:03:43+00:00",
+          "exit_code": 0,
           "log": "k0-o23_lr3e-4_p1.train.2.log",
           "pid": 1525,
           "stage": "train",
           "started_utc": "2026-12-27T14:12:21+00:00",
+          "status": "complete"
+        },
+        {
+          "ended_utc": "2026-12-27T15:24:29+00:00",
+          "exit_code": 0,
+          "log": "k0-o23_lr3e-4_p1.eval.3.log",
+          "pid": 2210,
+          "stage": "eval",
+          "started_utc": "2026-12-27T15:03:43+00:00",
+          "status": "complete"
+        }
+      ],
+      "gpu": null,
+      "phase": "complete",
+      "stage": "eval"
+    },
+    "k2-o23_lr3e-4_p0": {
+      "attempts": [
+        {
+          "log": "k2-o23_lr3e-4_p0.train.1.log",
+          "pid": 2418,
+          "stage": "train",
+          "started_utc": "2026-12-27T15:22:14+00:00",
+          "status": "running"
+        }
+      ],
+      "gpu": 1,
+      "phase": "running",
+      "stage": "train"
+    },
+    "k2-o23_lr3e-4_p0.5": {
+      "attempts": [
+        {
+          "log": "k2-o23_lr3e-4_p0.5.train.1.log",
+          "pid": 2456,
+          "stage": "train",
+          "started_utc": "2026-12-27T15:24:29+00:00",
           "status": "running"
         }
       ],
@@ -106,29 +167,27 @@
       "phase": "running",
       "stage": "train"
     },
-    "k2-o23_lr3e-4_p0": {
-      "attempts": [],
-      "gpu": null,
-      "phase": "pending",
-      "stage": null
-    },
-    "k2-o23_lr3e-4_p0.5": {
-      "attempts": [],
-      "gpu": null,
-      "phase": "pending",
-      "stage": null
-    },
     "k2-o23_lr3e-4_p1": {
-      "attempts": [],
-      "gpu": null,
-      "phase": "pending",
-      "stage": null
+      "attempts": [
+        {
+          "log": "k2-o23_lr3e-4_p1.train.1.log",
+          "pid": 2487,
+          "stage": "train",
+          "started_utc": "2026-12-27T15:26:25+00:00",
+          "status": "running"
+        }
+      ],
+      "gpu": 0,
+      "phase": "running",
+      "stage": "train"
     }
   },
   "projection": {
     "attempts": [],
     "phase": "pending"
   },
-  "published_batches": [],
-  "updated_utc": "2026-12-27T10:38:34+00:00"
+  "published_batches": [
+    1
+  ],
+  "updated_utc": "2026-12-27T15:26:25+00:00"
 }

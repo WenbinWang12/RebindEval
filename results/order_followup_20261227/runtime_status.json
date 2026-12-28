@@ -1,102 +1,171 @@
 {
-  "as_of": "2026-12-27T14:13:53+00:00",
-  "source_commit": "7a1933523330c6a010afc0ce2b85b6ced8b0f073",
-  "panel_sha256": "bed0f82761a8046b2bf9cc903838315c359eda284b711b911bfce683a40c2083",
-  "state": "queued_after_spectral",
-  "supervisor": {
-    "pid": 1617,
-    "queue_lock_held": true
-  },
-  "inference": {
-    "done": 0,
-    "total": 40,
-    "remaining": [
-      "choice-1.2b-adamw-all",
-      "choice-1.2b-adamw-none",
-      "choice-1.2b-muon-all",
-      "choice-1.2b-muon-none",
-      "choice-130m-adamw-all",
-      "choice-130m-adamw-none",
-      "choice-130m-muon-all",
-      "choice-130m-muon-none",
-      "choice-300m-adamw-all",
-      "choice-300m-adamw-none",
-      "choice-300m-muon-all",
-      "choice-300m-muon-none",
-      "choice-520m-adamw-all",
-      "choice-520m-adamw-none",
-      "choice-520m-muon-all",
-      "choice-520m-muon-none",
-      "ladder-1.2b-adamw-all",
-      "ladder-1.2b-adamw-none",
-      "ladder-1.2b-muon-all",
-      "ladder-1.2b-muon-none",
-      "ladder-130m-adamw-all",
-      "ladder-130m-adamw-none",
-      "ladder-130m-muon-all",
-      "ladder-130m-muon-none",
-      "ladder-300m-adamw-all",
-      "ladder-300m-adamw-none",
-      "ladder-300m-muon-all",
-      "ladder-300m-muon-none",
-      "ladder-520m-adamw-all",
-      "ladder-520m-adamw-none",
-      "ladder-520m-muon-all",
-      "ladder-520m-muon-none",
-      "rank-300m-adamw-all",
-      "rank-300m-adamw-none",
-      "rank-300m-muon-all",
-      "rank-300m-muon-none",
-      "rank-520m-adamw-all",
-      "rank-520m-adamw-none",
-      "rank-520m-muon-all",
-      "rank-520m-muon-none"
-    ]
-  },
-  "mixed_training_and_scoring": {
-    "done": 0,
-    "total": 8,
-    "remaining": [
-      "k0-o22-m0-adamw",
-      "k0-o22-m0-muon",
-      "k0-o22-m1-adamw",
-      "k0-o22-m1-muon",
-      "k2-o22-m0-adamw",
-      "k2-o22-m0-muon",
-      "k2-o22-m1-adamw",
-      "k2-o22-m1-muon"
-    ]
-  },
-  "formal_training_latest_step": 0,
-  "formal_inference_rows_committed": 0,
-  "formal_results_available": false,
+  "as_of": "2026-12-28T07:03:54+00:00",
+  "eta": "Inference ETA remains provisional until the recovered workers finish staging and establish throughput. Mixed-role training and scoring are complete.",
   "gpus": [
     {
       "index": 0,
+      "memory_mib": 4,
       "name": "NVIDIA H100 80GB HBM3",
-      "memory_mib": 28411,
-      "utilization_pct": 99,
-      "owner": "spectral-lr-control"
+      "utilization_pct": 0
     },
     {
       "index": 1,
+      "memory_mib": 4,
       "name": "NVIDIA H100 80GB HBM3",
-      "memory_mib": 28411,
-      "utilization_pct": 99,
-      "owner": "spectral-lr-control"
+      "utilization_pct": 0
     },
     {
       "index": 2,
+      "memory_mib": 4,
       "name": "NVIDIA H100 80GB HBM3",
-      "memory_mib": 28411,
-      "utilization_pct": 96,
-      "owner": "spectral-lr-control"
+      "utilization_pct": 0
+    },
+    {
+      "index": 3,
+      "memory_mib": 4,
+      "name": "NVIDIA H100 80GB HBM3",
+      "utilization_pct": 0
+    },
+    {
+      "index": 4,
+      "memory_mib": 4,
+      "name": "NVIDIA H100 80GB HBM3",
+      "utilization_pct": 0
+    },
+    {
+      "index": 5,
+      "memory_mib": 4,
+      "name": "NVIDIA H100 80GB HBM3",
+      "utilization_pct": 0
+    },
+    {
+      "index": 6,
+      "memory_mib": 4,
+      "name": "NVIDIA H100 80GB HBM3",
+      "utilization_pct": 0
+    },
+    {
+      "index": 7,
+      "memory_mib": 4,
+      "name": "NVIDIA H100 80GB HBM3",
+      "utilization_pct": 0
     }
   ],
-  "recovery": "Recovered the original pinned plans and supervisor after container replacement. The existing queue is waiting for Spectral LR control to release the allocation.",
-  "log_findings": [
-    "The previous supervisor last recorded waiting for Spectral. No formal Order worker had started.",
-    "Historical HF prefetch reported retryable HTTP 429. The previous staging log recorded 23 of 24 validations."
-  ],
-  "eta": "No Order jobs have been timed on the recovered allocation. Estimate completion after formal workers begin."
+  "inference": {
+    "completed": [
+      "choice-300m-adamw-all",
+      "choice-300m-adamw-none",
+      "ladder-300m-adamw-all",
+      "ladder-300m-adamw-none",
+      "rank-300m-adamw-all",
+      "rank-300m-adamw-none"
+    ],
+    "completed_by_kind": {
+      "choice": 2,
+      "ladder": 2,
+      "rank": 2
+    },
+    "done": 6,
+    "remaining": [
+      "ladder-300m-muon-none",
+      "ladder-300m-muon-all",
+      "ladder-520m-adamw-none",
+      "ladder-520m-adamw-all",
+      "ladder-520m-muon-none",
+      "ladder-520m-muon-all",
+      "ladder-130m-adamw-none",
+      "ladder-130m-adamw-all",
+      "ladder-130m-muon-none",
+      "ladder-130m-muon-all",
+      "ladder-1.2b-adamw-none",
+      "ladder-1.2b-adamw-all",
+      "ladder-1.2b-muon-none",
+      "ladder-1.2b-muon-all",
+      "choice-300m-muon-none",
+      "choice-300m-muon-all",
+      "choice-520m-adamw-none",
+      "choice-520m-adamw-all",
+      "choice-520m-muon-none",
+      "choice-520m-muon-all",
+      "choice-130m-adamw-none",
+      "choice-130m-adamw-all",
+      "choice-130m-muon-none",
+      "choice-130m-muon-all",
+      "choice-1.2b-adamw-none",
+      "choice-1.2b-adamw-all",
+      "choice-1.2b-muon-none",
+      "choice-1.2b-muon-all",
+      "rank-300m-muon-none",
+      "rank-300m-muon-all",
+      "rank-520m-adamw-none",
+      "rank-520m-adamw-all",
+      "rank-520m-muon-none",
+      "rank-520m-muon-all"
+    ],
+    "rows": 44952,
+    "total": 40
+  },
+  "mixed_training_and_scoring": {
+    "done": 8,
+    "jobs": {
+      "k0-o22-m0-adamw": {
+        "evaluations": 2528,
+        "final_train_loss": 2.020156762227998e-05,
+        "step": 682
+      },
+      "k0-o22-m0-muon": {
+        "evaluations": 2528,
+        "final_train_loss": 3.239632974327833e-06,
+        "step": 682
+      },
+      "k0-o22-m1-adamw": {
+        "evaluations": 2528,
+        "final_train_loss": 1.8309609004063532e-05,
+        "step": 682
+      },
+      "k0-o22-m1-muon": {
+        "evaluations": 2528,
+        "final_train_loss": 4.440281344386676e-06,
+        "step": 682
+      },
+      "k2-o22-m0-adamw": {
+        "evaluations": 2528,
+        "final_train_loss": 1.2799099977200967e-05,
+        "step": 682
+      },
+      "k2-o22-m0-muon": {
+        "evaluations": 2528,
+        "final_train_loss": 1.982715843951155e-06,
+        "step": 682
+      },
+      "k2-o22-m1-adamw": {
+        "evaluations": 2528,
+        "final_train_loss": 3.0381200986084878e-05,
+        "step": 682
+      },
+      "k2-o22-m1-muon": {
+        "evaluations": 2528,
+        "final_train_loss": 2.5681602551230753e-06,
+        "step": 682
+      }
+    },
+    "total": 8
+  },
+  "panel_sha256": "bed0f82761a8046b2bf9cc903838315c359eda284b711b911bfce683a40c2083",
+  "recovery": "The original inference supervisor exited after Hugging Face cache staging raised FileNotFoundError. Restored the pinned checkout, validated the original panel and mirror cache, and restarted the original three-H100 supervisor with batch 16. Existing completed outputs and choice chunks were preserved.",
+  "source_commit": "7a1933523330c6a010afc0ce2b85b6ced8b0f073",
+  "state": "running_after_recovery",
+  "supervisor": {
+    "active_workers": {
+      "infer/1186": "formal-infer-1-1798441392871098192.log",
+      "infer/1187": "formal-infer-1-1798441392888961925.log",
+      "infer/1188": "formal-infer-1-1798441392904221696.log"
+    },
+    "batch": 16,
+    "failed_invocations": {
+      "infer": 0,
+      "mixed": 0
+    },
+    "queue_lock_held": true
+  }
 }

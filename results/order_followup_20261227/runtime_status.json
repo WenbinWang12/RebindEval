@@ -1,76 +1,86 @@
 {
-  "as_of": "2026-12-28T07:03:54+00:00",
-  "eta": "Inference ETA remains provisional until the recovered workers finish staging and establish throughput. Mixed-role training and scoring are complete.",
+  "as_of": "2026-12-28T07:29:57+00:00",
+  "eta": "Mixed-role training and scoring are complete. Remaining inference time depends on 1.2B checkpoint staging and the longest remaining rank tasks.",
   "gpus": [
     {
       "index": 0,
-      "memory_mib": 4,
+      "memory_mib": 1979,
       "name": "NVIDIA H100 80GB HBM3",
-      "utilization_pct": 0
+      "utilization_pct": 86
     },
     {
       "index": 1,
-      "memory_mib": 4,
+      "memory_mib": 13263,
       "name": "NVIDIA H100 80GB HBM3",
-      "utilization_pct": 0
+      "utilization_pct": 65
     },
     {
       "index": 2,
-      "memory_mib": 4,
+      "memory_mib": 1979,
       "name": "NVIDIA H100 80GB HBM3",
-      "utilization_pct": 0
+      "utilization_pct": 86
     },
     {
       "index": 3,
-      "memory_mib": 4,
+      "memory_mib": 2455,
       "name": "NVIDIA H100 80GB HBM3",
-      "utilization_pct": 0
+      "utilization_pct": 48
     },
     {
       "index": 4,
-      "memory_mib": 4,
+      "memory_mib": 2215,
       "name": "NVIDIA H100 80GB HBM3",
-      "utilization_pct": 0
+      "utilization_pct": 44
     },
     {
       "index": 5,
-      "memory_mib": 4,
+      "memory_mib": 6541,
       "name": "NVIDIA H100 80GB HBM3",
-      "utilization_pct": 0
+      "utilization_pct": 74
     },
     {
       "index": 6,
-      "memory_mib": 4,
+      "memory_mib": 2215,
       "name": "NVIDIA H100 80GB HBM3",
-      "utilization_pct": 0
+      "utilization_pct": 49
     },
     {
       "index": 7,
-      "memory_mib": 4,
+      "memory_mib": 8751,
       "name": "NVIDIA H100 80GB HBM3",
-      "utilization_pct": 0
+      "utilization_pct": 65
     }
   ],
   "inference": {
     "completed": [
+      "choice-130m-adamw-all",
+      "choice-130m-adamw-none",
       "choice-300m-adamw-all",
       "choice-300m-adamw-none",
+      "choice-300m-muon-all",
+      "choice-300m-muon-none",
+      "choice-520m-adamw-all",
+      "choice-520m-adamw-none",
+      "choice-520m-muon-all",
+      "choice-520m-muon-none",
       "ladder-300m-adamw-all",
       "ladder-300m-adamw-none",
+      "ladder-300m-muon-all",
+      "ladder-300m-muon-none",
+      "ladder-520m-adamw-all",
+      "ladder-520m-adamw-none",
       "rank-300m-adamw-all",
-      "rank-300m-adamw-none"
+      "rank-300m-adamw-none",
+      "rank-300m-muon-all",
+      "rank-300m-muon-none"
     ],
     "completed_by_kind": {
-      "choice": 2,
-      "ladder": 2,
-      "rank": 2
+      "choice": 10,
+      "ladder": 6,
+      "rank": 4
     },
-    "done": 6,
+    "done": 20,
     "remaining": [
-      "ladder-300m-muon-none",
-      "ladder-300m-muon-all",
-      "ladder-520m-adamw-none",
-      "ladder-520m-adamw-all",
       "ladder-520m-muon-none",
       "ladder-520m-muon-all",
       "ladder-130m-adamw-none",
@@ -81,28 +91,18 @@
       "ladder-1.2b-adamw-all",
       "ladder-1.2b-muon-none",
       "ladder-1.2b-muon-all",
-      "choice-300m-muon-none",
-      "choice-300m-muon-all",
-      "choice-520m-adamw-none",
-      "choice-520m-adamw-all",
-      "choice-520m-muon-none",
-      "choice-520m-muon-all",
-      "choice-130m-adamw-none",
-      "choice-130m-adamw-all",
       "choice-130m-muon-none",
       "choice-130m-muon-all",
       "choice-1.2b-adamw-none",
       "choice-1.2b-adamw-all",
       "choice-1.2b-muon-none",
       "choice-1.2b-muon-all",
-      "rank-300m-muon-none",
-      "rank-300m-muon-all",
       "rank-520m-adamw-none",
       "rank-520m-adamw-all",
       "rank-520m-muon-none",
       "rank-520m-muon-all"
     ],
-    "rows": 44952,
+    "rows": 179064,
     "total": 40
   },
   "mixed_training_and_scoring": {
@@ -152,7 +152,7 @@
     "total": 8
   },
   "panel_sha256": "bed0f82761a8046b2bf9cc903838315c359eda284b711b911bfce683a40c2083",
-  "recovery": "The original inference supervisor exited after Hugging Face cache staging raised FileNotFoundError. Restored the pinned checkout, validated the original panel and mirror cache, and restarted the original three-H100 supervisor with batch 16. Existing completed outputs and choice chunks were preserved.",
+  "recovery": "The original inference supervisor exited after Hugging Face cache staging raised FileNotFoundError. Restored the pinned checkout, validated the original panel and mirror cache, and restarted the original three-H100 supervisor with batch 16. Five extra workers were added on allocated H100 GPUs 3–7 with the same batch and per-task locks. Existing workers, completed outputs and choice chunks were preserved.",
   "source_commit": "7a1933523330c6a010afc0ce2b85b6ced8b0f073",
   "state": "running_after_recovery",
   "supervisor": {
@@ -160,6 +160,35 @@
       "infer/1186": "formal-infer-1-1798441392871098192.log",
       "infer/1187": "formal-infer-1-1798441392888961925.log",
       "infer/1188": "formal-infer-1-1798441392904221696.log"
+    },
+    "additional_failed_invocations": {
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0
+    },
+    "additional_workers_by_gpu": {
+      "3": {
+        "log": "expansion-infer-1-1798442943647118081.log",
+        "pid": 2437
+      },
+      "4": {
+        "log": "expansion-infer-1-1798442943664622531.log",
+        "pid": 2438
+      },
+      "5": {
+        "log": "expansion-infer-1-1798442943679993058.log",
+        "pid": 2439
+      },
+      "6": {
+        "log": "expansion-infer-1-1798442943694912951.log",
+        "pid": 2441
+      },
+      "7": {
+        "log": "expansion-infer-1-1798442943710526206.log",
+        "pid": 2442
+      }
     },
     "batch": 16,
     "failed_invocations": {

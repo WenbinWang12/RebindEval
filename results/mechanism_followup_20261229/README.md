@@ -1,6 +1,6 @@
 # Mechanism follow-up 2026-12-29 — 集群进度回传（仅进度，尚无结果）
 
-检查时间：2026-12-29T18:30:21Z（UTC）
+检查时间：2026-12-29T18:30:21Z（UTC）；启动时间：2026-12-29T18:43:28Z（UTC）
 节点：11ca62f0bf75b0ef75807b5910c69b75-taskrole1-0（8 × NVIDIA H100 80GB）
 冻结提交：`b7a6148425147e9540bccd693ee9e31c157cc040`
 实验设计：`tools/order_followup/FOLLOWUP_20261229.md`
@@ -8,7 +8,8 @@
 
 ## 结论
 
-本集群负责的 B（第二半程数据切换）与 C（谱指数 × 学习率）**尚未启动，没有运行产出**。
+本集群负责的 B（第二半程数据切换）与 C（谱指数 × 学习率）已于 2026-12-29T18:43Z 在
+8 × H100 上启动。输入重建（ch_bootstrap）、B/C 的 `prepare` 与 `smoke` 均已通过校验。
 A（跨规模）由 OSU 负责，本集群不处理。
 
 ## 完成数量
@@ -19,20 +20,21 @@ A（跨规模）由 OSU 负责，本集群不处理。
 | C 谱指数×学习率（核心 core） | 0 个训练 | 40 | 0 次 | 280 |
 | C 谱指数×学习率（扩展 extra） | 0 个训练 | 16 | 0 次 | 112 |
 
+（上表为启动时的快照；实时进度见各子目录 STATUS 与服务器上的 `run_all.status`。）
+
 ## 检查证据
 
-- 共享盘与本地均未找到 `runs/dataswitch_20261229`、`runs/spectral_grid_20261229`、
-  `runs/followup_inputs_20261229` 运行根目录。
-- `nvidia-smi` 8 张卡全部空闲，无计算进程。
-- 无 tmux/screen、无 Slurm 队列、无 RebindEval 相关训练进程。
-- `python -m tools.order_followup.ch_dataswitch status` 与
-  `python -m tools.order_followup.ch_spectral status` 均因 `plan.json` 缺失而退出
-  （`FileNotFoundError`），与“尚未 prepare/尚未运行”一致。
+- 启动前共享盘与本地均未找到 B/C 的运行根目录，GPU 全空闲；启动后 8 卡利用率约
+  94–100%，B 阶段 16 个前段由 8 个 worker（每卡一个，`CUDA_VISIBLE_DEVICES`）按文件锁领取。
+- `ch_bootstrap` 输出 `BOOTSTRAP VERIFIED`；B `prepare` 输出 16 前段/64 后段/144 评测
+  的校验通过；C `prepare` 输出 core 40 + extra 16 共 56 个训练、每训练 7 个 readout 校验通过。
+- B/C 的 `smoke` 均 `SMOKE PASSED`。
 
 ## 预计算力（设计值）
 
-- B：约 30 GPU-hours（16 前段，每段约 1.8 GPU-hours）。
-- C 核心：约 60 GPU-hours；C 扩展：约 50 GPU-hours。
+- B：约 30 GPU-hours（16 前段，每段约 1.8 GPU-hours），8 卡约 4 小时。
+- C 核心：约 60 GPU-hours，8 卡约 7–8 小时；C 扩展：约 50 GPU-hours，8 卡约 6 小时。
+- 顺序执行（B → C core → C extra），从启动算起预计共 17–19 小时。
 
 ## 目录
 

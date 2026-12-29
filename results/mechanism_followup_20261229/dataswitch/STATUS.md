@@ -2,7 +2,7 @@
 
 检查时间：2026-12-29T18:30:21Z（UTC）
 
-状态：**未启动**。
+状态：**运行中**（2026-12-29T18:43Z 启动，8 卡）。
 
 ## 目标
 
@@ -12,12 +12,13 @@
 
 ## 当前
 
-- 完成前段：0 / 16
+- 完成前段：0 / 16（8 个 worker 正在训练首批前段）
 - 完成后段：0 / 64
 - 完成评测：0 / 144
 
 ## 说明
 
-`B` 根目录（默认 `runs/dataswitch_20261229`）不存在，`prepare` 未执行，因此没有
-`plan.json`、`runs/` 或任何报告。待输入根（Q/T/S）就绪后按
-`tools/order_followup/FOLLOWUP_20261229.md` 的 B 部分执行 prepare → smoke → worker。
+`prepare`、`smoke` 已通过。`B` 根目录
+`/gemini/user/private/RebindEval-followup/runs/dataswitch_20261229`，`plan.json` 与
+`audit.json` 已生成。完成后由 supervisor 执行
+`ch_dataswitch_report` 并将报告写入本目录。

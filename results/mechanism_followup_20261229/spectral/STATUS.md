@@ -2,7 +2,7 @@
 
 检查时间：2026-12-29T18:30:21Z（UTC）
 
-状态：**未启动**。
+状态：**排队中**（B 阶段完成后启动，预计随后 core → extra）。
 
 ## 目标
 
@@ -16,7 +16,6 @@
 
 ## 说明
 
-`P` 根目录（默认 `runs/spectral_grid_20261229`）不存在，`prepare` 未执行，因此没有
-`plan.json`、`runs/` 或任何报告。待输入根（Q/T/S）就绪后按
-`tools/order_followup/FOLLOWUP_20261229.md` 的 C 部分执行 prepare → smoke →
-worker（core，随后 extra）。
+`prepare`、`smoke` 已通过。`P` 根目录
+`/gemini/user/private/RebindEval-followup/runs/spectral_grid_20261229`，`plan.json` 已生成。
+完成后由 supervisor 执行 `ch_spectral_report` 并将报告写入本目录。

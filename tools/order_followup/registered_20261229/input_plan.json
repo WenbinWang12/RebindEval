@@ -1,0 +1,303 @@
+{
+ "grid": "1fb8d02e98ea5686fda24f72e10cddd4ffdbc8a3879046e616ee604e095bb3fd",
+ "small": "81ce7c30c4a7a00e564e2c4c4ea1ee48cf1728e03b5263538223f7988d6632ed",
+ "spec": {
+  "A": {
+   "k0-o22-m0-adamw": {
+    "arm": "adamw",
+    "mirror": 0,
+    "rotation": 0,
+    "seed": 20261022
+   },
+   "k0-o22-m0-muon": {
+    "arm": "muon",
+    "mirror": 0,
+    "rotation": 0,
+    "seed": 20261022
+   },
+   "k0-o22-m1-adamw": {
+    "arm": "adamw",
+    "mirror": 1,
+    "rotation": 0,
+    "seed": 20261022
+   },
+   "k0-o22-m1-muon": {
+    "arm": "muon",
+    "mirror": 1,
+    "rotation": 0,
+    "seed": 20261022
+   },
+   "k2-o22-m0-adamw": {
+    "arm": "adamw",
+    "mirror": 0,
+    "rotation": 2,
+    "seed": 20261022
+   },
+   "k2-o22-m0-muon": {
+    "arm": "muon",
+    "mirror": 0,
+    "rotation": 2,
+    "seed": 20261022
+   },
+   "k2-o22-m1-adamw": {
+    "arm": "adamw",
+    "mirror": 1,
+    "rotation": 2,
+    "seed": 20261022
+   },
+   "k2-o22-m1-muon": {
+    "arm": "muon",
+    "mirror": 1,
+    "rotation": 2,
+    "seed": 20261022
+   }
+  },
+  "B": {
+   "k0-s2026122801-m0-adamw": {
+    "arm": "adamw",
+    "mirror": 0,
+    "rotation": 0,
+    "seed": 2026122801
+   },
+   "k0-s2026122801-m0-muon": {
+    "arm": "muon",
+    "mirror": 0,
+    "rotation": 0,
+    "seed": 2026122801
+   },
+   "k0-s2026122801-m1-adamw": {
+    "arm": "adamw",
+    "mirror": 1,
+    "rotation": 0,
+    "seed": 2026122801
+   },
+   "k0-s2026122801-m1-muon": {
+    "arm": "muon",
+    "mirror": 1,
+    "rotation": 0,
+    "seed": 2026122801
+   },
+   "k0-s2026122803-m0-adamw": {
+    "arm": "adamw",
+    "mirror": 0,
+    "rotation": 0,
+    "seed": 2026122803
+   },
+   "k0-s2026122803-m0-muon": {
+    "arm": "muon",
+    "mirror": 0,
+    "rotation": 0,
+    "seed": 2026122803
+   },
+   "k0-s2026122803-m1-adamw": {
+    "arm": "adamw",
+    "mirror": 1,
+    "rotation": 0,
+    "seed": 2026122803
+   },
+   "k0-s2026122803-m1-muon": {
+    "arm": "muon",
+    "mirror": 1,
+    "rotation": 0,
+    "seed": 2026122803
+   },
+   "k2-s2026122802-m0-adamw": {
+    "arm": "adamw",
+    "mirror": 0,
+    "rotation": 2,
+    "seed": 2026122802
+   },
+   "k2-s2026122802-m0-muon": {
+    "arm": "muon",
+    "mirror": 0,
+    "rotation": 2,
+    "seed": 2026122802
+   },
+   "k2-s2026122802-m1-adamw": {
+    "arm": "adamw",
+    "mirror": 1,
+    "rotation": 2,
+    "seed": 2026122802
+   },
+   "k2-s2026122802-m1-muon": {
+    "arm": "muon",
+    "mirror": 1,
+    "rotation": 2,
+    "seed": 2026122802
+   },
+   "k2-s2026122804-m0-adamw": {
+    "arm": "adamw",
+    "mirror": 0,
+    "rotation": 2,
+    "seed": 2026122804
+   },
+   "k2-s2026122804-m0-muon": {
+    "arm": "muon",
+    "mirror": 0,
+    "rotation": 2,
+    "seed": 2026122804
+   },
+   "k2-s2026122804-m1-adamw": {
+    "arm": "adamw",
+    "mirror": 1,
+    "rotation": 2,
+    "seed": 2026122804
+   },
+   "k2-s2026122804-m1-muon": {
+    "arm": "muon",
+    "mirror": 1,
+    "rotation": 2,
+    "seed": 2026122804
+   }
+  },
+  "arms": [
+   "adamw",
+   "muon",
+   "no_ns"
+  ],
+  "batch": 32,
+  "branch": [
+   341,
+   405
+  ],
+  "equal_fit": "fixed training M only, 0.01 if crossed in 341..405; never pick LR on test",
+  "final": 682,
+  "grid_parents_per_family": 16,
+  "local_parents_per_family": 2,
+  "post_steps": [
+   48,
+   170,
+   341,
+   511
+  ],
+  "precision": "training TF32 SDPA, evaluation FP32 eager",
+  "primary": "C-H and Rebind-Seen; NS5 versus identity at matched per-matrix norm",
+  "primary_contrast": "Muon minus no_ns, conditional on each actual parent; AdamW as reference",
+  "prior": "5d38edb5f6ab860a74c04615bfde34b581ee018b8b7fc874059cb3eea07196b7",
+  "schema": 1,
+  "sources": {
+   "ch_grid": "47c35b23197cc5f319cd740b12d2f3cc51daed50a313af075b790a0d4405830f",
+   "ch_optim": "56d279d131096eec528143a210e25e1329869a00867ae373012fda3643a07de5",
+   "ch_run": "6bfce345b02ed068f1dae83257804d2e285b821afb4bca63833b928556ae3ac4",
+   "ch_transfer": "59ccf7c7ca3bf1c88107e5458e3fcc9a7ebdbfe2fa44344151af72de5fec881a",
+   "infer": "5bb4f39d9a20b1ef627a31da6d31b1cbc6c155315078fcf8d8ff5783833e515f",
+   "mixed": "89a0e4531c2400aa99602a856b6730284127db1241242a955f5fc01cb385ce48",
+   "mixed_data": "5280f80ceedcefea0e0b27cf36badd4e58fcf63d6fb30762d660cb544b34bdea",
+   "order": "88cc2d1f179617af14f213bb5540e053b8f0f71d89d396a6aaa8cff763ef8869",
+   "probes": "1376df1ed8c30e608b6187b045a10776fe8a49605d611ac3a0dcc7ef9df9161a",
+   "run": "8994448c4488e469796af280ba65312e219f9dafa136d7f198e0096521de9a9d",
+   "target_decode": "2720db94a1ef9ce547a707df2b1e7f205840fb8aa1585be471a3fb40552861b4",
+   "target_panel": "3855d5970f6ae92c7fa08f70e9247aa123924088afdbf2eed343ad62b117196b",
+   "target_train": "2f6afa4e4e27fb66a4215d88f15142a02aa4f1c0b4a5a37f53a326d269f73331"
+  },
+  "training": {
+   "aux_lr": 3e-05,
+   "base": {
+    "model_bytes": 1996197056,
+    "pretrain": "adamw",
+    "repo": "OptimizerStudy/adamw_300m_4",
+    "revision": "bbaf9e556f0bada88639104d6bda6aa5583f188f",
+    "sha256": {
+     "config.json": "56768cc44c857f573cafed239586fd8e6132c37b313671816c13bf4aa2e38683",
+     "model.safetensors": "2771bc9ee637770da3f262af28ce7540adfd0f6e14507b05a96798b0543d9233",
+     "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+     "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+     "tokenizer_config.json": "babefc68107163310a6cb953878ee7c32e45979729943d291f2604ad9d264793"
+    },
+    "size": "300m",
+    "subfolder": ""
+   },
+   "batch": 64,
+   "clip": 1.0,
+   "code": {
+    "infer.py": "5bb4f39d9a20b1ef627a31da6d31b1cbc6c155315078fcf8d8ff5783833e515f",
+    "mixed.py": "89a0e4531c2400aa99602a856b6730284127db1241242a955f5fc01cb385ce48",
+    "mixed_data.py": "5280f80ceedcefea0e0b27cf36badd4e58fcf63d6fb30762d660cb544b34bdea",
+    "order.py": "88cc2d1f179617af14f213bb5540e053b8f0f71d89d396a6aaa8cff763ef8869",
+    "probes.py": "1376df1ed8c30e608b6187b045a10776fe8a49605d611ac3a0dcc7ef9df9161a",
+    "sources.py": "55189d8698084041a0c1dbd466174049a933b22f94e8650ed7f4757535a65913",
+    "vt_task.py": "3c8c7367093f1a2d841fbeedef7622331629d6b2ac4b49d32aecf23103567de8"
+   },
+   "jobs": {
+    "k0-o22-m0-adamw": [
+     "k0-o22",
+     0,
+     "adamw"
+    ],
+    "k0-o22-m0-muon": [
+     "k0-o22",
+     0,
+     "muon"
+    ],
+    "k0-o22-m1-adamw": [
+     "k0-o22",
+     1,
+     "adamw"
+    ],
+    "k0-o22-m1-muon": [
+     "k0-o22",
+     1,
+     "muon"
+    ],
+    "k2-o22-m0-adamw": [
+     "k2-o22",
+     0,
+     "adamw"
+    ],
+    "k2-o22-m0-muon": [
+     "k2-o22",
+     0,
+     "muon"
+    ],
+    "k2-o22-m1-adamw": [
+     "k2-o22",
+     1,
+     "adamw"
+    ],
+    "k2-o22-m1-muon": [
+     "k2-o22",
+     1,
+     "muon"
+    ]
+   },
+   "main_lr": {
+    "adamw": 0.0001,
+    "muon": 0.001
+   },
+   "microbatch": 16,
+   "seed": 20261022,
+   "steps": 682,
+   "train_matmul": "tf32",
+   "trainer": {
+    "reuse/fantastic_loader.py": "12b1f2b23331c8565f6cf737a9a4c10335a0cbce712e96bfc778a5a5f0e11246",
+    "reuse/optim.py": "5b07cf01133968216bdef72f814917c86727c0c4c8efced1011561ec05931cfa",
+    "reuse/optim_e4c.py": "a144ebaeeac6256eb05c87c11846509c15a128279ba00f672c606eae9f120fdd",
+    "reuse/protocol.py": "8b5deaf2c45071c9826b0cbde1ecd03590288e2d5f2e174693f575f52e066830",
+    "surface_contract.py": "32d2f8a88d79faedb4c40cede45a5f0b80d3be45541ff7591978b62ae791e765",
+    "train_surface.py": "2a7b5081fc7ec1dc54108973dc595a8417bfeeba5833791497383003e9f8bd1f"
+   },
+   "warmup": 48,
+   "weight_decay": 0.0
+  }
+ },
+ "transfer": {
+  "k0-s2026122801-m0": "94cb50166243bc223a7c9a0ad70ffeb93da3cc988e36b0700b70f331260107ce",
+  "k0-s2026122801-m1": "67ab10b245d09c4b2e77972db987497a895611547dd3e0b89414eaf50a537e66",
+  "k0-s2026122803-m0": "0c6fa33a27f5e5be69d578ff93db130f69876431ba9b7827d7b026a1ed703682",
+  "k0-s2026122803-m1": "98e268c0dc4fd28581913290629e2fe973321ca30688cf8d54a054c942c7b27a",
+  "k2-s2026122802-m0": "073004219a616d39ca8ba575a79ecb1eaa9920b56c215906e9a2079777fe5074",
+  "k2-s2026122802-m1": "e5500c762e0228130f657325128427baa8e7311d1ecc95fe99e5187bd269590d",
+  "k2-s2026122804-m0": "6bcbd4fa263ee9ff0cde6afea03a9aca60554ac525894ba95251a304c5bd674c",
+  "k2-s2026122804-m1": "561851f18af6214126a558d7df7e77ff090cf60d905f069585e262b7bcf77ab3"
+ },
+ "weights": {
+  "k0-o22-m0-adamw": "5cd83e8b0f9e5ea01728c11d94687db31df500d9a97bdaa769bda0282f254362",
+  "k0-o22-m0-muon": "f2bc1dfda6a6d8cb61168495fc527bc338847532b7fc78a65652dff8f595582e",
+  "k0-o22-m1-adamw": "9e08a6a27b481bfd3bbd513f002e8e8d3a72f34ba02397959b9cbc5f690313e0",
+  "k0-o22-m1-muon": "ab5cd87d90a17785318fb1f31305e0bed3fc9ed444ddb19876af5f63ff9ccd50",
+  "k2-o22-m0-adamw": "136978568771816773c29dcf702863f5694f21d310c2d7a683973aa9dab8ff75",
+  "k2-o22-m0-muon": "c5f7abbc723b5ca033c3d1194c7fd75d05ee5f23e685e22c1cc7e95be18170d3",
+  "k2-o22-m1-adamw": "d2d1b9da249d951415d2e799b6aa873612da0d841b6652f895db78f4c733c892",
+  "k2-o22-m1-muon": "7b2ffdb42ac44a9df00eca623ebd8c3687c9b39b69360b115c880a060eacf435"
+ }
+}

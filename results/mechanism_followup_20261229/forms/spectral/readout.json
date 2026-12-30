@@ -1,0 +1,196 @@
+{
+ "F3": {
+  "hi95": 19.43359375,
+  "lo95": 11.5234375,
+  "mean": 15.52734375,
+  "orders": [
+   2026122801,
+   2026122802
+  ],
+  "predicted": "positive",
+  "resampled": "families, one order per rotation",
+  "verdict": "supported"
+ },
+ "complete_core": true,
+ "measure": "as_given",
+ "orders": [
+  2026122801,
+  2026122802
+ ],
+ "orders_with_every_arm": [
+  2026122801,
+  2026122802
+ ],
+ "pending": [],
+ "reading": {
+  "as_given": {
+   "middle": {
+    "hi95": -15.033083494782243,
+    "lo95": -28.465560503677526,
+    "mean": -21.713416251034687,
+    "orders": [
+     2026122801,
+     2026122802
+    ],
+    "resampled": "families, one order per rotation"
+   },
+   "native": {
+    "equal_fit": {
+     "hi95": 13.205267207209099,
+     "lo95": 6.7140217706134315,
+     "mean": 9.858795843771412,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "final": {
+     "hi95": 19.43359375,
+     "lo95": 11.5234375,
+     "mean": 15.52734375,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    }
+   },
+   "shape": {
+    "hi95": -10.231678650891705,
+    "lo95": -21.084408071014757,
+    "mean": -15.586294414253285,
+    "orders": [
+     2026122801,
+     2026122802
+    ],
+    "resampled": "families, one order per rotation"
+   },
+   "size": {
+    "hi95": 28.90201806191338,
+    "lo95": 22.91334447994371,
+    "mean": 25.95065462641139,
+    "orders": [
+     2026122801,
+     2026122802
+    ],
+    "resampled": "families, one order per rotation"
+   },
+   "verdict": "spectral shape and step size both matter"
+  },
+  "given_misread": {
+   "middle": {
+    "hi95": 8.78345236314084,
+    "lo95": 2.4254274768778963,
+    "mean": 5.642891802129563,
+    "orders": [
+     2026122801,
+     2026122802
+    ],
+    "resampled": "families, one order per rotation"
+   },
+   "native": {
+    "equal_fit": {
+     "hi95": 3.3006522931891586,
+     "lo95": 0.27140613485417325,
+     "mean": 1.8367981795323334,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "final": {
+     "hi95": 2.83203125,
+     "lo95": -1.953125,
+     "mean": 0.390625,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    }
+   },
+   "shape": {
+    "hi95": 4.95657141081832,
+    "lo95": -1.3527889433481706,
+    "mean": 1.7994750284459906,
+    "orders": [
+     2026122801,
+     2026122802
+    ],
+    "resampled": "families, one order per rotation"
+   },
+   "size": {
+    "hi95": -5.029714506229866,
+    "lo95": -9.596662689309998,
+    "mean": -7.375983055667319,
+    "orders": [
+     2026122801,
+     2026122802
+    ],
+    "resampled": "families, one order per rotation"
+   },
+   "verdict": "no ordered effect of either"
+  },
+  "premature": {
+   "middle": {
+    "hi95": 17.811127490993766,
+    "lo95": 7.424273637088081,
+    "mean": 12.566693573331591,
+    "orders": [
+     2026122801,
+     2026122802
+    ],
+    "resampled": "families, one order per rotation"
+   },
+   "native": {
+    "equal_fit": {
+     "hi95": -5.458014375562893,
+     "lo95": -13.999639689266978,
+     "mean": -9.78698813802028,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "final": {
+     "hi95": -1.3647460937502132,
+     "lo95": -12.6953125,
+     "mean": -7.03125,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    }
+   },
+   "shape": {
+    "hi95": 16.666172203925008,
+    "lo95": 5.279186274656263,
+    "mean": 11.076912710049161,
+    "orders": [
+     2026122801,
+     2026122802
+    ],
+    "resampled": "families, one order per rotation"
+   },
+   "size": {
+    "hi95": -5.707725552527872,
+    "lo95": -15.118487516680021,
+    "mean": -10.529320564837805,
+    "orders": [
+     2026122801,
+     2026122802
+    ],
+    "resampled": "families, one order per rotation"
+   },
+   "verdict": "no ordered effect of either"
+  }
+ },
+ "registered_measures": {
+  "Rebind": "step size",
+  "neutral_C": "step size"
+ }
+}

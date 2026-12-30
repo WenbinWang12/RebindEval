@@ -42,4 +42,10 @@ A（跨规模）由 OSU 负责，本集群不处理。
 - `spectral/STATUS.md`：C 的当前进度与剩余任务。
 - `scales/`：A 的结果目录，由 OSU 负责，本集群不创建、不覆盖。
 
+## 阻断说明
+
+Part A（跨规模）因缺少 OSU 侧的冻结文件 `anchor_300m.json` 而在本集群被阻断，详情见
+[scales/BLOCKED.md](scales/BLOCKED.md)。Part F（`ch_rates`）与 Part G（`ch_edit`）
+已在本集群启动，完成后会追加到本分支。
+
 本提交不包含权重、逐题原始输出、凭据或服务器隐私信息。

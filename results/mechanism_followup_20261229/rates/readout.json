@@ -1,0 +1,554 @@
+{
+ "complete": true,
+ "displacement": {
+  "adamw@1e-4": 24.47681129724237,
+  "adamw@2e-4": 44.602976744789956,
+  "adamw@3e-4": 65.46493765976423,
+  "muon@1e-3": 51.573379930786864,
+  "muon@5e-4": 26.750158833068635
+ },
+ "failed": [],
+ "low_fit": [],
+ "muon_inside_adamw_range": {
+  "1e-3": [
+   4,
+   4
+  ],
+  "5e-4": [
+   4,
+   4
+  ]
+ },
+ "orders": [
+  2026122801,
+  2026122802
+ ],
+ "pending": [],
+ "reading": {
+  "Rebind": {
+   "contrasts": {
+    "at muon 1e-3: muon - adamw": {
+     "hi95": 1.8743127388938121,
+     "lo95": -2.3981529650790505,
+     "mean": -0.13864074109503266,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "at muon 5e-4: muon - adamw": {
+     "hi95": -0.8535314672106313,
+     "lo95": -5.758441543482839,
+     "mean": -3.1774465038590876,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "equal_fit:adamw@2e-4 - adamw@1e-4": {
+     "hi95": -0.40656555920991566,
+     "lo95": -5.090370305586426,
+     "mean": -2.6327926555660617,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "equal_fit:adamw@3e-4 - adamw@1e-4": {
+     "hi95": -3.3590702166487914,
+     "lo95": -10.861415811856515,
+     "mean": -6.866005771675639,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "equal_fit:adamw@3e-4 - adamw@2e-4": {
+     "hi95": -1.8725683974478209,
+     "lo95": -7.079555280804356,
+     "mean": -4.233213116109577,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "equal_fit:muon@1e-3 - adamw@1e-4": {
+     "hi95": -2.4914815760479754,
+     "lo95": -8.705706815278086,
+     "mean": -5.449023398721286,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "equal_fit:muon@1e-3 - muon@5e-4": {
+     "hi95": 0.08982235183910846,
+     "lo95": -3.707788710431222,
+     "mean": -1.718922203554927,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "equal_fit:muon@5e-4 - adamw@1e-4": {
+     "hi95": -1.920949073677151,
+     "lo95": -5.650494027417702,
+     "mean": -3.7301011951663594,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "final:adamw@2e-4 - adamw@1e-4": {
+     "hi95": -1.3671875,
+     "lo95": -8.49609375,
+     "mean": -4.39453125,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "final:adamw@3e-4 - adamw@1e-4": {
+     "hi95": -4.00390625,
+     "lo95": -14.35546875,
+     "mean": -8.7890625,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "final:adamw@3e-4 - adamw@2e-4": {
+     "hi95": -1.85546875,
+     "lo95": -7.12890625,
+     "mean": -4.39453125,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "final:muon@1e-3 - adamw@1e-4": {
+     "hi95": -2.24609375,
+     "lo95": -11.1328125,
+     "mean": -6.25,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "final:muon@1e-3 - muon@5e-4": {
+     "hi95": 0.390625,
+     "lo95": -5.76171875,
+     "mean": -2.44140625,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "final:muon@5e-4 - adamw@1e-4": {
+     "hi95": -1.26953125,
+     "lo95": -6.640625,
+     "mean": -3.80859375,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "slope:adamw": {
+     "hi95": -4.007359566453632,
+     "lo95": -14.550703682558579,
+     "mean": -8.839636784265775,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "slope:adamw, 1e-4 and 2e-4": {
+     "hi95": -2.252770279011675,
+     "lo95": -14.0400681515195,
+     "mean": -7.2602644923325865,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    }
+   },
+   "predicted": {
+    "at muon 1e-3: muon - adamw": "same direction, interval includes zero",
+    "final:muon@1e-3 - adamw@1e-4": "supported",
+    "final:muon@5e-4 - adamw@1e-4": "supported",
+    "slope:adamw": "supported"
+   },
+   "read_from": {
+    "gap": "at muon 1e-3: muon - adamw",
+    "slope": "slope:adamw"
+   },
+   "verdict": "distance"
+  },
+  "as_given": {
+   "contrasts": {
+    "at muon 1e-3: muon - adamw": {
+     "hi95": 12.901898585101312,
+     "lo95": 2.390594491007926,
+     "mean": 7.7700780209128055,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "at muon 5e-4: muon - adamw": {
+     "hi95": 20.09965935444103,
+     "lo95": 10.120387872376652,
+     "mean": 15.05636239007199,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "equal_fit:adamw@2e-4 - adamw@1e-4": {
+     "hi95": -4.9709008149643825,
+     "lo95": -12.756471183664507,
+     "mean": -8.774275919120992,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "equal_fit:adamw@3e-4 - adamw@1e-4": {
+     "hi95": 29.331335201196715,
+     "lo95": 21.568593816825626,
+     "mean": 25.28955378717531,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "equal_fit:adamw@3e-4 - adamw@2e-4": {
+     "hi95": 38.93867639581733,
+     "lo95": 29.314223290884232,
+     "mean": 34.0638297062963,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "equal_fit:muon@1e-3 - adamw@1e-4": {
+     "hi95": 14.050741345776895,
+     "lo95": 7.3056184898801515,
+     "mean": 10.522112064223382,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "equal_fit:muon@1e-3 - muon@5e-4": {
+     "hi95": 11.394701498248224,
+     "lo95": 4.425012930068281,
+     "mean": 8.044376997572485,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "equal_fit:muon@5e-4 - adamw@1e-4": {
+     "hi95": 6.94149819142142,
+     "lo95": -1.9854034301142236,
+     "mean": 2.4777350666509,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "final:adamw@2e-4 - adamw@1e-4": {
+     "hi95": 2.1484375,
+     "lo95": -8.30078125,
+     "mean": -3.125,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "final:adamw@3e-4 - adamw@1e-4": {
+     "hi95": 30.46875,
+     "lo95": 20.8984375,
+     "mean": 25.48828125,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "final:adamw@3e-4 - adamw@2e-4": {
+     "hi95": 34.86328125,
+     "lo95": 22.4609375,
+     "mean": 28.61328125,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "final:muon@1e-3 - adamw@1e-4": {
+     "hi95": 19.62890625,
+     "lo95": 11.81640625,
+     "mean": 15.8203125,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "final:muon@1e-3 - muon@5e-4": {
+     "hi95": 4.8828125,
+     "lo95": -2.24609375,
+     "mean": 1.26953125,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "final:muon@5e-4 - adamw@1e-4": {
+     "hi95": 19.53125,
+     "lo95": 9.66796875,
+     "mean": 14.55078125,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "slope:adamw": {
+     "hi95": 28.199727139458844,
+     "lo95": 18.806100675246427,
+     "mean": 23.273317964721244,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "slope:adamw, 1e-4 and 2e-4": {
+     "hi95": 3.438587764432121,
+     "lo95": -13.883656553108278,
+     "mean": -5.298941610192225,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    }
+   },
+   "predicted": {
+    "at muon 1e-3: muon - adamw": "supported",
+    "final:muon@1e-3 - adamw@1e-4": "supported",
+    "final:muon@5e-4 - adamw@1e-4": "supported",
+    "slope:adamw": "supported"
+   },
+   "read_from": {
+    "gap": "at muon 1e-3: muon - adamw",
+    "slope": "slope:adamw"
+   },
+   "verdict": "distance and family"
+  },
+  "neutral_C": {
+   "contrasts": {
+    "at muon 1e-3: muon - adamw": {
+     "hi95": 1.0454825229716498,
+     "lo95": 0.024656636642504226,
+     "mean": 0.5423772120626615,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "at muon 5e-4: muon - adamw": {
+     "hi95": 0.7427810186156716,
+     "lo95": 0.11849454370213157,
+     "mean": 0.4349574540032316,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "equal_fit:adamw@2e-4 - adamw@1e-4": {
+     "hi95": -0.5990237298387439,
+     "lo95": -1.6051810008798737,
+     "mean": -1.1484522876907435,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "equal_fit:adamw@3e-4 - adamw@1e-4": {
+     "hi95": -1.284975426915539,
+     "lo95": -2.1837419758760483,
+     "mean": -1.7417418172458372,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "equal_fit:adamw@3e-4 - adamw@2e-4": {
+     "hi95": -0.2365706523825825,
+     "lo95": -0.9420990465435493,
+     "mean": -0.5932895295550936,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "equal_fit:muon@1e-3 - adamw@1e-4": {
+     "hi95": -0.1911518805818326,
+     "lo95": -0.9151669464363583,
+     "mean": -0.5612190970767406,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "equal_fit:muon@1e-3 - muon@5e-4": {
+     "hi95": -0.6717251440629645,
+     "lo95": -1.2877914315856773,
+     "mean": -0.9509766372772472,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "equal_fit:muon@5e-4 - adamw@1e-4": {
+     "hi95": 0.6898588154728158,
+     "lo95": 0.08688917878493481,
+     "mean": 0.38975754020050657,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "final:adamw@2e-4 - adamw@1e-4": {
+     "hi95": -1.3048194825988715,
+     "lo95": -2.4346547279855133,
+     "mean": -1.9042335099119279,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "final:adamw@3e-4 - adamw@1e-4": {
+     "hi95": -1.371009435363747,
+     "lo95": -2.280196886634684,
+     "mean": -1.8076026214284797,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "final:adamw@3e-4 - adamw@2e-4": {
+     "hi95": 0.6041490614565533,
+     "lo95": -0.4438643045172486,
+     "mean": 0.09663088848344809,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "final:muon@1e-3 - adamw@1e-4": {
+     "hi95": -0.9905957983444703,
+     "lo95": -1.6876374713789708,
+     "mean": -1.338679259908837,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "final:muon@1e-3 - muon@5e-4": {
+     "hi95": -1.218198833536486,
+     "lo95": -1.7834797777687317,
+     "mean": -1.4843726205612815,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "final:muon@5e-4 - adamw@1e-4": {
+     "hi95": 0.4433429503864115,
+     "lo95": -0.17561190624872877,
+     "mean": 0.14569336065244454,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "slope:adamw": {
+     "hi95": -1.5014184118393221,
+     "lo95": -2.4366597123270526,
+     "mean": -1.9550203410961409,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    },
+    "slope:adamw, 1e-4 and 2e-4": {
+     "hi95": -2.1612991330440523,
+     "lo95": -4.046434361861585,
+     "mean": -3.1607519377287154,
+     "orders": [
+      2026122801,
+      2026122802
+     ],
+     "resampled": "families, one order per rotation"
+    }
+   },
+   "predicted": {
+    "at muon 1e-3: muon - adamw": "contradicted",
+    "final:muon@1e-3 - adamw@1e-4": "supported",
+    "final:muon@5e-4 - adamw@1e-4": "opposite direction, interval includes zero",
+    "slope:adamw": "supported"
+   },
+   "read_from": {
+    "gap": "at muon 1e-3: muon - adamw",
+    "slope": "slope:adamw"
+   },
+   "verdict": "distance"
+  }
+ }
+}

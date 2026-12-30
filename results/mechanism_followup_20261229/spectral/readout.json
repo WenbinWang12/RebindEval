@@ -1,0 +1,80 @@
+{
+ "complete_core": true,
+ "orders": [
+  2026122801,
+  2026122802
+ ],
+ "orders_with_every_arm": [
+  2026122801,
+  2026122802
+ ],
+ "pending": [],
+ "reading": {
+  "Rebind": {
+   "middle": {
+    "hi95": 2.6556042559362307,
+    "lo95": 0.3181595683950523,
+    "mean": 1.3330134088711758,
+    "orders": [
+     2026122801,
+     2026122802
+    ],
+    "resampled": "families, one order per rotation"
+   },
+   "shape": {
+    "hi95": 3.7626974913020708,
+    "lo95": -1.1929626585508113,
+    "mean": 1.0521556349374974,
+    "orders": [
+     2026122801,
+     2026122802
+    ],
+    "resampled": "families, one order per rotation"
+   },
+   "size": {
+    "hi95": -1.9933712008330464,
+    "lo95": -11.901297485513975,
+    "mean": -6.436591183919138,
+    "orders": [
+     2026122801,
+     2026122802
+    ],
+    "resampled": "families, one order per rotation"
+   },
+   "verdict": "step size"
+  },
+  "neutral_C": {
+   "middle": {
+    "hi95": -0.46503564157592103,
+    "lo95": -1.3477533104269224,
+    "mean": -0.9373536641848692,
+    "orders": [
+     2026122801,
+     2026122802
+    ],
+    "resampled": "families, one order per rotation"
+   },
+   "shape": {
+    "hi95": 0.048712703696100944,
+    "lo95": -0.8695917303110083,
+    "mean": -0.41714455952018137,
+    "orders": [
+     2026122801,
+     2026122802
+    ],
+    "resampled": "families, one order per rotation"
+   },
+   "size": {
+    "hi95": -2.219813460300354,
+    "lo95": -2.6821912999507007,
+    "mean": -2.4396183278906847,
+    "orders": [
+     2026122801,
+     2026122802
+    ],
+    "resampled": "families, one order per rotation"
+   },
+   "verdict": "step size"
+  }
+ }
+}

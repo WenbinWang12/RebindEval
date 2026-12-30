@@ -1,0 +1,40 @@
+130m (discovery)
+  F1 first half, as_given              +7.642 [+1.416, +14.355]  supported
+     first half, Rebind                -2.368 [-5.836, -0.049]
+     first half, as_given              +7.642 [+1.416, +14.355]
+     first half, premature             -2.588 [-6.226, +1.074]
+     first half, given_misread         -1.953 [-5.566, +1.074]
+     first half, own_definition        -4.883 [-9.253, -0.708]
+     first half, false_line            +2.490 [+0.098, +5.957]
+300m (discovery)
+  F1 first half, as_given             +20.410 [+12.061, +28.906]  supported
+     first half, Rebind                -5.933 [-10.303, -2.368]
+     first half, as_given             +20.410 [+12.061, +28.906]
+     first half, premature             -6.592 [-12.354, -1.123]
+     first half, given_misread         -3.735 [-7.739, +0.684]
+     first half, own_definition       -12.231 [-20.776, -2.832]
+     first half, false_line            +5.762 [+1.953, +10.303]
+520m 
+  F1 first half, as_given              +0.757 [-9.375, +10.987]  same direction, interval includes zero
+     first half, Rebind                -4.272 [-7.568, -1.514]
+     first half, as_given              +0.757 [-9.375, +10.987]
+     first half, premature             -2.173 [-9.766, +5.469]
+     first half, given_misread         +3.418 [+1.123, +5.738]
+     first half, own_definition        +1.172 [-6.934, +9.229]
+     first half, false_line            +2.905 [+0.000, +6.250]
+1.2b 
+  F1 first half, as_given              +8.301 [+2.563, +14.600]  supported
+     first half, Rebind                -2.368 [-4.688, -1.025]
+     first half, as_given              +8.301 [+2.563, +14.600]
+     first half, premature             -3.052 [-6.958, +0.537]
+     first half, given_misread         -1.245 [-2.295, -0.098]
+     first half, own_definition        -4.443 [-8.496, -0.708]
+     first half, false_line            +2.295 [+0.879, +4.395]
+pooled_new_scales 
+  F1 first half, as_given              +4.529 [+0.024, +8.887]  supported
+     first half, Rebind                -3.320 [-5.835, -1.538]
+     first half, as_given              +4.529 [+0.024, +8.887]
+     first half, premature             -2.612 [-5.225, +0.220]
+     first half, given_misread         +1.086 [-0.183, +2.307]
+     first half, own_definition        -1.636 [-4.871, +1.538]
+     first half, false_line            +2.600 [+0.781, +5.103]

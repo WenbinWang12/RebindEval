@@ -40,12 +40,14 @@ A（跨规模）由 OSU 负责，本集群不处理。
 
 - `dataswitch/STATUS.md`：B 的当前进度与剩余任务。
 - `spectral/STATUS.md`：C 的当前进度与剩余任务。
-- `scales/`：A 的结果目录，由 OSU 负责，本集群不创建、不覆盖。
+- `scales/`：A（跨规模切换）的注册读法输出，训练不在本集群，见 [scales/README.md](scales/README.md)。
+- `forms/scales/`：E 部分在 A 的运行上的读法。
 
-## 阻断说明
+## Part A、F、G
 
-Part A（跨规模）因缺少 OSU 侧的冻结文件 `anchor_300m.json` 而在本集群被阻断，详情见
-[scales/BLOCKED.md](scales/BLOCKED.md)。Part F（`ch_rates`）与 Part G（`ch_edit`）
+Part A（跨规模）不在本集群运行。它的训练已在另一台机器上完成，注册读法的输出在 `scales/`
+和 `forms/scales/`，此前的阻断说明已删除。本集群当时缺的 `anchor_300m.json` 现在在代码分支的
+`tools/order_followup/registered_20261229/`。Part F（`ch_rates`）与 Part G（`ch_edit`）
 已在本集群启动，完成后会追加到本分支。
 
 本提交不包含权重、逐题原始输出、凭据或服务器隐私信息。

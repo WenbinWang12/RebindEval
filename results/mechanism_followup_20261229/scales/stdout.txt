@@ -1,0 +1,31 @@
+130m                       P1 first_682  neutral_C    -0.199 [-0.650, +0.240]  same direction, interval includes zero
+130m                       P2 first_682  Rebind       -2.368 [-5.836, -0.049]  supported
+130m                       P3 AM-MA_682  Rebind       +1.611 [-1.025, +5.273]  same direction, interval includes zero
+130m                       P4 AM-MA_682  neutral_C    -0.217 [-0.807, +0.334]  opposite direction, interval includes zero
+130m                       P5 MA-AA_682  Rebind       -3.760 [-8.105, -0.879]  supported
+520m                       P1 first_682  neutral_C    -1.063 [-1.464, -0.712]  supported
+520m                       P2 first_682  Rebind       -4.272 [-7.568, -1.514]  supported
+520m                       P3 AM-MA_682  Rebind       +3.955 [+0.537, +8.789]  supported
+520m                       P4 AM-MA_682  neutral_C    +0.902 [+0.410, +1.488]  supported
+520m                       P5 MA-AA_682  Rebind       -2.734 [-7.031, +1.660]  same direction, interval includes zero
+1.2b                       P1 first_682  neutral_C    -1.418 [-2.027, -0.771]  supported
+1.2b                       P2 first_682  Rebind       -2.368 [-4.688, -1.025]  supported
+1.2b                       P3 AM-MA_682  Rebind       +3.223 [+0.977, +6.738]  supported
+1.2b                       P4 AM-MA_682  neutral_C    +1.591 [+1.003, +2.059]  supported
+1.2b                       P5 MA-AA_682  Rebind       -2.197 [-5.127, -0.195]  supported
+300m                       P1 first_682  neutral_C    -0.967 [-1.469, -0.439]  supported
+300m                       P2 first_682  Rebind       -5.933 [-10.303, -2.368]  supported
+300m                       P3 AM-MA_682  Rebind       +4.053 [+0.830, +8.398]  supported
+300m                       P4 AM-MA_682  neutral_C    +0.571 [+0.232, +0.909]  supported
+300m                       P5 MA-AA_682  Rebind       -8.496 [-15.283, -2.979]  supported
+pooled_new_scales          P1 first_682  neutral_C    -0.893 [-1.215, -0.588]  supported
+pooled_new_scales          P2 first_682  Rebind       -3.003 [-5.558, -1.449]  supported
+pooled_new_scales          P3 AM-MA_682  Rebind       +2.930 [+0.846, +6.267]  supported
+pooled_new_scales          P4 AM-MA_682  neutral_C    +0.758 [+0.420, +1.110]  supported
+pooled_new_scales          P5 MA-AA_682  Rebind       -2.897 [-5.908, -0.944]  supported
+130m Seen at 682 by path {'AA': 89.4, 'AM': 88.4, 'MA': 89.8, 'MM': 90.0} 
+520m Seen at 682 by path {'AA': 96.5, 'AM': 95.5, 'MA': 95.4, 'MM': 93.7} 
+1.2b Seen at 682 by path {'AA': 94.9, 'AM': 96.2, 'MA': 95.6, 'MM': 96.3} 
+300m Seen at 682 by path {'AA': 93.9, 'AM': 93.2, 'MA': 94.2, 'MM': 93.3} 
+overall: replicated 
+P3, AM minus MA on Rebind, in the pool: supported. This agrees with the rule.

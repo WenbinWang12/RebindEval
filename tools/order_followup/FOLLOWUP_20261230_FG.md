@@ -166,3 +166,35 @@ Shown next to it: *s* and *n* of every group with their intervals. The sum of *e
 **Order of the work.** A worker takes one order and mirror at a time, loads its three end points and the base, and evaluates the unedited end points first, then G2, G1 and G3. An evaluation is estimated at two to three minutes, about 15 GPU hours in all. This estimate was not measured.
 
 **Limits.** The end points come from four runs per cell, two orders and two mirrors, and training scatters by several points of Rebind from run to run. The edits are paired within a run, so their intervals are narrower than those between cells, and what they show holds for these end points. A hybrid of two fine-tuned models is a model nobody trained. It is read only while it keeps the fit, and even then an effect of a group includes how that group fits the rest of its new host. The intervals of the groups are not corrected for their number. Scaling and exchanging act on the displacement from the base and leave the other parameters as trained.
+
+## Code of part G
+
+Added on 2026-12-30 with the code: [ch_edit.py](ch_edit.py), [ch_edit_report.py](ch_edit_report.py) and [test_ch_edit.py](test_ch_edit.py). Nothing above this heading was changed. When this was committed no run of part F had started. Its four workers were waiting for GPUs that other jobs held. No kept weight existed, and nothing of part D or part F had been read. The results branch stood at `d31a8d1`.
+
+**Details fixed with the code.** The design above left them open.
+
+* α = 1 in G1 is the kept end point as it is. The scaled and the exchanged states are computed in double precision and stored in FP32, the precision of the evaluation.
+* Every built state is checked against its definition before it is evaluated: the length of every matrix in G1 and G2 within 1e-4, the direction in G2 by a cosine above 1 − 1e-6, and in G3 that every tensor is the one of the donor inside the group and the one of the host outside it.
+* A kept weight file is used only if it has the checksum of the receipt of its run, and if the distance of each of its hidden matrices from the base equals the one that the run stored at step 682, within 1e-6.
+* An order and mirror is evaluated once its three end points exist. Its 76 states are written one by one, so a worker that is stopped repeats at most the state it was in.
+* "Seen under 80%" refers to the mean over the runs that are read. In G3 it is asked of both states of every group of the partition.
+* The displacement of a group is the Frobenius norm over its matrices. The prediction compares the ratio of the mean displacement of M to that of A, over the runs, with the mean of *e*.
+* What the other parameters carry is the gap minus *e* of the group "all".
+
+```bash
+export G="$PWD/runs/edits_20261230"
+python -m tools.order_followup.ch_edit prepare         # CPU, needs the plan of part F in R
+python -u -m tools.order_followup.ch_edit smoke        # one GPU, needs one order and mirror of part F with its three end points
+python -u -m tools.order_followup.ch_edit worker       # one process per GPU
+python -m tools.order_followup.ch_edit status
+python -m tools.order_followup.ch_edit_report --root "$G" --out "$G/report"
+python -m unittest tools.order_followup.test_ch_edit
+```
+
+`T` is the 20-order root and `R` the root of part F. The plan hashes `ch_edit.py`. No file that an earlier plan hashes is changed. The report needs NumPy only.
+
+**Checked before any end point existed.** The unit tests of [test_ch_edit.py](test_ch_edit.py): the 76 states and the 15 groups, each kind of state against its definition on a toy model with the parameter names of the 300M model, the refusal of a state that does not match its recipe, and the queue. The queue evaluates a unit once and only when its three end points exist, repeats a single lost state alone, and stops on weights that differ from their receipt or from their stored distance. The report was tested on synthetic tables for each word of the three rules, both gates, the prediction and the comparison with the stored readouts.
+
+On inputs rebuilt by `ch_bootstrap`, `prepare` registered the four order and mirror cells. The smoke ran on a CPU with the real tokenizer, panels and evaluators, a random 32-layer model of width 16 and three made-up end points. The report ran on a root filled with packets of the 300M switch, from a directory and from a tar file with one cell left out. Its contrasts equalled the differences between the paths of the switch counted from the stored outputs. Those are numbers of the switch and say nothing about part G.
+
+Not checked: any state of the 300M model, any evaluation on a GPU, run time and memory, and whether an edited 300M model keeps its fit.

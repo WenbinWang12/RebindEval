@@ -1,0 +1,80 @@
+START k0-s2026122801-m0-adamw_ref adamw 0.0001 827a5bd3a5ddd1666109fcd371c0859e201ff071089ae77af1aa11ddc8e97230 300m-adamw
+SMOKE STEPS k0-s2026122801-m0-adamw_ref [{'step': 1, 'arm': 'adamw', 'train_loss': 1.553024798631668, 'target_tokens': 4453, 'grad_norm': 3.7213401794433594, 'lr': 2.0833333333333334e-06, 'aux_lr': 6.249999999999999e-07}, {'step': 2, 'arm': 'adamw', 'train_loss': 1.5310585498809814, 'target_tokens': 4230, 'grad_norm': 3.6672627925872803, 'lr': 4.166666666666667e-06, 'aux_lr': 1.2499999999999999e-06}]
+RESUME POINT 2
+DONE k0-s2026122801-m0-adamw_ref
+SMOKE PASSED k0-s2026122801-m0-adamw_ref 300m-adamw seconds 53.1 train_M 1.4144182652235031 {'norm': 0.19670909834050818, 'relative': 0.00012622508698822372}
+START k0-s2026122801-m0-muon_at_adamw muon 0.00045 827a5bd3a5ddd1666109fcd371c0859e201ff071089ae77af1aa11ddc8e97230 300m-adamw
+SMOKE STEPS k0-s2026122801-m0-muon_at_adamw [{'step': 1, 'arm': 'muon', 'train_loss': 1.553024798631668, 'target_tokens': 4453, 'grad_norm': 3.7213401794433594, 'lr': 9.375e-06, 'aux_lr': 6.249999999999999e-07}, {'step': 2, 'arm': 'muon', 'train_loss': 1.5659014582633972, 'target_tokens': 4230, 'grad_norm': 3.7818422317504883, 'lr': 1.875e-05, 'aux_lr': 1.2499999999999999e-06}]
+RESUME POINT 2
+DONE k0-s2026122801-m0-muon_at_adamw
+SMOKE PASSED k0-s2026122801-m0-muon_at_adamw 300m-adamw seconds 47.9 train_M 1.647079423069954 {'norm': 0.017113996768941098, 'relative': 1.0981778418486696e-05}
+START k0-s2026122801-m0-p1_at_adamw p1 0.00041 827a5bd3a5ddd1666109fcd371c0859e201ff071089ae77af1aa11ddc8e97230 300m-adamw
+SMOKE STEP k0-s2026122801-m0-p1_at_adamw 1 {'train_loss': 1.553024798631668, 'target_tokens': 4453, 'grad_norm': 3.7213401794433594, 'lr': 8.541666666666666e-06, 'aux_lr': 6.249999999999999e-07}
+SMOKE STEP k0-s2026122801-m0-p1_at_adamw 2 {'train_loss': 1.5561235547065735, 'target_tokens': 4230, 'grad_norm': 3.740718364715576, 'lr': 1.7083333333333333e-05, 'aux_lr': 1.2499999999999999e-06}
+RESUME POINT 2
+SMOKE STEP k0-s2026122801-m0-p1_at_adamw 3 {'train_loss': 1.4935463070869446, 'target_tokens': 4224, 'grad_norm': 3.5373198986053467, 'lr': 2.5625e-05, 'aux_lr': 1.875e-06}
+SMOKE STEP k0-s2026122801-m0-p1_at_adamw 3 {'train_loss': 1.4935463070869446, 'target_tokens': 4224, 'grad_norm': 3.5373198986053467, 'lr': 2.5625e-05, 'aux_lr': 1.875e-06}
+DONE k0-s2026122801-m0-p1_at_adamw
+SMOKE PASSED k0-s2026122801-m0-p1_at_adamw 300m-adamw seconds 43.1 train_M 1.5791761726140976 {'norm': 0.02885092017339058, 'relative': 1.851317473009122e-05}
+START k0-s2026122801-m0-p05_at_adamw p05 0.000347 827a5bd3a5ddd1666109fcd371c0859e201ff071089ae77af1aa11ddc8e97230 300m-adamw
+SMOKE STEP k0-s2026122801-m0-p05_at_adamw 1 {'train_loss': 1.553024798631668, 'target_tokens': 4453, 'grad_norm': 3.7213401794433594, 'lr': 7.229166666666666e-06, 'aux_lr': 6.249999999999999e-07}
+SMOKE STEP k0-s2026122801-m0-p05_at_adamw 2 {'train_loss': 1.5598325431346893, 'target_tokens': 4230, 'grad_norm': 3.758000373840332, 'lr': 1.4458333333333332e-05, 'aux_lr': 1.2499999999999999e-06}
+RESUME POINT 2
+SMOKE STEP k0-s2026122801-m0-p05_at_adamw 3 {'train_loss': 1.5038622915744781, 'target_tokens': 4224, 'grad_norm': 3.5842368602752686, 'lr': 2.16875e-05, 'aux_lr': 1.875e-06}
+SMOKE STEP k0-s2026122801-m0-p05_at_adamw 3 {'train_loss': 1.5038622915744781, 'target_tokens': 4224, 'grad_norm': 3.5842368602752686, 'lr': 2.16875e-05, 'aux_lr': 1.875e-06}
+DONE k0-s2026122801-m0-p05_at_adamw
+SMOKE PASSED k0-s2026122801-m0-p05_at_adamw 300m-adamw seconds 83.9 train_M 1.6039969325065613 {'norm': 0.0241601576633059, 'relative': 1.5503187338193302e-05}
+START k0-s2026122801-m0-adamw_ref adamw 0.0001 a49ec8dbbfb0bf11db76d7922d9d1857e04ef0f03016d2e6236954484fc1d1e7 130m-adamw
+SMOKE STEPS k0-s2026122801-m0-adamw_ref [{'step': 1, 'arm': 'adamw', 'train_loss': 1.926768034696579, 'target_tokens': 4453, 'grad_norm': 4.4290995597839355, 'lr': 2.0833333333333334e-06, 'aux_lr': 6.249999999999999e-07}, {'step': 2, 'arm': 'adamw', 'train_loss': 1.9285216629505157, 'target_tokens': 4230, 'grad_norm': 4.429885387420654, 'lr': 4.166666666666667e-06, 'aux_lr': 1.2499999999999999e-06}]
+RESUME POINT 2
+DONE k0-s2026122801-m0-adamw_ref
+SMOKE PASSED k0-s2026122801-m0-adamw_ref 130m-adamw seconds 34.1 train_M 2.0157630294561386 {'norm': 0.13292681872921164, 'relative': 0.00012388945301337594}
+START k0-s2026122801-m0-muon_at_adamw muon 0.00036 a49ec8dbbfb0bf11db76d7922d9d1857e04ef0f03016d2e6236954484fc1d1e7 130m-adamw
+SMOKE STEPS k0-s2026122801-m0-muon_at_adamw [{'step': 1, 'arm': 'muon', 'train_loss': 1.926768034696579, 'target_tokens': 4453, 'grad_norm': 4.4290995597839355, 'lr': 7.5e-06, 'aux_lr': 6.249999999999999e-07}, {'step': 2, 'arm': 'muon', 'train_loss': 1.9553502798080444, 'target_tokens': 4230, 'grad_norm': 4.549176216125488, 'lr': 1.5e-05, 'aux_lr': 1.2499999999999999e-06}]
+RESUME POINT 2
+DONE k0-s2026122801-m0-muon_at_adamw
+SMOKE PASSED k0-s2026122801-m0-muon_at_adamw 130m-adamw seconds 33.3 train_M 2.218692809343338 {'norm': 0.012546803074990212, 'relative': 1.1693776958535503e-05}
+START k0-s2026122801-m0-p1_at_adamw p1 0.00033 a49ec8dbbfb0bf11db76d7922d9d1857e04ef0f03016d2e6236954484fc1d1e7 130m-adamw
+SMOKE STEP k0-s2026122801-m0-p1_at_adamw 1 {'train_loss': 1.926768034696579, 'target_tokens': 4453, 'grad_norm': 4.4290995597839355, 'lr': 6.874999999999999e-06, 'aux_lr': 6.249999999999999e-07}
+SMOKE STEP k0-s2026122801-m0-p1_at_adamw 2 {'train_loss': 1.9479731321334839, 'target_tokens': 4230, 'grad_norm': 4.506028175354004, 'lr': 1.3749999999999999e-05, 'aux_lr': 1.2499999999999999e-06}
+RESUME POINT 2
+SMOKE STEP k0-s2026122801-m0-p1_at_adamw 3 {'train_loss': 1.8676068782806396, 'target_tokens': 4224, 'grad_norm': 4.337122440338135, 'lr': 2.0625e-05, 'aux_lr': 1.875e-06}
+SMOKE STEP k0-s2026122801-m0-p1_at_adamw 3 {'train_loss': 1.8676068782806396, 'target_tokens': 4224, 'grad_norm': 4.337122440338135, 'lr': 2.0625e-05, 'aux_lr': 1.875e-06}
+DONE k0-s2026122801-m0-p1_at_adamw
+SMOKE PASSED k0-s2026122801-m0-p1_at_adamw 130m-adamw seconds 30.7 train_M 2.1605589538812637 {'norm': 0.018981700554976496, 'relative': 1.7691181670497196e-05}
+START k0-s2026122801-m0-adamw_ref adamw 0.0001 1591778cb5c616f53d0e7befc6803a44cb1250d82c06dcb699dcf9dd4fad541c 520m-adamw
+SMOKE STEPS k0-s2026122801-m0-adamw_ref [{'step': 1, 'arm': 'adamw', 'train_loss': 1.3804215341806412, 'target_tokens': 4453, 'grad_norm': 5.1631059646606445, 'lr': 2.0833333333333334e-06, 'aux_lr': 6.249999999999999e-07}, {'step': 2, 'arm': 'adamw', 'train_loss': 1.3110458850860596, 'target_tokens': 4230, 'grad_norm': 4.910404682159424, 'lr': 4.166666666666667e-06, 'aux_lr': 1.2499999999999999e-06}]
+RESUME POINT 2
+DONE k0-s2026122801-m0-adamw_ref
+SMOKE PASSED k0-s2026122801-m0-adamw_ref 520m-adamw seconds 49.8 train_M 1.180113136768341 {'norm': 0.26018870652725296, 'relative': 0.00016985937051226335}
+START k0-s2026122801-m0-muon_at_adamw muon 0.00053 1591778cb5c616f53d0e7befc6803a44cb1250d82c06dcb699dcf9dd4fad541c 520m-adamw
+SMOKE STEPS k0-s2026122801-m0-muon_at_adamw [{'step': 1, 'arm': 'muon', 'train_loss': 1.3804215341806412, 'target_tokens': 4453, 'grad_norm': 5.1631059646606445, 'lr': 1.1041666666666666e-05, 'aux_lr': 6.249999999999999e-07}, {'step': 2, 'arm': 'muon', 'train_loss': 1.3728195875883102, 'target_tokens': 4230, 'grad_norm': 5.300326824188232, 'lr': 2.2083333333333333e-05, 'aux_lr': 1.2499999999999999e-06}]
+RESUME POINT 2
+DONE k0-s2026122801-m0-muon_at_adamw
+SMOKE PASSED k0-s2026122801-m0-muon_at_adamw 520m-adamw seconds 46.2 train_M 1.5732050687074661 {'norm': 0.020831928772608144, 'relative': 1.3599738263431867e-05}
+START k0-s2026122801-m0-p1_at_adamw p1 0.00048 1591778cb5c616f53d0e7befc6803a44cb1250d82c06dcb699dcf9dd4fad541c 520m-adamw
+SMOKE STEP k0-s2026122801-m0-p1_at_adamw 1 {'train_loss': 1.3804215341806412, 'target_tokens': 4453, 'grad_norm': 5.1631059646606445, 'lr': 9.999999999999999e-06, 'aux_lr': 6.249999999999999e-07}
+SMOKE STEP k0-s2026122801-m0-p1_at_adamw 2 {'train_loss': 1.3542412221431732, 'target_tokens': 4230, 'grad_norm': 5.16547966003418, 'lr': 1.9999999999999998e-05, 'aux_lr': 1.2499999999999999e-06}
+RESUME POINT 2
+SMOKE STEP k0-s2026122801-m0-p1_at_adamw 3 {'train_loss': 1.266202226281166, 'target_tokens': 4224, 'grad_norm': 4.597042083740234, 'lr': 3e-05, 'aux_lr': 1.875e-06}
+SMOKE STEP k0-s2026122801-m0-p1_at_adamw 3 {'train_loss': 1.266202226281166, 'target_tokens': 4224, 'grad_norm': 4.597042083740234, 'lr': 3e-05, 'aux_lr': 1.875e-06}
+DONE k0-s2026122801-m0-p1_at_adamw
+SMOKE PASSED k0-s2026122801-m0-p1_at_adamw 520m-adamw seconds 37.3 train_M 1.4407555162906647 {'norm': 0.039008157097913346, 'relative': 2.5465751753529785e-05}
+START k0-s2026122801-m0-adamw_ref adamw 0.0001 13883bb1433c8ec435daa4483e7c13db3933fa181c2882cada8b6505b2823d63 1.2b-adamw
+SMOKE STEPS k0-s2026122801-m0-adamw_ref [{'step': 1, 'arm': 'adamw', 'train_loss': 1.1729919463396072, 'target_tokens': 4453, 'grad_norm': 10.152338027954102, 'lr': 2.0833333333333334e-06, 'aux_lr': 6.249999999999999e-07}, {'step': 2, 'arm': 'adamw', 'train_loss': 1.0030587166547775, 'target_tokens': 4230, 'grad_norm': 8.918194770812988, 'lr': 4.166666666666667e-06, 'aux_lr': 1.2499999999999999e-06}]
+RESUME POINT 2
+DONE k0-s2026122801-m0-adamw_ref
+SMOKE PASSED k0-s2026122801-m0-adamw_ref 1.2b-adamw seconds 140.0 train_M 0.5702749863266945 {'norm': 0.36853169052976165, 'relative': 0.0004001612619651062}
+START k0-s2026122801-m0-muon_at_adamw muon 0.00066 13883bb1433c8ec435daa4483e7c13db3933fa181c2882cada8b6505b2823d63 1.2b-adamw
+SMOKE STEPS k0-s2026122801-m0-muon_at_adamw [{'step': 1, 'arm': 'muon', 'train_loss': 1.1729919463396072, 'target_tokens': 4453, 'grad_norm': 10.152338027954102, 'lr': 1.3749999999999999e-05, 'aux_lr': 6.249999999999999e-07}, {'step': 2, 'arm': 'muon', 'train_loss': 1.1846799552440643, 'target_tokens': 4230, 'grad_norm': 10.596416473388672, 'lr': 2.7499999999999998e-05, 'aux_lr': 1.2499999999999999e-06}]
+RESUME POINT 2
+DONE k0-s2026122801-m0-muon_at_adamw
+SMOKE PASSED k0-s2026122801-m0-muon_at_adamw 1.2b-adamw seconds 134.7 train_M 1.3333876207470894 {'norm': 0.028161271257673353, 'relative': 3.057823827528391e-05}
+START k0-s2026122801-m0-p1_at_adamw p1 0.0006 13883bb1433c8ec435daa4483e7c13db3933fa181c2882cada8b6505b2823d63 1.2b-adamw
+SMOKE STEP k0-s2026122801-m0-p1_at_adamw 1 {'train_loss': 1.1729919463396072, 'target_tokens': 4453, 'grad_norm': 10.152338027954102, 'lr': 1.2499999999999999e-05, 'aux_lr': 6.249999999999999e-07}
+SMOKE STEP k0-s2026122801-m0-p1_at_adamw 2 {'train_loss': 1.130899965763092, 'target_tokens': 4230, 'grad_norm': 10.124937057495117, 'lr': 2.4999999999999998e-05, 'aux_lr': 1.2499999999999999e-06}
+RESUME POINT 2
+SMOKE STEP k0-s2026122801-m0-p1_at_adamw 3 {'train_loss': 1.003285713493824, 'target_tokens': 4224, 'grad_norm': 8.898073196411133, 'lr': 3.75e-05, 'aux_lr': 1.875e-06}
+SMOKE STEP k0-s2026122801-m0-p1_at_adamw 3 {'train_loss': 1.003285713493824, 'target_tokens': 4224, 'grad_norm': 8.898073196411133, 'lr': 3.75e-05, 'aux_lr': 1.875e-06}
+DONE k0-s2026122801-m0-p1_at_adamw
+SMOKE PASSED k0-s2026122801-m0-p1_at_adamw 1.2b-adamw seconds 115.0 train_M 0.9860192611813545 {'norm': 0.05955071778568447, 'relative': 6.466171293381066e-05}

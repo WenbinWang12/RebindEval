@@ -1,0 +1,3695 @@
+{
+ "new_widths": {
+  "complete": false,
+  "overall": "replicated",
+  "reading": {
+   "Rebind": {
+    "contrasts": {
+     "distance: adamw* - adamw": {
+      "hi95": -0.439453125,
+      "lo95": -4.39453125,
+      "mean": -2.2623697916666665,
+      "orders": [
+       2026122801,
+       2026122803,
+       2026122802,
+       2026122804
+      ],
+      "resampled": "families and orders"
+     },
+     "distance: muon - muon*": {
+      "hi95": 1.5625,
+      "lo95": -2.262369791666667,
+      "mean": -0.6184895833333335,
+      "orders": [
+       2026122801,
+       2026122803,
+       2026122802,
+       2026122804
+      ],
+      "resampled": "families and orders"
+     },
+     "far: muon - adamw*": {
+      "hi95": 1.2695312499999998,
+      "lo95": -1.4322916666666667,
+      "mean": -0.2604166666666667,
+      "orders": [
+       2026122801,
+       2026122803,
+       2026122802,
+       2026122804
+      ],
+      "resampled": "families and orders"
+     },
+     "ladder: adamw@2e-4 - adamw": {
+      "hi95": -1.07421875,
+      "lo95": -4.231770833333334,
+      "mean": -2.604166666666667,
+      "orders": [
+       2026122801,
+       2026122802
+      ],
+      "resampled": "families, one order per rotation"
+     },
+     "ladder: adamw@3e-4 - adamw": {
+      "hi95": -2.180989583333333,
+      "lo95": -7.259114583333332,
+      "mean": -4.4921875,
+      "orders": [
+       2026122801,
+       2026122802
+      ],
+      "resampled": "families, one order per rotation"
+     },
+     "native: muon - adamw": {
+      "hi95": -1.0091145833333333,
+      "lo95": -4.1015625,
+      "mean": -2.5227864583333335,
+      "orders": [
+       2026122801,
+       2026122803,
+       2026122802,
+       2026122804
+      ],
+      "resampled": "families and orders"
+     },
+     "near: muon* - adamw": {
+      "hi95": -0.2604166666666665,
+      "lo95": -4.427083333333333,
+      "mean": -1.9042968750000002,
+      "orders": [
+       2026122801,
+       2026122803,
+       2026122802,
+       2026122804
+      ],
+      "resampled": "families and orders"
+     },
+     "near: p1* - adamw": {
+      "hi95": -0.9765625000000001,
+      "lo95": -2.907986111111111,
+      "mean": -1.953125,
+      "orders": [
+       2026122801,
+       2026122803,
+       2026122802
+      ],
+      "resampled": "families only"
+     },
+     "near: p1* - muon*": {
+      "hi95": 0.3038194444444445,
+      "lo95": -1.410590277777778,
+      "mean": -0.5859375,
+      "orders": [
+       2026122801,
+       2026122803,
+       2026122802
+      ],
+      "resampled": "families only"
+     },
+     "slope: adamw on log displacement": {
+      "hi95": -2.0721984793322576,
+      "lo95": -6.9718837047841085,
+      "mean": -4.331438109797315,
+      "orders": [
+       2026122801,
+       2026122802
+      ],
+      "resampled": "families, one order per rotation"
+     }
+    },
+    "distance": "AdamW only",
+    "flattening": "no effect of flattening shown",
+    "gap": "deficit at AdamW's distance only",
+    "muon_better_at": [],
+    "predictions": {
+     "J1": {
+      "contrast": "near: muon* - adamw",
+      "hi95": -0.2604166666666665,
+      "lo95": -4.427083333333333,
+      "mean": -1.9042968750000002,
+      "orders": [
+       2026122801,
+       2026122803,
+       2026122802,
+       2026122804
+      ],
+      "predicted": "negative",
+      "resampled": "families and orders",
+      "verdict": "supported"
+     },
+     "J2": {
+      "contrast": "distance: adamw* - adamw",
+      "hi95": -0.439453125,
+      "lo95": -4.39453125,
+      "mean": -2.2623697916666665,
+      "orders": [
+       2026122801,
+       2026122803,
+       2026122802,
+       2026122804
+      ],
+      "predicted": "negative",
+      "resampled": "families and orders",
+      "verdict": "supported"
+     },
+     "J3": {
+      "contrast": "near: p1* - adamw",
+      "hi95": -0.9765625000000001,
+      "lo95": -2.907986111111111,
+      "mean": -1.953125,
+      "orders": [
+       2026122801,
+       2026122803,
+       2026122802
+      ],
+      "predicted": "negative",
+      "resampled": "families only",
+      "verdict": "supported"
+     },
+     "J4": {
+      "contrast": "distance: muon - muon*",
+      "hi95": 1.5625,
+      "lo95": -2.262369791666667,
+      "mean": -0.6184895833333335,
+      "orders": [
+       2026122801,
+       2026122803,
+       2026122802,
+       2026122804
+      ],
+      "predicted": "negative",
+      "resampled": "families and orders",
+      "verdict": "same direction, interval includes zero"
+     },
+     "J5": {
+      "contrast": "slope: adamw on log displacement",
+      "hi95": -2.0721984793322576,
+      "lo95": -6.9718837047841085,
+      "mean": -4.331438109797315,
+      "orders": [
+       2026122801,
+       2026122802
+      ],
+      "predicted": "negative",
+      "resampled": "families, one order per rotation",
+      "verdict": "supported"
+     }
+    },
+    "reading": "distance and family"
+   },
+   "as_given": {
+    "contrasts": {
+     "distance: adamw* - adamw": {
+      "hi95": 19.889322916666664,
+      "lo95": 10.383707682291666,
+      "mean": 15.071614583333336,
+      "orders": [
+       2026122801,
+       2026122803,
+       2026122802,
+       2026122804
+      ],
+      "resampled": "families and orders"
+     },
+     "distance: muon - muon*": {
+      "hi95": 9.602864583333334,
+      "lo95": -5.56640625,
+      "mean": 2.001953125,
+      "orders": [
+       2026122801,
+       2026122803,
+       2026122802,
+       2026122804
+      ],
+      "resampled": "families and orders"
+     },
+     "far: muon - adamw*": {
+      "hi95": -0.78125,
+      "lo95": -10.44921875,
+      "mean": -5.631510416666666,
+      "orders": [
+       2026122801,
+       2026122803,
+       2026122802,
+       2026122804
+      ],
+      "resampled": "families and orders"
+     },
+     "ladder: adamw@2e-4 - adamw": {
+      "hi95": 23.046875,
+      "lo95": 16.276041666666668,
+      "mean": 19.7265625,
+      "orders": [
+       2026122801,
+       2026122802
+      ],
+      "resampled": "families, one order per rotation"
+     },
+     "ladder: adamw@3e-4 - adamw": {
+      "hi95": 27.05078125,
+      "lo95": 19.498697916666668,
+      "mean": 23.307291666666668,
+      "orders": [
+       2026122801,
+       2026122802
+      ],
+      "resampled": "families, one order per rotation"
+     },
+     "native: muon - adamw": {
+      "hi95": 12.272135416666664,
+      "lo95": 6.591796875,
+      "mean": 9.440104166666666,
+      "orders": [
+       2026122801,
+       2026122803,
+       2026122802,
+       2026122804
+      ],
+      "resampled": "families and orders"
+     },
+     "near: muon* - adamw": {
+      "hi95": 14.746093749999998,
+      "lo95": 0.3255208333333333,
+      "mean": 7.438151041666666,
+      "orders": [
+       2026122801,
+       2026122803,
+       2026122802,
+       2026122804
+      ],
+      "resampled": "families and orders"
+     },
+     "near: p1* - adamw": {
+      "hi95": 17.925347222222225,
+      "lo95": 11.957465277777779,
+      "mean": 14.713541666666666,
+      "orders": [
+       2026122801,
+       2026122803,
+       2026122802
+      ],
+      "resampled": "families only"
+     },
+     "near: p1* - muon*": {
+      "hi95": 12.348090277777777,
+      "lo95": 7.443576388888889,
+      "mean": 9.93923611111111,
+      "orders": [
+       2026122801,
+       2026122803,
+       2026122802
+      ],
+      "resampled": "families only"
+     },
+     "slope: adamw on log displacement": {
+      "hi95": 27.917329451004594,
+      "lo95": 20.441099538613877,
+      "mean": 24.24347964352106,
+      "orders": [
+       2026122801,
+       2026122802
+      ],
+      "resampled": "families, one order per rotation"
+     }
+    },
+    "distance": "AdamW only",
+    "flattening": "flattening helps",
+    "gap": "deficit at AdamW's distance only",
+    "muon_better_at": [
+     "far: muon - adamw*"
+    ],
+    "predictions": {
+     "J1": {
+      "contrast": "near: muon* - adamw",
+      "hi95": 14.746093749999998,
+      "lo95": 0.3255208333333333,
+      "mean": 7.438151041666666,
+      "orders": [
+       2026122801,
+       2026122803,
+       2026122802,
+       2026122804
+      ],
+      "predicted": "positive",
+      "resampled": "families and orders",
+      "verdict": "supported"
+     },
+     "J2": {
+      "contrast": "distance: adamw* - adamw",
+      "hi95": 19.889322916666664,
+      "lo95": 10.383707682291666,
+      "mean": 15.071614583333336,
+      "orders": [
+       2026122801,
+       2026122803,
+       2026122802,
+       2026122804
+      ],
+      "predicted": "positive",
+      "resampled": "families and orders",
+      "verdict": "supported"
+     },
+     "J3": {
+      "contrast": "near: p1* - adamw",
+      "hi95": 17.925347222222225,
+      "lo95": 11.957465277777779,
+      "mean": 14.713541666666666,
+      "orders": [
+       2026122801,
+       2026122803,
+       2026122802
+      ],
+      "predicted": "positive",
+      "resampled": "families only",
+      "verdict": "supported"
+     },
+     "J4": {
+      "contrast": "distance: muon - muon*",
+      "hi95": 9.602864583333334,
+      "lo95": -5.56640625,
+      "mean": 2.001953125,
+      "orders": [
+       2026122801,
+       2026122803,
+       2026122802,
+       2026122804
+      ],
+      "predicted": "positive",
+      "resampled": "families and orders",
+      "verdict": "same direction, interval includes zero"
+     },
+     "J5": {
+      "contrast": "slope: adamw on log displacement",
+      "hi95": 27.917329451004594,
+      "lo95": 20.441099538613877,
+      "mean": 24.24347964352106,
+      "orders": [
+       2026122801,
+       2026122802
+      ],
+      "predicted": "positive",
+      "resampled": "families, one order per rotation",
+      "verdict": "supported"
+     }
+    },
+    "reading": "distance and family"
+   },
+   "neutral_C": {
+    "contrasts": {
+     "distance: adamw* - adamw": {
+      "hi95": -0.8680455619657713,
+      "lo95": -1.5210700974209466,
+      "mean": -1.188261644734376,
+      "orders": [
+       2026122801,
+       2026122803,
+       2026122802,
+       2026122804
+      ],
+      "resampled": "families and orders"
+     },
+     "distance: muon - muon*": {
+      "hi95": -0.8612246738596633,
+      "lo95": -1.521334112996523,
+      "mean": -1.1912224748500977,
+      "orders": [
+       2026122801,
+       2026122803,
+       2026122802,
+       2026122804
+      ],
+      "resampled": "families and orders"
+     },
+     "far: muon - adamw*": {
+      "hi95": 0.7211162368394073,
+      "lo95": -0.21285728026192646,
+      "mean": 0.25883296496036357,
+      "orders": [
+       2026122801,
+       2026122803,
+       2026122802,
+       2026122804
+      ],
+      "resampled": "families and orders"
+     },
+     "ladder: adamw@2e-4 - adamw": {
+      "hi95": -1.019420753162666,
+      "lo95": -1.6478738152537038,
+      "mean": -1.3322719026871765,
+      "orders": [
+       2026122801,
+       2026122802
+      ],
+      "resampled": "families, one order per rotation"
+     },
+     "ladder: adamw@3e-4 - adamw": {
+      "hi95": -1.775692786511752,
+      "lo95": -2.583007552898884,
+      "mean": -2.172916296261172,
+      "orders": [
+       2026122801,
+       2026122802
+      ],
+      "resampled": "families, one order per rotation"
+     },
+     "native: muon - adamw": {
+      "hi95": -0.7182639031246343,
+      "lo95": -1.1668649267987954,
+      "mean": -0.9294286797740126,
+      "orders": [
+       2026122801,
+       2026122803,
+       2026122802,
+       2026122804
+      ],
+      "resampled": "families and orders"
+     },
+     "near: muon* - adamw": {
+      "hi95": 0.6538360276122152,
+      "lo95": -0.15388074102122543,
+      "mean": 0.261793795076085,
+      "orders": [
+       2026122801,
+       2026122803,
+       2026122802,
+       2026122804
+      ],
+      "resampled": "families and orders"
+     },
+     "near: p1* - adamw": {
+      "hi95": -0.23191116708695045,
+      "lo95": -0.7573336155831545,
+      "mean": -0.4958916159477411,
+      "orders": [
+       2026122801,
+       2026122803,
+       2026122802
+      ],
+      "resampled": "families only"
+     },
+     "near: p1* - muon*": {
+      "hi95": -0.3276256910960178,
+      "lo95": -1.0298825942237402,
+      "mean": -0.6835515119663113,
+      "orders": [
+       2026122801,
+       2026122803,
+       2026122802
+      ],
+      "resampled": "families only"
+     },
+     "slope: adamw on log displacement": {
+      "hi95": -1.7522542305215527,
+      "lo95": -2.5582507694978114,
+      "mean": -2.1492419555803277,
+      "orders": [
+       2026122801,
+       2026122802
+      ],
+      "resampled": "families, one order per rotation"
+     }
+    },
+    "distance": "both optimizers lose with distance",
+    "flattening": "flattening helps",
+    "gap": "no deficit shown at equal displacement",
+    "muon_better_at": [],
+    "predictions": {
+     "J1": {
+      "contrast": "near: muon* - adamw",
+      "hi95": 0.6538360276122152,
+      "lo95": -0.15388074102122543,
+      "mean": 0.261793795076085,
+      "orders": [
+       2026122801,
+       2026122803,
+       2026122802,
+       2026122804
+      ],
+      "predicted": "negative",
+      "resampled": "families and orders",
+      "verdict": "opposite direction, interval includes zero"
+     },
+     "J2": {
+      "contrast": "distance: adamw* - adamw",
+      "hi95": -0.8680455619657713,
+      "lo95": -1.5210700974209466,
+      "mean": -1.188261644734376,
+      "orders": [
+       2026122801,
+       2026122803,
+       2026122802,
+       2026122804
+      ],
+      "predicted": "negative",
+      "resampled": "families and orders",
+      "verdict": "supported"
+     },
+     "J3": {
+      "contrast": "near: p1* - adamw",
+      "hi95": -0.23191116708695045,
+      "lo95": -0.7573336155831545,
+      "mean": -0.4958916159477411,
+      "orders": [
+       2026122801,
+       2026122803,
+       2026122802
+      ],
+      "predicted": "negative",
+      "resampled": "families only",
+      "verdict": "supported"
+     },
+     "J4": {
+      "contrast": "distance: muon - muon*",
+      "hi95": -0.8612246738596633,
+      "lo95": -1.521334112996523,
+      "mean": -1.1912224748500977,
+      "orders": [
+       2026122801,
+       2026122803,
+       2026122802,
+       2026122804
+      ],
+      "predicted": "negative",
+      "resampled": "families and orders",
+      "verdict": "supported"
+     },
+     "J5": {
+      "contrast": "slope: adamw on log displacement",
+      "hi95": -1.7522542305215527,
+      "lo95": -2.5582507694978114,
+      "mean": -2.1492419555803277,
+      "orders": [
+       2026122801,
+       2026122802
+      ],
+      "predicted": "negative",
+      "resampled": "families, one order per rotation",
+      "verdict": "supported"
+     }
+    },
+    "reading": "distance"
+   }
+  },
+  "widths": [
+   "130m",
+   "520m",
+   "1.2b"
+  ]
+ },
+ "widths": {
+  "1.2b": {
+   "base": "1.2b-adamw",
+   "complete": true,
+   "displacement": {
+    "adamw_at_muon": 56.73797140202397,
+    "adamw_lr2e-4": 84.25763645528201,
+    "adamw_lr3e-4": 125.40862689502023,
+    "adamw_ref": 42.76298921977044,
+    "muon_at_adamw": 42.73141506466093,
+    "muon_ref": 56.61347852612363,
+    "p1_at_adamw": 42.857154250477095
+   },
+   "failed": [],
+   "low_fit": [],
+   "matched": {
+    "adamw_at_muon": {
+     "of": 4,
+     "rates": [
+      0.0001348747001943731,
+      0.00013345644049618445,
+      0.000135407431032985,
+      0.00013452769332353382,
+      0.00013287869938286896,
+      0.0001332690667480597,
+      0.00013162521318537743,
+      0.00013107816729947958
+     ],
+     "ratios": [
+      1.0044351928428978,
+      1.0041851344782076,
+      0.9992722114261574,
+      1.0060749233058137,
+      1.0005023998230191,
+      1.0022472599986754,
+      0.9984535148108199,
+      1.0023324122461565
+     ],
+     "runs": 13,
+     "units": 8
+    },
+    "muon_at_adamw": {
+     "of": 4,
+     "rates": [
+      0.0007480457970891149,
+      0.0007567504454736384,
+      0.0007546616179700459,
+      0.0007481184595331796,
+      0.0007549763183049296,
+      0.0007638075943478882,
+      0.000768680358470058,
+      0.0007657377520460547
+     ],
+     "ratios": [
+      1.0082907865726023,
+      0.9939955803644045,
+      0.992623849805343,
+      1.007596563840503,
+      0.9901937479327467,
+      1.0008243733255928,
+      1.0058435697390438,
+      0.9948007616838819
+     ],
+     "runs": 15,
+     "units": 8
+    },
+    "p1_at_adamw": {
+     "of": 4,
+     "rates": [
+      0.0005545362059863777,
+      0.0005614542354958671,
+      0.0005609177285605497,
+      0.0005657716382057241,
+      0.0005595457233254661,
+      0.0005650951666640314,
+      0.0005674646928743906,
+      0.0005646611458158453
+     ],
+     "ratios": [
+      0.9903447555832992,
+      0.9982246922297943,
+      0.9953643931525745,
+      1.0099480963780447,
+      1.0054154850282293,
+      1.009513788765914,
+      1.001381077353166,
+      1.007478605440918
+     ],
+     "runs": 13,
+     "units": 8
+    }
+   },
+   "microbatch": 4,
+   "native_displacement_ratio": 1.3238896428678506,
+   "not_matched": {},
+   "orders": [
+    2026122801,
+    2026122803,
+    2026122802,
+    2026122804
+   ],
+   "pending": [],
+   "pending_in_other_blocks": [],
+   "pieces": {
+    "native": -0.390625,
+    "orders": [
+     2026122801,
+     2026122803,
+     2026122802,
+     2026122804
+    ],
+    "through_adamw": {
+     "at_equal_displacement": 1.904296875,
+     "distance": -2.294921875
+    },
+    "through_muon": {
+     "at_equal_displacement": -0.29296875,
+     "distance": -0.09765625
+    }
+   },
+   "plan": "13883bb1433c8ec435daa4483e7c13db3933fa181c2882cada8b6505b2823d63",
+   "reading": {
+    "Rebind": {
+     "contrasts": {
+      "distance: adamw* - adamw": {
+       "hi95": 0.146484375,
+       "lo95": -5.322265625,
+       "mean": -2.294921875,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "distance: muon - muon*": {
+       "hi95": 3.41796875,
+       "lo95": -2.490234375,
+       "mean": -0.09765625,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "far: muon - adamw*": {
+       "hi95": 4.8828125,
+       "lo95": -0.48828125,
+       "mean": 1.904296875,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "ladder: adamw@2e-4 - adamw": {
+       "hi95": -1.07421875,
+       "lo95": -7.8125,
+       "mean": -4.1015625,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      },
+      "ladder: adamw@3e-4 - adamw": {
+       "hi95": -1.66015625,
+       "lo95": -8.7890625,
+       "mean": -4.8828125,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      },
+      "native: muon - adamw": {
+       "hi95": 1.171875,
+       "lo95": -2.1484375,
+       "mean": -0.390625,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: muon* - adamw": {
+       "hi95": 2.83203125,
+       "lo95": -3.955078125,
+       "mean": -0.29296875,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: p1* - adamw": {
+       "hi95": -0.68359375,
+       "lo95": -5.95703125,
+       "mean": -2.978515625,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: p1* - muon*": {
+       "hi95": -0.29296875,
+       "lo95": -6.787109375,
+       "mean": -2.685546875,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "slope: adamw on log displacement": {
+       "hi95": -1.5656432276514658,
+       "lo95": -8.482920510231875,
+       "mean": -4.671813862102434,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      }
+     },
+     "distance": "not shown",
+     "flattening": "flattening helps",
+     "gap": "no deficit shown at equal displacement",
+     "muon_better_at": [],
+     "predictions": {
+      "J1": {
+       "contrast": "near: muon* - adamw",
+       "hi95": 2.83203125,
+       "lo95": -3.955078125,
+       "mean": -0.29296875,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "negative",
+       "resampled": "families and orders",
+       "verdict": "same direction, interval includes zero"
+      },
+      "J2": {
+       "contrast": "distance: adamw* - adamw",
+       "hi95": 0.146484375,
+       "lo95": -5.322265625,
+       "mean": -2.294921875,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "negative",
+       "resampled": "families and orders",
+       "verdict": "same direction, interval includes zero"
+      },
+      "J3": {
+       "contrast": "near: p1* - adamw",
+       "hi95": -0.68359375,
+       "lo95": -5.95703125,
+       "mean": -2.978515625,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "negative",
+       "resampled": "families and orders",
+       "verdict": "supported"
+      },
+      "J4": {
+       "contrast": "distance: muon - muon*",
+       "hi95": 3.41796875,
+       "lo95": -2.490234375,
+       "mean": -0.09765625,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "negative",
+       "resampled": "families and orders",
+       "verdict": "same direction, interval includes zero"
+      },
+      "J5": {
+       "contrast": "slope: adamw on log displacement",
+       "hi95": -1.5656432276514658,
+       "lo95": -8.482920510231875,
+       "mean": -4.671813862102434,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "predicted": "negative",
+       "resampled": "families, one order per rotation",
+       "verdict": "supported"
+      }
+     },
+     "reading": "neither shown"
+    },
+    "as_given": {
+     "contrasts": {
+      "distance: adamw* - adamw": {
+       "hi95": 20.557861328124893,
+       "lo95": 2.44140625,
+       "mean": 11.279296875,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "distance: muon - muon*": {
+       "hi95": 5.46875,
+       "lo95": -8.984375,
+       "mean": -1.5625,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "far: muon - adamw*": {
+       "hi95": 3.7109375,
+       "lo95": -19.580078125,
+       "mean": -7.6171875,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "ladder: adamw@2e-4 - adamw": {
+       "hi95": 17.28515625,
+       "lo95": 9.08203125,
+       "mean": 13.0859375,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      },
+      "ladder: adamw@3e-4 - adamw": {
+       "hi95": 23.33984375,
+       "lo95": 14.0625,
+       "mean": 19.04296875,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      },
+      "native: muon - adamw": {
+       "hi95": 11.5234375,
+       "lo95": -4.58984375,
+       "mean": 3.662109375,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: muon* - adamw": {
+       "hi95": 18.26171875,
+       "lo95": -7.8125,
+       "mean": 5.224609375,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: p1* - adamw": {
+       "hi95": 19.921875,
+       "lo95": 5.37109375,
+       "mean": 12.451171875,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: p1* - muon*": {
+       "hi95": 25.5859375,
+       "lo95": -11.1328125,
+       "mean": 7.2265625,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "slope: adamw on log displacement": {
+       "hi95": 21.59686478972864,
+       "lo95": 13.221892561521651,
+       "mean": 17.718348718131963,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      }
+     },
+     "distance": "AdamW only",
+     "flattening": "no effect of flattening shown",
+     "gap": "no deficit shown at equal displacement",
+     "muon_better_at": [],
+     "predictions": {
+      "J1": {
+       "contrast": "near: muon* - adamw",
+       "hi95": 18.26171875,
+       "lo95": -7.8125,
+       "mean": 5.224609375,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "positive",
+       "resampled": "families and orders",
+       "verdict": "same direction, interval includes zero"
+      },
+      "J2": {
+       "contrast": "distance: adamw* - adamw",
+       "hi95": 20.557861328124893,
+       "lo95": 2.44140625,
+       "mean": 11.279296875,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "positive",
+       "resampled": "families and orders",
+       "verdict": "supported"
+      },
+      "J3": {
+       "contrast": "near: p1* - adamw",
+       "hi95": 19.921875,
+       "lo95": 5.37109375,
+       "mean": 12.451171875,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "positive",
+       "resampled": "families and orders",
+       "verdict": "supported"
+      },
+      "J4": {
+       "contrast": "distance: muon - muon*",
+       "hi95": 5.46875,
+       "lo95": -8.984375,
+       "mean": -1.5625,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "positive",
+       "resampled": "families and orders",
+       "verdict": "opposite direction, interval includes zero"
+      },
+      "J5": {
+       "contrast": "slope: adamw on log displacement",
+       "hi95": 21.59686478972864,
+       "lo95": 13.221892561521651,
+       "mean": 17.718348718131963,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "predicted": "positive",
+       "resampled": "families, one order per rotation",
+       "verdict": "supported"
+      }
+     },
+     "reading": "distance"
+    },
+    "neutral_C": {
+     "contrasts": {
+      "distance: adamw* - adamw": {
+       "hi95": 0.09569636265947049,
+       "lo95": -0.8579278888217465,
+       "mean": -0.35861626283049464,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "distance: muon - muon*": {
+       "hi95": -0.7959320161424008,
+       "lo95": -1.8175207865762768,
+       "mean": -1.3288961264237256,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "far: muon - adamw*": {
+       "hi95": 0.9911145556150471,
+       "lo95": -1.1752662384485417,
+       "mean": -0.08546774334718726,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "ladder: adamw@2e-4 - adamw": {
+       "hi95": -0.8413200833663714,
+       "lo95": -1.7953215931987905,
+       "mean": -1.29981983867658,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      },
+      "ladder: adamw@3e-4 - adamw": {
+       "hi95": -1.5121724264811105,
+       "lo95": -2.813311335757078,
+       "mean": -2.1485990246015607,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      },
+      "native: muon - adamw": {
+       "hi95": 0.8058121605690814,
+       "lo95": -1.690808721440672,
+       "mean": -0.44408400617768184,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: muon* - adamw": {
+       "hi95": 1.8822892165598508,
+       "lo95": -0.07403316960875068,
+       "mean": 0.8848121202460435,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: p1* - adamw": {
+       "hi95": 0.2091249069624513,
+       "lo95": -1.1513671350728563,
+       "mean": -0.4311934483775527,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: p1* - muon*": {
+       "hi95": -0.388632242739774,
+       "lo95": -2.250916137850468,
+       "mean": -1.3160055686235963,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "slope: adamw on log displacement": {
+       "hi95": -1.3947689922058826,
+       "lo95": -2.5856484499932018,
+       "mean": -1.979321934920906,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      }
+     },
+     "distance": "Muon only",
+     "flattening": "flattening helps",
+     "gap": "no deficit shown at equal displacement",
+     "muon_better_at": [],
+     "predictions": {
+      "J1": {
+       "contrast": "near: muon* - adamw",
+       "hi95": 1.8822892165598508,
+       "lo95": -0.07403316960875068,
+       "mean": 0.8848121202460435,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "negative",
+       "resampled": "families and orders",
+       "verdict": "opposite direction, interval includes zero"
+      },
+      "J2": {
+       "contrast": "distance: adamw* - adamw",
+       "hi95": 0.09569636265947049,
+       "lo95": -0.8579278888217465,
+       "mean": -0.35861626283049464,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "negative",
+       "resampled": "families and orders",
+       "verdict": "same direction, interval includes zero"
+      },
+      "J3": {
+       "contrast": "near: p1* - adamw",
+       "hi95": 0.2091249069624513,
+       "lo95": -1.1513671350728563,
+       "mean": -0.4311934483775527,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "negative",
+       "resampled": "families and orders",
+       "verdict": "same direction, interval includes zero"
+      },
+      "J4": {
+       "contrast": "distance: muon - muon*",
+       "hi95": -0.7959320161424008,
+       "lo95": -1.8175207865762768,
+       "mean": -1.3288961264237256,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "negative",
+       "resampled": "families and orders",
+       "verdict": "supported"
+      },
+      "J5": {
+       "contrast": "slope: adamw on log displacement",
+       "hi95": -1.3947689922058826,
+       "lo95": -2.5856484499932018,
+       "mean": -1.979321934920906,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "predicted": "negative",
+       "resampled": "families, one order per rotation",
+       "verdict": "supported"
+      }
+     },
+     "reading": "neither shown"
+    }
+   },
+   "seen": {
+    "adamw_at_muon": 96.484375,
+    "adamw_lr2e-4": 94.3359375,
+    "adamw_lr3e-4": 95.99609375,
+    "adamw_ref": 98.6328125,
+    "muon_at_adamw": 98.095703125,
+    "muon_ref": 97.900390625,
+    "p1_at_adamw": 93.45703125
+   },
+   "tolerance": 0.01
+  },
+  "130m": {
+   "base": "130m-adamw",
+   "complete": true,
+   "displacement": {
+    "adamw_at_muon": 46.28486431073739,
+    "adamw_lr2e-4": 31.89629679727508,
+    "adamw_lr3e-4": 44.71355468063015,
+    "adamw_ref": 18.730551808283238,
+    "muon_at_adamw": 18.766963111899557,
+    "muon_ref": 46.38302162539789,
+    "p1_at_adamw": 18.720366870178694
+   },
+   "failed": [],
+   "low_fit": [],
+   "matched": {
+    "adamw_at_muon": {
+     "of": 4,
+     "rates": [
+      0.0003109019960981893,
+      0.00031367513847339553,
+      0.0003041693550038792,
+      0.00031041214489470234,
+      0.000311368227389022,
+      0.0003116303744187435,
+      0.00031050765283506087,
+      0.00031194554667912926
+     ],
+     "ratios": [
+      0.9935905107155099,
+      1.0063348520796267,
+      0.9938609942656081,
+      1.0034477104577602,
+      0.9916418274391108,
+      0.9967752031395969,
+      1.0022289507456703,
+      0.9951507300264727
+     ],
+     "runs": 11,
+     "units": 8
+    },
+    "muon_at_adamw": {
+     "of": 4,
+     "rates": [
+      0.0003644007900008381,
+      0.00036149642369693387,
+      0.0003655941010561552,
+      0.0003641778840864241,
+      0.00035511387480142666,
+      0.00035259803391273425,
+      0.0003586370195163813,
+      0.00035536838669824873
+     ],
+     "ratios": [
+      0.9992072880491704,
+      0.9967405241197993,
+      1.0017169897335803,
+      0.9984322689708442,
+      1.0026110268013437,
+      1.004152885613293,
+      1.0054177115666836,
+      1.0074739671326831
+     ],
+     "runs": 9,
+     "units": 8
+    },
+    "p1_at_adamw": {
+     "of": 4,
+     "rates": [
+      0.00037315198703489203,
+      0.0003706980848066595,
+      0.00037465201953155514,
+      0.00037328577785462793,
+      0.000364534173972626,
+      0.0003679636979441082,
+      0.0003699125946501399,
+      0.00036478009119122383
+     ],
+     "ratios": [
+      0.9983796217816336,
+      0.9989488715352931,
+      1.0078126526047424,
+      0.9964665567217125,
+      1.0054230209740727,
+      0.9988613705275046,
+      0.994109828936997,
+      0.9955811573948965
+     ],
+     "runs": 12,
+     "units": 8
+    }
+   },
+   "microbatch": 16,
+   "native_displacement_ratio": 2.476329693868702,
+   "not_matched": {},
+   "orders": [
+    2026122801,
+    2026122803,
+    2026122802,
+    2026122804
+   ],
+   "pending": [],
+   "pending_in_other_blocks": [],
+   "pieces": {
+    "native": -2.685546875,
+    "orders": [
+     2026122801,
+     2026122803,
+     2026122802,
+     2026122804
+    ],
+    "through_adamw": {
+     "at_equal_displacement": -1.318359375,
+     "distance": -1.3671875
+    },
+    "through_muon": {
+     "at_equal_displacement": -3.466796875,
+     "distance": 0.78125
+    }
+   },
+   "plan": "a49ec8dbbfb0bf11db76d7922d9d1857e04ef0f03016d2e6236954484fc1d1e7",
+   "reading": {
+    "Rebind": {
+     "contrasts": {
+      "distance: adamw* - adamw": {
+       "hi95": 1.5625,
+       "lo95": -4.833984375,
+       "mean": -1.3671875,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "distance: muon - muon*": {
+       "hi95": 2.63671875,
+       "lo95": -0.68359375,
+       "mean": 0.78125,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "far: muon - adamw*": {
+       "hi95": 0.537109375,
+       "lo95": -4.1015625,
+       "mean": -1.318359375,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "ladder: adamw@2e-4 - adamw": {
+       "hi95": 0.29296875,
+       "lo95": -2.44140625,
+       "mean": -0.9765625,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      },
+      "ladder: adamw@3e-4 - adamw": {
+       "hi95": -0.390625,
+       "lo95": -4.296875,
+       "mean": -2.05078125,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      },
+      "native: muon - adamw": {
+       "hi95": -0.29296875,
+       "lo95": -6.34765625,
+       "mean": -2.685546875,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: muon* - adamw": {
+       "hi95": -0.9765625,
+       "lo95": -7.6171875,
+       "mean": -3.466796875,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: p1* - adamw": {
+       "hi95": 3.173828125,
+       "lo95": -1.85546875,
+       "mean": 0.5859375,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: p1* - muon*": {
+       "hi95": 8.0078125,
+       "lo95": 1.3671875,
+       "mean": 4.052734375,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "slope: adamw on log displacement": {
+       "hi95": -0.42795661919178746,
+       "lo95": -4.702900148952217,
+       "mean": -2.3057960567099975,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      }
+     },
+     "distance": "not shown",
+     "flattening": "flattening costs",
+     "gap": "deficit at AdamW's distance only",
+     "muon_better_at": [],
+     "predictions": {
+      "J1": {
+       "contrast": "near: muon* - adamw",
+       "hi95": -0.9765625,
+       "lo95": -7.6171875,
+       "mean": -3.466796875,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "negative",
+       "resampled": "families and orders",
+       "verdict": "supported"
+      },
+      "J2": {
+       "contrast": "distance: adamw* - adamw",
+       "hi95": 1.5625,
+       "lo95": -4.833984375,
+       "mean": -1.3671875,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "negative",
+       "resampled": "families and orders",
+       "verdict": "same direction, interval includes zero"
+      },
+      "J3": {
+       "contrast": "near: p1* - adamw",
+       "hi95": 3.173828125,
+       "lo95": -1.85546875,
+       "mean": 0.5859375,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "negative",
+       "resampled": "families and orders",
+       "verdict": "opposite direction, interval includes zero"
+      },
+      "J4": {
+       "contrast": "distance: muon - muon*",
+       "hi95": 2.63671875,
+       "lo95": -0.68359375,
+       "mean": 0.78125,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "negative",
+       "resampled": "families and orders",
+       "verdict": "opposite direction, interval includes zero"
+      },
+      "J5": {
+       "contrast": "slope: adamw on log displacement",
+       "hi95": -0.42795661919178746,
+       "lo95": -4.702900148952217,
+       "mean": -2.3057960567099975,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "predicted": "negative",
+       "resampled": "families, one order per rotation",
+       "verdict": "supported"
+      }
+     },
+     "reading": "family"
+    },
+    "as_given": {
+     "contrasts": {
+      "distance: adamw* - adamw": {
+       "hi95": 33.98559570312489,
+       "lo95": 17.48046875,
+       "mean": 25.341796875,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "distance: muon - muon*": {
+       "hi95": 13.8671875,
+       "lo95": -18.653564453125,
+       "mean": -2.5390625,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "far: muon - adamw*": {
+       "hi95": -0.48828125,
+       "lo95": -22.36328125,
+       "mean": -11.376953125,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "ladder: adamw@2e-4 - adamw": {
+       "hi95": 36.81640625,
+       "lo95": 25.78125,
+       "mean": 31.4453125,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      },
+      "ladder: adamw@3e-4 - adamw": {
+       "hi95": 27.63671875,
+       "lo95": 18.84765625,
+       "mean": 23.14453125,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      },
+      "native: muon - adamw": {
+       "hi95": 26.3671875,
+       "lo95": 1.953125,
+       "mean": 13.96484375,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: muon* - adamw": {
+       "hi95": 26.5625,
+       "lo95": 7.32421875,
+       "mean": 16.50390625,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: p1* - adamw": {
+       "hi95": 19.190673828124893,
+       "lo95": -1.708984375,
+       "mean": 8.0078125,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: p1* - muon*": {
+       "hi95": 4.835205078124893,
+       "lo95": -21.58203125,
+       "mean": -8.49609375,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "slope: adamw on log displacement": {
+       "hi95": 34.545425641679444,
+       "lo95": 24.00223283615108,
+       "mean": 29.176961341218824,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      }
+     },
+     "distance": "AdamW only",
+     "flattening": "no effect of flattening shown",
+     "gap": "deficit at AdamW's distance only",
+     "muon_better_at": [
+      "far: muon - adamw*"
+     ],
+     "predictions": {
+      "J1": {
+       "contrast": "near: muon* - adamw",
+       "hi95": 26.5625,
+       "lo95": 7.32421875,
+       "mean": 16.50390625,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "positive",
+       "resampled": "families and orders",
+       "verdict": "supported"
+      },
+      "J2": {
+       "contrast": "distance: adamw* - adamw",
+       "hi95": 33.98559570312489,
+       "lo95": 17.48046875,
+       "mean": 25.341796875,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "positive",
+       "resampled": "families and orders",
+       "verdict": "supported"
+      },
+      "J3": {
+       "contrast": "near: p1* - adamw",
+       "hi95": 19.190673828124893,
+       "lo95": -1.708984375,
+       "mean": 8.0078125,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "positive",
+       "resampled": "families and orders",
+       "verdict": "same direction, interval includes zero"
+      },
+      "J4": {
+       "contrast": "distance: muon - muon*",
+       "hi95": 13.8671875,
+       "lo95": -18.653564453125,
+       "mean": -2.5390625,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "positive",
+       "resampled": "families and orders",
+       "verdict": "opposite direction, interval includes zero"
+      },
+      "J5": {
+       "contrast": "slope: adamw on log displacement",
+       "hi95": 34.545425641679444,
+       "lo95": 24.00223283615108,
+       "mean": 29.176961341218824,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "predicted": "positive",
+       "resampled": "families, one order per rotation",
+       "verdict": "supported"
+      }
+     },
+     "reading": "distance and family"
+    },
+    "neutral_C": {
+     "contrasts": {
+      "distance: adamw* - adamw": {
+       "hi95": -0.7557136331157721,
+       "lo95": -1.7386458262648647,
+       "mean": -1.268650366566158,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "distance: muon - muon*": {
+       "hi95": -0.4900177910532983,
+       "lo95": -1.7314692470773947,
+       "mean": -1.1124968194505012,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "far: muon - adamw*": {
+       "hi95": 0.8751536771627616,
+       "lo95": -0.5635856046526645,
+       "mean": 0.12269958086185208,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "ladder: adamw@2e-4 - adamw": {
+       "hi95": -0.4609247487137612,
+       "lo95": -1.1945077346532997,
+       "mean": -0.8327152644260147,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      },
+      "ladder: adamw@3e-4 - adamw": {
+       "hi95": -1.2362866934467462,
+       "lo95": -2.1388064542997927,
+       "mean": -1.6882478889763464,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      },
+      "native: muon - adamw": {
+       "hi95": -0.6932064398154754,
+       "lo95": -1.5297807076471917,
+       "mean": -1.145950785704306,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: muon* - adamw": {
+       "hi95": 0.44654064843458613,
+       "lo95": -0.5342678389882107,
+       "mean": -0.03345396625380492,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: p1* - adamw": {
+       "hi95": 0.27425848340466474,
+       "lo95": -0.6329375227515822,
+       "mean": -0.1936199279749509,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: p1* - muon*": {
+       "hi95": 0.4489965153532502,
+       "lo95": -0.7840975741149829,
+       "mean": -0.1601659617211459,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "slope: adamw on log displacement": {
+       "hi95": -1.3757186278816822,
+       "lo95": -2.4255326739388834,
+       "mean": -1.9010272576600928,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      }
+     },
+     "distance": "both optimizers lose with distance",
+     "flattening": "no effect of flattening shown",
+     "gap": "no deficit shown at equal displacement",
+     "muon_better_at": [],
+     "predictions": {
+      "J1": {
+       "contrast": "near: muon* - adamw",
+       "hi95": 0.44654064843458613,
+       "lo95": -0.5342678389882107,
+       "mean": -0.03345396625380492,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "negative",
+       "resampled": "families and orders",
+       "verdict": "same direction, interval includes zero"
+      },
+      "J2": {
+       "contrast": "distance: adamw* - adamw",
+       "hi95": -0.7557136331157721,
+       "lo95": -1.7386458262648647,
+       "mean": -1.268650366566158,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "negative",
+       "resampled": "families and orders",
+       "verdict": "supported"
+      },
+      "J3": {
+       "contrast": "near: p1* - adamw",
+       "hi95": 0.27425848340466474,
+       "lo95": -0.6329375227515822,
+       "mean": -0.1936199279749509,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "negative",
+       "resampled": "families and orders",
+       "verdict": "same direction, interval includes zero"
+      },
+      "J4": {
+       "contrast": "distance: muon - muon*",
+       "hi95": -0.4900177910532983,
+       "lo95": -1.7314692470773947,
+       "mean": -1.1124968194505012,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "negative",
+       "resampled": "families and orders",
+       "verdict": "supported"
+      },
+      "J5": {
+       "contrast": "slope: adamw on log displacement",
+       "hi95": -1.3757186278816822,
+       "lo95": -2.4255326739388834,
+       "mean": -1.9010272576600928,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "predicted": "negative",
+       "resampled": "families, one order per rotation",
+       "verdict": "supported"
+      }
+     },
+     "reading": "distance"
+    }
+   },
+   "seen": {
+    "adamw_at_muon": 95.263671875,
+    "adamw_lr2e-4": 94.921875,
+    "adamw_lr3e-4": 95.41015625,
+    "adamw_ref": 92.724609375,
+    "muon_at_adamw": 82.6171875,
+    "muon_ref": 93.65234375,
+    "p1_at_adamw": 91.30859375
+   },
+   "tolerance": 0.01
+  },
+  "300m": {
+   "base": "300m-adamw",
+   "complete": false,
+   "displacement": {
+    "adamw_at_muon": 51.4446139213007,
+    "adamw_lr2e-4": 44.602976744789956,
+    "adamw_lr3e-4": 65.44191794848953,
+    "adamw_ref": 24.450497903044187,
+    "muon_at_adamw": 24.413653894540474,
+    "muon_ref": 51.59894232625742,
+    "p025_at_adamw": 24.390297478338116,
+    "p05_at_adamw": 24.37164886915435,
+    "p1_at_adamw": 24.482220400124348
+   },
+   "failed": [],
+   "low_fit": [],
+   "matched": {
+    "adamw_at_muon": {
+     "of": 8,
+     "rates": [
+      0.0002358288144686111,
+      0.00023665658945799662,
+      0.000233,
+      0.00023218320242388775,
+      0.000233,
+      0.000233,
+      0.000233
+     ],
+     "ratios": [
+      1.0032502059085635,
+      1.008957134988839,
+      0.9958010692152087,
+      0.991313628772191,
+      0.9923202811964311,
+      0.9968291642411747,
+      1.0032063264699933
+     ],
+     "runs": 16,
+     "units": 7
+    },
+    "muon_at_adamw": {
+     "of": 8,
+     "rates": [
+      0.0004554644409758187,
+      0.0004544614991743273,
+      0.00045814151948090574,
+      0.00044687927914041723,
+      0.00045412846280202873,
+      0.0004463169321703621,
+      0.000451134696292239,
+      0.0004499892471519719
+     ],
+     "ratios": [
+      0.9991776083500953,
+      0.9959408377315343,
+      1.000367851793718,
+      0.9975683768626559,
+      1.001873608058938,
+      0.9985496009493278,
+      0.9986079856031111,
+      0.9958134348848907
+     ],
+     "runs": 9,
+     "units": 8
+    },
+    "p025_at_adamw": {
+     "of": 8,
+     "rates": [
+      0.000327,
+      0.00032593705858436055,
+      0.00032837571073566086,
+      0.0003209077905181199,
+      0.0003309621000865796,
+      0.00032589621199976794,
+      0.00032373118709083047,
+      0.0003278163802435577
+     ],
+     "ratios": [
+      1.0002738577477293,
+      0.9977705174570749,
+      0.9944462144641925,
+      0.9951940247885547,
+      1.0026419733747303,
+      1.0003113598664035,
+      0.9912383081919977,
+      0.9984209953536481
+     ],
+     "runs": 11,
+     "units": 8
+    },
+    "p05_at_adamw": {
+     "of": 8,
+     "rates": [
+      0.000347,
+      0.000345214035502238,
+      0.0003477969174672193,
+      0.000339887320177782,
+      0.0003504698240754347,
+      0.0003456547797024454,
+      0.0003472390414616321,
+      0.00034207297858779626
+     ],
+     "ratios": [
+      1.0019896512589292,
+      0.9925308174458937,
+      0.9970567235071405,
+      0.9966027609862289,
+      0.9993170440437769,
+      0.9978582144003455,
+      0.9985210170815059,
+      0.990282021098211
+     ],
+     "runs": 11,
+     "units": 8
+    },
+    "p1_at_adamw": {
+     "of": 8,
+     "rates": [
+      0.00041,
+      0.00041033537078826024,
+      0.0004134054888014546,
+      0.00040400382142189616,
+      0.00041005743697636153,
+      0.00040353390986840574,
+      0.00040960145204572756,
+      0.0004066017834450361
+     ],
+     "ratios": [
+      0.9966133969232696,
+      1.0011745664956033,
+      1.0031856882789814,
+      0.9947973098477472,
+      1.0067206464568534,
+      1.0015517995392866,
+      1.0082475707389573,
+      0.9980203744670066
+     ],
+     "runs": 10,
+     "units": 8
+    }
+   },
+   "microbatch": 16,
+   "native_displacement_ratio": 2.1103432139037603,
+   "not_matched": {
+    "k0-s2026122801-m0-adamw_at_muon": "the rule gives a rate that was already run"
+   },
+   "orders": [
+    2026122801,
+    2026122803,
+    2026122802,
+    2026122804
+   ],
+   "pending": [],
+   "pending_in_other_blocks": [],
+   "pieces": {
+    "native": -5.403645833333334,
+    "orders": [
+     2026122803,
+     2026122802,
+     2026122804
+    ],
+    "through_adamw": {
+     "at_equal_displacement": 1.041666666666667,
+     "distance": -6.445312500000001
+    },
+    "through_muon": {
+     "at_equal_displacement": -2.799479166666668,
+     "distance": -2.604166666666666
+    }
+   },
+   "plan": "827a5bd3a5ddd1666109fcd371c0859e201ff071089ae77af1aa11ddc8e97230",
+   "reading": {
+    "Rebind": {
+     "contrasts": {
+      "distance: adamw* - adamw": {
+       "hi95": -2.5390625,
+       "lo95": -10.9375,
+       "mean": -6.4453125,
+       "orders": [
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families only"
+      },
+      "distance: muon - muon*": {
+       "hi95": 0.830078125,
+       "lo95": -7.958984375,
+       "mean": -2.734375,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "far: muon - adamw*": {
+       "hi95": 3.450520833333334,
+       "lo95": -1.171875,
+       "mean": 1.0416666666666667,
+       "orders": [
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families only"
+      },
+      "ladder: adamw@2e-4 - adamw": {
+       "hi95": -1.3671875,
+       "lo95": -8.49609375,
+       "mean": -4.39453125,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      },
+      "ladder: adamw@3e-4 - adamw": {
+       "hi95": -3.80859375,
+       "lo95": -13.28125,
+       "mean": -8.203125,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      },
+      "native: muon - adamw": {
+       "hi95": -2.392578125,
+       "lo95": -10.400390625,
+       "mean": -5.95703125,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: muon* - adamw": {
+       "hi95": 0.48828125,
+       "lo95": -6.8359375,
+       "mean": -3.22265625,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: p025* - adamw": {
+       "hi95": -1.26953125,
+       "lo95": -6.640625,
+       "mean": -3.662109375,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: p025* - muon*": {
+       "hi95": 2.24609375,
+       "lo95": -4.00390625,
+       "mean": -0.439453125,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: p05* - adamw": {
+       "hi95": -0.244140625,
+       "lo95": -6.005859375,
+       "mean": -2.83203125,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: p05* - muon*": {
+       "hi95": 4.736328125,
+       "lo95": -4.4921875,
+       "mean": 0.390625,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: p1* - adamw": {
+       "hi95": 1.416015625,
+       "lo95": -1.953125,
+       "mean": -0.29296875,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: p1* - muon*": {
+       "hi95": 7.373046875,
+       "lo95": -0.927734375,
+       "mean": 2.9296875,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "slope: adamw on log displacement": {
+       "hi95": -3.790102916934483,
+       "lo95": -13.542672496254395,
+       "mean": -8.29660201434924,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      }
+     },
+     "distance": "AdamW only",
+     "flattening": "no effect of flattening shown",
+     "gap": "no deficit shown at equal displacement",
+     "muon_better_at": [],
+     "predictions": {
+      "J1": {
+       "contrast": "near: muon* - adamw",
+       "hi95": 0.48828125,
+       "lo95": -6.8359375,
+       "mean": -3.22265625,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "negative",
+       "resampled": "families and orders",
+       "verdict": "same direction, interval includes zero"
+      },
+      "J2": {
+       "contrast": "distance: adamw* - adamw",
+       "hi95": -2.5390625,
+       "lo95": -10.9375,
+       "mean": -6.4453125,
+       "orders": [
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "negative",
+       "resampled": "families only",
+       "verdict": "supported"
+      },
+      "J3": {
+       "contrast": "near: p1* - adamw",
+       "hi95": 1.416015625,
+       "lo95": -1.953125,
+       "mean": -0.29296875,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "negative",
+       "resampled": "families and orders",
+       "verdict": "same direction, interval includes zero"
+      },
+      "J4": {
+       "contrast": "distance: muon - muon*",
+       "hi95": 0.830078125,
+       "lo95": -7.958984375,
+       "mean": -2.734375,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "negative",
+       "resampled": "families and orders",
+       "verdict": "same direction, interval includes zero"
+      },
+      "J5": {
+       "contrast": "slope: adamw on log displacement",
+       "hi95": -3.790102916934483,
+       "lo95": -13.542672496254395,
+       "mean": -8.29660201434924,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "predicted": "negative",
+       "resampled": "families, one order per rotation",
+       "verdict": "supported"
+      }
+     },
+     "reading": "distance"
+    },
+    "as_given": {
+     "contrasts": {
+      "distance: adamw* - adamw": {
+       "hi95": 22.005208333333332,
+       "lo95": 14.84375,
+       "mean": 18.619791666666668,
+       "orders": [
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families only"
+      },
+      "distance: muon - muon*": {
+       "hi95": 7.8125,
+       "lo95": -8.10546875,
+       "mean": -0.048828125,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "far: muon - adamw*": {
+       "hi95": -0.5859375,
+       "lo95": -6.184895833333334,
+       "mean": -3.4505208333333335,
+       "orders": [
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families only"
+      },
+      "ladder: adamw@2e-4 - adamw": {
+       "hi95": 2.1484375,
+       "lo95": -8.30078125,
+       "mean": -3.125,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      },
+      "ladder: adamw@3e-4 - adamw": {
+       "hi95": 15.625,
+       "lo95": 7.32421875,
+       "mean": 11.5234375,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      },
+      "native: muon - adamw": {
+       "hi95": 23.681640625,
+       "lo95": 11.9140625,
+       "mean": 17.822265625,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: muon* - adamw": {
+       "hi95": 31.0546875,
+       "lo95": 5.76171875,
+       "mean": 17.87109375,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: p025* - adamw": {
+       "hi95": 26.318359375,
+       "lo95": 4.78515625,
+       "mean": 15.185546875,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: p025* - muon*": {
+       "hi95": 3.90625,
+       "lo95": -9.47265625,
+       "mean": -2.685546875,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: p05* - adamw": {
+       "hi95": 13.868408203124893,
+       "lo95": -6.4453125,
+       "mean": 4.052734375,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: p05* - muon*": {
+       "hi95": -5.56640625,
+       "lo95": -22.0703125,
+       "mean": -13.818359375,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: p1* - adamw": {
+       "hi95": 10.83984375,
+       "lo95": -11.083984375,
+       "mean": -0.09765625,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: p1* - muon*": {
+       "hi95": -11.328125,
+       "lo95": -25.0,
+       "mean": -17.96875,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "slope: adamw on log displacement": {
+       "hi95": 14.469169883814514,
+       "lo95": 5.9220191607770865,
+       "mean": 10.2355308405322,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      }
+     },
+     "distance": "AdamW only",
+     "flattening": "flattening costs",
+     "gap": "deficit at AdamW's distance only",
+     "muon_better_at": [
+      "far: muon - adamw*"
+     ],
+     "predictions": {
+      "J1": {
+       "contrast": "near: muon* - adamw",
+       "hi95": 31.0546875,
+       "lo95": 5.76171875,
+       "mean": 17.87109375,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "positive",
+       "resampled": "families and orders",
+       "verdict": "supported"
+      },
+      "J2": {
+       "contrast": "distance: adamw* - adamw",
+       "hi95": 22.005208333333332,
+       "lo95": 14.84375,
+       "mean": 18.619791666666668,
+       "orders": [
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "positive",
+       "resampled": "families only",
+       "verdict": "supported"
+      },
+      "J3": {
+       "contrast": "near: p1* - adamw",
+       "hi95": 10.83984375,
+       "lo95": -11.083984375,
+       "mean": -0.09765625,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "positive",
+       "resampled": "families and orders",
+       "verdict": "opposite direction, interval includes zero"
+      },
+      "J4": {
+       "contrast": "distance: muon - muon*",
+       "hi95": 7.8125,
+       "lo95": -8.10546875,
+       "mean": -0.048828125,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "positive",
+       "resampled": "families and orders",
+       "verdict": "opposite direction, interval includes zero"
+      },
+      "J5": {
+       "contrast": "slope: adamw on log displacement",
+       "hi95": 14.469169883814514,
+       "lo95": 5.9220191607770865,
+       "mean": 10.2355308405322,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "predicted": "positive",
+       "resampled": "families, one order per rotation",
+       "verdict": "supported"
+      }
+     },
+     "reading": "distance and family"
+    },
+    "neutral_C": {
+     "contrasts": {
+      "distance: adamw* - adamw": {
+       "hi95": -0.8305538930810624,
+       "lo95": -1.9939824276760536,
+       "mean": -1.4555457473659974,
+       "orders": [
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families only"
+      },
+      "distance: muon - muon*": {
+       "hi95": -1.2024461655470133,
+       "lo95": -2.2866245675292842,
+       "mean": -1.7369769144178542,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "far: muon - adamw*": {
+       "hi95": 0.9015343440267263,
+       "lo95": -0.09911830287562198,
+       "mean": 0.4202802095918971,
+       "orders": [
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families only"
+      },
+      "ladder: adamw@2e-4 - adamw": {
+       "hi95": -1.3048194825988715,
+       "lo95": -2.4346547279855133,
+       "mean": -1.9042335099119279,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      },
+      "ladder: adamw@3e-4 - adamw": {
+       "hi95": -1.6092869248506334,
+       "lo95": -2.4622879202731633,
+       "mean": -2.028200079077523,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      },
+      "native: muon - adamw": {
+       "hi95": -0.5774270033099996,
+       "lo95": -1.8094135676103147,
+       "mean": -1.2213898766860956,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: muon* - adamw": {
+       "hi95": 0.8272485239304477,
+       "lo95": 0.19660781192776952,
+       "mean": 0.5155870377317585,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: p025* - adamw": {
+       "hi95": 0.5478313691711281,
+       "lo95": -0.2725470995067795,
+       "mean": 0.13023155753015794,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: p025* - muon*": {
+       "hi95": 0.09673737149714075,
+       "lo95": -0.8712053658708029,
+       "mean": -0.3853554802016006,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: p05* - adamw": {
+       "hi95": -0.14069436638915395,
+       "lo95": -1.0963609480402243,
+       "mean": -0.6008963170673035,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: p05* - muon*": {
+       "hi95": -0.5429518073994667,
+       "lo95": -1.724853762797822,
+       "mean": -1.116483354799062,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: p1* - adamw": {
+       "hi95": 0.08201447914764827,
+       "lo95": -0.8987932486904442,
+       "mean": -0.42536662767333505,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: p1* - muon*": {
+       "hi95": -0.3664594019260687,
+       "lo95": -1.5059835265934398,
+       "mean": -0.9409536654050936,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "slope: adamw on log displacement": {
+       "hi95": -1.7414336335700953,
+       "lo95": -2.596806892479471,
+       "mean": -2.16169175217745,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      }
+     },
+     "distance": "both optimizers lose with distance",
+     "flattening": "flattening helps",
+     "gap": "no deficit shown at equal displacement",
+     "muon_better_at": [
+      "near: muon* - adamw"
+     ],
+     "predictions": {
+      "J1": {
+       "contrast": "near: muon* - adamw",
+       "hi95": 0.8272485239304477,
+       "lo95": 0.19660781192776952,
+       "mean": 0.5155870377317585,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "negative",
+       "resampled": "families and orders",
+       "verdict": "contradicted"
+      },
+      "J2": {
+       "contrast": "distance: adamw* - adamw",
+       "hi95": -0.8305538930810624,
+       "lo95": -1.9939824276760536,
+       "mean": -1.4555457473659974,
+       "orders": [
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "negative",
+       "resampled": "families only",
+       "verdict": "supported"
+      },
+      "J3": {
+       "contrast": "near: p1* - adamw",
+       "hi95": 0.08201447914764827,
+       "lo95": -0.8987932486904442,
+       "mean": -0.42536662767333505,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "negative",
+       "resampled": "families and orders",
+       "verdict": "same direction, interval includes zero"
+      },
+      "J4": {
+       "contrast": "distance: muon - muon*",
+       "hi95": -1.2024461655470133,
+       "lo95": -2.2866245675292842,
+       "mean": -1.7369769144178542,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "negative",
+       "resampled": "families and orders",
+       "verdict": "supported"
+      },
+      "J5": {
+       "contrast": "slope: adamw on log displacement",
+       "hi95": -1.7414336335700953,
+       "lo95": -2.596806892479471,
+       "mean": -2.16169175217745,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "predicted": "negative",
+       "resampled": "families, one order per rotation",
+       "verdict": "supported"
+      }
+     },
+     "reading": "distance"
+    }
+   },
+   "seen": {
+    "adamw_at_muon": 96.54947916666667,
+    "adamw_lr2e-4": 96.58203125,
+    "adamw_lr3e-4": 95.80078125,
+    "adamw_ref": 96.97265625,
+    "muon_at_adamw": 92.431640625,
+    "muon_ref": 95.654296875,
+    "p025_at_adamw": 95.21484375,
+    "p05_at_adamw": 94.921875,
+    "p1_at_adamw": 94.580078125
+   },
+   "tolerance": 0.01
+  },
+  "520m": {
+   "base": "520m-adamw",
+   "complete": false,
+   "displacement": {
+    "adamw_at_muon": 54.32536875801382,
+    "adamw_lr2e-4": 56.56580129176475,
+    "adamw_lr3e-4": 84.387909734215,
+    "adamw_ref": 29.27772422177761,
+    "muon_at_adamw": 29.195972501613653,
+    "muon_ref": 54.467525755932186,
+    "p1_at_adamw": 29.238431634067883
+   },
+   "failed": [],
+   "low_fit": [],
+   "matched": {
+    "adamw_at_muon": {
+     "of": 4,
+     "rates": [
+      0.00019336834748606214,
+      0.00019319220617215987,
+      0.00019063278480547488,
+      0.00019464483188530245,
+      0.00019090170065411537,
+      0.0001909802182183346,
+      0.00019287633811553446,
+      0.00019247504397639333
+     ],
+     "ratios": [
+      0.9938332003636758,
+      1.007535513310539,
+      0.9920994162100799,
+      1.0004854041695204,
+      0.9922605179761645,
+      0.9967630635820091,
+      1.0046235385090942,
+      0.9915802488898837
+     ],
+     "runs": 16,
+     "units": 8
+    },
+    "muon_at_adamw": {
+     "of": 4,
+     "rates": [
+      0.00053,
+      0.0005228925012809636,
+      0.0005284156115498971,
+      0.0005241733845051946,
+      0.000515033704894807,
+      0.0005256831697142206,
+      0.0005308612897221851,
+      0.0005244786611023306
+     ],
+     "ratios": [
+      0.9995278071009709,
+      0.9963424688049339,
+      0.999378846166412,
+      0.9970724296231073,
+      0.9908450629723733,
+      0.9965926284402044,
+      0.9987493391562253,
+      0.9990477445029561
+     ],
+     "runs": 10,
+     "units": 8
+    },
+    "p1_at_adamw": {
+     "of": 4,
+     "rates": [
+      0.00044476899321362984,
+      0.000442232737740832,
+      0.000443746824334459,
+      0.00044060097511396454,
+      0.00044412321333496036,
+      0.0004495498950734383,
+      0.0004426290716961077
+     ],
+     "ratios": [
+      0.9991796559293152,
+      1.0079551392758648,
+      0.9952415523753245,
+      0.9941651743885468,
+      0.9992010727240335,
+      0.9950953774593831,
+      0.9958072191906329
+     ],
+     "runs": 18,
+     "units": 7
+    }
+   },
+   "microbatch": 8,
+   "native_displacement_ratio": 1.8603743017504646,
+   "not_matched": {
+    "k2-s2026122804-m0-p1_at_adamw": "the rule gives a rate that was already run"
+   },
+   "orders": [
+    2026122801,
+    2026122803,
+    2026122802,
+    2026122804
+   ],
+   "pending": [],
+   "pending_in_other_blocks": [],
+   "pieces": {
+    "native": -4.4921875,
+    "orders": [
+     2026122801,
+     2026122803,
+     2026122802,
+     2026122804
+    ],
+    "through_adamw": {
+     "at_equal_displacement": -1.3671875,
+     "distance": -3.125
+    },
+    "through_muon": {
+     "at_equal_displacement": -1.953125,
+     "distance": -2.5390625
+    }
+   },
+   "plan": "1591778cb5c616f53d0e7befc6803a44cb1250d82c06dcb699dcf9dd4fad541c",
+   "reading": {
+    "Rebind": {
+     "contrasts": {
+      "distance: adamw* - adamw": {
+       "hi95": 0.29296875,
+       "lo95": -6.4453125,
+       "mean": -3.125,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "distance: muon - muon*": {
+       "hi95": 0.8312988281248934,
+       "lo95": -5.419921875,
+       "mean": -2.5390625,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "far: muon - adamw*": {
+       "hi95": 1.611328125,
+       "lo95": -4.1015625,
+       "mean": -1.3671875,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "ladder: adamw@2e-4 - adamw": {
+       "hi95": 0.1953125,
+       "lo95": -5.6640625,
+       "mean": -2.734375,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      },
+      "ladder: adamw@3e-4 - adamw": {
+       "hi95": -3.41796875,
+       "lo95": -10.05859375,
+       "mean": -6.54296875,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      },
+      "native: muon - adamw": {
+       "hi95": -1.7578125,
+       "lo95": -7.51953125,
+       "mean": -4.4921875,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: muon* - adamw": {
+       "hi95": 0.537109375,
+       "lo95": -4.638671875,
+       "mean": -1.953125,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: p1* - adamw": {
+       "hi95": -2.4088541666666665,
+       "lo95": -6.445312500000001,
+       "mean": -4.361979166666667,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802
+       ],
+       "resampled": "families only"
+      },
+      "near: p1* - muon*": {
+       "hi95": -0.78125,
+       "lo95": -3.4505208333333335,
+       "mean": -2.1484375,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802
+       ],
+       "resampled": "families only"
+      },
+      "slope: adamw on log displacement": {
+       "hi95": -3.0271357305718207,
+       "lo95": -9.224155215919929,
+       "mean": -6.016704410579511,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      }
+     },
+     "distance": "not shown",
+     "flattening": "flattening helps",
+     "gap": "no deficit shown at equal displacement",
+     "muon_better_at": [],
+     "predictions": {
+      "J1": {
+       "contrast": "near: muon* - adamw",
+       "hi95": 0.537109375,
+       "lo95": -4.638671875,
+       "mean": -1.953125,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "negative",
+       "resampled": "families and orders",
+       "verdict": "same direction, interval includes zero"
+      },
+      "J2": {
+       "contrast": "distance: adamw* - adamw",
+       "hi95": 0.29296875,
+       "lo95": -6.4453125,
+       "mean": -3.125,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "negative",
+       "resampled": "families and orders",
+       "verdict": "same direction, interval includes zero"
+      },
+      "J3": {
+       "contrast": "near: p1* - adamw",
+       "hi95": -2.4088541666666665,
+       "lo95": -6.445312500000001,
+       "mean": -4.361979166666667,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802
+       ],
+       "predicted": "negative",
+       "resampled": "families only",
+       "verdict": "supported"
+      },
+      "J4": {
+       "contrast": "distance: muon - muon*",
+       "hi95": 0.8312988281248934,
+       "lo95": -5.419921875,
+       "mean": -2.5390625,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "negative",
+       "resampled": "families and orders",
+       "verdict": "same direction, interval includes zero"
+      },
+      "J5": {
+       "contrast": "slope: adamw on log displacement",
+       "hi95": -3.0271357305718207,
+       "lo95": -9.224155215919929,
+       "mean": -6.016704410579511,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "predicted": "negative",
+       "resampled": "families, one order per rotation",
+       "verdict": "supported"
+      }
+     },
+     "reading": "neither shown"
+    },
+    "as_given": {
+     "contrasts": {
+      "distance: adamw* - adamw": {
+       "hi95": 13.57421875,
+       "lo95": 3.515625,
+       "mean": 8.59375,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "distance: muon - muon*": {
+       "hi95": 33.0078125,
+       "lo95": -12.5,
+       "mean": 10.107421875,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "far: muon - adamw*": {
+       "hi95": 11.083984375,
+       "lo95": -7.03125,
+       "mean": 2.099609375,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "ladder: adamw@2e-4 - adamw": {
+       "hi95": 19.62890625,
+       "lo95": 9.375,
+       "mean": 14.6484375,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      },
+      "ladder: adamw@3e-4 - adamw": {
+       "hi95": 33.49609375,
+       "lo95": 21.58203125,
+       "mean": 27.734375,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      },
+      "native: muon - adamw": {
+       "hi95": 20.8984375,
+       "lo95": 0.78125,
+       "mean": 10.693359375,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: muon* - adamw": {
+       "hi95": 17.7734375,
+       "lo95": -16.50390625,
+       "mean": 0.5859375,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: p1* - adamw": {
+       "hi95": 30.208333333333332,
+       "lo95": 18.9453125,
+       "mean": 24.283854166666668,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802
+       ],
+       "resampled": "families only"
+      },
+      "near: p1* - muon*": {
+       "hi95": 31.18489583333333,
+       "lo95": 21.6796875,
+       "mean": 26.171875,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802
+       ],
+       "resampled": "families only"
+      },
+      "slope: adamw on log displacement": {
+       "hi95": 31.204107851270102,
+       "lo95": 20.094702997053588,
+       "mean": 25.835128871212394,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      }
+     },
+     "distance": "AdamW only",
+     "flattening": "flattening helps",
+     "gap": "no deficit shown at equal displacement",
+     "muon_better_at": [],
+     "predictions": {
+      "J1": {
+       "contrast": "near: muon* - adamw",
+       "hi95": 17.7734375,
+       "lo95": -16.50390625,
+       "mean": 0.5859375,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "positive",
+       "resampled": "families and orders",
+       "verdict": "same direction, interval includes zero"
+      },
+      "J2": {
+       "contrast": "distance: adamw* - adamw",
+       "hi95": 13.57421875,
+       "lo95": 3.515625,
+       "mean": 8.59375,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "positive",
+       "resampled": "families and orders",
+       "verdict": "supported"
+      },
+      "J3": {
+       "contrast": "near: p1* - adamw",
+       "hi95": 30.208333333333332,
+       "lo95": 18.9453125,
+       "mean": 24.283854166666668,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802
+       ],
+       "predicted": "positive",
+       "resampled": "families only",
+       "verdict": "supported"
+      },
+      "J4": {
+       "contrast": "distance: muon - muon*",
+       "hi95": 33.0078125,
+       "lo95": -12.5,
+       "mean": 10.107421875,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "positive",
+       "resampled": "families and orders",
+       "verdict": "same direction, interval includes zero"
+      },
+      "J5": {
+       "contrast": "slope: adamw on log displacement",
+       "hi95": 31.204107851270102,
+       "lo95": 20.094702997053588,
+       "mean": 25.835128871212394,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "predicted": "positive",
+       "resampled": "families, one order per rotation",
+       "verdict": "supported"
+      }
+     },
+     "reading": "distance"
+    },
+    "neutral_C": {
+     "contrasts": {
+      "distance: adamw* - adamw": {
+       "hi95": -1.2218101430544994,
+       "lo95": -2.6263756967757588,
+       "mean": -1.9375183048064755,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "distance: muon - muon*": {
+       "hi95": -0.3234972608974425,
+       "lo95": -1.9684489419541344,
+       "mean": -1.1322744786760663,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "far: muon - adamw*": {
+       "hi95": 1.490370395447814,
+       "lo95": -0.046058229451626756,
+       "mean": 0.7392670573664257,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "ladder: adamw@2e-4 - adamw": {
+       "hi95": -1.3550603486517478,
+       "lo95": -2.379407501658543,
+       "mean": -1.8642806049589344,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      },
+      "ladder: adamw@3e-4 - adamw": {
+       "hi95": -2.234108945506088,
+       "lo95": -3.1257865265662375,
+       "mean": -2.6819019752056077,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      },
+      "native: muon - adamw": {
+       "hi95": 0.020662088654802954,
+       "lo95": -2.4136256579137148,
+       "mean": -1.1982512474400497,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: muon* - adamw": {
+       "hi95": 0.6883537361732676,
+       "lo95": -0.8010087906420471,
+       "mean": -0.06597676876398345,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "resampled": "families and orders"
+      },
+      "near: p1* - adamw": {
+       "hi95": -0.21866978406607854,
+       "lo95": -0.9905911768141018,
+       "mean": -0.5954311952075918,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802
+       ],
+       "resampled": "families only"
+      },
+      "near: p1* - muon*": {
+       "hi95": -0.24481663129405326,
+       "lo95": -1.034967030577896,
+       "mean": -0.6492872101981749,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802
+       ],
+       "resampled": "families only"
+      },
+      "slope: adamw on log displacement": {
+       "hi95": -2.131088386432141,
+       "lo95": -3.0055007768273794,
+       "mean": -2.5673766741599846,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "resampled": "families, one order per rotation"
+      }
+     },
+     "distance": "both optimizers lose with distance",
+     "flattening": "flattening helps",
+     "gap": "no deficit shown at equal displacement",
+     "muon_better_at": [],
+     "predictions": {
+      "J1": {
+       "contrast": "near: muon* - adamw",
+       "hi95": 0.6883537361732676,
+       "lo95": -0.8010087906420471,
+       "mean": -0.06597676876398345,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "negative",
+       "resampled": "families and orders",
+       "verdict": "same direction, interval includes zero"
+      },
+      "J2": {
+       "contrast": "distance: adamw* - adamw",
+       "hi95": -1.2218101430544994,
+       "lo95": -2.6263756967757588,
+       "mean": -1.9375183048064755,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "negative",
+       "resampled": "families and orders",
+       "verdict": "supported"
+      },
+      "J3": {
+       "contrast": "near: p1* - adamw",
+       "hi95": -0.21866978406607854,
+       "lo95": -0.9905911768141018,
+       "mean": -0.5954311952075918,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802
+       ],
+       "predicted": "negative",
+       "resampled": "families only",
+       "verdict": "supported"
+      },
+      "J4": {
+       "contrast": "distance: muon - muon*",
+       "hi95": -0.3234972608974425,
+       "lo95": -1.9684489419541344,
+       "mean": -1.1322744786760663,
+       "orders": [
+        2026122801,
+        2026122803,
+        2026122802,
+        2026122804
+       ],
+       "predicted": "negative",
+       "resampled": "families and orders",
+       "verdict": "supported"
+      },
+      "J5": {
+       "contrast": "slope: adamw on log displacement",
+       "hi95": -2.131088386432141,
+       "lo95": -3.0055007768273794,
+       "mean": -2.5673766741599846,
+       "orders": [
+        2026122801,
+        2026122802
+       ],
+       "predicted": "negative",
+       "resampled": "families, one order per rotation",
+       "verdict": "supported"
+      }
+     },
+     "reading": "distance"
+    }
+   },
+   "seen": {
+    "adamw_at_muon": 97.216796875,
+    "adamw_lr2e-4": 96.38671875,
+    "adamw_lr3e-4": 96.19140625,
+    "adamw_ref": 97.705078125,
+    "muon_at_adamw": 96.484375,
+    "muon_ref": 97.8515625,
+    "p1_at_adamw": 94.40104166666667
+   },
+   "tolerance": 0.01
+  }
+ }
+}

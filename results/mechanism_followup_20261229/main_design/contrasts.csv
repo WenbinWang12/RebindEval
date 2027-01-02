@@ -1,0 +1,281 @@
+group,point,contrast,measure,mean,lo95,hi95,blocks
+1.2b-adamw,final,native: muon - adamw,Train,-0.1953125,-2.05078125,1.171875,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,final,native: muon - adamw,Seen,-0.78125,-3.125,1.85546875,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,final,native: muon - adamw,Rebind,-10.091145833333332,-18.522135416666664,-1.920572916666666,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,final,native: muon - adamw,Rebind_minus_Seen,-9.309895833333332,-17.382812499999996,-1.3020833333333324,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,final,near: muon* - adamw,Train,0.0,-1.3671875,1.07421875,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,final,near: muon* - adamw,Seen,0.0,-2.34375,2.1484375,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,final,near: muon* - adamw,Rebind,-7.389322916666666,-15.69091796875,0.6510416666666683,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,final,near: muon* - adamw,Rebind_minus_Seen,-7.389322916666666,-16.015625,1.1067708333333348,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,final,distance: adamw* - adamw,Train,-0.390625,-1.3671875,0.5859375,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,final,distance: adamw* - adamw,Seen,-0.390625,-2.34375,1.5625,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,final,distance: adamw* - adamw,Rebind,-2.473958333333333,-10.188802083333332,4.459635416666667,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,final,distance: adamw* - adamw,Rebind_minus_Seen,-2.083333333333332,-9.700520833333334,4.883626302083265,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,final,flattening: muon* - p1*,Train,2.44140625,0.0,5.76171875,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,final,flattening: muon* - p1*,Seen,2.83203125,0.390625,6.73828125,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,final,flattening: muon* - p1*,Rebind,2.6692708333333344,-4.134114583333334,10.25390625,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,final,flattening: muon* - p1*,Rebind_minus_Seen,-0.1627604166666654,-8.235677083333332,7.780761718749933,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,final,rest: p1* - adamw,Train,-2.44140625,-5.859375,0.0,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,final,rest: p1* - adamw,Seen,-2.83203125,-6.4453125,-0.1953125,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,final,rest: p1* - adamw,Rebind,-10.05859375,-19.270833333333332,-8.881784197001252e-16,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,final,rest: p1* - adamw,Rebind_minus_Seen,-7.226562500000001,-17.838541666666668,4.6875,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,final,far: muon - adamw*,Train,0.1953125,-1.3671875,1.5625,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,final,far: muon - adamw*,Seen,-0.390625,-2.34375,1.5625,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,final,far: muon - adamw*,Rebind,-7.617187500000001,-16.2109375,0.26123046874992967,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,final,far: muon - adamw*,Rebind_minus_Seen,-7.226562500000001,-16.145833333333332,0.6835937500000006,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,final,distance: muon - muon*,Train,-0.1953125,-1.953125,1.46484375,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,final,distance: muon - muon*,Seen,-0.78125,-3.61328125,1.85546875,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,final,distance: muon - muon*,Rebind,-2.7018229166666674,-7.942708333333335,3.580729166666666,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,final,distance: muon - muon*,Rebind_minus_Seen,-1.9205729166666667,-7.486979166666668,4.361979166666665,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,fit,native: muon - adamw,Train,0.2395801258555813,-4.930255090464443,4.736456235896476,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,fit,native: muon - adamw,Seen,1.16468072548665,-3.59334378858136,6.981087337403983,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,fit,native: muon - adamw,Rebind,-6.915600467953334,-14.713271117457941,-0.1777117437609997,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,fit,native: muon - adamw,Rebind_minus_Seen,-8.080281193439982,-15.602780190548748,-0.5135589896088778,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,fit,near: muon* - adamw,Train,-0.46792076917302927,-5.323303266321881,4.958963389070268,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,fit,near: muon* - adamw,Seen,1.7339671193418897,-3.2989936597085956,6.740335118407355,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,fit,near: muon* - adamw,Rebind,-6.425807013428433,-13.381663415431012,1.1006851062674665,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,fit,near: muon* - adamw,Rebind_minus_Seen,-8.159774132770327,-16.582681744810383,1.0208895885202698,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,fit,distance: adamw* - adamw,Train,0.16146947519560728,-4.9544176315475745,5.355911207782568,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,fit,distance: adamw* - adamw,Seen,3.3738495411358365,-3.49330554578701,10.606697519393085,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,fit,distance: adamw* - adamw,Rebind,-5.171409365680432,-9.909894473289997,-0.030742352929621766,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,fit,distance: adamw* - adamw,Rebind_minus_Seen,-8.545258906816272,-15.587906181957171,-1.9583008232112324,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,fit,flattening: muon* - p1*,Train,-0.37493774333419005,-4.6573079907277215,3.3746467751142815,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,fit,flattening: muon* - p1*,Seen,0.26990020087108335,-3.3067710869181863,4.4018846879938724,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,fit,flattening: muon* - p1*,Rebind,5.9074660486428305,0.5108675211714956,10.941410772218594,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,fit,flattening: muon* - p1*,Rebind_minus_Seen,5.637565847771745,-1.1938087689735464,12.32697945546086,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,fit,rest: p1* - adamw,Train,-0.09298302583883922,-4.115904292310836,4.158185511198539,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,fit,rest: p1* - adamw,Seen,1.4640669184708064,-2.5198935672688334,5.538035509479227,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,fit,rest: p1* - adamw,Rebind,-12.333273062071264,-18.4363151800173,-5.824783083479771,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,fit,rest: p1* - adamw,Rebind_minus_Seen,-13.79733998054207,-21.621698352092714,-6.621465568727497,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,fit,far: muon - adamw*,Train,0.0781106506599738,-4.238491050926904,4.237758053661732,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,fit,far: muon - adamw*,Seen,-2.209168815649186,-7.168399688914128,2.025386164048683,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,fit,far: muon - adamw*,Rebind,-1.7441911022729002,-8.198579109286262,4.566544839503071,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,fit,far: muon - adamw*,Rebind_minus_Seen,0.46497771337628635,-7.403695151473974,7.964304265870469,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,fit,distance: muon - muon*,Train,0.7075008950286108,-3.3526698593263022,5.865759831043976,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,fit,distance: muon - muon*,Seen,-0.5692863938552396,-5.746664965681697,4.63723976270913,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,fit,distance: muon - muon*,Rebind,-0.4897934545249003,-9.529462527811674,8.341990110797012,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-adamw,fit,distance: muon - muon*,Rebind_minus_Seen,0.07949293933034185,-10.039450606864172,9.794531706964916,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,final,native: muon - adamw,Train,0.0,-0.9765625,0.78125,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,final,native: muon - adamw,Seen,-0.68359375,-2.83203125,1.07421875,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,final,native: muon - adamw,Rebind,-23.665364583333325,-29.817708333333336,-17.317708333333336,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,final,native: muon - adamw,Rebind_minus_Seen,-22.981770833333325,-29.622395833333336,-16.341145833333332,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,final,near: muon* - adamw,Train,-1.7578125,-3.7109375,-0.09765625,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,final,near: muon* - adamw,Seen,-5.56640625,-10.44921875,-1.5625,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,final,near: muon* - adamw,Rebind,-44.856770833333336,-52.604166666666664,-36.39322916666667,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,final,near: muon* - adamw,Rebind_minus_Seen,-39.290364583333336,-46.77734375,-31.21744791666667,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,final,distance: adamw* - adamw,Train,-0.68359375,-2.44140625,0.5859375,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,final,distance: adamw* - adamw,Seen,-0.09765625,-3.125,1.953125,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,final,distance: adamw* - adamw,Rebind,-9.374999999999998,-17.67578125,-1.2687174479167365,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,final,distance: adamw* - adamw,Rebind_minus_Seen,-9.27734375,-17.643229166666664,-1.0734049479167356,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,final,flattening: muon* - p1*,Train,-1.3671875,-3.515625,0.390625,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,final,flattening: muon* - p1*,Seen,-4.98046875,-9.27734375,-1.171875,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,final,flattening: muon* - p1*,Rebind,-42.48046874999999,-53.64583333333333,-30.013020833333336,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,final,flattening: muon* - p1*,Rebind_minus_Seen,-37.5,-49.21875,-24.283854166666664,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,final,rest: p1* - adamw,Train,-0.390625,-1.5625,0.5859375,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,final,rest: p1* - adamw,Seen,-0.5859375,-3.02734375,2.05078125,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,final,rest: p1* - adamw,Rebind,-2.3763020833333344,-11.947428385416666,5.144042968749929,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,final,rest: p1* - adamw,Rebind_minus_Seen,-1.7903645833333344,-12.044270833333334,5.827636718749928,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,final,far: muon - adamw*,Train,0.68359375,-0.5859375,2.44140625,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,final,far: muon - adamw*,Seen,-0.5859375,-3.90625,2.734375,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,final,far: muon - adamw*,Rebind,-14.290364583333336,-22.102864583333336,-6.575520833333335,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,final,far: muon - adamw*,Rebind_minus_Seen,-13.704427083333336,-21.158854166666668,-6.510416666666667,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,final,distance: muon - muon*,Train,1.7578125,0.29296875,3.7109375,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,final,distance: muon - muon*,Seen,4.8828125,1.5625,8.7890625,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,final,distance: muon - muon*,Rebind,21.191406250000004,14.973958333333332,28.32112630208326,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,final,distance: muon - muon*,Rebind_minus_Seen,16.308593750000004,9.635416666666666,24.08854166666666,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,fit,native: muon - adamw,Train,2.655768594133539,-2.3620024552350682,7.3277901375968035,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,fit,native: muon - adamw,Seen,2.110850327420983,-2.2690996088606714,5.961670209514541,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,fit,native: muon - adamw,Rebind,-20.158569830896177,-28.423782449512665,-11.721925258925591,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,fit,native: muon - adamw,Rebind_minus_Seen,-22.269420158317153,-30.859293690996086,-13.221142410956391,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,fit,near: muon* - adamw,Train,-1.191127675008031,-6.446472915131902,3.5763664947057605,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,fit,near: muon* - adamw,Seen,-7.083519421365155,-13.790173524729173,-1.9790140508287164,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,fit,near: muon* - adamw,Rebind,-33.6981777665688,-42.11258999724464,-25.056630719259548,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,fit,near: muon* - adamw,Rebind_minus_Seen,-26.614658345203637,-35.695584624699116,-15.87688093944947,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,fit,distance: adamw* - adamw,Train,1.709592190650533,-3.6338178436400472,6.457776805542993,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,fit,distance: adamw* - adamw,Seen,-1.1157675894442898,-5.91589941165528,3.240745094828524,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,fit,distance: adamw* - adamw,Rebind,-10.786270257140819,-19.742064803669017,-1.540425012591332,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,fit,distance: adamw* - adamw,Rebind_minus_Seen,-9.67050266769653,-18.864252996767963,-0.5722671110216204,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,fit,flattening: muon* - p1*,Train,-2.9746488801537794,-9.190544693134859,2.3470099722081725,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,fit,flattening: muon* - p1*,Seen,-7.395282447237419,-15.585163898771567,-0.6718104465402831,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,fit,flattening: muon* - p1*,Rebind,-33.89559938792677,-42.428873281032516,-25.813575084402448,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,fit,flattening: muon* - p1*,Rebind_minus_Seen,-26.500316940689352,-34.268586883984696,-19.03740199727821,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,fit,rest: p1* - adamw,Train,1.7835212051457487,-3.56459612485916,7.588431120088862,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,fit,rest: p1* - adamw,Seen,0.311763025872265,-5.791452417971058,5.9492938332672125,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,fit,rest: p1* - adamw,Rebind,0.19742162135797658,-8.844135567911437,9.766238351138432,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,fit,rest: p1* - adamw,Rebind_minus_Seen,-0.11434140451429042,-5.935640067143174,6.153688351486587,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,fit,far: muon - adamw*,Train,0.946176403483006,-3.8770140257132684,5.243420733131262,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,fit,far: muon - adamw*,Seen,3.226617916865272,-1.7715339892479856,8.068363826285163,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,fit,far: muon - adamw*,Rebind,-9.372299573755356,-15.459928905324562,-3.3278118875932243,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,fit,far: muon - adamw*,Rebind_minus_Seen,-12.598917490620623,-19.895368734557923,-4.477860338648113,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,fit,distance: muon - muon*,Train,3.8468962691415696,-1.5251803021794856,9.435500798470457,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,fit,distance: muon - muon*,Seen,9.194369748786137,4.349232275983429,15.021261201416268,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,fit,distance: muon - muon*,Rebind,13.539607935672615,8.562175134434948,18.787680928856567,k0-o21 k0-o22 k2-o21 k2-o22
+1.2b-muon,fit,distance: muon - muon*,Rebind_minus_Seen,4.34523818688648,-3.2395615327008835,11.645628305343353,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,final,native: muon - adamw,Train,0.09765625,-1.953125,3.02734375,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,final,native: muon - adamw,Seen,1.7578125,-1.953125,5.76171875,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,final,native: muon - adamw,Rebind,-9.863281250000002,-16.178385416666664,-4.557291666666667,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,final,native: muon - adamw,Rebind_minus_Seen,-11.621093750000002,-18.391927083333336,-4.523925781250071,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,final,near: muon* - adamw,Train,-0.1953125,-1.953125,2.1484375,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,final,near: muon* - adamw,Seen,-3.80859375,-7.32421875,-0.68359375,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,final,near: muon* - adamw,Rebind,-11.88151041666667,-19.108072916666664,-5.403645833333334,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,final,near: muon* - adamw,Rebind_minus_Seen,-8.072916666666668,-16.438802083333332,-1.0416666666666679,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,final,distance: adamw* - adamw,Train,-0.5859375,-2.83203125,1.953125,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,final,distance: adamw* - adamw,Seen,0.78125,-2.44140625,3.80859375,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,final,distance: adamw* - adamw,Rebind,-5.175781250000001,-10.25390625,0.2929687499999989,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,final,distance: adamw* - adamw,Rebind_minus_Seen,-5.957031250000003,-12.727864583333334,1.6276041666666645,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,final,flattening: muon* - p1*,Train,2.24609375,0.29296875,5.078125,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,final,flattening: muon* - p1*,Seen,-0.390625,-4.6875,4.98046875,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,final,flattening: muon* - p1*,Rebind,-6.933593749999997,-13.053385416666666,-0.6835937500000001,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,final,flattening: muon* - p1*,Rebind_minus_Seen,-6.542968749999999,-13.184407552083336,0.13020833333333204,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,final,rest: p1* - adamw,Train,-2.44140625,-6.15234375,0.48828125,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,final,rest: p1* - adamw,Seen,-3.41796875,-9.765625,1.7578125,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,final,rest: p1* - adamw,Rebind,-4.947916666666668,-11.165364583333332,0.8463541666666672,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,final,rest: p1* - adamw,Rebind_minus_Seen,-1.5299479166666663,-10.7421875,7.942708333333332,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,final,far: muon - adamw*,Train,0.68359375,-1.07421875,2.44140625,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,final,far: muon - adamw*,Seen,0.9765625,-1.5625,4.1015625,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,final,far: muon - adamw*,Rebind,-4.687500000000001,-10.9375,0.6184895833333333,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,final,far: muon - adamw*,Rebind_minus_Seen,-5.6640625,-10.872395833333334,-0.6184895833333321,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,final,distance: muon - muon*,Train,0.29296875,-1.7578125,2.83203125,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,final,distance: muon - muon*,Seen,5.56640625,1.171875,10.3515625,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,final,distance: muon - muon*,Rebind,2.018229166666666,-3.190104166666666,6.184895833333334,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,final,distance: muon - muon*,Rebind_minus_Seen,-3.548177083333333,-11.002604166666664,3.906249999999999,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,fit,native: muon - adamw,Train,3.79178902690104,0.24557711933789642,7.78920219575094,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,fit,native: muon - adamw,Seen,2.7102568140507417,-2.8539323530592746,7.377226772285198,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,fit,native: muon - adamw,Rebind,-5.920039421651671,-10.187654309210359,-1.9787299226071946,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,fit,native: muon - adamw,Rebind_minus_Seen,-8.63029623570241,-14.783291128723848,-1.0779314559592277,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,fit,near: muon* - adamw,Train,-0.023084091573722487,-3.4410520065025256,2.9892845182850483,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,fit,near: muon* - adamw,Seen,-4.0950550723941355,-9.19521298015663,0.5649908116076411,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,fit,near: muon* - adamw,Rebind,-5.721043433955126,-10.13891816119648,-1.3516485431335732,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,fit,near: muon* - adamw,Rebind_minus_Seen,-1.625988361560987,-7.777967918340701,5.400031895460808,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,fit,distance: adamw* - adamw,Train,3.6821759607741926,0.5492678411465025,7.742169158840415,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,fit,distance: adamw* - adamw,Seen,4.8572700422490165,-1.0792134786065077,10.496872146237752,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,fit,distance: adamw* - adamw,Rebind,-1.2885838488531751,-5.529412839475173,2.632449166352772,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,fit,distance: adamw* - adamw,Rebind_minus_Seen,-6.1458538911021945,-13.447519027823622,1.9600027782319749,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,fit,flattening: muon* - p1*,Train,-2.5304758212478293,-6.198751656432287,0.8883260213532104,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,fit,flattening: muon* - p1*,Seen,-5.877875017649939,-10.305302420280364,-1.3975790649283084,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,fit,flattening: muon* - p1*,Rebind,-5.2149432579068264,-10.885132676732383,-0.17852001072654222,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,fit,flattening: muon* - p1*,Rebind_minus_Seen,0.6629317597431098,-5.972177955826866,6.719366324903258,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,fit,rest: p1* - adamw,Train,2.507391729674108,-1.3199643195627582,6.260958980553028,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,fit,rest: p1* - adamw,Seen,1.7828199452557985,-2.7916020733273834,6.130973007939923,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,fit,rest: p1* - adamw,Rebind,-0.5061001760482988,-4.321921823744857,3.827321413091759,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,fit,rest: p1* - adamw,Rebind_minus_Seen,-2.2889201213040984,-8.091398765555647,4.214987287475135,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,fit,far: muon - adamw*,Train,0.10961306612684785,-3.833252751712261,3.95408121248803,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,fit,far: muon - adamw*,Seen,-2.1470132281982757,-6.531321094883221,1.5510968105357754,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,fit,far: muon - adamw*,Rebind,-4.631455572798495,-10.127112653754507,0.33635880995180334,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,fit,far: muon - adamw*,Rebind_minus_Seen,-2.4844423446002173,-8.66789275951644,3.81320260581369,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,fit,distance: muon - muon*,Train,3.814873118474762,0.5667973277156457,7.877289352329384,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,fit,distance: muon - muon*,Seen,6.805311886444879,2.9266044518315297,11.065935775239575,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,fit,distance: muon - muon*,Rebind,-0.19899598769654447,-4.536120998876628,4.073147299739507,k0-o21 k0-o22 k2-o21 k2-o22
+300m-adamw,fit,distance: muon - muon*,Rebind_minus_Seen,-7.004307874141421,-12.525000651061134,-1.6905793567476766,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,final,native: muon - adamw,Train,-0.1953125,-1.85546875,1.3671875,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,final,native: muon - adamw,Seen,2.24609375,-0.1953125,4.8828125,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,final,native: muon - adamw,Rebind,-19.075520833333336,-28.190104166666664,-9.895833333333332,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,final,native: muon - adamw,Rebind_minus_Seen,-21.321614583333332,-30.24088541666667,-12.434895833333337,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,final,near: muon* - adamw,Train,-3.22265625,-6.54296875,-0.78125,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,final,near: muon* - adamw,Seen,-11.1328125,-18.359375,-5.17578125,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,final,near: muon* - adamw,Rebind,-22.428385416666668,-30.436197916666668,-15.104166666666668,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,final,near: muon* - adamw,Rebind_minus_Seen,-11.295572916666668,-22.8515625,-0.1627604166666674,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,final,distance: adamw* - adamw,Train,-1.7578125,-4.98046875,1.07421875,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,final,distance: adamw* - adamw,Seen,-0.390625,-4.4921875,3.125,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,final,distance: adamw* - adamw,Rebind,-21.321614583333343,-29.98046875,-11.880696614583405,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,final,distance: adamw* - adamw,Rebind_minus_Seen,-20.930989583333343,-29.81852213541667,-11.002604166666668,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,final,flattening: muon* - p1*,Train,-1.26953125,-5.46875,2.1484375,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,final,flattening: muon* - p1*,Seen,-10.7421875,-16.89453125,-5.6640625,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,final,flattening: muon* - p1*,Rebind,-19.759114583333343,-26.953124999999996,-13.150227864583401,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,final,flattening: muon* - p1*,Rebind_minus_Seen,-9.01692708333333,-18.75,0.45572916666666474,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,final,rest: p1* - adamw,Train,-1.953125,-5.078125,0.68359375,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,final,rest: p1* - adamw,Seen,-0.390625,-3.7109375,2.5390625,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,final,rest: p1* - adamw,Rebind,-2.669270833333334,-9.440104166666668,3.1250000000000004,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,final,rest: p1* - adamw,Rebind_minus_Seen,-2.278645833333334,-9.635416666666666,3.9388020833333326,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,final,far: muon - adamw*,Train,1.5625,-0.78125,4.4921875,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,final,far: muon - adamw*,Seen,2.63671875,-1.171875,6.8359375,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,final,far: muon - adamw*,Rebind,2.2460937500000013,-8.268229166666666,10.774739583333334,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,final,far: muon - adamw*,Rebind_minus_Seen,-0.3906249999999988,-9.63623046875,7.454427083333335,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,final,distance: muon - muon*,Train,3.02734375,0.78125,6.34765625,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,final,distance: muon - muon*,Seen,13.37890625,6.34765625,21.77734375,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,final,distance: muon - muon*,Rebind,3.3528645833333353,-2.83203125,10.546875,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,final,distance: muon - muon*,Rebind_minus_Seen,-10.026041666666668,-19.62890625,-1.2369791666666687,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,fit,native: muon - adamw,Train,0.8730189684102015,-2.779684964287312,4.930048147250977,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,fit,native: muon - adamw,Seen,3.8946075994941642,-1.5503082397794217,8.330766289220756,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,fit,native: muon - adamw,Rebind,-15.28585692911349,-22.05937078025375,-9.036169222599757,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,fit,native: muon - adamw,Rebind_minus_Seen,-19.180464528607665,-25.493691897006517,-13.168492428780782,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,fit,near: muon* - adamw,Train,-3.3405917749395897,-7.742194668520283,1.4277053273616835,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,fit,near: muon* - adamw,Seen,-8.79814620352845,-14.859668353209903,-3.0326602210238724,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,fit,near: muon* - adamw,Rebind,-17.100607491982174,-24.125518288162098,-11.450201561839041,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,fit,near: muon* - adamw,Rebind_minus_Seen,-8.302461288453719,-17.993422808495733,0.21715446340798825,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,fit,distance: adamw* - adamw,Train,-0.3964759215117376,-4.350126994479786,3.462558030196286,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,fit,distance: adamw* - adamw,Seen,3.9148453353850217,-1.4721183822148307,9.340152553204964,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,fit,distance: adamw* - adamw,Rebind,-16.068834228224908,-24.48779909235811,-8.843801932054403,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,fit,distance: adamw* - adamw,Rebind_minus_Seen,-19.983679563609915,-29.023459898646202,-11.574727678711131,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,fit,flattening: muon* - p1*,Train,-0.27336619578665355,-4.928533434124025,4.400461146603691,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,fit,flattening: muon* - p1*,Seen,-9.360766140304833,-14.480024989685472,-4.374687209566094,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,fit,flattening: muon* - p1*,Rebind,-16.4434276464131,-24.35006686466583,-9.653492025732115,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,fit,flattening: muon* - p1*,Rebind_minus_Seen,-7.08266150610827,-17.095677276976655,2.0622635644320475,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,fit,rest: p1* - adamw,Train,-3.067225579152936,-7.625405232095084,0.8821146655090947,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,fit,rest: p1* - adamw,Seen,0.562619936776379,-4.331259872377548,5.023386891234194,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,fit,rest: p1* - adamw,Rebind,-0.6571798455690724,-4.89050207090557,3.9057278854816913,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,fit,rest: p1* - adamw,Rebind_minus_Seen,-1.2197997823454527,-6.605755852628811,4.661641690413524,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,fit,far: muon - adamw*,Train,1.2694948899219392,-1.9712334213087193,4.227432466959344,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,fit,far: muon - adamw*,Seen,-0.020237735890858755,-5.097922893929192,5.413551964915271,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,fit,far: muon - adamw*,Rebind,0.7829772991114082,-7.290832608711206,8.28959383158221,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,fit,far: muon - adamw*,Rebind_minus_Seen,0.8032150350022687,-9.486704847693376,10.741707119647105,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,fit,distance: muon - muon*,Train,4.21361074334979,0.06775321795418027,8.519959728332019,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,fit,distance: muon - muon*,Seen,12.692753803022617,5.663626861543283,19.755551606742127,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,fit,distance: muon - muon*,Rebind,1.814750562868679,-3.879169499091983,7.503096050766064,k0-o21 k0-o22 k2-o21 k2-o22
+300m-muon,fit,distance: muon - muon*,Rebind_minus_Seen,-10.878003240153932,-18.476632394015866,-2.455137484642778,k0-o21 k0-o22 k2-o21 k2-o22
+together,final,native: muon - adamw,Train,-0.0732421875,-0.87890625,0.830078125,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,final,native: muon - adamw,Seen,0.634765625,-0.9033203125,2.392578125,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,final,native: muon - adamw,Rebind,-15.673828124999998,-19.327799479166664,-11.9384765625,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,final,native: muon - adamw,Rebind_minus_Seen,-16.308593749999996,-19.807942708333336,-12.841796875000002,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,final,near: muon* - adamw,Train,-1.2939453125,-3.0029296875,0.048828125,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,final,near: muon* - adamw,Seen,-5.126953125,-8.203125,-2.490234375,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,final,near: muon* - adamw,Rebind,-21.638997395833336,-27.164713541666664,-16.8212890625,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,final,near: muon* - adamw,Rebind_minus_Seen,-16.512044270833336,-23.282877604166668,-10.5712890625,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,final,distance: adamw* - adamw,Train,-0.8544921875,-2.05078125,0.146484375,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,final,distance: adamw* - adamw,Seen,-0.0244140625,-1.7578125,1.3671875,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,final,distance: adamw* - adamw,Rebind,-9.586588541666668,-13.240763346354168,-6.046549479166666,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,final,distance: adamw* - adamw,Rebind_minus_Seen,-9.56217447916667,-13.175455729166666,-5.924479166666666,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,final,flattening: muon* - p1*,Train,0.5126953125,-0.6103515625,1.5625,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,final,flattening: muon* - p1*,Seen,-3.3203125,-5.8837890625,-1.1474609375,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,final,flattening: muon* - p1*,Rebind,-16.6259765625,-21.3055419921875,-12.703450520833334,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,final,flattening: muon* - p1*,Rebind_minus_Seen,-13.305664062499998,-18.066406249999996,-9.318033854166668,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,final,rest: p1* - adamw,Train,-1.806640625,-3.7353515625,-0.439453125,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,final,rest: p1* - adamw,Seen,-1.806640625,-4.736328125,0.1708984375,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,final,rest: p1* - adamw,Rebind,-5.013020833333334,-7.999674479166665,-2.343750000000001,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,final,rest: p1* - adamw,Rebind_minus_Seen,-3.206380208333334,-7.226562500000001,0.8384195963541491,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,final,far: muon - adamw*,Train,0.78125,-0.0732421875,1.8310546875,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,final,far: muon - adamw*,Seen,0.6591796875,-0.8056640625,2.685546875,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,final,far: muon - adamw*,Rebind,-6.087239583333334,-11.002604166666666,-1.3509114583333335,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,final,far: muon - adamw*,Rebind_minus_Seen,-6.746419270833334,-10.904947916666668,-2.5797526041666665,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,final,distance: muon - muon*,Train,1.220703125,-0.0732421875,2.978515625,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,final,distance: muon - muon*,Seen,5.76171875,2.685546875,9.2041015625,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,final,distance: muon - muon*,Rebind,5.965169270833334,2.677205403645833,9.464518229166666,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,final,distance: muon - muon*,Rebind_minus_Seen,0.20345052083333393,-4.361979166666667,5.525716145833333,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,fit,native: muon - adamw,Train,1.8900391788250905,-0.4759378284177268,4.291170048801776,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,fit,native: muon - adamw,Seen,2.4700988666131347,-0.5816375831419013,5.124516887687788,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,fit,native: muon - adamw,Rebind,-12.070016662403667,-15.410872393436925,-8.80997795322125,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,fit,native: muon - adamw,Rebind_minus_Seen,-14.540115529016802,-18.580932123591147,-9.97380962269513,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,fit,near: muon* - adamw,Train,-1.2556810776735932,-3.6856532981382055,0.968677131248138,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,fit,near: muon* - adamw,Seen,-4.560688394486463,-7.740665707692387,-1.6028419316016371,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,fit,near: muon* - adamw,Rebind,-15.736408926483632,-20.240788088680116,-11.810491005434749,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,fit,near: muon* - adamw,Rebind_minus_Seen,-11.175720531997166,-16.30687083621458,-6.454493517979339,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,fit,distance: adamw* - adamw,Train,1.2891904262771487,-1.114101800239048,3.8157440140286383,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,fit,distance: adamw* - adamw,Seen,2.757549332331396,-0.4666469224580203,5.737343828238749,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,fit,distance: adamw* - adamw,Rebind,-8.328774424974833,-12.370460765775302,-4.375000376522251,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,fit,distance: adamw* - adamw,Rebind_minus_Seen,-11.086323757306229,-15.022723850476407,-6.44676425249657,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,fit,flattening: muon* - p1*,Train,-1.5383571601306132,-3.869279688250963,0.5631353621347647,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,fit,flattening: muon* - p1*,Seen,-5.5910058510802765,-8.55087360551096,-2.510976755183238,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,fit,flattening: muon* - p1*,Rebind,-12.411626060900966,-16.928122357718188,-8.468899969044337,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,fit,flattening: muon* - p1*,Rebind_minus_Seen,-6.820620209820691,-11.725939657139518,-2.602552654313298,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,fit,rest: p1* - adamw,Train,0.28267608245702025,-1.460624090656054,2.1195195250945855,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,fit,rest: p1* - adamw,Seen,1.0303174565938122,-0.5845803411871604,2.9072571619271868,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,fit,rest: p1* - adamw,Rebind,-3.3247828655826646,-6.835536668822351,0.40159532507293066,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,fit,rest: p1* - adamw,Rebind_minus_Seen,-4.355100322176478,-7.333090613430546,-1.0532869011087642,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,fit,far: muon - adamw*,Train,0.6008487525479417,-1.734496357546436,2.88483275851097,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,fit,far: muon - adamw*,Seen,-0.28745046571826205,-2.4870513523576294,1.8781957197304644,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,fit,far: muon - adamw*,Rebind,-3.7412422374288354,-6.273057562969644,-1.2838049997595433,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,fit,far: muon - adamw*,Rebind_minus_Seen,-3.4537917717105713,-6.560070845979762,-0.12932960707848956,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,fit,distance: muon - muon*,Train,3.145720256498683,0.4791369781319582,6.411967469687091,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,fit,distance: muon - muon*,Seen,7.030787261099599,3.5774451295909486,10.777010770028253,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,fit,distance: muon - muon*,Rebind,3.6663922640799624,-0.34649556671828946,7.18603473102151,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22
+together,fit,distance: muon - muon*,Rebind_minus_Seen,-3.364394997019633,-7.7520157274022745,1.4790581324261831,k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22 | k0-o21 k0-o22 k2-o21 k2-o22

@@ -1,5 +1,69 @@
-1.2b-adamw NOT COMPLETE, not read. 2 tasks missing: 1.2b-adamw-k2-o22-adamw_at_muon 1.2b-adamw-k2-o22-p1_at_adamw
-1.2b-muon NOT COMPLETE, not read. 3 tasks missing: 1.2b-muon-k2-o22-adamw_at_muon 1.2b-muon-k2-o22-muon_at_adamw 1.2b-muon-k2-o22-p1_at_adamw
+
+1.2b-adamw failed [] not matched {}
+   adamw_ref      final blocks 4 displacement   13.60 Train 98.83  Seen 97.27  Rebind 59.80
+   adamw_ref      fit   blocks 4 displacement   13.01 Train 89.30  Seen 84.66  Rebind 50.31
+   muon_ref       final blocks 4 displacement   16.88 Train 98.63  Seen 96.48  Rebind 49.71
+   muon_ref       fit   blocks 4 displacement   16.33 Train 89.54  Seen 85.82  Rebind 43.40
+   muon_at_adamw  final blocks 4 displacement   13.58 Train 98.83  Seen 97.27  Rebind 52.41
+   muon_at_adamw  fit   blocks 4 displacement   13.07 Train 88.84  Seen 86.39  Rebind 43.89
+   p1_at_adamw    final blocks 4 displacement   13.65 Train 96.39  Seen 94.43  Rebind 49.74
+   p1_at_adamw    fit   blocks 4 displacement   13.23 Train 89.21  Seen 86.12  Rebind 37.98
+   adamw_at_muon  final blocks 4 displacement   16.87 Train 98.44  Seen 96.88  Rebind 57.32
+   adamw_at_muon  fit   blocks 4 displacement   16.59 Train 89.47  Seen 88.03  Rebind 45.14
+   Rebind gap of the main table -12.9 ; Seen differs by more than 5.0 points in none
+1.2b-adamw -> not separated
+   K1 near: muon* - adamw        same direction, interval includes zero; same direction at equal fit, interval includes zero
+   K2 distance: adamw* - adamw   same direction, interval includes zero; holds at equal fit
+   K3 flattening: muon* - p1*    opposite direction, interval includes zero; does not hold at equal fit
+   step 682           native: muon - adamw       Rebind -10.09 [-18.52, -1.92]  Seen -0.78 [-3.12, +1.86]  Rebind_minus_Seen -9.31 [-17.38, -1.30]
+   step 682           near: muon* - adamw        Rebind -7.39 [-15.69, +0.65]  Seen +0.00 [-2.34, +2.15]  Rebind_minus_Seen -7.39 [-16.02, +1.11]
+   step 682           distance: adamw* - adamw   Rebind -2.47 [-10.19, +4.46]  Seen -0.39 [-2.34, +1.56]  Rebind_minus_Seen -2.08 [-9.70, +4.88]
+   step 682           flattening: muon* - p1*    Rebind +2.67 [-4.13, +10.25]  Seen +2.83 [+0.39, +6.74]  Rebind_minus_Seen -0.16 [-8.24, +7.78]
+   step 682           rest: p1* - adamw          Rebind -10.06 [-19.27, -0.00]  Seen -2.83 [-6.45, -0.20]  Rebind_minus_Seen -7.23 [-17.84, +4.69]
+   step 682           far: muon - adamw*         Rebind -7.62 [-16.21, +0.26]  Seen -0.39 [-2.34, +1.56]  Rebind_minus_Seen -7.23 [-16.15, +0.68]
+   step 682           distance: muon - muon*     Rebind -2.70 [-7.94, +3.58]  Seen -0.78 [-3.61, +1.86]  Rebind_minus_Seen -1.92 [-7.49, +4.36]
+   training loss 0.01 native: muon - adamw       Rebind -6.92 [-14.71, -0.18]  Seen +1.16 [-3.59, +6.98]  Rebind_minus_Seen -8.08 [-15.60, -0.51]
+   training loss 0.01 near: muon* - adamw        Rebind -6.43 [-13.38, +1.10]  Seen +1.73 [-3.30, +6.74]  Rebind_minus_Seen -8.16 [-16.58, +1.02]
+   training loss 0.01 distance: adamw* - adamw   Rebind -5.17 [-9.91, -0.03]  Seen +3.37 [-3.49, +10.61]  Rebind_minus_Seen -8.55 [-15.59, -1.96]
+   training loss 0.01 flattening: muon* - p1*    Rebind +5.91 [+0.51, +10.94]  Seen +0.27 [-3.31, +4.40]  Rebind_minus_Seen +5.64 [-1.19, +12.33]
+   training loss 0.01 rest: p1* - adamw          Rebind -12.33 [-18.44, -5.82]  Seen +1.46 [-2.52, +5.54]  Rebind_minus_Seen -13.80 [-21.62, -6.62]
+   training loss 0.01 far: muon - adamw*         Rebind -1.74 [-8.20, +4.57]  Seen -2.21 [-7.17, +2.03]  Rebind_minus_Seen +0.46 [-7.40, +7.96]
+   training loss 0.01 distance: muon - muon*     Rebind -0.49 [-9.53, +8.34]  Seen -0.57 [-5.75, +4.64]  Rebind_minus_Seen +0.08 [-10.04, +9.79]
+   split through Muon: distance: muon - muon* -2.70 (27%); flattening: muon* - p1* +2.67 (-26%); rest: p1* - adamw -10.06 (100%) = -10.09
+   split through AdamW: distance: adamw* - adamw -2.47 (25%); far: muon - adamw* -7.62 (75%) = -10.09
+
+1.2b-muon failed [] not matched {}
+   adamw_ref      final blocks 4 displacement    1.62 Train 99.02  Seen 97.56  Rebind 77.28
+   adamw_ref      fit   blocks 4 displacement    1.46 Train 87.86  Seen 86.23  Rebind 61.94
+   muon_ref       final blocks 4 displacement    5.46 Train 99.02  Seen 96.88  Rebind 53.61
+   muon_ref       fit   blocks 4 displacement    5.21 Train 90.52  Seen 88.34  Rebind 41.78
+   muon_at_adamw  final blocks 4 displacement    1.63 Train 97.27  Seen 91.99  Rebind 32.42
+   muon_at_adamw  fit   blocks 4 displacement    1.53 Train 86.67  Seen 79.15  Rebind 28.24
+   p1_at_adamw    final blocks 4 displacement    1.61 Train 98.63  Seen 96.97  Rebind 74.90
+   p1_at_adamw    fit   blocks 4 displacement    1.48 Train 89.65  Seen 86.54  Rebind 62.13
+   adamw_at_muon  final blocks 4 displacement    5.44 Train 98.34  Seen 97.46  Rebind 67.90
+   adamw_at_muon  fit   blocks 4 displacement    5.22 Train 89.57  Seen 85.11  Rebind 51.15
+   Rebind gap of the main table -32.6 ; Seen differs by more than 5.0 points in {'near: muon* - adamw': -5.56640625}
+1.2b-muon -> distance and flattening
+   K1 near: muon* - adamw        supported; holds at equal fit
+   K2 distance: adamw* - adamw   supported; holds at equal fit
+   K3 flattening: muon* - p1*    supported; holds at equal fit
+   step 682           native: muon - adamw       Rebind -23.67 [-29.82, -17.32]  Seen -0.68 [-2.83, +1.07]  Rebind_minus_Seen -22.98 [-29.62, -16.34]
+   step 682           near: muon* - adamw        Rebind -44.86 [-52.60, -36.39]  Seen -5.57 [-10.45, -1.56]  Rebind_minus_Seen -39.29 [-46.78, -31.22]
+   step 682           distance: adamw* - adamw   Rebind -9.37 [-17.68, -1.27]  Seen -0.10 [-3.12, +1.95]  Rebind_minus_Seen -9.28 [-17.64, -1.07]
+   step 682           flattening: muon* - p1*    Rebind -42.48 [-53.65, -30.01]  Seen -4.98 [-9.28, -1.17]  Rebind_minus_Seen -37.50 [-49.22, -24.28]
+   step 682           rest: p1* - adamw          Rebind -2.38 [-11.95, +5.14]  Seen -0.59 [-3.03, +2.05]  Rebind_minus_Seen -1.79 [-12.04, +5.83]
+   step 682           far: muon - adamw*         Rebind -14.29 [-22.10, -6.58]  Seen -0.59 [-3.91, +2.73]  Rebind_minus_Seen -13.70 [-21.16, -6.51]
+   step 682           distance: muon - muon*     Rebind +21.19 [+14.97, +28.32]  Seen +4.88 [+1.56, +8.79]  Rebind_minus_Seen +16.31 [+9.64, +24.09]
+   training loss 0.01 native: muon - adamw       Rebind -20.16 [-28.42, -11.72]  Seen +2.11 [-2.27, +5.96]  Rebind_minus_Seen -22.27 [-30.86, -13.22]
+   training loss 0.01 near: muon* - adamw        Rebind -33.70 [-42.11, -25.06]  Seen -7.08 [-13.79, -1.98]  Rebind_minus_Seen -26.61 [-35.70, -15.88]
+   training loss 0.01 distance: adamw* - adamw   Rebind -10.79 [-19.74, -1.54]  Seen -1.12 [-5.92, +3.24]  Rebind_minus_Seen -9.67 [-18.86, -0.57]
+   training loss 0.01 flattening: muon* - p1*    Rebind -33.90 [-42.43, -25.81]  Seen -7.40 [-15.59, -0.67]  Rebind_minus_Seen -26.50 [-34.27, -19.04]
+   training loss 0.01 rest: p1* - adamw          Rebind +0.20 [-8.84, +9.77]  Seen +0.31 [-5.79, +5.95]  Rebind_minus_Seen -0.11 [-5.94, +6.15]
+   training loss 0.01 far: muon - adamw*         Rebind -9.37 [-15.46, -3.33]  Seen +3.23 [-1.77, +8.07]  Rebind_minus_Seen -12.60 [-19.90, -4.48]
+   training loss 0.01 distance: muon - muon*     Rebind +13.54 [+8.56, +18.79]  Seen +9.19 [+4.35, +15.02]  Rebind_minus_Seen +4.35 [-3.24, +11.65]
+   split through Muon: distance: muon - muon* +21.19 (-90%); flattening: muon* - p1* -42.48 (180%); rest: p1* - adamw -2.38 (10%) = -23.67
+   split through AdamW: distance: adamw* - adamw -9.37 (40%); far: muon - adamw* -14.29 (60%) = -23.67
 
 300m-adamw failed [] not matched {}
    adamw_ref      final blocks 4 displacement   24.70 Train 97.27  Seen 93.65  Rebind 31.12
@@ -67,4 +131,23 @@
    split through Muon: distance: muon - muon* +3.35 (-18%); flattening: muon* - p1* -19.76 (104%); rest: p1* - adamw -2.67 (14%) = -19.08
    split through AdamW: distance: adamw* - adamw -21.32 (112%); far: muon - adamw* +2.25 (-12%) = -19.08
 
-The registered reading needs all four bases. Complete: ['300m-adamw', '300m-muon']
+FOUR BASES TOGETHER (registered) -> distance and flattening
+   K1 near: muon* - adamw        supported; holds at equal fit
+   K2 distance: adamw* - adamw   supported; holds at equal fit
+   K3 flattening: muon* - p1*    supported; holds at equal fit
+   step 682           native: muon - adamw       Rebind -15.67 [-19.33, -11.94]  Seen +0.63 [-0.90, +2.39]  Rebind_minus_Seen -16.31 [-19.81, -12.84]
+   step 682           near: muon* - adamw        Rebind -21.64 [-27.16, -16.82]  Seen -5.13 [-8.20, -2.49]  Rebind_minus_Seen -16.51 [-23.28, -10.57]
+   step 682           distance: adamw* - adamw   Rebind -9.59 [-13.24, -6.05]  Seen -0.02 [-1.76, +1.37]  Rebind_minus_Seen -9.56 [-13.18, -5.92]
+   step 682           flattening: muon* - p1*    Rebind -16.63 [-21.31, -12.70]  Seen -3.32 [-5.88, -1.15]  Rebind_minus_Seen -13.31 [-18.07, -9.32]
+   step 682           rest: p1* - adamw          Rebind -5.01 [-8.00, -2.34]  Seen -1.81 [-4.74, +0.17]  Rebind_minus_Seen -3.21 [-7.23, +0.84]
+   step 682           far: muon - adamw*         Rebind -6.09 [-11.00, -1.35]  Seen +0.66 [-0.81, +2.69]  Rebind_minus_Seen -6.75 [-10.90, -2.58]
+   step 682           distance: muon - muon*     Rebind +5.97 [+2.68, +9.46]  Seen +5.76 [+2.69, +9.20]  Rebind_minus_Seen +0.20 [-4.36, +5.53]
+   training loss 0.01 native: muon - adamw       Rebind -12.07 [-15.41, -8.81]  Seen +2.47 [-0.58, +5.12]  Rebind_minus_Seen -14.54 [-18.58, -9.97]
+   training loss 0.01 near: muon* - adamw        Rebind -15.74 [-20.24, -11.81]  Seen -4.56 [-7.74, -1.60]  Rebind_minus_Seen -11.18 [-16.31, -6.45]
+   training loss 0.01 distance: adamw* - adamw   Rebind -8.33 [-12.37, -4.38]  Seen +2.76 [-0.47, +5.74]  Rebind_minus_Seen -11.09 [-15.02, -6.45]
+   training loss 0.01 flattening: muon* - p1*    Rebind -12.41 [-16.93, -8.47]  Seen -5.59 [-8.55, -2.51]  Rebind_minus_Seen -6.82 [-11.73, -2.60]
+   training loss 0.01 rest: p1* - adamw          Rebind -3.32 [-6.84, +0.40]  Seen +1.03 [-0.58, +2.91]  Rebind_minus_Seen -4.36 [-7.33, -1.05]
+   training loss 0.01 far: muon - adamw*         Rebind -3.74 [-6.27, -1.28]  Seen -0.29 [-2.49, +1.88]  Rebind_minus_Seen -3.45 [-6.56, -0.13]
+   training loss 0.01 distance: muon - muon*     Rebind +3.67 [-0.35, +7.19]  Seen +7.03 [+3.58, +10.78]  Rebind_minus_Seen -3.36 [-7.75, +1.48]
+   split through Muon: distance: muon - muon* +5.97 (-38%); flattening: muon* - p1* -16.63 (106%); rest: p1* - adamw -5.01 (32%) = -15.67
+   split through AdamW: distance: adamw* - adamw -9.59 (61%); far: muon - adamw* -6.09 (39%) = -15.67
